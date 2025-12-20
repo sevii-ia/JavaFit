@@ -2,7 +2,7 @@
 $servidor = "localhost";
 $usuario = "root";
 $contrasena = "";
-$basedatos = "inmobiliaria";
+$basedatos = "javafit";
 $enlace = mysqli_connect($servidor, $usuario, $contrasena);
 
 mysqli_select_db($enlace, $basedatos);

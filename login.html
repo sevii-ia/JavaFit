@@ -7,31 +7,30 @@
     <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
     <meta name="keywords" content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
     <meta name="robots" content="index, follow">
-    <meta name="language" content="Spanish">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
     <title>Iniciar Sesión</title>
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/login.css">
 </head>
 <body>
-    <header class="header"></header>
-    <main class="main">
-        <article class="login-container">
-            <section class="login-header">
-                <h1><span>Iniciar Sesión</span></h1>
-            </section>
-            <section class="login-form">
-                <form action="assets/php/login.php" method="POST" class="form">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" id="email" class="form-input" name="email" required>
-                    <label for="password" class="form-label">Contraseña</label>
-                    <input type="password" id="password" class="form-input" name="password" required>
-                    <button type="submit" class="form-button">Iniciar Sesión</button>
+    <header></header>
+    <main>
+        <h1>Iniciar Sesión</h1>
+        <article>
+            <section>
+                <form action="assets/php/login.php" method="POST">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required>
+                    <button type="submit">Iniciar Sesión</button>
                 </form>
+                <p>¿No tienes una cuenta? <a href="register.html">Regístrate aquí</a></p>
             </section>
         </article>
     </main>
-    <footer class="footer"></footer>
+    <footer></footer>
 
     <script src="assets/js/header.js"></script>
     <script src="assets/js/footer.js"></script>
