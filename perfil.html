@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="title" content="Perfil - JavaFit">
-    <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords" content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <meta name="description"
+        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
+    <meta name="keywords"
+        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
     <title>Perfil</title>
@@ -15,10 +17,86 @@
 </head>
 <body>
     <header></header>
-    <main></main>
+    <main>
+        <h1>Perfil</h1>
+        <article>
+            <!-- FOTO -->
+            <section>
+                <p><strong>Foto:</strong></p>
+                <output>Foto actual</output>
+                <button type="button">Cambiar Foto</button>
+
+                <input type="file" hidden>
+                <button type="button" hidden>Guardar</button>
+                <button type="button" hidden>Cancelar</button>
+            </section>
+
+            <!-- EMAIL -->
+            <section>
+                <p><strong>Email:</strong></p>
+                <output>user@email.com</output>
+                <button type="button">Cambiar Email</button>
+
+                <input type="email" hidden>
+                <button type="button" hidden>Guardar</button>
+                <button type="button" hidden>Cancelar</button>
+            </section>
+
+            <!-- TELÉFONO -->
+            <section>
+                <p><strong>Teléfono:</strong></p>
+                <output>+34 600 000 000</output>
+                <button type="button">Cambiar Teléfono</button>
+
+                <input type="tel" hidden>
+                <button type="button" hidden>Guardar</button>
+                <button type="button" hidden>Cancelar</button>
+            </section>
+
+            <!-- CONTRASEÑA -->
+            <section>
+                <p><strong>Contraseña:</strong></p>
+                <button type="button">Cambiar Contraseña</button>
+            </section>
+
+            <!-- FECHA DE NACIMIENTO -->
+            <section>
+                <p><strong>Fecha de nacimiento:</strong></p>
+                <output>1995-01-01</output>
+                <button type="button">Cambiar Fecha de nacimiento</button>
+
+                <input type="date" hidden>
+                <button type="button" hidden>Guardar</button>
+                <button type="button" hidden>Cancelar</button>
+            </section>
+
+            <!-- PESO -->
+            <section>
+                <p><strong>Peso:</strong></p>
+                <output>75</output>
+                <button type="button">Cambiar Peso</button>
+
+                <input type="number" step="0.1" hidden>
+                <button type="button" hidden>Guardar</button>
+                <button type="button" hidden>Cancelar</button>
+            </section>
+
+            <!-- ALTURA -->
+            <section>
+                <p><strong>Altura:</strong></p>
+                <output>180</output>
+                <button type="button">Cambiar Altura</button>
+
+                <input type="number" step="0.1" hidden>
+                <button type="button" hidden>Guardar</button>
+                <button type="button" hidden>Cancelar</button>
+            </section>
+        </article>
+    </main>
     <footer></footer>
 
     <script src="assets/js/header.js"></script>
     <script src="assets/js/footer.js"></script>
+    <script src="assets/js/perfil.js"></script>
 </body>
 </html>
