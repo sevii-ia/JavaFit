@@ -20,7 +20,7 @@
             <section>
                 <h1>JavaFit - Asesorías fitness para todo el mundo</h1>
                 <p>Ponte fuerte con un solo click JavaFit</p>
-                <a href="register.html">Regístrate</a>
+                <a href="registrar.php">Regístrate</a>
             </section>
         </article>
         <article>

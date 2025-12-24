@@ -3,38 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Registro - JavaFit">
+    <meta name="title" content="Cambiar Contraseña - JavaFit">
     <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
     <meta name="keywords" content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Registro</title>
+    <title>Cambiar Contraseña</title>
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/register.css">
+    <link rel="stylesheet" href="assets/css/changepassword.css">
 </head>
 <body>
     <header></header>
     <main>
-        <h1>Registrar</h1>
+        <h1>Cambiar Contraseña</h1>
         <article>
             <section>
-                <form action="assets/php/register.php" method="POST">
-                    <label for="first-name">Nombre</label>
-                    <input type="text" id="first-name" name="first-name" required>
-                    <label for="last-name">Apellidos</label>
-                    <input type="text" id="last-name" name="last-name" required>
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
-                    <label for="phone">Teléfono</label>
-                    <input type="number" id="phone" name="phone" required>
-                    <label for="password">Contraseña</label>
-                    <input type="password" id="password" name="password" required>
+                <form action="assets/php/changepassword.php" method="POST">
+                    <label for="correo">Email</label>
+                    <input type="correo" id="correo" name="correo" required>
+                    <label for="codigo">Codigo</label>
+                    <input type="number" id="codigo" name="codigo" required>
+                    <label for="new-password">Nueva Contraseña</label>
+                    <input type="password" id="new-password" name="new-password" required>
                     <label for="confirm-password">Confirmar Contraseña</label>
                     <input type="password" id="confirm-password" name="confirm-password" required>
-                    <button type="submit">Registrar</button>
+                    <button type="submit">Cambiar Contraseña</button>
                 </form>
-                <p>¿Ya tienes una cuenta? <a href="login.html">Inicia sesión aquí</a></p>
             </section>
         </article>
     </main>
@@ -42,5 +37,6 @@
 
     <script src="assets/js/header.js"></script>
     <script src="assets/js/footer.js"></script>
+    <script src="assets/js/generarcodigo.js"></script>
 </body>
 </html>

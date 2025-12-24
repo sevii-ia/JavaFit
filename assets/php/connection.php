@@ -3,7 +3,12 @@ $servidor = "localhost";
 $usuario = "root";
 $contrasena = "";
 $basedatos = "javafit";
-$enlace = mysqli_connect($servidor, $usuario, $contrasena);
 
-mysqli_select_db($enlace, $basedatos);
+// Crear la conexión
+$conn = new mysqli($servidor, $usuario, $contrasena, $basedatos);
+
+// Verificar la conexión
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
 ?>
