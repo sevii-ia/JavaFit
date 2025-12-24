@@ -1,5 +1,8 @@
 <?php
+// Inicializar sesión
 session_start();
+
+// Incluimos la conexión a la base de datos
 require 'connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

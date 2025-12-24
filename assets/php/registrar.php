@@ -1,5 +1,5 @@
 <?php
-
+// Incluimos la conexión a la base de datos
 require_once 'connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -14,14 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fechaNacimiento = $_POST['fecha-nacimiento'];
     $altura = (float)$_POST['altura'];
     $peso = (float)$_POST['peso'];
-
-    // Validar que las contraseñas coincidan
-    if ($password !== $confirmPassword) {
-        die('Error: Las contraseñas no coinciden.');
-    }
-
-    // Hashear la contraseña
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
     // Rol por defecto para nuevos usuarios
     $role = 'user';
@@ -42,6 +34,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($peso <= 0 || $peso > 500) {
         die('Error: El peso debe estar entre 0 y 500 kilogramos.');
     }
+
+    // Revisar si el usuario ya existe
+    $checkUserSql = "SELECT id_usuario FROM usuarios WHERE correo = ?";
+    if ($stmt = $conn->prepare($checkUserSql)) {
+        $stmt->bind_param('s', $correo);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($result->num_rows > 0) {
+            header('Location: ../../registrar.php?error=user_exists');
+            exit();
+        }
+
+        $stmt->close();
+    } else {
+        header('Location: ../../registrar.php?error=query_error');
+        exit();
+    }
+
+    // Validar que las contraseñas coincidan
+    if ($password !== $confirmPassword) {
+        header('Location: ../../registrar.php?error=password_mismatch');
+        exit();
+    }
+
+    // Hashear la contraseña
+    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
     // Preparar la consulta SQL para insertar los datos del usuario
     $sql = "INSERT INTO usuarios (correo, password_hash, telefono, nombre, apellido, genero, fecha_nacimiento, altura, peso, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";

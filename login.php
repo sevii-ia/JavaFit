@@ -1,8 +1,27 @@
 <?php
+// Iniciar la sesión y verificar si el usuario ya está autenticado
 session_start();
 if (isset($_SESSION['user_id'])) {
     header('Location: perfil.php');
     exit();
+}
+
+// Revisar si hay un parámetro de error en la URL
+$error = '';
+if (isset($_GET['error'])) {
+    switch ($_GET['error']) {
+        case 'user_not_found':
+            $error = 'Error: Usuario no encontrado.';
+            break;
+        case 'incorrect_password':
+            $error = 'Error: Contraseña incorrecta.';
+            break;
+        case 'user_deleted':
+            $error = 'Error: Su cuenta ha sido eliminada.';
+            break;
+        default:
+            $error = 'Error desconocido.';
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -33,6 +52,9 @@ if (isset($_SESSION['user_id'])) {
                     <input type="password" id="password" name="password" required>
                     <button type="submit">Iniciar Sesión</button>
                 </form>
+                <?php if ($error): ?>
+                    <p style="color: red;"><?php echo htmlspecialchars($error); ?></p>
+                <?php endif; ?>
                 <p>¿No tienes una cuenta? <a href="registrar.php">Regístrate aquí</a></p>
             </section>
         </article>
