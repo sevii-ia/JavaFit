@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function(){
     const toggle = document.getElementById('toggle-outline');
 
     function resizeCanvas(){
-        // set canvas to image displayed size
+        // Ajustar el lienzo al tamaño de la imagen mostrada
         canvas.width = img.clientWidth;
         canvas.height = img.clientHeight;
         canvas.style.width = img.clientWidth + 'px';
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
             const title = area.getAttribute('title') || area.alt || '';
             if(title){
-                // compute centroid for basic label placement
+                // Calcular el centroide para la colocación básica de etiquetas
                 let cx=0, cy=0, count=0;
                 for(let i=0;i<coords.length;i+=2){ cx += coords[i]; cy += coords[i+1]; count++; }
                 if(count){ cx = (cx/count) * (img.clientWidth / img.naturalWidth); cy = (cy/count) * (img.clientHeight / img.naturalHeight); }
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function(){
         });
     }
 
-    // draw when image loads and on resize
+    // Dibujar cuando la imagen se cargue y al redimensionar
     if(img.complete){ resizeCanvas(); } else { img.onload = resizeCanvas; }
     window.addEventListener('resize', resizeCanvas);
     toggle.addEventListener('change', draw);

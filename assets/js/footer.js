@@ -1,11 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
-  fetch("../../footer.html")
+  fetch("footer.html")
     .then(response => response.text())
     .then(data => {
       const footer = document.querySelector("footer");
       footer.innerHTML = data;
 
-      //year update
+      // Actualizar el año automáticamente
       const year = footer.querySelector(".year");
       if (year) {
         year.textContent = new Date().getFullYear();

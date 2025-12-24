@@ -1,3 +1,10 @@
+<?php
+session_start();
+if (isset($_SESSION['user_id'])) {
+    header('Location: perfil.php');
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -20,13 +27,13 @@
         <article>
             <section>
                 <form action="assets/php/login.php" method="POST">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                    <label for="correo">Email</label>
+                    <input type="email" id="correo" name="correo" required>
                     <label for="password">Contraseña</label>
                     <input type="password" id="password" name="password" required>
                     <button type="submit">Iniciar Sesión</button>
                 </form>
-                <p>¿No tienes una cuenta? <a href="registrar.html">Regístrate aquí</a></p>
+                <p>¿No tienes una cuenta? <a href="registrar.php">Regístrate aquí</a></p>
             </section>
         </article>
     </main>

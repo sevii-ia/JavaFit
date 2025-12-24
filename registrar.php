@@ -1,0 +1,66 @@
+<?php
+session_start();
+if (isset($_SESSION['user_id'])) {
+    header('Location: perfil.php');
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Registrar - JavaFit">
+    <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
+    <meta name="keywords" content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <title>Registrar</title>
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/register.css">
+</head>
+<body>
+    <header></header>
+    <main>
+        <h1>Registrar</h1>
+        <article>
+            <section>
+                <form action="assets/php/registrar.php" method="POST">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                    <label for="apellido">Apellidos</label>
+                    <input type="text" id="apellido" name="apellido" required>
+                    <label for="correo">Email</label>
+                    <input type="email" id="correo" name="correo" required>
+                    <label for="telefono">Teléfono</label>
+                    <input type="number" id="telefono" name="telefono" required>
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required>
+                    <label for="confirm-password">Confirmar Contraseña</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required>
+                    <label for="genero">Género</label>
+                    <select id="genero" name="genero" required>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <label for="fecha-nacimiento">Fecha de Nacimiento</label>
+                    <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required>
+                    <label for="altura">Altura (cm)</label>
+                    <input type="number" id="altura" name="altura" step="0.1" required>
+                    <label for="peso">Peso (kg)</label>
+                    <input type="number" id="peso" name="peso" step="0.1" required>
+                    <button type="submit">Registrar</button>
+                </form>
+                <p>¿Ya tienes una cuenta? <a href="login.php">Inicia sesión aquí</a></p>
+            </section>
+        </article>
+    </main>
+    <footer></footer>
+
+    <script src="assets/js/header.js"></script>
+    <script src="assets/js/footer.js"></script>
+    <script src="assets/js/registercheck.js"></script>
+</body>
+</html>
