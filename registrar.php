@@ -1,8 +1,24 @@
 <?php
+// Iniciar sesión y redirigir si el usuario ya está autenticado
 session_start();
 if (isset($_SESSION['user_id'])) {
     header('Location: perfil.php');
     exit();
+}
+
+// Revisar si hay un parámetro de error en la URL
+$error = '';
+if (isset($_GET['error'])) {
+    switch ($_GET['error']) {
+        case 'user_exists':
+            $error = 'Error: Ya existe un usuario con este correo electrónico.';
+            break;
+        case 'password_mismatch':
+            $error = 'Error: Las contraseñas no coinciden.';
+            break;
+        default:
+            $error = 'Error desconocido.';
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -26,6 +42,7 @@ if (isset($_SESSION['user_id'])) {
         <h1>Registrar</h1>
         <article>
             <section>
+
                 <form action="assets/php/registrar.php" method="POST">
                     <label for="nombre">Nombre</label>
                     <input type="text" id="nombre" name="nombre" required>
@@ -53,6 +70,9 @@ if (isset($_SESSION['user_id'])) {
                     <input type="number" id="peso" name="peso" step="0.1" required>
                     <button type="submit">Registrar</button>
                 </form>
+                <?php if ($error): ?>
+                    <p style="color: red;"> <?php echo htmlspecialchars($error); ?> </p>
+                <?php endif; ?>
                 <p>¿Ya tienes una cuenta? <a href="login.php">Inicia sesión aquí</a></p>
             </section>
         </article>

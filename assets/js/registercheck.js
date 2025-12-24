@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Obtener referencias a los campos del formulario
     const fechaNacimientoInput = document.getElementById('fecha-nacimiento');
     const alturaInput = document.getElementById('altura');
     const pesoInput = document.getElementById('peso');

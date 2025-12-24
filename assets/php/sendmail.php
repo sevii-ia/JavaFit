@@ -3,10 +3,13 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
+// Incluimos PHPMailer
 require '../../vendor/autoload.php';
 
+// Incluimos la conexión a la base de datos
 require 'connection.php';
 
+// Función para enviar el correo electrónico
 function sendEmail($to, $subject, $body) {
     $mail = new PHPMailer(true);
 

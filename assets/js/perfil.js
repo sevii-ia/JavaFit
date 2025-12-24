@@ -4,7 +4,7 @@ document.querySelectorAll('article > section').forEach(section => {
     const input = section.querySelector('input');           // Campo de edición
     const buttons = section.querySelectorAll('button');     // Botones de acción
 
-        // Si no hay input o hay menos de las botones requeridos, salimos
+    // Si no hay input o hay menos de las botones requeridos, salimos
     if (!input || buttons.length < 2) return;
 
     const editBtn = buttons[0];   // Cambiar

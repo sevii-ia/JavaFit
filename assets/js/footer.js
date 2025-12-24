@@ -1,3 +1,4 @@
+// Cargar el contenido del footer desde un archivo externo
 document.addEventListener("DOMContentLoaded", () => {
   fetch("footer.html")
     .then(response => response.text())

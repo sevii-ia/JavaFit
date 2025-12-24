@@ -1,4 +1,5 @@
 <?php
+// Iniciamos la sesión para manejar el inicio de sesión del usuario
 session_start();
 ?>
 <header>
@@ -18,19 +19,26 @@ session_start();
             <section style="margin-right: 40px;">
                 <a href="perfil.php">
                     <?php
+                    // Incluimos la conexión a la base de datos
                     require_once 'assets/php/connection.php';
-                    $userId = $_SESSION['user_id'];
+
+                    $userId = $_SESSION['user_id']; // Obtenemos el ID del usuario de la sesión
+
+                    // Preparamos la consulta para obtener el nombre y apellido del usuario
                     $sql = "SELECT nombre, apellido FROM usuarios WHERE id_usuario = ?";
                     if ($stmt = $conn->prepare($sql)) {
-                        $stmt->bind_param('i', $userId);
-                        $stmt->execute();
+                        $stmt->bind_param('i', $userId); // Vinculamos el parámetro
+                        $stmt->execute(); // Ejecutamos la consulta
                         $result = $stmt->get_result();
                         if ($result->num_rows === 1) {
                             $user = $result->fetch_assoc();
+                            // Mostramos el nombre completo del usuario de forma segura
                             echo htmlspecialchars($user['nombre'] . ' ' . $user['apellido']);
                         }
                         $stmt->close();
                     }
+
+                    // Cerramos la conexión
                     $conn->close();
                     ?>
                 </a>

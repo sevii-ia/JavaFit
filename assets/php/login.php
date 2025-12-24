@@ -1,5 +1,5 @@
 <?php
-
+// Incluimos la conexión a la base de datos
 require_once 'connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -30,10 +30,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: ../../perfil.php');
                 exit();
             } else {
-                echo 'Error: Contraseña incorrecta.';
+                header('Location: ../../login.php?error=incorrect_password'); // Redirect with error parameter
+                exit();
             }
         } else {
-            echo 'Error: No se encontró una cuenta con ese correo electrónico.';
+            header('Location: ../../login.php?error=user_not_found'); // Redirect with error parameter
+            exit();
         }
 
         $stmt->close();

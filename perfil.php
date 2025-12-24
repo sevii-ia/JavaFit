@@ -1,15 +1,40 @@
 <?php
+// Iniciamos la sesión
 session_start();
+
+// Incluimos la conexión a la base de datos
 require_once 'assets/php/connection.php';
 
 // Verificar si el usuario ha iniciado sesión
 if (!isset($_SESSION['user_id'])) {
-    header('Location: login.php');
+    if (basename($_SERVER['PHP_SELF']) !== 'login.php') {
+        header('Location: login.php');
+        exit();
+    }
+}
+
+// Check if the user exists in the database
+$userId = $_SESSION['user_id'];
+$sql = "SELECT id_usuario FROM usuarios WHERE id_usuario = ?";
+if ($stmt = $conn->prepare($sql)) {
+    $stmt->bind_param('i', $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows === 0) {
+        // User does not exist, destroy session and redirect
+        session_unset();
+        session_destroy();
+        header('Location: login.php?error=user_deleted');
+        exit();
+    }
+    $stmt->close();
+} else {
+    echo 'Error: No se pudo preparar la consulta.';
     exit();
 }
 
 // Obtener datos del usuario
-$userId = $_SESSION['user_id'];
 // Consulta SQL corregida para coincidir con los nombres reales de la tabla y columnas
 $sql = "SELECT nombre, apellido, correo, telefono, fecha_nacimiento, peso, altura FROM usuarios WHERE id_usuario = ?";
 
@@ -22,6 +47,7 @@ if ($stmt = $conn->prepare($sql)) {
         $user = $result->fetch_assoc();
     } else {
         echo 'Error: Usuario no encontrado.';
+        header('Location: login.php');
         exit();
     }
 
