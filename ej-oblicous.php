@@ -1,3 +1,8 @@
+<?php
+// Incluimos la conexión
+require_once 'assets/php/connection.php';
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,7 +19,8 @@
     <link rel="stylesheet" href="assets/css/exercise-item.css">
 </head>
 <body>
-    <header></header>
+    <?php include 'header.php'; ?>
+
     <main>
         <h1>Ejercicios para Oblicuos</h1>
         <article>
@@ -54,9 +60,6 @@
             </section>
         </article>
     </main>
-    <footer></footer>
-
-    <script src="assets/js/header.js"></script>
-    <script src="assets/js/footer.js"></script>
+    <?php include 'footer.php'; ?>
 </body>
 </html>

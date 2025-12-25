@@ -18,6 +18,10 @@ CREATE TABLE usuarios (
 
 	role ENUM('user', 'manager', 'admin') NOT NULL DEFAULT 'user',
 
+	quiere_newsletter BOOLEAN NOT NULL DEFAULT FALSE,
+	foto_path VARCHAR(255) NULL,
+	bloqueado BOOLEAN NOT NULL DEFAULT FALSE,
+	
 	creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
@@ -115,11 +119,25 @@ INSERT INTO tipos_cuerpo (nombre) VALUES
 ('Grande'),
 ('Pesado');
 
-INSERT INTO usuarios (correo, password_hash, telefono, nombre, apellido, genero, fecha_nacimiento, altura, peso, role) VALUES
-('juan.perez@example.com', 'hash1', '123456789', 'Juan', 'Perez', 'Masculino', '1990-05-15', 1.75, 70.5, 'user'),
-('maria.gomez@example.com', 'hash2', '987654321', 'Maria', 'Gomez', 'Femenino', '1985-09-22', 1.65, 60.0, 'user'),
-('carlos.lopez@example.com', 'hash3', '555123456', 'Carlos', 'Lopez', 'Masculino', '1992-12-01', 1.80, 80.0, 'user'),
-('laura.martinez@example.com', 'hash4', '444987654', 'Laura', 'Martinez', 'Femenino', '1988-03-10', 1.70, 65.0, 'user');
+INSERT INTO usuarios (
+	correo,
+	password_hash,
+	telefono,
+	nombre,
+	apellido,
+	genero,
+	fecha_nacimiento,
+	altura,
+	peso,
+	role,
+	quiere_newsletter,
+	foto_path,
+	bloqueado
+) VALUES
+('juan.perez@example.com', 'hash1', '123456789', 'Juan', 'Perez', 'Masculino', '1990-05-15', 1.75, 70.50, 'user', FALSE, NULL, FALSE),
+('maria.gomez@example.com', 'hash2', '987654321', 'Maria', 'Gomez', 'Femenino', '1985-09-22', 1.65, 60.00, 'user', TRUE, NULL, FALSE),
+('carlos.lopez@example.com', 'hash3', '555123456', 'Carlos', 'Lopez', 'Masculino', '1992-12-01', 1.80, 80.00, 'user', FALSE, NULL, FALSE),
+('laura.martinez@example.com', 'hash4', '444987654', 'Laura', 'Martinez', 'Femenino', '1988-03-10', 1.70, 65.00, 'user', TRUE, NULL, FALSE);
 
 INSERT INTO rutinas (id_usuario, id_tipo_cuerpo) VALUES
 (1, 2),
