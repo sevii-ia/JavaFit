@@ -1,3 +1,8 @@
+<?php
+// Incluimos la conexión
+require_once 'assets/php/connection.php';
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,7 +19,8 @@
     <link rel="stylesheet" href="assets/css/cuerpo.css">
 </head>
 <body>
-    <header></header>
+    <?php include 'header.php'; ?>
+    
     <main>
          <map name="cuerpo">
             <!-- HOMBROS -->
@@ -92,10 +98,7 @@
             <label style="font-size:0.9rem"><input id="toggle-outline" type="checkbox" checked> Mostrar contornos</label>
         </div>
     </main>
-    <footer></footer>
 
-    <script src="assets/js/header.js"></script>
-    <script src="assets/js/footer.js"></script>
-    
+    <?php include 'footer.php'; ?>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <?php
-// Incluimos la conexión a la base de datos
+// Incluimos la conexión
 require_once 'connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -62,12 +62,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Hashear la contraseña
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
+    $quiereNewsletter = isset($_POST['quiere_newsletter']) ? 1 : 0;
+    $fotoPath = isset($_FILES['foto_path']) && $_FILES['foto_path']['error'] === UPLOAD_ERR_OK
+        ? '../uploads/' . basename($_FILES['foto_path']['name'])
+        : null;
+    $bloqueado = 0;
+
+    $uploadDir = '../uploads/';
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
+    }
+
+    // Manejar la subida de la foto de perfil
+    if ($fotoPath) {
+        $destination = $uploadDir . basename($_FILES['foto_path']['name']);
+        if (!move_uploaded_file($_FILES['foto_path']['tmp_name'], $destination)) {
+            die('Error: No se pudo guardar la foto de perfil. Verifique los permisos del directorio.');
+        }
+        $fotoPath = 'uploads/' . basename($_FILES['foto_path']['name']);
+    }
+
     // Preparar la consulta SQL para insertar los datos del usuario
-    $sql = "INSERT INTO usuarios (correo, password_hash, telefono, nombre, apellido, genero, fecha_nacimiento, altura, peso, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO usuarios (correo, password_hash, telefono, nombre, apellido, genero, fecha_nacimiento, altura, peso, role, quiere_newsletter, foto_path, bloqueado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     if ($stmt = $conn->prepare($sql)) {
         // Corregir la llamada a bind_param para que coincida con la consulta SQL
-        $stmt->bind_param('sssssssdss', $correo, $hashedPassword, $telefono, $nombre, $apellido, $genero, $fechaNacimiento, $altura, $peso, $role);
+        $stmt->bind_param('sssssssdsssii', $correo, $hashedPassword, $telefono, $nombre, $apellido, $genero, $fechaNacimiento, $altura, $peso, $role, $quiereNewsletter, $fotoPath, $bloqueado);
 
         // Ejecutar la consulta
         if ($stmt->execute()) {

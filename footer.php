@@ -27,18 +27,18 @@
         <section>
             <nav>
                 <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="sobrenosotros.html">Sobre nosotros</a></li>
-                    <li><a href="planes.html">Planes</a></li>
-                    <li><a href="ejercicios.html">Ejercicios</a></li>
-                    <li><a href="rutina.html">Rutina</a></li>
+                    <li><a href="index.php">Inicio</a></li>
+                    <li><a href="sobrenosotros.php">Sobre nosotros</a></li>
+                    <li><a href="planes.php">Planes</a></li>
+                    <li><a href="ejercicios.php">Ejercicios</a></li>
+                    <li><a href="rutina.php">Rutina</a></li>
                 </ul>
             </nav>
         </section>
     </article>
     <article>
         <section>
-            <p>© <span class="year"></span> JavaFit. All rights reserved.</p>
+            <p>© <?= date('Y') ?> JavaFit. All rights reserved.</p>
         </section>
     </article>
 </footer>

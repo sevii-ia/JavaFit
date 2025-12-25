@@ -1,19 +1,8 @@
 <?php
-// Iniciamos la sesión
-session_start();
-
-// Incluimos la conexión a la base de datos
+// Incluimos la conexión
 require_once 'assets/php/connection.php';
 
-// Verificar si el usuario ha iniciado sesión
-if (!isset($_SESSION['user_id'])) {
-    if (basename($_SERVER['PHP_SELF']) !== 'login.php') {
-        header('Location: login.php');
-        exit();
-    }
-}
-
-// Check if the user exists in the database
+// Verificar si el usuario existe
 $userId = $_SESSION['user_id'];
 $sql = "SELECT id_usuario FROM usuarios WHERE id_usuario = ?";
 if ($stmt = $conn->prepare($sql)) {
@@ -22,7 +11,7 @@ if ($stmt = $conn->prepare($sql)) {
     $result = $stmt->get_result();
 
     if ($result->num_rows === 0) {
-        // User does not exist, destroy session and redirect
+        // El usuario no existe, cerramos sesión y redirigimos al login
         session_unset();
         session_destroy();
         header('Location: login.php?error=user_deleted');
@@ -35,8 +24,7 @@ if ($stmt = $conn->prepare($sql)) {
 }
 
 // Obtener datos del usuario
-// Consulta SQL corregida para coincidir con los nombres reales de la tabla y columnas
-$sql = "SELECT nombre, apellido, correo, telefono, fecha_nacimiento, peso, altura FROM usuarios WHERE id_usuario = ?";
+$sql = "SELECT nombre, apellido, correo, telefono, fecha_nacimiento, peso, altura, quiere_newsletter, foto_path, bloqueado, genero FROM usuarios WHERE id_usuario = ?";
 
 if ($stmt = $conn->prepare($sql)) {
     $stmt->bind_param('i', $userId);
@@ -76,10 +64,39 @@ $conn->close();
     <link rel="stylesheet" href="assets/css/perfil.css">
 </head>
 <body>
-    <header></header>
+    <?php include 'header.php'; ?>
+
     <main>
         <h1>Perfil</h1>
-        <article>
+        <article data-user-id="<?php echo $userId; ?>">
+            <!-- EMAIL -->
+            <section>
+                <p><strong>Email:</strong></p>
+                <output><?php echo htmlspecialchars($user['correo']); ?></output>
+                <button type="button">Cambiar Email</button>
+
+                <input type="email" name="correo" hidden>
+                <button type="button" hidden>Guardar</button>
+                <button type="button" hidden>Cancelar</button>
+            </section>
+
+            <!-- CONTRASEÑA -->
+            <section>
+                <p><strong>Contraseña:</strong></p>
+                <button type="button" onclick="location.href='changepassword.php'">Cambiar Contraseña</button>
+            </section>
+
+            <!-- TELÉFONO -->
+            <section>
+                <p><strong>Teléfono:</strong></p>
+                <output><?php echo htmlspecialchars($user['telefono']); ?></output>
+                <button type="button">Cambiar Teléfono</button>
+
+                <input type="tel" name="telefono" hidden>
+                <button type="button" hidden>Guardar</button>
+                <button type="button" hidden>Cancelar</button>
+            </section>
+
             <!-- NOMBRE -->
             <section>
                 <p><strong>Nombre:</strong></p>
@@ -102,43 +119,19 @@ $conn->close();
                 <button type="button" hidden>Cancelar</button>  
             </section>
 
-            <!-- FOTO -->
+            <!-- GENERO -->
             <section>
-                <p><strong>Foto:</strong></p>
-                <output>Foto actual</output>
-                <button type="button">Cambiar Foto</button>
+                <p><strong>Género:</strong></p>
+                <output><?php echo htmlspecialchars($user['genero'] ?? 'No especificado'); ?></output>
+                <button type="button">Cambiar Género</button>
 
-                <input type="file" hidden>
+                <select name="genero" hidden>
+                    <option value="Masculino" <?php echo ($user['genero'] === 'Masculino') ? 'selected' : ''; ?>>Masculino</option>
+                    <option value="Femenino" <?php echo ($user['genero'] === 'Femenino') ? 'selected' : ''; ?>>Femenino</option>
+                    <option value="Otro" <?php echo ($user['genero'] === 'Otro') ? 'selected' : ''; ?>>Otro</option>
+                </select>
                 <button type="button" hidden>Guardar</button>
                 <button type="button" hidden>Cancelar</button>
-            </section>
-
-            <!-- EMAIL -->
-            <section>
-                <p><strong>Email:</strong></p>
-                <output><?php echo htmlspecialchars($user['correo']); ?></output>
-                <button type="button">Cambiar Email</button>
-
-                <input type="email" name="correo" hidden>
-                <button type="button" hidden>Guardar</button>
-                <button type="button" hidden>Cancelar</button>
-            </section>
-
-            <!-- TELÉFONO -->
-            <section>
-                <p><strong>Teléfono:</strong></p>
-                <output><?php echo htmlspecialchars($user['telefono']); ?></output>
-                <button type="button">Cambiar Teléfono</button>
-
-                <input type="tel" name="telefono" hidden>
-                <button type="button" hidden>Guardar</button>
-                <button type="button" hidden>Cancelar</button>
-            </section>
-
-            <!-- CONTRASEÑA -->
-            <section>
-                <p><strong>Contraseña:</strong></p>
-                <button type="button" onclick="location.href='changepassword.php'">Cambiar Contraseña</button>
             </section>
 
             <!-- FECHA DE NACIMIENTO -->
@@ -148,17 +141,6 @@ $conn->close();
                 <button type="button">Cambiar Fecha de nacimiento</button>
 
                 <input type="date" name="fecha_nacimiento" hidden>
-                <button type="button" hidden>Guardar</button>
-                <button type="button" hidden>Cancelar</button>
-            </section>
-
-            <!-- PESO -->
-            <section>
-                <p><strong>Peso:</strong></p>
-                <output><?php echo htmlspecialchars($user['peso']); ?></output>
-                <button type="button">Cambiar Peso</button>
-
-                <input type="number" name="peso" step="0.1" hidden>
                 <button type="button" hidden>Guardar</button>
                 <button type="button" hidden>Cancelar</button>
             </section>
@@ -174,16 +156,51 @@ $conn->close();
                 <button type="button" hidden>Cancelar</button>
             </section>
 
+            <!-- PESO -->
+            <section>
+                <p><strong>Peso:</strong></p>
+                <output><?php echo htmlspecialchars($user['peso']); ?></output>
+                <button type="button">Cambiar Peso</button>
+
+                <input type="number" name="peso" step="0.1" hidden>
+                <button type="button" hidden>Guardar</button>
+                <button type="button" hidden>Cancelar</button>
+            </section>
+
+            <!-- QUIERE NEWSLETTER -->
+            <section>
+                <p><strong>Quieres newsletter:</strong></p>
+                <output><?php echo $user['quiere_newsletter'] ? 'Sí' : 'No'; ?></output>
+                <button type="button">Cambiar Newsletter</button>
+
+                <input type="checkbox" name="quiere_newsletter" hidden <?php echo $user['quiere_newsletter'] ? 'checked' : ''; ?>>
+                <button type="button" hidden>Guardar</button>
+                <button type="button" hidden>Cancelar</button>
+            </section>
+
+            <!-- FOTO -->
+            <section>
+                <p><strong>Foto:</strong></p>
+                <img 
+                    src="<?php echo htmlspecialchars($user['foto_path'] ?? 'assets/img/default.png'); ?>" 
+                    width="100"
+                    data-output="foto_path"
+                >
+                <button type="button" data-edit="foto_path">Cambiar Foto</button>
+                <input type="file" name="foto_path" hidden>
+                <button type="button" hidden data-save="foto_path">Guardar</button>
+                <button type="button" hidden data-cancel="foto_path">Cancelar</button>
+            </section>
+
             <!-- CERRAR SESIÓN -->
             <section>
                 <a href="assets/php/logout.php">Cerrar Sesión</a>
             </section>
         </article>
     </main>
-    <footer></footer>
 
-    <script src="assets/js/header.js"></script>
-    <script src="assets/js/footer.js"></script>
+    <?php include 'footer.php'; ?>
+
     <script src="assets/js/perfil.js"></script>
 </body>
 </html>

@@ -1,10 +1,6 @@
 <?php
-// Iniciar la sesión y verificar si el usuario ya está autenticado
-session_start();
-if (isset($_SESSION['user_id'])) {
-    header('Location: perfil.php');
-    exit();
-}
+// Incluimos la conexión a la base de datos
+require_once 'assets/php/connection.php';
 
 // Revisar si hay un parámetro de error en la URL
 $error = '';
@@ -40,7 +36,8 @@ if (isset($_GET['error'])) {
     <link rel="stylesheet" href="assets/css/login.css">
 </head>
 <body>
-    <header></header>
+    <?php include 'header.php'; ?>
+
     <main>
         <h1>Iniciar Sesión</h1>
         <article>
@@ -59,9 +56,9 @@ if (isset($_GET['error'])) {
             </section>
         </article>
     </main>
-    <footer></footer>
+    
+    <?php include 'footer.php'; ?>
 
-    <script src="assets/js/header.js"></script>
-    <script src="assets/js/footer.js"></script>
+    <script src="assets/js/showpassword.js"></script>
 </body>
 </html>

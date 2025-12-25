@@ -1,5 +1,5 @@
 <?php
-// Incluimos la conexión a la base de datos
+// Incluimos la conexión
 require_once 'connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'];
 
     // Preparar la consulta SQL para obtener los datos del usuario
-    $sql = "SELECT id_usuario, password_hash FROM usuarios WHERE correo = ?";
+    $sql = "SELECT id_usuario, password_hash, role FROM usuarios WHERE correo = ?";
 
     if ($stmt = $conn->prepare($sql)) {
         $stmt->bind_param('s', $correo);
@@ -22,19 +22,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Verificar la contraseña
             if (password_verify($password, $user['password_hash'])) {
-                // Iniciar sesión y almacenar el ID del usuario
+                // Iniciar sesión y almacenar el ID del usuario y su rol
                 session_start();
                 $_SESSION['user_id'] = $user['id_usuario'];
+                $_SESSION['role'] = $user['role'];
 
                 // Redirigir a perfil.php si el inicio de sesión es exitoso
                 header('Location: ../../perfil.php');
                 exit();
             } else {
-                header('Location: ../../login.php?error=incorrect_password'); // Redirect with error parameter
+                header('Location: ../../login.php?error=incorrect_password'); // Parametro de error
                 exit();
             }
         } else {
-            header('Location: ../../login.php?error=user_not_found'); // Redirect with error parameter
+            header('Location: ../../login.php?error=user_not_found'); // Parametro de error
             exit();
         }
 

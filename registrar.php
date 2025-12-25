@@ -1,10 +1,6 @@
 <?php
-// Iniciar sesión y redirigir si el usuario ya está autenticado
-session_start();
-if (isset($_SESSION['user_id'])) {
-    header('Location: perfil.php');
-    exit();
-}
+// Incluimos la conexión a la base de datos
+require_once 'assets/php/connection.php';
 
 // Revisar si hay un parámetro de error en la URL
 $error = '';
@@ -21,6 +17,7 @@ if (isset($_GET['error'])) {
     }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -37,37 +34,57 @@ if (isset($_GET['error'])) {
     <link rel="stylesheet" href="assets/css/register.css">
 </head>
 <body>
-    <header></header>
+    <?php include 'header.php'; ?>
+
     <main>
         <h1>Registrar</h1>
         <article>
             <section>
 
-                <form action="assets/php/registrar.php" method="POST">
+                <form action="assets/php/registrar.php" method="POST" enctype="multipart/form-data">
                     <label for="nombre">Nombre</label>
                     <input type="text" id="nombre" name="nombre" required>
+
                     <label for="apellido">Apellidos</label>
                     <input type="text" id="apellido" name="apellido" required>
+
                     <label for="correo">Email</label>
                     <input type="email" id="correo" name="correo" required>
+
                     <label for="telefono">Teléfono</label>
                     <input type="number" id="telefono" name="telefono" required>
+
                     <label for="password">Contraseña</label>
                     <input type="password" id="password" name="password" required>
+
                     <label for="confirm-password">Confirmar Contraseña</label>
                     <input type="password" id="confirm-password" name="confirm-password" required>
+
                     <label for="genero">Género</label>
                     <select id="genero" name="genero" required>
                         <option value="Masculino">Masculino</option>
                         <option value="Femenino">Femenino</option>
                         <option value="Otro">Otro</option>
                     </select>
+
                     <label for="fecha-nacimiento">Fecha de Nacimiento</label>
                     <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required>
+
                     <label for="altura">Altura (cm)</label>
                     <input type="number" id="altura" name="altura" step="0.1" required>
+
                     <label for="peso">Peso (kg)</label>
                     <input type="number" id="peso" name="peso" step="0.1" required>
+
+                    <label for="quiere_newsletter">
+                        <input type="checkbox" id="quiere_newsletter" name="quiere_newsletter"> ¿Desea recibir el boletín?
+                    </label>
+
+                    <label for="foto_path">Foto de Perfil (opcional)</label>
+                    <input type="file" id="foto_path" name="foto_path" accept="image/*">
+
+                    <input type="hidden" name="bloqueado" value="false">
+
                     <button type="submit">Registrar</button>
                 </form>
                 <?php if ($error): ?>
@@ -77,10 +94,10 @@ if (isset($_GET['error'])) {
             </section>
         </article>
     </main>
-    <footer></footer>
 
-    <script src="assets/js/header.js"></script>
-    <script src="assets/js/footer.js"></script>
+    <?php include 'footer.php'; ?>
+
     <script src="assets/js/registercheck.js"></script>
+    <script src="assets/js/showpassword.js"></script>
 </body>
 </html>
