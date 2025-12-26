@@ -1,39 +1,44 @@
 <?php
-// PhpMailer importes
+// PHPMailer importes
 use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
-// Incluimos PHPMailer
+// Autocarga de Composer
 require_once __DIR__ . '/../../vendor/autoload.php';
 
-// Función para enviar el correo electrónico
-function sendEmail($to, $subject, $body) {
+// Función para enviar correos
+function sendMail(
+    string $to,
+    string $fromEmail,
+    string $fromName,
+    string $subject,
+    string $body,
+    bool $isHtml = true
+): bool {
     $mail = new PHPMailer(true);
 
+    // Configuración del servidor SMTP
     try {
-        // Configuración del servidor
         $mail->isSMTP();
-        $mail->Host = 'smtp.gmail.com'; // Servidor SMTP de Gmail
-        $mail->SMTPAuth = true;
-        $mail->Username = 'contacto.javafit@gmail.com'; // Tu correo electrónico
-        $mail->Password = 'placeholder'; // Tu contraseña de aplicación
+        $mail->Host       = 'smtp.gmail.com';
+        $mail->SMTPAuth   = true;
+        $mail->Username   = getenv('GMAIL_USER');
+        $mail->Password   = getenv('GMAIL_PASS');
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port = 587;
+        $mail->Port       = 587;
+        $mail->CharSet    = 'UTF-8';
 
-        // Remitente y destinatario
-        $mail->setFrom('contacto.javafit@gmail.com', 'JavaFit');
+        $mail->setFrom('contacto.javafit@gmail.com', 'JavaFit Web');
         $mail->addAddress($to);
+        $mail->addReplyTo($fromEmail, $fromName);
 
-        // Contenido del correo
-        $mail->isHTML(true);
+        $mail->isHTML($isHtml);
         $mail->Subject = $subject;
-        $mail->Body = $body;
+        $mail->Body    = $body;
 
-        $mail->send();
+        return $mail->send();
     } catch (Exception $e) {
-        error_log("PHPMailer Error: {$mail->ErrorInfo}"); // Log del error
-        throw new Exception("No se pudo enviar el correo. Error: {$mail->ErrorInfo}");
+        error_log('Mailer error: ' . $mail->ErrorInfo);
+        return false;
     }
 }
-?>

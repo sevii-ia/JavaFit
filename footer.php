@@ -1,9 +1,9 @@
 <footer>
     <article>
         <section>
-            <h2>Contacanos</h2>
-            <p>Registrate para novedades</p>
-            <form action="assets/php/suscribirse.php" method="post">
+            <h2>Contactanos</h2>
+            <p>Escribe tu mensaje aqui...</p>
+            <form action="assets/php/enviarcorreos.php" method="post">
                 <label for="first-name">Nombre</label>
                 <input type="text" id="first-name" name="first-name" required>
                 <label for="last-name">Apellidos</label>
@@ -12,7 +12,7 @@
                 <input type="email" id="email" name="email" required>
                 <label for="message">Escribe tu mensaje aqui...</label>
                 <textarea name="message" id="message" required></textarea>
-                <button type="submit">Suscribirse</button>
+                <button type="submit">Enviar</button>
             </form>
         </section>
     </article>
