@@ -8,7 +8,7 @@ CREATE TABLE usuarios (
 	id_usuario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	correo VARCHAR(255) NOT NULL UNIQUE,
 	password_hash VARCHAR(255) NOT NULL,
-	telefono VARCHAR(30),
+	telefono VARCHAR(30) NOT NULL,
 	nombre VARCHAR(50) NOT NULL,
 	apellido VARCHAR(50) NOT NULL,
 	genero ENUM('Masculino', 'Femenino', 'Otro') NOT NULL,

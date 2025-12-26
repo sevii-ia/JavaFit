@@ -1,6 +1,9 @@
 <?php
-// Incluimos la conexión a la base de datos
+// Incluimos la conexión
 require_once 'assets/php/connection.php';
+
+// Incluimos la configuración para enviar correos
+require_once 'assets/php/enviarcorreos.php';
 
 // Verificar si el usuario es admin
 $stmt = $conn->prepare("SELECT role FROM usuarios WHERE id_usuario = ?");
@@ -15,31 +18,34 @@ if (!$user || $user['role'] !== 'admin') {
     exit();
 }
 
-// Incluimos la configuración para enviar correos
-require_once 'assets/php/enviarcorreos.php';
-
 // Enviar correos a los usuarios que desean recibir el newsletter
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $subject = trim($_POST['subject']);
-    $body = trim($_POST['body']);
+    $subject = trim($_POST['subject'] ?? '');
+    $body    = trim($_POST['body'] ?? '');
 
-    // Obtener los correos de los usuarios que desean recibir el newsletter
-    $stmt = $conn->prepare("SELECT correo FROM usuarios WHERE quiere_newsletter = 1");
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $users = $result->fetch_all(MYSQLI_ASSOC);
-    $stmt->close();
+    if (!$subject || !$body) {
+        $message = 'Campos incompletos';
+    } else {
 
-    // Enviar el correo a cada usuario
-    foreach ($users as $user) {
-        try {
-            sendEmail($user['correo'], $subject, $body);
-        } catch (Exception $e) {
-            error_log("Error sending email to {$user['correo']}: " . $e->getMessage());
+        $stmt = $conn->prepare("SELECT correo FROM usuarios WHERE quiere_newsletter = 1");
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $users = $result->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+
+        foreach ($users as $u) {
+            sendMail(
+                $u['correo'],               // para
+                'contacto.javafit@gmail.com',
+                'JavaFit',
+                $subject,
+                nl2br(htmlspecialchars($body)),
+                true
+            );
         }
-    }
 
-    $message = "Correos enviados exitosamente.";
+        $message = 'Correos enviados exitosamente.';
+    }
 }
 ?>
 
