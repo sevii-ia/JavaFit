@@ -182,7 +182,7 @@ $conn->close();
             <section>
                 <p><strong>Foto:</strong></p>
                 <img 
-                    src="<?php echo htmlspecialchars($user['foto_path'] ?? 'assets/img/default.png'); ?>" 
+                    src="<?php echo htmlspecialchars($user['foto_path'] ?? 'assets/uploads/default.png'); ?>" 
                     width="100"
                     data-output="foto_path"
                 >

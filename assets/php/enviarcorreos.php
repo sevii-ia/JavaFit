@@ -3,8 +3,17 @@
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
+// Cargar variables de entorno
+use Dotenv\Dotenv;
+
 // Autocarga de Composer
 require_once __DIR__ . '/../../vendor/autoload.php';
+
+// Cargar .env
+$dotenv = Dotenv::createImmutable(
+    realpath(__DIR__ . '/../')
+);
+$dotenv->load();
 
 // Función para enviar correos
 function sendMail(
@@ -22,13 +31,13 @@ function sendMail(
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = getenv('GMAIL_USER');
-        $mail->Password   = getenv('GMAIL_PASS');
+        $mail->Username   = $_ENV['GMAIL_USER'];
+        $mail->Password   = $_ENV['GMAIL_PASSWORD'];
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
         $mail->CharSet    = 'UTF-8';
 
-        $mail->setFrom('contacto.javafit@gmail.com', 'JavaFit Web');
+        $mail->setFrom('vsevolod0823@gmail.com', 'JavaFit Web');
         $mail->addAddress($to);
         $mail->addReplyTo($fromEmail, $fromName);
 
@@ -36,9 +45,16 @@ function sendMail(
         $mail->Subject = $subject;
         $mail->Body    = $body;
 
+        // Debug
+        /*$mail->SMTPDebug = 2;
+        $mail->Debugoutput = function($str, $level) {
+            echo "Debug PHPMailer (level $level): $str<br>";
+        };*/
+
         return $mail->send();
     } catch (Exception $e) {
         error_log('Mailer error: ' . $mail->ErrorInfo);
         return false;
     }
 }
+?>

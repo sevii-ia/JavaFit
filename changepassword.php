@@ -30,19 +30,23 @@ require_once 'assets/php/connection.php';
                     <input type="correo" id="correo" name="correo" required>
                     <label for="codigo">Codigo</label>
                     <input type="number" id="codigo" name="codigo" required>
-                    <label for="new-password">Nueva Contraseña</label>
-                    <input type="password" id="new-password" name="new-password" required>
+                    <label for="npassword">Nueva Contraseña</label>
+                    <input type="password" id="password" name="password" required>
                     <label for="confirm-password">Confirmar Contraseña</label>
                     <input type="password" id="confirm-password" name="confirm-password" required>
                     <button type="submit">Cambiar Contraseña</button>
                 </form>
+                <p class="response"></p>
             </section>
         </article>
     </main>
     
     <?php include 'footer.php'; ?>
 
+    <script src="assets/js/passwordcheck.js"></script>
+    <script src="assets/js/codigocheck.js"></script>
     <script src="assets/js/generarcodigo.js"></script>
     <script src="assets/js/showpassword.js"></script>
+
 </body>
 </html>

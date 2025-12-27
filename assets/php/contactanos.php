@@ -34,7 +34,7 @@ $body = "
 
 // Enviamos el correo
 $sent = sendMail(
-    'contacto.javafit@gmail.com',
+    'vsevolod0823@gmail.com',
     $email,
     "$firstName $lastName",
     $subject,
@@ -42,9 +42,12 @@ $sent = sendMail(
     true
 );
 
-if (!$sent) {
-    exit('Error al enviar');
+if ($sent) {
+    $msg = "Mensaje enviado con éxito";
+} else {
+    $msg = "Error al enviar";
 }
 
-header('Location: /index.php?msg=success');
+echo $msg;
 exit;
+?>
