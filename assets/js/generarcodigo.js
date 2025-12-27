@@ -1,4 +1,3 @@
-// Reemplazamos el evento 'blur' con un evento de clic en el botón
 const sendCodeButton = document.createElement('button');
 sendCodeButton.textContent = 'Enviar Código';
 sendCodeButton.type = 'button';
