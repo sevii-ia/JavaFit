@@ -2,7 +2,7 @@
 // Incluimos la conexión
 require 'connection.php';
 
-// Check if Content-Type is JSON
+// Soportar JSON input
 if (empty($_POST) && str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
     $input = json_decode(file_get_contents('php://input'), true);
     $_POST = $input ?? [];
@@ -17,29 +17,38 @@ if (!$userId) {
 
 // -------------------- FOTO --------------------
 if (isset($_FILES['foto_path']) && $_FILES['foto_path']['name']) {
-    $uploadDir = __DIR__ . '/../../uploads/';
+    $uploadDir = __DIR__ . '/../../assets/uploads/';
     if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
 
-    $fileName = 'uploads/' . uniqid() . '_' . basename($_FILES['foto_path']['name']);
-    $filePath = __DIR__ . '/../../' . $fileName;
-
-    // Obtener foto actual
-    $stmt = $conn->prepare("SELECT foto_path FROM usuarios WHERE id_usuario=?");
+    // Obtener correo del usuario
+    $stmt = $conn->prepare("SELECT correo, foto_path FROM usuarios WHERE id_usuario=?");
     $stmt->bind_param('i', $userId);
     $stmt->execute();
-    $stmt->bind_result($currentPhoto);
+    $stmt->bind_result($correo, $currentPhoto);
     $stmt->fetch();
     $stmt->close();
 
+    // Borrar foto anterior si existe
     if ($currentPhoto && file_exists(__DIR__ . '/../../' . $currentPhoto)) {
         unlink(__DIR__ . '/../../' . $currentPhoto);
     }
+
+    $ext = pathinfo($_FILES['foto_path']['name'], PATHINFO_EXTENSION);
+    $safeEmail = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $correo); // Limpiar email para usarlo como nombre de archivo
+    $fileName = "assets/uploads/{$safeEmail}.{$ext}";
+    $filePath = __DIR__ . '/../../' . $fileName;
 
     if (move_uploaded_file($_FILES['foto_path']['tmp_name'], $filePath)) {
         $stmt = $conn->prepare("UPDATE usuarios SET foto_path=? WHERE id_usuario=?");
         $stmt->bind_param('si', $fileName, $userId);
         $stmt->execute();
         $stmt->close();
+
+        echo json_encode([
+        'success' => true,
+        'path' => $fileName
+        ]);
+        exit();
     } else {
         http_response_code(500);
         echo json_encode(['error' => 'Error al subir la foto']);
@@ -66,6 +75,7 @@ $fields = [];
 $params = [];
 $types = '';
 
+// Preparar campos para actualización
 foreach ($allowedFields as $field) {
     if (isset($_POST[$field])) {
         $fields[] = "$field=?";
@@ -85,7 +95,7 @@ foreach ($allowedFields as $field) {
     }
 }
 
-// Log SQL errors
+// Ejecutar actualización si hay campos para actualizar
 if (!empty($fields)) {
     $types .= 'i'; // para user_id
     $params[] = $userId;

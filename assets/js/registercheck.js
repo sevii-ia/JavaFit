@@ -3,8 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const fechaNacimientoInput = document.getElementById('fecha-nacimiento');
     const alturaInput = document.getElementById('altura');
     const pesoInput = document.getElementById('peso');
-    const passwordInput = document.getElementById('password');
-    const confirmPasswordInput = document.getElementById('confirm-password');
 
     // Validar fecha de nacimiento
     fechaNacimientoInput.addEventListener('input', () => {
@@ -37,24 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
             pesoInput.setCustomValidity('El peso debe estar entre 0 y 500 kilogramos.');
         } else {
             pesoInput.setCustomValidity('');
-        }
-    });
-
-    // Validar contraseña
-    passwordInput.addEventListener('input', () => {
-        if (passwordInput.value.length < 8) {
-            passwordInput.setCustomValidity('La contraseña debe tener al menos 8 caracteres.');
-        } else {
-            passwordInput.setCustomValidity('');
-        }
-    });
-
-    // Validar confirmación de contraseña
-    confirmPasswordInput.addEventListener('input', () => {
-        if (confirmPasswordInput.value !== passwordInput.value) {
-            confirmPasswordInput.setCustomValidity('Las contraseñas no coinciden.');
-        } else {
-            confirmPasswordInput.setCustomValidity('');
         }
     });
 });

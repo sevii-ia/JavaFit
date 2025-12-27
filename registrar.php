@@ -40,7 +40,6 @@ if (isset($_GET['error'])) {
         <h1>Registrar</h1>
         <article>
             <section>
-
                 <form action="assets/php/registrar.php" method="POST" enctype="multipart/form-data">
                     <label for="nombre">Nombre</label>
                     <input type="text" id="nombre" name="nombre" required>
@@ -98,6 +97,7 @@ if (isset($_GET['error'])) {
     <?php include 'footer.php'; ?>
 
     <script src="assets/js/registercheck.js"></script>
+    <script src="assets/js/passwordcheck.js"></script>
     <script src="assets/js/showpassword.js"></script>
 </body>
 </html>

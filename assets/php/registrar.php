@@ -68,18 +68,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         : null;
     $bloqueado = 0;
 
-    $uploadDir = '../uploads/';
-    if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0777, true);
-    }
+    $uploadDir = '../assets/uploads/';
+    if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
 
-    // Manejar la subida de la foto de perfil
-    if ($fotoPath) {
-        $destination = $uploadDir . basename($_FILES['foto_path']['name']);
+    $fotoPath = null;
+    if (isset($_FILES['foto_path']) && $_FILES['foto_path']['error'] === UPLOAD_ERR_OK) {
+        $ext = pathinfo($_FILES['foto_path']['name'], PATHINFO_EXTENSION);
+        $safeEmail = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $correo);
+        $destination = $uploadDir . $safeEmail . '.' . $ext;
         if (!move_uploaded_file($_FILES['foto_path']['tmp_name'], $destination)) {
-            die('Error: No se pudo guardar la foto de perfil. Verifique los permisos del directorio.');
+            die('Error: No se pudo guardar la foto de perfil.');
         }
-        $fotoPath = 'uploads/' . basename($_FILES['foto_path']['name']);
+        $fotoPath = 'assets/uploads/' . $safeEmail . '.' . $ext;
     }
 
     // Preparar la consulta SQL para insertar los datos del usuario

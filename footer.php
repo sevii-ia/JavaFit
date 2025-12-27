@@ -1,9 +1,11 @@
+<link rel="stylesheet" href="assets/css/footer.css">
+
 <footer>
     <article>
         <section>
             <h2>Contactanos</h2>
             <p>Escribe tu mensaje aqui...</p>
-            <form action="assets/php/enviarcorreos.php" method="post">
+            <form action="assets/php/contactanos.php" method="post" class="contactForm">
                 <label for="first-name">Nombre</label>
                 <input type="text" id="first-name" name="first-name" required>
                 <label for="last-name">Apellidos</label>
@@ -14,7 +16,9 @@
                 <textarea name="message" id="message" required></textarea>
                 <button type="submit">Enviar</button>
             </form>
+            <p class="response"></p>
         </section>
+        <script src="assets/js/contactanos.js"></script>
     </article>
     <article>
         <section>
@@ -25,15 +29,13 @@
     </article>
     <article>
         <section>
-            <nav>
-                <ul>
-                    <li><a href="index.php">Inicio</a></li>
-                    <li><a href="sobrenosotros.php">Sobre nosotros</a></li>
-                    <li><a href="planes.php">Planes</a></li>
-                    <li><a href="ejercicios.php">Ejercicios</a></li>
-                    <li><a href="rutina.php">Rutina</a></li>
-                </ul>
-            </nav>
+            <ul>
+                <li><a href="index.php">Inicio</a></li>
+                <li><a href="sobrenosotros.php">Sobre nosotros</a></li>
+                <li><a href="planes.php">Planes</a></li>
+                <li><a href="ejercicios.php">Ejercicios</a></li>
+                <li><a href="rutina.php">Rutina</a></li>
+            </ul>
         </section>
     </article>
     <article>

@@ -1,7 +1,8 @@
 <?php
 // Incluimos la conexión
-require 'connection.php';
+require_once 'connection.php';
 
+// Importar PHPMailer
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
@@ -17,33 +18,61 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['correo'] ?? '';
 
     if (!empty($email)) {
+        // Verificar si ya existe un código válido
+        $stmt = $conn->prepare('SELECT codigo, codigo_expiracion FROM usuarios WHERE correo = ?');
+        $stmt->bind_param('s', $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $currentTime = time();
+
+            if ($currentTime <= strtotime($row['codigo_expiracion'])) {
+                $message = "Ya existe un código válido. Por favor, revisa tu correo.";
+                $stmt->close();
+                $conn->close();
+                echo htmlspecialchars($message); // Output plain text response
+                exit();
+            }
+        }
+
+        // Generar nuevo código
         $code = rand(100000, 999999); // Generar un código de 6 dígitos
         $expiration = date('Y-m-d H:i:s', time() + 300); // Establecer tiempo de expiración (5 minutos)
 
-        // Guardar el código y el tiempo de expiración en la base de datos
         $stmt = $conn->prepare('UPDATE usuarios SET codigo = ?, codigo_expiracion = ? WHERE correo = ?');
         $stmt->bind_param('sss', $code, $expiration, $email);
 
         if ($stmt->execute()) {
-            $subject = 'Código de verificación';
-            $body = "Tu código de verificación es: $code. Este código es válido por 5 minutos.";
+            $fromEmail = 'vsevolod0823@gmail.com';
+            $fromName  = 'JavaFit Web';
+            $subject   = 'Código de verificación';
+            $body      = "Tu código de verificación es: $code. Este código es válido por 5 minutos.";
+
             try {
-                sendEmail($email, $subject, $body);
+                if(sendMail($email, $fromEmail, $fromName, $subject, $body)) {
+                    $message = "Correo enviado correctamente a $email";
+                } else {
+                    $message = "Error al enviar correo";
+                }
             } catch (Exception $e) {
-                error_log("Error al enviar el correo de verificación: " . $e->getMessage());
-                echo 'Hubo un error al enviar el correo. Inténtalo de nuevo más tarde.';
+                $message = "Excepción PHPMailer: " . htmlspecialchars($e->getMessage());
             }
         } else {
-            error_log('Error en la base de datos: ' . $stmt->error); // Registrar error de base de datos
-            echo 'Hubo un error al generar el código. Inténtalo de nuevo más tarde.';
+            error_log('Error en la base de datos: ' . $stmt->error);
+            $message = "Hubo un error al generar el código. Inténtalo de nuevo más tarde.";
         }
 
         $stmt->close();
         $conn->close();
+        echo htmlspecialchars($message);
     } else {
-        echo 'El correo es obligatorio.';
+        $message = "El correo es obligatorio.";
+        echo htmlspecialchars($message);
     }
 } else {
-    echo 'Método de solicitud no permitido.';
+    $message = "Método de solicitud no permitido.";
+    echo htmlspecialchars($message);
 }
 ?>
