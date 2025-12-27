@@ -15,7 +15,7 @@ async function updateField(field, value, isFile = false) {
             });
         } else {
             const body = { user_id: userId };
-            body[field] = value; // Dynamically add the field as a key
+            body[field] = value;
             response = await fetch('assets/php/cambiardatos.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
