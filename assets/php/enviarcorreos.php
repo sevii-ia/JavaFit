@@ -37,7 +37,7 @@ function sendMail(
         $mail->Port       = 587;
         $mail->CharSet    = 'UTF-8';
 
-        $mail->setFrom('vsevolod0823@gmail.com', 'JavaFit Web');
+        $mail->setFrom('contacto.javafit@gmail.com', 'JavaFit Web');
         $mail->addAddress($to);
         $mail->addReplyTo($fromEmail, $fromName);
 
