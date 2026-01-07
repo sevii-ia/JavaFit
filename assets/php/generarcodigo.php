@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bind_param('sss', $code, $expiration, $email);
 
         if ($stmt->execute()) {
-            $fromEmail = 'vsevolod0823@gmail.com';
+            $fromEmail = 'contacto.javafit@gmail.com';
             $fromName  = 'JavaFit Web';
             $subject   = 'Código de verificación';
             $body      = "Tu código de verificación es: $code. Este código es válido por 5 minutos.";

@@ -34,7 +34,7 @@ $body = "
 
 // Enviamos el correo
 $sent = sendMail(
-    'vsevolod0823@gmail.com',
+    'contacto.javafit@gmail.com',
     $email,
     "$firstName $lastName",
     $subject,
