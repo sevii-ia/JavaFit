@@ -22,7 +22,10 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
     
     <main>
-         <map name="cuerpo">
+        <div class="body-map">
+            <img src="assets/img/cuerpo.avif" alt="Cuerpo humano" usemap="#cuerpo">
+            <div class="highlight"></div>
+            <map name="cuerpo">
             <!-- HOMBROS -->
             <area shape="poly" coords="117,151,145,156,123,196,104,209,100,175" href="#" alt="Hombro derecho frontal" title="Hombro derecho">
             <area shape="poly" coords="277,151,250,158,268,185,276,202,291,208,295,174" href="#" alt="Hombro izquierdo frontal" title="Hombro izquierdo">
@@ -88,7 +91,8 @@ require_once 'assets/php/connection.php';
             <!-- ANTEBRAZOS POSTERIORES -->
             <area shape="poly" coords="448,252,458,272,478,263,460,346,445,363,434,302" href="#" alt="Antebrazo posterior izquierdo" title="Antebrazo posterior izquierdo">
             <area shape="poly" coords="621,261,644,350,660,361,669,293,660,255,646,271" href="#" alt="Antebrazo posterior derecho" title="Antebrazo posterior derecho">
-        </map>
+            </map>
+        </div>
         <div class="image-map-wrapper" style="position:relative;display:inline-block;">
             <img id="cuerpo-img" src="assets/img/cuerpo.avif" alt="Cuerpo Humano" usemap="#cuerpo" style="display:block;max-width:100%;height:auto;">
             <canvas id="cuerpo-canvas" style="position:absolute;left:0;top:0;pointer-events:none;"></canvas>
@@ -98,6 +102,8 @@ require_once 'assets/php/connection.php';
             <label style="font-size:0.9rem"><input id="toggle-outline" type="checkbox" checked> Mostrar contornos</label>
         </div>
     </main>
+
+    <script src="assets/js/cuerpo.js"></script>
 
     <?php include 'footer.php'; ?>
 </body>

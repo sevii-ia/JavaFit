@@ -1,0 +1,62 @@
+/* Estilos generales */
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Estilos para el mapa y la imagen */
+map area {
+    cursor: pointer;
+}
+
+/* Efectos hover usando filtros CSS */
+area[title*="Hombro"]:hover + img,
+area[title*="Hombro"]:focus + img {
+    filter: drop-shadow(0 0 15px rgba(255, 107, 107, 0.8));
+}
+
+area[title*="Pectoral"]:hover + img,
+area[title*="Pectoral"]:focus + img {
+    filter: drop-shadow(0 0 15px rgba(78, 205, 196, 0.8));
+}
+
+area[title*="Abdomen"]:hover + img,
+area[title*="Abdomen"]:focus + img {
+    filter: drop-shadow(0 0 15px rgba(69, 183, 209, 0.8));
+}
+
+area[title*="Oblicuo"]:hover + img,
+area[title*="Oblicuo"]:focus + img {
+    filter: drop-shadow(0 0 15px rgba(150, 206, 180, 0.8));
+}
+
+area[title*="Bíceps"]:hover + img,
+area[title*="Bíceps"]:focus + img {
+    filter: drop-shadow(0 0 15px rgba(212, 165, 165, 0.8));
+}
+
+area[title*="Antebrazo"]:hover + img,
+area[title*="Antebrazo"]:focus + img {
+    filter: drop-shadow(0 0 15px rgba(155, 89, 182, 0.8));
+}
+
+area[title*="Cuádriceps"]:hover + img,
+area[title*="Cuádriceps"]:focus + img {
+    filter: drop-shadow(0 0 15px rgba(52, 152, 219, 0.8));
+}
+
+area[title*="Tibial"]:hover + img,
+area[title*="Tibial"]:focus + img {
+    filter: drop-shadow(0 0 15px rgba(46, 204, 113, 0.8));
+}
+
+/* Añadimos una transición suave para el efecto */
+img[usemap] {
+    transition: filter 0.3s ease;
+    border: none;
+    height: auto;
+    max-width: 100%;
+    width: auto;
+}
