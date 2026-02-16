@@ -39,14 +39,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Actualizar imágenes según género
-        updateImage(".routine-body-slim", "../img/rutina/cuerpo/delgado-masculino.webp", "../img/rutina/cuerpo/delgado-femenino.webp");
-        updateImage(".routine-body-average", "../img/rutina/cuerpo/promedio-masculino.webp", "../img/rutina/cuerpo/promedio-femenino.webp");
-        updateImage(".routine-body-large", "../img/rutina/cuerpo/grande-masculino.webp", "../img/rutina/cuerpo/grande-femenino.webp");
-        updateImage(".routine-body-heavy", "../img/rutina/cuerpo/pesado-masculino.webp", "../img/rutina/cuerpo/pesado-femenino.webp");
+        updateImage(".routine-body-slim", "assets/img/rutina/cuerpo/delgado-masculino.webp", "assets/img/rutina/cuerpo/delgado-femenino.webp");
+        updateImage(".routine-body-average", "assets/img/rutina/cuerpo/promedio-masculino.webp", "assets/img/rutina/cuerpo/promedio-femenino.webp");
+        updateImage(".routine-body-large", "assets/img/rutina/cuerpo/grande-masculino.webp", "assets/img/rutina/cuerpo/grande-femenino.webp");
+        updateImage(".routine-body-heavy", "assets/img/rutina/cuerpo/pesado-masculino.webp", "assets/img/rutina/cuerpo/pesado-femenino.webp");
 
-        updateImage(".routine-goal-weight-loss", "../img/rutina/meta/perder-peso-masculino.webp", "../img/rutina/meta/perder-peso-femenino.webp");
-        updateImage(".routine-goal-muscle-gain", "../img/rutina/meta/ganar-musculo-masculino.webp", "../img/rutina/meta/ganar-musculo-femenino.webp");
-        updateImage(".routine-goal-body-definition", "../img/rutina/meta/definir-cuerpo-masculino.webp", "../img/rutina/meta/definir-cuerpo-femenino.webp");
+        updateImage(".routine-goal-weight-loss", "assets/img/rutina/meta/perder-peso-masculino.webp", "assets/img/rutina/meta/perder-peso-femenino.webp");
+        updateImage(".routine-goal-muscle-gain", "assets/img/rutina/meta/ganar-musculo-masculino.webp", "assets/img/rutina/meta/ganar-musculo-femenino.webp");
+        updateImage(".routine-goal-body-definition", "assets/img/rutina/meta/definir-cuerpo-masculino.webp", "assets/img/rutina/meta/definir-cuerpo-femenino.webp");
       }
 
       // Ocultar sección actual

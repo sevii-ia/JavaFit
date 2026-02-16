@@ -1,6 +1,26 @@
 <?php
 // Incluimos la conexión
 require_once 'assets/php/connection.php';
+
+$userId = $_SESSION['user_id'];
+
+$sql = "SELECT correo FROM usuarios WHERE id_usuario = ?";
+if ($stmt = $conn->prepare($sql)) {
+    $stmt->bind_param('i', $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if ($result->num_rows === 1) {
+        $user = $result->fetch_assoc();
+        $email = $user['correo'];
+    } else {
+        echo "Error: Usuario no encontrado.";
+        exit();
+    }
+    $stmt->close();
+} else {
+    echo "Error: No se pudo preparar la consulta.";
+    exit();
+}
 ?>
 
 <!DOCTYPE html>
@@ -25,9 +45,9 @@ require_once 'assets/php/connection.php';
         <h1>Cambiar Contraseña</h1>
         <article>
             <section>
-                <form action="assets/php/changepassword.php" method="POST">
+                <form action="assets/php/changepassword.php" method="POST" id="changePasswordForm">
                     <label for="correo">Email</label>
-                    <input type="correo" id="correo" name="correo" required>
+                    <input type="email" id="correo" name="correo" value="<?php echo htmlspecialchars($email); ?>" readonly required>
                     <label for="codigo">Codigo</label>
                     <input type="number" id="codigo" name="codigo" required>
                     <label for="npassword">Nueva Contraseña</label>

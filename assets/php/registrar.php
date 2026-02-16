@@ -26,13 +26,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Validar altura
-    if ($altura <= 0 || $altura > 3.00) {
-        die('Error: La altura debe estar entre 0 y 3.00 metros.');
+    if ($altura <= 0 || $altura > 300) {
+        die('Error: La altura debe estar entre 0 y 3 metros.');
     }
 
     // Validar peso
-    if ($peso <= 0 || $peso > 500) {
-        die('Error: El peso debe estar entre 0 y 500 kilogramos.');
+    if ($peso <= 0 || $peso > 200) {
+        die('Error: El peso debe estar entre 0 y 200 kilogramos.');
     }
 
     // Revisar si el usuario ya existe
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($stmt = $conn->prepare($sql)) {
         // Corregir la llamada a bind_param para que coincida con la consulta SQL
-        $stmt->bind_param('sssssssdsssii', $correo, $hashedPassword, $telefono, $nombre, $apellido, $genero, $fechaNacimiento, $altura, $peso, $role, $quiereNewsletter, $fotoPath, $bloqueado);
+        $stmt->bind_param('sssssssddsisi', $correo, $hashedPassword, $telefono, $nombre, $apellido, $genero, $fechaNacimiento, $altura, $peso, $role, $quiereNewsletter, $fotoPath, $bloqueado);
 
         // Ejecutar la consulta
         if ($stmt->execute()) {
