@@ -1,11 +1,73 @@
+/* Reset básico y fuente */
+header * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header {
+    background-color: #020617; /* Fondo azul oscuro/negro de la imagen */
+    padding: 15px 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 nav {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex;
+    justify-content: space-between; /* Separa links del usuario */
+    align-items: center;
+  
 }
 
-nav ul {
-    display: flex; list-style: none; margin: 0; padding: 0;
+ul {
+    display: flex;
+    list-style: none;
+    gap: 30px; /* Espaciado entre links */
 }
 
-nav ul a {
-    margin-left: 40px;
+ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: color 0.3s ease;
 }
+
+/* Color azul para el link "Inicio" o activo como en la foto */
+ul li a[href="index.php"], ul li a:hover {
+    color: #6366f1; /* Un tono púrpura/azul suave */
+}
+
+/* Estilos para el área de usuario (Derecha) */
+header .user-link, 
+header nav > a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    float: right;
+}
+
+/* Círculo naranja del perfil */
+header nav > a::after {
+    content: 'a'; /* Letra de ejemplo */
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    background-color: #ea580c; /* Naranja de la imagen */
+    border-radius: 50%;
+    color: white;
+    margin-left: 10px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+/* Icono de campana (opcional, simulado con CSS o puedes usar FontAwesome) */
+header nav::before {
+    /* Si quisieras agregar el icono de notificación aquí */
+}
+

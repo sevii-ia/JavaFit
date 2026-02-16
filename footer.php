@@ -1,4 +1,10 @@
+<?php
+// Incluimos la conexión
+require_once 'assets/php/connection.php';
+?>
+
 <link rel="stylesheet" href="assets/css/footer.css">
+
 
 <footer>
     <article>

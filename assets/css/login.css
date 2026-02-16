@@ -1,0 +1,106 @@
+/* --- CONTENEDOR PRINCIPAL --- */
+main {
+    min-height: 80vh; /* Para que el footer no suba demasiado */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff; /* Fondo blanco limpio */
+    font-family: 'Montserrat', sans-serif;
+    padding: 40px 20px;
+}
+
+/* --- TÍTULO --- */
+main h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #020617; /* Negro azulado */
+    margin-bottom: 10px;
+}
+
+/* --- TEXTO SECUNDARIO (¿No tienes cuenta?) --- */
+main article p {
+    font-size: 1rem;
+    color: #64748b;
+    margin-top: 20px;
+    text-align: center;
+}
+
+main article a {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* --- FORMULARIO --- */
+main section {
+    width: 100%;
+    max-width: 400px; /* Ancho cómodo para login */
+}
+
+main form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* Estilo de los Labels */
+main form label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #020617;
+    margin-bottom: -15px; /* Los pega al input */
+}
+
+/* Estilo de los Inputs (Línea inferior negra/azulada) */
+main form input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #020617;
+    padding: 10px 0;
+    font-size: 1.1rem;
+    color: #020617;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+main form input:focus {
+    border-bottom-color: #6366f1; /* Cambia al lila al escribir */
+}
+
+/* --- BOTÓN --- */
+main form button {
+    margin-top: 20px;
+    background-color: #ffffff;
+    color: #020617;
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+main form button:hover {
+    background-color: #f8fafc;
+    border-color: #020617;
+}
+
+/* Mensajes de Error */
+main p[style*="color: red"] {
+    background-color: #fee2e2;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    text-align: center;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    main h1 {
+        font-size: 2.5rem;
+    }
+}
