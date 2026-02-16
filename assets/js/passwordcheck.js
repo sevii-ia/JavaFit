@@ -27,7 +27,7 @@ document.querySelector('form').addEventListener('submit', function(e) {
     e.preventDefault();
     const formData = new FormData(this);
 
-    fetch('assets/php/changepassword.php', {
+    fetch('../php/changepassword.php', {
         method: 'POST',
         body: formData
     })

@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
             codeInput.setCustomValidity('Por favor, ingrese un correo y código válidos.');
         } else {
             // Validar el código con el servidor
-            fetch('assets/php/codigocheck.php', {
+            fetch('../php/codigocheck.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
