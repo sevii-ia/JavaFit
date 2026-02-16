@@ -31,7 +31,7 @@ if (isset($_GET['error'])) {
     <title>Registrar</title>
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/register.css">
+    <link rel="stylesheet" href="assets/css/registrar.css">
 </head>
 <body>
     <?php include 'header.php'; ?>
