@@ -1,0 +1,143 @@
+footer {
+    background-color: #595bd8;
+    color: white;
+    padding: 60px 8%;
+    display: grid;
+    grid-template-columns: 2fr 1fr 0.5fr; 
+    gap: 40px;
+    font-family: 'Montserrat', sans-serif;
+    align-items: start;
+}
+
+
+footer article:nth-of-type(1) h2 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin: 0;
+}
+
+footer article:nth-of-type(1) p {
+    margin-bottom: 30px;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+
+.contactForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.contactForm label {
+    display: none; 
+}
+
+.contactForm input, 
+.contactForm textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid white; 
+    color: white;
+    padding: 10px 0;
+    font-size: 1rem;
+    outline: none;
+    width: 100%;
+}
+
+
+.contactForm input[type="email"], 
+.contactForm textarea {
+    grid-column: span 2;
+}
+
+.contactForm button {
+    grid-column: 2;
+    justify-self: end;
+    background: transparent;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    padding: 10px 0;
+}
+
+
+footer article:nth-of-type(2) {
+    padding-top: 50px;
+    text-align: center;
+}
+
+footer article:nth-of-type(2) p {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+
+footer article:nth-of-type(2) p:first-child {
+    font-weight: 800;
+    text-decoration: underline;
+    margin-bottom: 25px;
+}
+
+footer article:nth-of-type(2) a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+footer article:nth-of-type(3) {
+    padding-top: 50px;
+    
+}
+
+body > footer > article:nth-child(3) > section {
+    float: right;
+    display: flex;
+    flex-direction: row
+   
+}
+
+footer article:nth-of-type(3) ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer article:nth-of-type(3) li {
+    margin-bottom: 15px;
+}
+
+footer article:nth-of-type(3) a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+
+footer article:nth-of-type(4) {
+    grid-column: span 3;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+
+@media (max-width: 900px) {
+    footer {
+        grid-template-columns: 1fr;
+        padding: 40px 5%;
+    }
+    footer article:nth-of-type(4) {
+        grid-column: span 1;
+    }
+}
+textarea {
+  resize: none; 
+}
+
