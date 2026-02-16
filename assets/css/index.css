@@ -23,7 +23,6 @@ main {
     margin-right:600px ;
  }
 
-/* JavaFit - Asesorías... */
 main article:first-of-type h1 {
     font-size: 1.2rem;
     font-weight: 300;
@@ -33,7 +32,6 @@ main article:first-of-type h1 {
     font-family: 'Montserrat',sans-serif;
 }
 
-/* Ponte fuerte con un solo click... */
 main article:first-of-type p {
     font-size: 4rem; /* Texto grande e impactante */
     font-weight: 800;
@@ -44,7 +42,7 @@ main article:first-of-type p {
     font-family: 'Montserrat',sans-serif;
 }
 
-/* Botón Regístrate */
+
 main article:first-of-type a {
     display: inline-block;
     padding: 12px 35px;
@@ -61,13 +59,13 @@ main article:first-of-type a:hover {
     background-color: #4f46e5;
     transform: translateY(-2px);
 }
-/* Seleccionamos el segundo article del main (el de "Sobre JavaFit") */
+
 main article:nth-of-type(2) {
     display: flex;
-    flex-direction: row; /* Imagen a la izquierda, texto a la derecha */
+    flex-direction: row; 
     align-items: stretch;
-    background-color: #020617; /* El negro azulado de la foto */
-    padding: 0; /* Quitamos paddings para que la imagen pegue al borde */
+    background-color: #020617; 
+    padding: 0; 
     width: 100%;
     min-height: 550px;
 }
@@ -86,10 +84,10 @@ main article:nth-of-type(2) aside img {
 }
 
 main article:nth-of-type(2) aside img {
-    object-fit: cover; /* Clave para que la oficina no se deforme */
+    object-fit: cover; 
 }
 
-/* La parte del texto */
+
 main article:nth-of-type(2) section {
     flex: 1;
     display: flex;
@@ -100,7 +98,7 @@ main article:nth-of-type(2) section {
     padding: 60px;
 }
 
-/* Estilos del texto igual a la captura */
+
 main article:nth-of-type(2) h2 {
     color: #ffffff;
     font-size: 3rem;
@@ -119,7 +117,7 @@ main article:nth-of-type(2) p {
     font-family: 'Montserrat',sans-serif;
 }
 
-/* El botón azul */
+
 main article:nth-of-type(2) a {
     background-color: #001a88;
     color: #ffffff;
@@ -147,9 +145,9 @@ main article:nth-of-type(2) a:hover {
 
 
 
-/* --- ARTÍCULO 3: Frase centrada sobre fondo blanco --- */
+
 main article:nth-of-type(3) {
-    background-color: #ffffff; /* Fondo blanco */
+    background-color: #ffffff; 
     padding: 60px 20px;
     display: flex;
     justify-content: center;
@@ -158,7 +156,7 @@ main article:nth-of-type(3) {
 }
 
 main article:nth-of-type(3) p {
-    color: #6366f1; /* Color púrpura de la imagen */
+    color: #6366f1;
     font-size: 2.5rem;
     font-weight: 800;
     max-width: 800px;
@@ -166,12 +164,12 @@ main article:nth-of-type(3) p {
     margin: 0;
 }
 
-/* --- ARTÍCULO 4: Comunidad (Imagen izquierda, texto derecha, fondo blanco) --- */
+
 main article:nth-of-type(4) {
     display: flex;
     flex-direction: row;
     align-items: center;
-    background-color: #ffffff; /* Fondo blanco */
+    background-color: #ffffff;
     padding: 0;
     width: 100%;
 }
@@ -180,7 +178,7 @@ main article:nth-of-type(4) {
 body > main > article:nth-child(4) > aside{
     width: 675px;
     flex: 1;
-    height: 500px; /* Ajusta la altura según necesites */
+    height: 500px; 
 }
 
 main article:nth-of-type(4) aside figure,
@@ -202,7 +200,7 @@ body > main > article:nth-child(4) > section{
     text-align: center;
 }
 
-/* Contenedor del texto (Derecha) */
+
 main article:nth-of-type(4) section {
     flex: 1;
     padding: 80px;
@@ -220,7 +218,7 @@ main article:nth-of-type(4) h2 {
 }
 
 main article:nth-of-type(4) p {
-    color: #475569; /* Gris oscuro para leer sobre blanco */
+    color: #475569; 
     font-size: 1rem;
     line-height: 1.6;
     font-family: 'Montserrat', sans-serif;
@@ -228,7 +226,7 @@ main article:nth-of-type(4) p {
     margin-left: 236px;
 }
 
-/* Ajuste móvil para los nuevos bloques */
+
 @media (max-width: 800px) {
     main article:nth-of-type(4) {
         flex-direction: column;
@@ -238,29 +236,29 @@ main article:nth-of-type(4) p {
     }
 }
 
-/* --- ARTÍCULO 5: Motivación (Texto izquierda, Imagen derecha) --- */
+
 main article:nth-of-type(5) {
     display: flex;
-    flex-direction: row; /* Texto primero, imagen después */
+    flex-direction: row; 
     align-items: center;
-    background-color: #ffffff; /* Fondo blanco como la captura */
+    background-color: #ffffff; 
     padding: 0;
     width: 100%;
 }
 
-/* Contenedor del texto (Izquierda) */
+
 main article:nth-of-type(5) section {
     flex: 1;
     padding: 80px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center; /* Centrado horizontal del bloque de texto */
+    align-items: center; 
     text-align: center;
 }
 
 main article:nth-of-type(5) h2 {
-    color: #6366f1; /* Púrpura de JavaFit */
+    color: #6366f1;
     font-size: 3rem;
     font-weight: 800;
     margin-bottom: 20px;
@@ -271,14 +269,14 @@ main article:nth-of-type(5) p {
     color: #000000;
     font-size: 1rem;
     line-height: 1.6;
-    max-width: 450px; /* Limitamos ancho para que se vea igual que en la foto */
+    max-width: 450px; 
     font-family: 'Montserrat', sans-serif;
 }
 
-/* Contenedor de la imagen (Derecha) */
+
 main article:nth-of-type(5) aside {
     flex: 1;
-    height: 600px; /* Un poco más alto para lucir la imagen de motivación */
+    height: 600px; 
 }
 
 main article:nth-of-type(5) aside figure,
@@ -296,7 +294,7 @@ main article:nth-of-type(5) aside img {
 /* Ajuste móvil para el bloque 5 */
 @media (max-width: 800px) {
     main article:nth-of-type(5) {
-        flex-direction: column-reverse; /* Imagen arriba, texto abajo en móvil */
+        flex-direction: column-reverse; 
     }
     main article:nth-of-type(5) aside {
         height: 350px;
@@ -304,20 +302,20 @@ main article:nth-of-type(5) aside img {
 }
 
 
-/* --- ARTÍCULO 6: Resultados (Imagen izquierda, Texto derecha) --- */
+
 main article:nth-of-type(6) {
     display: flex;
-    flex-direction: row; /* Imagen primero, luego sección */
-    align-items: stretch; /* Estira ambos para que midan lo mismo */
+    flex-direction: row;
+    align-items: stretch;
     background-color: #ffffff;
     padding: 0;
     width: 100%;
 }
 
-/* Ajuste de la Imagen (Izquierda) */
+
 main article:nth-of-type(6) aside {
     flex: 1;
-    height: 600px; /* Misma altura que el bloque de Motivación */
+    height: 600px;
     margin: 0;
 }
 
@@ -333,7 +331,7 @@ main article:nth-of-type(6) aside img {
     object-position: center;
 }
 
-/* Ajuste del Texto (Derecha) */
+
 main article:nth-of-type(6) section {
     flex: 1;
     padding: 80px;
@@ -360,7 +358,7 @@ main article:nth-of-type(6) p {
     font-family: 'Montserrat', sans-serif;
 }
 
-/* Ajuste móvil para Resultados */
+
 @media (max-width: 800px) {
     main article:nth-of-type(6) {
         flex-direction: column;
