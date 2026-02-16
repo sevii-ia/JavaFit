@@ -2,10 +2,10 @@
 // Iniciamos la sesión
 session_start();
 
-$servidor = "localhost";
-$usuario = "root";
-$contrasena = "";
-$basedatos = "javafit";
+$servidor = $_ENV['DB_HOST'];
+$usuario = $_ENV['DB_USER'];
+$contrasena = $_ENV['DB_PASSWORD'];
+$basedatos = $_ENV['DB_NAME'];
 
 // Crear la conexión
 $conn = new mysqli($servidor, $usuario, $contrasena, $basedatos);
