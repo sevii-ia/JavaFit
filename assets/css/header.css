@@ -1,11 +1,70 @@
+
+header * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header {
+    background-color: #020617; 
+    padding: 15px 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 nav {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
 }
 
-nav ul {
-    display: flex; list-style: none; margin: 0; padding: 0;
+ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
 }
 
-nav ul a {
-    margin-left: 40px;
+ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: color 0.3s ease;
 }
+
+
+ul li a[href="index.php"], ul li a:hover {
+    color: #6366f1; 
+}
+
+
+header .user-link, 
+header nav > a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    float: right;
+}
+
+
+header nav > a::after {
+    content: 'a'; 
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    background-color: #ea580c;
+    border-radius: 50%;
+    color: white;
+    margin-left: 10px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+
+
