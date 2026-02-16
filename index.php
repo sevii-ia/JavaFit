@@ -38,7 +38,7 @@ require_once 'assets/php/connection.php';
             <section>
                 <h2>Sobre JavaFit</h2>
                 <p>Entendemos que cada persona es única. Por eso, te ofrecemos programas a medida en entrenamiento y nutrición, diseñados para alcanzar tus metas específicas, ya sea que busques perder peso, ganar músculo o simplemente mejorar tu salud general. Con el apoyo de nuestros expertos, la motivación y la planificación están aseguradas. Tu camino hacia una versión más fuerte y saludable de ti mismo comienza aquí.</p>
-                <a href="sobrenosotros.html">Conócenos más</a>
+                <a href="sobrenosotros.php">Conócenos más</a>
             </section>
         </article>
         <article>
