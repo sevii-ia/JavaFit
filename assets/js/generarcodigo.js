@@ -30,7 +30,7 @@ sendCodeButton.addEventListener('click', function() {
     }
 
     // Enviar solicitud para generar y enviar el código
-    fetch('../php/generarcodigo.php', {
+    fetch('assets/php/generarcodigo.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',

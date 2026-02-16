@@ -23,20 +23,20 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Manejar el envío del formulario
-document.querySelector('form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const formData = new FormData(this);
+const form = document.getElementById('changePasswordForm');
 
-    fetch('../php/changepassword.php', {
-        method: 'POST',
-        body: formData
-    })
-    .then(response => response.text())
-    .then(data => {
-        document.querySelector('.response').innerText = data;
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        document.querySelector('.response').innerText = 'Ocurrió un error al procesar la solicitud.';
+if (form) {
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+
+        fetch('assets/php/changepassword.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.text())
+        .then(data => {
+            document.querySelector('.response').innerText = data;
+        });
     });
-});
+}

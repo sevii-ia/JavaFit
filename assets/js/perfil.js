@@ -9,14 +9,14 @@ async function updateField(field, value, isFile = false) {
             const formData = new FormData();
             formData.append('user_id', userId);
             formData.append(field, value);
-            response = await fetch('../php/cambiardatos.php', {
+            response = await fetch('assets/php/cambiardatos.php', {
                 method: 'POST',
                 body: formData
             });
         } else {
             const body = { user_id: userId };
             body[field] = value;
-            response = await fetch('../php/cambiardatos.php', {
+            response = await fetch('assets/php/cambiardatos.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body)

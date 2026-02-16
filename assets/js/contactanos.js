@@ -3,7 +3,7 @@ document.querySelector('.contactForm').addEventListener('submit', function(e){
     let formData = new FormData(this);
 
     // Enviar los datos del formulario al servidor
-    fetch('../php/contactanos.php', {
+    fetch('assets/php/contactanos.php', {
         method: 'POST',
         body: formData
     })
