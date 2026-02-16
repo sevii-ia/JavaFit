@@ -1,24 +1,24 @@
-/* --- CONTENEDOR PRINCIPAL --- */
+
 main {
-    min-height: 80vh; /* Para que el footer no suba demasiado */
+    min-height: 80vh; 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #ffffff; /* Fondo blanco limpio */
+    background-color: #ffffff; 
     font-family: 'Montserrat', sans-serif;
     padding: 40px 20px;
 }
 
-/* --- TÍTULO --- */
+
 main h1 {
     font-size: 3.5rem;
     font-weight: 900;
-    color: #020617; /* Negro azulado */
+    color: #020617; 
     margin-bottom: 10px;
 }
 
-/* --- TEXTO SECUNDARIO (¿No tienes cuenta?) --- */
+
 main article p {
     font-size: 1rem;
     color: #64748b;
@@ -32,10 +32,10 @@ main article a {
     font-weight: 600;
 }
 
-/* --- FORMULARIO --- */
+
 main section {
     width: 100%;
-    max-width: 400px; /* Ancho cómodo para login */
+    max-width: 400px; 
 }
 
 main form {
@@ -45,15 +45,15 @@ main form {
     margin-top: 30px;
 }
 
-/* Estilo de los Labels */
+
 main form label {
     font-size: 0.9rem;
     font-weight: 600;
     color: #020617;
-    margin-bottom: -15px; /* Los pega al input */
+    margin-bottom: -15px;
 }
 
-/* Estilo de los Inputs (Línea inferior negra/azulada) */
+
 main form input {
     background: transparent;
     border: none;
@@ -66,10 +66,10 @@ main form input {
 }
 
 main form input:focus {
-    border-bottom-color: #6366f1; /* Cambia al lila al escribir */
+    border-bottom-color: #6366f1;
 }
 
-/* --- BOTÓN --- */
+
 main form button {
     margin-top: 20px;
     background-color: #ffffff;
@@ -87,7 +87,7 @@ main form button:hover {
     border-color: #020617;
 }
 
-/* Mensajes de Error */
+
 main p[style*="color: red"] {
     background-color: #fee2e2;
     padding: 10px;
@@ -98,7 +98,7 @@ main p[style*="color: red"] {
     width: 100%;
 }
 
-/* Responsive */
+
 @media (max-width: 480px) {
     main h1 {
         font-size: 2.5rem;

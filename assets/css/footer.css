@@ -1,15 +1,15 @@
 footer {
-    background-color: #595bd8; /* El violeta exacto de JavaFit */
+    background-color: #595bd8;
     color: white;
     padding: 60px 8%;
     display: grid;
-    grid-template-columns: 2fr 1fr 0.5fr; /* Columna de formulario más ancha */
+    grid-template-columns: 2fr 1fr 0.5fr; 
     gap: 40px;
     font-family: 'Montserrat', sans-serif;
     align-items: start;
 }
 
-/* --- COLUMNA 1: FORMULARIO --- */
+
 footer article:nth-of-type(1) h2 {
     font-size: 3.5rem;
     font-weight: 900;
@@ -22,7 +22,7 @@ footer article:nth-of-type(1) p {
     opacity: 0.9;
 }
 
-/* El Formulario en Grid para alinear Nombre y Apellido */
+
 .contactForm {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -30,14 +30,14 @@ footer article:nth-of-type(1) p {
 }
 
 .contactForm label {
-    display: none; /* Estilo minimalista: sin etiquetas visibles */
+    display: none; 
 }
 
 .contactForm input, 
 .contactForm textarea {
     background: transparent;
     border: none;
-    border-bottom: 2px solid white; /* Línea blanca de la captura */
+    border-bottom: 2px solid white; 
     color: white;
     padding: 10px 0;
     font-size: 1rem;
@@ -45,7 +45,7 @@ footer article:nth-of-type(1) p {
     width: 100%;
 }
 
-/* Email y Mensaje ocupan todo el ancho */
+
 .contactForm input[type="email"], 
 .contactForm textarea {
     grid-column: span 2;
@@ -63,7 +63,7 @@ footer article:nth-of-type(1) p {
     padding: 10px 0;
 }
 
-/* --- COLUMNA 2: DIRECCIÓN Y CONTACTO --- */
+
 footer article:nth-of-type(2) {
     padding-top: 50px;
     text-align: center;
@@ -75,7 +75,7 @@ footer article:nth-of-type(2) p {
     line-height: 1.2;
 }
 
-/* Dirección subrayada como en la imagen */
+
 footer article:nth-of-type(2) p:first-child {
     font-weight: 800;
     text-decoration: underline;
@@ -88,7 +88,7 @@ footer article:nth-of-type(2) a {
     font-weight: 600;
 }
 
-/* --- COLUMNA 3: LINKS --- */
+
 footer article:nth-of-type(3) {
     padding-top: 50px;
     
@@ -117,7 +117,7 @@ footer article:nth-of-type(3) a {
     opacity: 0.8;
 }
 
-/* --- COPYRIGHT (Ocupa todo el ancho abajo) --- */
+
 footer article:nth-of-type(4) {
     grid-column: span 3;
     margin-top: 50px;
@@ -127,7 +127,7 @@ footer article:nth-of-type(4) {
     opacity: 0.6;
 }
 
-/* --- RESPONSIVE --- */
+
 @media (max-width: 900px) {
     footer {
         grid-template-columns: 1fr;
