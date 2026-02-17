@@ -188,6 +188,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
                 <a href="adminpanel.php"><button type="button">Cancelar</button></a>
             </form>
 
+            <a href="enviarcorreos.php">Enviar Correos</a>
+
             <script>
             document.getElementById('editUserForm').addEventListener('submit', async function(e){
                 e.preventDefault();

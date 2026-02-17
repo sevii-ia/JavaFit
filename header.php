@@ -28,9 +28,6 @@ if (!empty($_SESSION['user_id'])) {
             <li><a href="planes.php">Planes</a></li>
             <li><a href="ejercicios.php">Ejercicios</a></li>
             <li><a href="rutina.php">Rutina</a></li>
-            <li><a href="changepassword.php">Cambiar Contraseña (Test)</a></li>
-            <li><a href="adminpanel.php">Panel de Administración (Test)</a></li>
-            <li><a href="enviarcorreos.php">Enviar Correos (Test)</a></li>
         </ul>
 
         <?php if (!empty($_SESSION['user_name'])): ?>
