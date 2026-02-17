@@ -78,13 +78,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = 'La contraseña ha sido cambiada exitosamente.';
         sendMail($email, 'contacto.javafit@gmail.com', 'JavaFit Web', 'Cambio de contraseña exitoso', 'Tu contraseña ha sido cambiada correctamente.');
         
-        $response = $message;
+        echo $message;
     } else {
         $message = 'Hubo un error al cambiar la contraseña. Inténtalo de nuevo más tarde.';
         sendMail($email, 'contacto.javafit@gmail.com', 'JavaFit Web', 'Error al cambiar contraseña', 'Hubo un error al intentar cambiar tu contraseña. Por favor, inténtalo de nuevo más tarde.');
         http_response_code(500);
         error_log('Error al cambiar la contraseña: ' . $updateStmt->error);
-        $response = $message;
+
+        echo $message;
     }
 
     $stmt->close();
