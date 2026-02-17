@@ -2,10 +2,22 @@
 // Iniciamos la sesión
 session_start();
 
-$servidor = "localhost";
-$usuario = "root";
-$contrasena = "";
-$basedatos = "javafit";
+// Cargar variables de entorno
+use Dotenv\Dotenv;
+
+// Autocarga de Composer
+require_once __DIR__ . '/../../vendor/autoload.php';
+
+// Cargar .env
+$dotenv = Dotenv::createImmutable(
+    realpath(__DIR__ . '/../')
+);
+$dotenv->load();
+
+$servidor = $_ENV['DB_HOST'];
+$usuario = $_ENV['DB_USER'];
+$contrasena = $_ENV['DB_PASSWORD'];
+$basedatos = $_ENV['DB_NAME'];
 
 // Crear la conexión
 $conn = new mysqli($servidor, $usuario, $contrasena, $basedatos);
