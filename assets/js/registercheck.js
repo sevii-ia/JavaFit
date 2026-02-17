@@ -21,8 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Validar altura
     alturaInput.addEventListener('input', () => {
         const altura = parseFloat(alturaInput.value);
-        if (altura <= 0 || altura > 3.00) {
-            alturaInput.setCustomValidity('La altura debe estar entre 0 y 3.00 metros.');
+        if (altura <= 0 || altura > 300) {
+            alturaInput.setCustomValidity('La altura debe estar entre 0 y 300 metros.');
         } else {
             alturaInput.setCustomValidity('');
         }
@@ -31,8 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Validar peso
     pesoInput.addEventListener('input', () => {
         const peso = parseFloat(pesoInput.value);
-        if (peso <= 0 || peso > 500) {
-            pesoInput.setCustomValidity('El peso debe estar entre 0 y 500 kilogramos.');
+        if (peso <= 0 || peso > 200) {
+            pesoInput.setCustomValidity('El peso debe estar entre 0 y 200 kilogramos.');
         } else {
             pesoInput.setCustomValidity('');
         }
