@@ -11,8 +11,8 @@ if (!empty($_SESSION['user_id'])) {
     $result = $stmt->get_result();
 
     if ($result->num_rows === 1) {
-        $user = $result->fetch_assoc();
-        $userProfilePicture = $user['foto_path'] ?: strtoupper(substr($user['nombre'], 0, 1));
+        $headerUser = $result->fetch_assoc();
+        $userProfilePicture = $headerUser['foto_path'] ?: strtoupper(substr($headerUser['nombre'], 0, 1));
     }
     $stmt->close();
 }
