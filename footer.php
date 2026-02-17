@@ -41,6 +41,8 @@ require_once 'assets/php/connection.php';
                 <li><a href="planes.php">Planes</a></li>
                 <li><a href="ejercicios.php">Ejercicios</a></li>
                 <li><a href="rutina.php">Rutina</a></li>
+                <li><a href="politicaprivacidad.php">Política de privacidad</a></li>
+                <li><a href="avisolegal.php">Aviso Legal</a></li>
             </ul>
         </section>
     </article>
