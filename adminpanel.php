@@ -124,6 +124,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
             </tbody>
         </table>
 
+        <a href="enviarcorreos.php">Enviar Correos</a>
+
         <!-- Formulario de edición -->
         <?php if (isset($_GET['edit_user'])): ?>
             <?php
@@ -187,8 +189,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
                 <button type="submit" name="update_user">Actualizar Usuario</button>
                 <a href="adminpanel.php"><button type="button">Cancelar</button></a>
             </form>
-
-            <a href="enviarcorreos.php">Enviar Correos</a>
 
             <script>
             document.getElementById('editUserForm').addEventListener('submit', async function(e){

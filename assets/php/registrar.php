@@ -1,6 +1,8 @@
 <?php
 // Incluimos la conexión
 require_once 'connection.php';
+// Include the email sending function
+require_once 'enviarcorreos.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Recuperar datos del formulario
@@ -90,7 +92,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Ejecutar la consulta
         if ($stmt->execute()) {
-            // Redirigir a la página de login tras un registro exitoso
+            // Send welcome email
+            $subject = '¡Bienvenido a JavaFit!';
+            $body = "<h1>Hola, $nombre $apellido</h1><p>Gracias por registrarte en JavaFit. Estamos emocionados de ayudarte a alcanzar tus metas de fitness.</p>";
+            sendMail($correo, 'contacto.javafit@gmail.com', 'JavaFit Web', $subject, $body);
+
+            // Redirect to the login page after successful registration
             header('Location: ../../login.php');
             exit();
         } else {
