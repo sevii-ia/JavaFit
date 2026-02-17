@@ -32,7 +32,7 @@ if ($stmt = $conn->prepare($sql)) {
     $result = $stmt->get_result();
 
     if ($result->num_rows === 1) {
-        $user = $result->fetch_assoc();
+        $userData = $result->fetch_assoc();
     } else {
         echo 'Error: Usuario no encontrado.';
         header('Location: login.php');
@@ -44,8 +44,6 @@ if ($stmt = $conn->prepare($sql)) {
     echo 'Error: No se pudo preparar la consulta.';
     exit();
 }
-
-$conn->close();
 ?>
 
 <!DOCTYPE html>
@@ -72,7 +70,7 @@ $conn->close();
             <!-- EMAIL -->
             <section>
                 <p><strong>Email:</strong></p>
-                <output><?php echo htmlspecialchars($user['correo']); ?></output>
+                <output><?php echo htmlspecialchars($userData['correo'] ?? ''); ?></output>
                 <button type="button">Cambiar Email</button>
 
                 <input type="email" name="correo" hidden>
@@ -89,7 +87,7 @@ $conn->close();
             <!-- TELÉFONO -->
             <section>
                 <p><strong>Teléfono:</strong></p>
-                <output><?php echo htmlspecialchars($user['telefono']); ?></output>
+                <output><?php echo htmlspecialchars($userData['telefono'] ?? ''); ?></output>
                 <button type="button">Cambiar Teléfono</button>
 
                 <input type="tel" name="telefono" hidden>
@@ -100,7 +98,7 @@ $conn->close();
             <!-- NOMBRE -->
             <section>
                 <p><strong>Nombre:</strong></p>
-                <output><?php echo htmlspecialchars($user['nombre']); ?></output>
+                <output><?php echo htmlspecialchars($userData['nombre'] ?? ''); ?></output>
                 <button type="button">Cambiar Nombre</button>
 
                 <input type="text" name="nombre" hidden>
@@ -111,7 +109,7 @@ $conn->close();
             <!-- APELLIDO -->
             <section>
                 <p><strong>Apellido:</strong></p>
-                <output><?php echo htmlspecialchars($user['apellido']); ?></output>
+                <output><?php echo htmlspecialchars($userData['apellido'] ?? ''); ?></output>
                 <button type="button">Cambiar Apellido</button>
 
                 <input type="text" name="apellido" hidden>
@@ -122,7 +120,7 @@ $conn->close();
             <!-- GENERO -->
             <section>
                 <p><strong>Género:</strong></p>
-                <output><?php echo htmlspecialchars($user['genero'] ?? 'No especificado'); ?></output>
+                <output><?php echo htmlspecialchars($userData['genero'] ?? 'No especificado'); ?></output>
                 <button type="button">Cambiar Género</button>
 
                 <select name="genero" hidden>
@@ -137,7 +135,7 @@ $conn->close();
             <!-- FECHA DE NACIMIENTO -->
             <section>
                 <p><strong>Fecha de nacimiento:</strong></p>
-                <output><?php echo htmlspecialchars($user['fecha_nacimiento']); ?></output>
+                <output><?php echo htmlspecialchars($userData['fecha_nacimiento'] ?? ''); ?></output>
                 <button type="button">Cambiar Fecha de nacimiento</button>
 
                 <input type="date" name="fecha_nacimiento" hidden>
@@ -148,7 +146,7 @@ $conn->close();
             <!-- ALTURA -->
             <section>
                 <p><strong>Altura:</strong></p>
-                <output><?php echo htmlspecialchars($user['altura']); ?></output>
+                <output><?php echo htmlspecialchars($userData['altura'] ?? ''); ?></output>
                 <button type="button">Cambiar Altura</button>
 
                 <input type="number" name="altura" step="0.1" hidden>
@@ -159,7 +157,7 @@ $conn->close();
             <!-- PESO -->
             <section>
                 <p><strong>Peso:</strong></p>
-                <output><?php echo htmlspecialchars($user['peso']); ?></output>
+                <output><?php echo htmlspecialchars($userData['peso'] ?? ''); ?></output>
                 <button type="button">Cambiar Peso</button>
 
                 <input type="number" name="peso" step="0.1" hidden>
@@ -170,10 +168,10 @@ $conn->close();
             <!-- QUIERE NEWSLETTER -->
             <section>
                 <p><strong>Quieres newsletter:</strong></p>
-                <output><?php echo $user['quiere_newsletter'] ? 'Sí' : 'No'; ?></output>
+                <output><?php echo ($userData['quiere_newsletter'] ?? false) ? 'Sí' : 'No'; ?></output>
                 <button type="button">Cambiar Newsletter</button>
 
-                <input type="checkbox" name="quiere_newsletter" hidden <?php echo $user['quiere_newsletter'] ? 'checked' : ''; ?>>
+                <input type="checkbox" name="quiere_newsletter" hidden <?php echo ($userData['quiere_newsletter'] ?? false) ? 'checked' : ''; ?>>
                 <button type="button" hidden>Guardar</button>
                 <button type="button" hidden>Cancelar</button>
             </section>
@@ -182,7 +180,7 @@ $conn->close();
             <section>
                 <p><strong>Foto:</strong></p>
                 <img 
-                    src="<?php echo htmlspecialchars($user['foto_path'] ?? 'assets/uploads/default.png'); ?>" 
+                    src="<?php echo htmlspecialchars($userData['foto_path'] ?? 'assets/uploads/default.png'); ?>" 
                     width="100"
                     data-output="foto_path"
                 >
