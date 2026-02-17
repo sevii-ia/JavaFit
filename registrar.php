@@ -76,7 +76,7 @@ if (isset($_GET['error'])) {
                     <input type="number" id="peso" name="peso" step="0.1" required>
 
                     <label for="quiere_newsletter">
-                        <input type="checkbox" id="quiere_newsletter" name="quiere_newsletter" required> ¿Desea recibir el boletín?
+                        <input type="checkbox" id="quiere_newsletter" name="quiere_newsletter"> ¿Desea recibir el boletín?
                     </label>
 
                     <label for="foto_path">Foto de Perfil (opcional)</label>

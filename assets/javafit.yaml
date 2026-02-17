@@ -13,8 +13,8 @@ CREATE TABLE usuarios (
 	apellido VARCHAR(50) NOT NULL,
 	genero ENUM('Masculino', 'Femenino', 'Otro') NOT NULL,
 	fecha_nacimiento DATE NOT NULL,
-	altura DECIMAL(5,2) NOT NULL CHECK (altura BETWEEN 0 AND 3.00),
-	peso DECIMAL(5,2) NOT NULL CHECK (peso BETWEEN 0 AND 500),
+	altura DECIMAL(5,2) NOT NULL CHECK (altura BETWEEN 0 AND 300),
+	peso DECIMAL(5,2) NOT NULL CHECK (peso BETWEEN 0 AND 200),
 
 	role ENUM('user', 'manager', 'admin') NOT NULL DEFAULT 'user',
 
