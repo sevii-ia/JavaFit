@@ -63,23 +63,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
     $quiereNewsletter = isset($_POST['quiere_newsletter']) ? 1 : 0;
-    $fotoPath = isset($_FILES['foto_path']) && $_FILES['foto_path']['error'] === UPLOAD_ERR_OK
-        ? '../uploads/' . basename($_FILES['foto_path']['name'])
-        : null;
     $bloqueado = 0;
 
-    $uploadDir = '../assets/uploads/';
-    if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
-
+    // Manejo de la foto de perfil (igual que cambiardatos.php)
     $fotoPath = null;
     if (isset($_FILES['foto_path']) && $_FILES['foto_path']['error'] === UPLOAD_ERR_OK) {
+        $uploadDir = __DIR__ . '/../../assets/uploads/';
+        if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
+
         $ext = pathinfo($_FILES['foto_path']['name'], PATHINFO_EXTENSION);
         $safeEmail = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $correo);
-        $destination = $uploadDir . $safeEmail . '.' . $ext;
+        $fileName = $safeEmail . '.' . $ext;
+        $destination = $uploadDir . $fileName;
         if (!move_uploaded_file($_FILES['foto_path']['tmp_name'], $destination)) {
             die('Error: No se pudo guardar la foto de perfil.');
         }
-        $fotoPath = 'assets/uploads/' . $safeEmail . '.' . $ext;
+        $fotoPath = 'assets/uploads/' . $fileName;
     }
 
     // Preparar la consulta SQL para insertar los datos del usuario
