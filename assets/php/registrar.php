@@ -1,7 +1,5 @@
 <?php
-// Incluimos la conexión
 require_once 'connection.php';
-// Include the email sending function
 require_once 'enviarcorreos.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -67,18 +65,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $quiereNewsletter = isset($_POST['quiere_newsletter']) ? 1 : 0;
     $bloqueado = 0;
 
-    // Manejo de la foto de perfil (igual que cambiardatos.php)
+    // Manejo de la foto de perfil
     $fotoPath = null;
     if (isset($_FILES['foto_path']) && $_FILES['foto_path']['error'] === UPLOAD_ERR_OK) {
-        $uploadDir = __DIR__ . '/../../assets/uploads/';
-        if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
+        $allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        $allowedExts  = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 
-        $ext = pathinfo($_FILES['foto_path']['name'], PATHINFO_EXTENSION);
+        $finfo    = new finfo(FILEINFO_MIME_TYPE);
+        $mimeType = $finfo->file($_FILES['foto_path']['tmp_name']);
+        $ext      = strtolower(pathinfo($_FILES['foto_path']['name'], PATHINFO_EXTENSION));
+
+        if (!in_array($mimeType, $allowedMimes, true) || !in_array($ext, $allowedExts, true)) {
+            header('Location: ../../registrar.php?error=invalid_file');
+            exit();
+        }
+
+        $uploadDir = __DIR__ . '/../../assets/uploads/';
+        if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+
         $safeEmail = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $correo);
         $fileName = $safeEmail . '.' . $ext;
         $destination = $uploadDir . $fileName;
         if (!move_uploaded_file($_FILES['foto_path']['tmp_name'], $destination)) {
-            die('Error: No se pudo guardar la foto de perfil.');
+            header('Location: ../../registrar.php?error=upload_error');
+            exit();
         }
         $fotoPath = 'assets/uploads/' . $fileName;
     }
@@ -92,24 +102,69 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Ejecutar la consulta
         if ($stmt->execute()) {
-            // Send welcome email
-            $subject = '¡Bienvenido a JavaFit!';
-            $body = "<h1>Hola, $nombre $apellido</h1><p>Gracias por registrarte en JavaFit. Estamos emocionados de ayudarte a alcanzar tus metas de fitness.</p>";
+            // Enviar correo de bienvenida
+            $subject = '¡Bienvenido a JavaFit, ' . $nombre . '!';
+            $body = emailLayout('
+              <h1 style="margin:0 0 8px;font-size:1.6rem;font-weight:800;color:#1e293b;">
+                ¡Hola, ' . htmlspecialchars($nombre) . '! 👋
+              </h1>
+              <p style="margin:0 0 24px;color:#64748b;font-size:0.9rem;font-weight:600;
+                         text-transform:uppercase;letter-spacing:1px;">Bienvenido a JavaFit</p>
+
+              <p style="margin:0 0 20px;color:#334155;">
+                Estamos emocionados de tenerte aquí. Tu cuenta ha sido creada correctamente
+                y ya puedes empezar a diseñar tu rutina de entrenamiento personalizada.
+              </p>
+
+              <table cellpadding="0" cellspacing="0" role="presentation"
+                     style="background:#f1f5f9;border-radius:10px;padding:20px 24px;
+                            margin:0 0 28px;width:100%;box-sizing:border-box;">
+                <tr>
+                  <td>
+                    <p style="margin:0 0 6px;font-size:0.8rem;font-weight:700;
+                               color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">
+                      Tu cuenta
+                    </p>
+                    <p style="margin:0;font-size:1rem;color:#1e293b;font-weight:600;">
+                      ' . htmlspecialchars($correo) . '
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <table cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+                <tr>
+                  <td style="padding:14px 28px;background:#6366f1;border-radius:8px;
+                             text-align:center;">
+                    <a href="https://javafit.com/rutina.php"
+                       style="color:#ffffff;font-weight:700;font-size:0.95rem;
+                              text-decoration:none;display:inline-block;">
+                      Crear mi rutina &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:28px 0 0;font-size:0.85rem;color:#94a3b8;">
+                Si no creaste esta cuenta, puedes ignorar este mensaje.
+              </p>
+            ');
             sendMail($correo, 'contacto.javafit@gmail.com', 'JavaFit Web', $subject, $body);
 
-            // Redirect to the login page after successful registration
-            header('Location: ../../login.php');
+            // Redireccionar al login, preservando el destino de retorno si está presente
+            $returnTo = isset($_POST['return']) && $_POST['return'] === 'rutina' ? '?return=rutina' : '';
+            header('Location: ../../login.php' . $returnTo);
             exit();
         } else {
-            echo 'Error: No se pudo registrar el usuario. ' . $stmt->error;
+            error_log('Error al registrar usuario: ' . $stmt->error);
+            header('Location: ../../registrar.php?error=register_error');
+            exit();
         }
 
-        $stmt->close();
     } else {
         echo 'Error: No se pudo preparar la consulta.';
     }
 
-    // Cerrar la conexión a la base de datos
     $conn->close();
 }
 ?>

@@ -1,0 +1,145 @@
+:root {
+  --bg:      #020617;
+  --text:    #f1f5f9;
+  --muted:   #cbd5e1;
+  --accent:  #6366f1;
+  --font:    'Montserrat', sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+}
+
+main {
+  color: var(--text);
+}
+
+main > article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+}
+
+main > article + article {
+  border-top: 1px solid #1e293b;
+}
+
+main > article aside {
+  overflow: hidden;
+}
+
+main > article figure {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+main > article figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+main > article:hover figure img {
+  transform: scale(1.04);
+}
+
+main > article section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 64px 72px;
+}
+
+main > article:nth-child(odd) section {
+  background: var(--accent);
+}
+
+main > article:nth-child(odd) section h2 {
+  color: #fff;
+}
+
+main > article:nth-child(odd) section p:first-of-type {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+main > article:nth-child(odd) section p:not(:first-of-type) {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+main > article:nth-child(even) aside {
+  order: 2;
+}
+
+main > article:nth-child(even) section {
+  order: 1;
+  background: var(--bg);
+}
+
+main > article:nth-child(even) section h2 {
+  color: var(--accent);
+}
+
+main > article:nth-child(even) section p:first-of-type {
+  color: #475569;
+}
+
+main > article:nth-child(even) section p:not(:first-of-type) {
+  color: var(--muted);
+}
+
+main > article section h2 {
+  font-family: var(--font);
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+main > article section p:first-of-type {
+  font-family: var(--font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+main > article section p:not(:first-of-type) {
+  font-family: var(--font);
+  font-size: 0.88rem;
+  line-height: 1.85;
+}
+
+@media (max-width: 800px) {
+  main > article {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+
+  main > article aside,
+  main > article:nth-child(even) aside {
+    order: 0;
+    aspect-ratio: 16/9;
+  }
+
+  main > article section,
+  main > article:nth-child(even) section {
+    order: 1;
+    padding: 44px 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  main > article aside,
+  main > article:nth-child(even) aside {
+    aspect-ratio: 4/3;
+  }
+
+  main > article section,
+  main > article:nth-child(even) section {
+    padding: 36px 20px;
+  }
+}

@@ -1,0 +1,682 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: #020617;
+}
+
+main {
+  background-color: #020617;
+  min-height: calc(100vh);
+  padding: 40px 24px 80px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+main > h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  margin-bottom: 24px;
+  letter-spacing: -0.3px;
+}
+
+.admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.admin-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+
+.admin-search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: #475569;
+  pointer-events: none;
+}
+
+.admin-search-input {
+  width: 100%;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 10px 14px 10px 38px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  font-family: 'Montserrat', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.admin-search-input::placeholder { color: #475569; }
+.admin-search-input:focus { border-color: #6366f1; }
+
+.admin-search-input::-webkit-search-cancel-button { display: none; }
+
+.admin-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.admin-filter-select {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 10px 36px 10px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+  font-family: 'Montserrat', sans-serif;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.admin-filter-select:focus,
+.admin-filter-select:not([value=""]) { border-color: #6366f1; color: #e2e8f0; }
+.admin-filter-select option { background: #0f172a; }
+
+.admin-filter-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.admin-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.admin-clear-btn {
+  background: transparent;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.admin-clear-btn:hover {
+  border-color: #6366f1;
+  color: #818cf8;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #1e293b;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  border: none;
+  font-size: 0.82rem;
+}
+
+thead tr {
+  background: #0d1526;
+  border-bottom: 2px solid #1e293b;
+}
+
+thead th {
+  padding: 13px 14px;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid #1e293b;
+  transition: background 0.15s;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: rgba(99, 102, 241, 0.05);
+}
+
+tbody td {
+  padding: 12px 14px;
+  color: #cbd5e1;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+tbody td:first-child {
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+tbody td:nth-child(2) {
+  color: #e2e8f0;
+  font-weight: 500;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+tbody td:nth-child(12) {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #475569;
+  font-size: 0.72rem;
+}
+
+tbody td:nth-child(14),
+tbody td:nth-child(15) {
+  font-size: 0.75rem;
+  color: #475569;
+}
+
+tbody td:nth-child(10) {
+  font-weight: 700;
+}
+
+tbody td:nth-child(13) {
+  font-weight: 700;
+}
+
+tbody td:last-child {
+  white-space: nowrap;
+}
+
+tbody td:last-child a {
+  display: inline-block;
+  padding: 5px 11px;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  transition: border-color 0.2s, color 0.2s;
+  margin-right: 4px;
+}
+
+tbody td:last-child a:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+tbody td:last-child form {
+  display: inline;
+}
+
+tbody td:last-child button {
+  padding: 5px 11px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+  margin-right: 4px;
+}
+
+tbody td:last-child button[value="block"] {
+  background: rgba(234, 179, 8, 0.12);
+  border-color: rgba(234, 179, 8, 0.4);
+  color: #eab308;
+}
+
+tbody td:last-child button[value="block"]:hover {
+  background: rgba(234, 179, 8, 0.22);
+}
+
+tbody td:last-child button[value="unblock"] {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #22c55e;
+}
+
+tbody td:last-child button[value="unblock"]:hover {
+  background: rgba(34, 197, 94, 0.22);
+}
+
+tbody td:last-child button[value="delete"] {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+tbody td:last-child button[value="delete"]:hover {
+  background: rgba(239, 68, 68, 0.22);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge-admin   { background: rgba(239, 68, 68, 0.15);  color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-manager { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
+.badge-user    { background: rgba(100, 116, 139, 0.15);color: #94a3b8; border: 1px solid rgba(100,116,139,0.3); }
+
+.badge-bloqueado { background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-activo    { background: rgba(34, 197, 94, 0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+.badge-plan      { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
+.badge-sin-plan  { background: rgba(100, 116, 139, 0.10); color: #64748b; border: 1px solid rgba(100,116,139,0.2); font-style: italic; }
+
+main > a[href="enviarcorreos.php"] {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 22px;
+  background: #6366f1;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 7px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.15s;
+}
+
+main > a[href="enviarcorreos.php"]:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+.edit-form {
+  margin-top: 36px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 32px;
+  max-width: 600px;
+}
+
+.edit-form::before {
+  content: 'Editar Usuario';
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #1e293b;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.edit-form label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748b;
+  margin-bottom: 6px;
+  margin-top: 18px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.edit-form label:first-of-type {
+  margin-top: 0;
+}
+
+.edit-form br {
+  display: none;
+}
+
+.edit-form input[type="email"],
+.edit-form input[type="text"],
+.edit-form input[type="number"],
+.edit-form input[type="date"],
+.edit-form input[type="password"],
+.edit-form input[type="file"],
+.edit-form select {
+  width: 100%;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 7px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  font-family: 'Montserrat', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.edit-form input:focus,
+.edit-form select:focus {
+  border-color: #6366f1;
+}
+
+.edit-form input:-webkit-autofill,
+.edit-form input:-webkit-autofill:hover,
+.edit-form input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #020617 inset;
+  -webkit-text-fill-color: #e2e8f0;
+  caret-color: #e2e8f0;
+  border-color: #1e293b;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.edit-form select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.edit-form select option {
+  background: #0f172a;
+}
+
+.edit-form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #6366f1;
+  cursor: pointer;
+  display: block;
+  margin-top: 4px;
+}
+
+
+.edit-form input[type="file"] {
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.edit-form > button[name="update_user"],
+.edit-form > a > button {
+  margin-top: 24px;
+  padding: 11px 24px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.edit-form > button[name="update_user"] {
+  background: #6366f1;
+  border: 1px solid #6366f1;
+  color: #fff;
+  margin-right: 10px;
+}
+
+.edit-form > button[name="update_user"]:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+.edit-form > a {
+  text-decoration: none;
+}
+
+.edit-form > a > button {
+  background: transparent;
+  border: 1px solid #334155;
+  color: #64748b;
+}
+
+.edit-form > a > button:hover {
+  border-color: #64748b;
+  color: #94a3b8;
+}
+
+.admin-user-photo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1e293b;
+  background: #1e293b;
+  display: block;
+}
+
+.edit-user-photo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #1e293b;
+  margin-top: 8px;
+  background: #1e293b;
+}
+
+.edit-plan-section {
+  margin-top: 24px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 28px 32px;
+  max-width: 600px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.edit-plan-section h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.edit-plan-current {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  margin: 0 0 18px;
+}
+
+.edit-plan-current strong {
+  color: #818cf8;
+}
+
+.edit-plan-none {
+  font-style: italic;
+  color: #475569;
+}
+
+.edit-plan-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.edit-plan-select {
+  flex: 1;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 7px;
+  padding: 10px 36px 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  font-family: 'Montserrat', sans-serif;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  transition: border-color 0.2s;
+}
+
+.edit-plan-select:focus { border-color: #6366f1; }
+.edit-plan-select option { background: #0f172a; }
+
+.edit-plan-btn {
+  padding: 10px 22px;
+  background: #6366f1;
+  border: 1px solid #6366f1;
+  border-radius: 7px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.edit-plan-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  main {
+    padding: 28px 16px 60px;
+  }
+
+  main > h1 {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+  }
+
+  .edit-form {
+    padding: 22px 18px;
+  }
+
+  .admin-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-search-wrap { flex: 1 1 100%; }
+
+  .admin-filter-group {
+    flex-direction: column;
+  }
+
+  .admin-filter-select { width: 100%; }
+
+  .admin-filter-meta {
+    margin-left: 0;
+    justify-content: space-between;
+  }
+
+  .edit-plan-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-plan-btn { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 20px 12px 60px;
+  }
+
+  main > h1 {
+    font-size: 1.1rem;
+  }
+
+  .table-wrapper {
+    border-radius: 8px;
+  }
+
+  thead th,
+  tbody td {
+    padding: 10px 10px;
+  }
+
+  .edit-form {
+    padding: 18px 14px;
+    border-radius: 10px;
+  }
+
+  .edit-form > button[name="update_user"],
+  .edit-form > a > button {
+    width: 100%;
+    margin-right: 0;
+    margin-top: 12px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 16px 10px 48px;
+  }
+
+  table {
+    font-size: 0.75rem;
+  }
+
+  thead th,
+  tbody td {
+    padding: 8px 8px;
+  }
+
+  thead th:nth-child(5),
+  thead th:nth-child(6),
+  thead th:nth-child(7),
+  thead th:nth-child(8),
+  thead th:nth-child(11),
+  thead th:nth-child(14),
+  thead th:nth-child(15),
+  tbody td:nth-child(5),
+  tbody td:nth-child(6),
+  tbody td:nth-child(7),
+  tbody td:nth-child(8),
+  tbody td:nth-child(11),
+  tbody td:nth-child(14),
+  tbody td:nth-child(15) {
+    display: none;
+  }
+
+  .edit-plan-section {
+    padding: 18px 14px;
+  }
+
+  .admin-filter-select {
+    font-size: 0.78rem;
+    padding: 9px 32px 9px 12px;
+  }
+}

@@ -1,92 +1,96 @@
 <?php
-// Incluimos la conexión
 require_once 'assets/php/connection.php';
-?>
 
+$nivelAcceso = $_SESSION['plan_ejercicios'] ?? 'ninguno';
+
+//Definimos un array de ejercicios con su slug, nombre y nivel de acceso requerido
+$ejercicios = [
+    ['slug' => 'abdomen', 'nombre' => 'Abdomen', 'nivel' => 'ninguno'],
+    ['slug' => 'biceps', 'nombre' => 'Bíceps', 'nivel' => 'ninguno'],
+    ['slug' => 'gemelos', 'nombre' => 'Gemelos', 'nivel' => 'ninguno'],
+    ['slug' => 'antebrazo', 'nombre' => 'Antebrazo', 'nivel' => 'basico'],
+    ['slug' => 'cuadriceps', 'nombre' => 'Cuádriceps', 'nivel' => 'basico'],
+    ['slug' => 'hombros', 'nombre' => 'Hombros', 'nivel' => 'completo'],
+    ['slug' => 'oblicuos', 'nombre' => 'Oblicuos', 'nivel' => 'completo'],
+    ['slug' => 'triceps', 'nombre' => 'Tríceps', 'nivel' => 'completo'],
+];
+
+function tieneAcceso(string $nivelEjercicio, string $nivelUsuario): bool
+{
+    $jerarquia = ['ninguno' => 0, 'basico' => 1, 'completo' => 2];
+    return ($jerarquia[$nivelUsuario] ?? 0) >= ($jerarquia[$nivelEjercicio] ?? 99);
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="title" content="Ejercicios - JavaFit">
-    <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords" content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <meta name="description"
+        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Ejercicios</title>
+    <title>Ejercicios - JavaFit</title>
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/ejercicios.css">
 </head>
+
 <body>
     <?php include 'header.php'; ?>
+
     <main>
-        <h1>¿Qué quieres entrenar hoy?</h1>
-        <article>
-            <a href="ej-abdomen.html">
-                <h3>Abdomen</h3>
-                <figure>
-                    <img src="assets/img/exercise-item/abdomen/abdomen.webp" alt="Abdomen">
-                </figure>
-            </a>
-        </article>
-        <article>
-            <a href="ej-antebrazo.html">
-                <h3>Antebrazo</h3>
-                <figure>
-                    <img src="assets/img/exercise-item/antebrazo/antebrazo.webp" alt="Antebrazo">
-                </figure>
-            </a>
-        </article>
-        <article>
-            <a href="ej-biceps.html">
-                <h3>Bíceps</h3>
-                <figure>
-                    <img src="assets/img/exercise-item/biceps/biceps.webp" alt="Bíceps">
-                </figure>
-            </a>
-        </article>
-        <article>
-            <a href="ej-cuadriceps.html">
-                <h3>Cuádriceps</h3>
-                <figure>
-                    <img src="assets/img/exercise-item/cuadriceps/cuadriceps.webp" alt="Cuádriceps">
-                </figure>
-            </a>
-        </article>
-        <article>
-            <a href="ej-gemelos.html">
-                <h3>Gemelos</h3>
-                <figure>
-                    <img src="assets/img/exercise-item/gemelos/gemelos.webp" alt="Gemelos">
-                </figure>
-            </a>
-        </article>
-        <article>
-            <a href="ej-hombros.html">
-                <h3>Hombros</h3>
-                <figure>
-                    <img src="assets/img/exercise-item/hombros/hombros.webp" alt="Hombros">
-                </figure>
-            </a>
-        </article>
-        <article>
-            <a href="ej-oblicuos.html">
-                <h3>Oblicuos</h3>
-                <figure>
-                    <img src="assets/img/exercise-item/oblicuos/oblicuos.webp" alt="Oblicuos">
-                </figure>
-            </a>
-        </article>
-        <article>
-            <a href="ej-triceps.html">
-                <h3>Tríceps</h3>
-                <figure>
-                    <img src="assets/img/exercise-item/triceps/triceps.webp" alt="Tríceps">
-                </figure>
-            </a>
-        </article>
+        <div class="ej-header">
+            <h1>¿Qué quieres entrenar hoy?</h1>
+            <?php if ($nivelAcceso === 'ninguno'): ?>
+                <p class="ej-access-note">
+                    Acceso gratuito: 3 categorías disponibles.
+                    <a href="planes.php">Suscríbete</a> para desbloquear todas.
+                </p>
+            <?php elseif ($nivelAcceso === 'basico'): ?>
+                <p class="ej-access-note">
+                    Plan Básico: 5 categorías disponibles.
+                    <a href="planes.php">Pasa a Pro</a> para acceso completo.
+                </p>
+            <?php endif; ?>
+        </div>
+
+        <div class="ej-grid">
+            <?php foreach ($ejercicios as $ej):
+                $acceso = tieneAcceso($ej['nivel'], $nivelAcceso);
+                ?>
+                <article class="ej-item <?= $acceso ? '' : 'ej-item--locked' ?>">
+                    <?php if ($acceso): ?>
+                        <a href="ej-<?= $ej['slug'] ?>.php">
+                            <figure>
+                                <img src="assets/img/exercise-item/<?= $ej['slug'] ?>/<?= $ej['slug'] ?>.webp"
+                                    alt="<?= htmlspecialchars($ej['nombre']) ?>">
+                            </figure>
+                            <h3><?= htmlspecialchars($ej['nombre']) ?></h3>
+                        </a>
+                    <?php else: ?>
+                        <a href="planes.php" class="ej-lock-link">
+                            <figure>
+                                <img src="assets/img/exercise-item/<?= $ej['slug'] ?>/<?= $ej['slug'] ?>.webp"
+                                    alt="<?= htmlspecialchars($ej['nombre']) ?>" class="ej-img-blur">
+                                <div class="ej-lock-overlay">
+                                    <span class="ej-lock-icon">🔒</span>
+                                    <span class="ej-lock-text">
+                                        <?= $ej['nivel'] === 'basico' ? 'Plan Básico' : 'Plan Pro' ?>
+                                    </span>
+                                </div>
+                            </figure>
+                            <h3><?= htmlspecialchars($ej['nombre']) ?></h3>
+                        </a>
+                    <?php endif; ?>
+                </article>
+            <?php endforeach; ?>
+        </div>
     </main>
+
     <?php include 'footer.php'; ?>
 </body>
+
 </html>

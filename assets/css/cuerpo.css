@@ -1,62 +1,211 @@
-/* Estilos generales */
-.main {
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    background: #020617;
+}
+
+main {
+    background: #020617;
+    min-height: calc(100vh - 64px);
+    padding: 48px 32px 80px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.cuerpo-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.cuerpo-header h1 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 8px;
+}
+
+.cuerpo-header p {
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.cuerpo-layout {
     display: flex;
+    gap: 32px;
+    align-items: flex-start;
     justify-content: center;
-    align-items: center;
-    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-/* Estilos para el mapa y la imagen */
-map area {
-    cursor: pointer;
+.cuerpo-map-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
-/* Efectos hover usando filtros CSS */
-area[title*="Hombro"]:hover + img,
-area[title*="Hombro"]:focus + img {
-    filter: drop-shadow(0 0 15px rgba(255, 107, 107, 0.8));
+.image-map-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    line-height: 0;
 }
 
-area[title*="Pectoral"]:hover + img,
-area[title*="Pectoral"]:focus + img {
-    filter: drop-shadow(0 0 15px rgba(78, 205, 196, 0.8));
-}
-
-area[title*="Abdomen"]:hover + img,
-area[title*="Abdomen"]:focus + img {
-    filter: drop-shadow(0 0 15px rgba(69, 183, 209, 0.8));
-}
-
-area[title*="Oblicuo"]:hover + img,
-area[title*="Oblicuo"]:focus + img {
-    filter: drop-shadow(0 0 15px rgba(150, 206, 180, 0.8));
-}
-
-area[title*="Bíceps"]:hover + img,
-area[title*="Bíceps"]:focus + img {
-    filter: drop-shadow(0 0 15px rgba(212, 165, 165, 0.8));
-}
-
-area[title*="Antebrazo"]:hover + img,
-area[title*="Antebrazo"]:focus + img {
-    filter: drop-shadow(0 0 15px rgba(155, 89, 182, 0.8));
-}
-
-area[title*="Cuádriceps"]:hover + img,
-area[title*="Cuádriceps"]:focus + img {
-    filter: drop-shadow(0 0 15px rgba(52, 152, 219, 0.8));
-}
-
-area[title*="Tibial"]:hover + img,
-area[title*="Tibial"]:focus + img {
-    filter: drop-shadow(0 0 15px rgba(46, 204, 113, 0.8));
-}
-
-/* Añadimos una transición suave para el efecto */
-img[usemap] {
-    transition: filter 0.3s ease;
-    border: none;
+.image-map-wrapper img {
+    display: block;
+    width: 100%;
     height: auto;
-    max-width: 100%;
-    width: auto;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+}
+
+.image-map-wrapper canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    border-radius: 12px;
+}
+
+.cuerpo-info {
+    flex: 0 0 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 88px;
+}
+
+.cuerpo-info-idle {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.cuerpo-info-idle p {
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.cuerpo-info-active {
+    background: #0f172a;
+    border: 1px solid #6366f1;
+    border-radius: 14px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cuerpo-muscle-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #6366f1;
+}
+
+.cuerpo-muscle-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    line-height: 1.3;
+}
+
+.cuerpo-toggle {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.cuerpo-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #94a3b8;
+    user-select: none;
+}
+
+.cuerpo-toggle-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #6366f1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.cuerpo-tooltip {
+    position: fixed;
+    background: #1e293b;
+    color: #f1f5f9;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    pointer-events: none;
+    z-index: 9000;
+    white-space: nowrap;
+    border: 1px solid #334155;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    transform: translate(12px, -50%);
+}
+
+@media (max-width: 860px) {
+    main {
+        padding: 36px 20px 60px;
+    }
+
+    .cuerpo-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cuerpo-map-wrap {
+        width: 100%;
+        max-width: 640px;
+    }
+
+    .cuerpo-info {
+        position: static;
+        flex-direction: row;
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 640px;
+        flex-wrap: wrap;
+    }
+
+    .cuerpo-info-idle,
+    .cuerpo-info-active {
+        flex: 1 1 200px;
+    }
+
+    .cuerpo-toggle {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 24px 14px 48px;
+    }
+
+    .cuerpo-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .cuerpo-info {
+        flex-direction: column;
+    }
 }

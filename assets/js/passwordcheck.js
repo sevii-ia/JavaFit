@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const passwordInput = document.getElementById('password');
-    const confirmPasswordInput = document.getElementById('confirm-password');
-    const form = document.getElementById('changePasswordForm');
+    const passwordInput = document.querySelector('[name="password"]');
+    const confirmPasswordInput = document.querySelector('[name="confirm-password"]');
+    const form = document.querySelector('form');
 
     passwordInput.addEventListener('input', () => {
         if (passwordInput.value.length < 8) {
@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Manejo del envío del formulario
     if (form) {
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -31,9 +32,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 const data = await response.text();
-                document.querySelector('.response').innerText = data;
+                const responseEl = document.querySelector('.response');
+                responseEl.innerText = data;
 
-                if (data.includes('exitosamente')) {
+                const ok = data.includes('exitosamente');
+                responseEl.className = 'response ' + (ok ? 'response-success' : 'response-error');
+
+                if (ok) {
                     setTimeout(() => {
                         window.location.href = 'perfil.php';
                     }, 1500);

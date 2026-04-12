@@ -1,6 +1,6 @@
 
 main {
-    background-color: #020617; 
+    background-color: #020617;
     color: white;
     overflow-x: hidden;
 }
@@ -13,7 +13,7 @@ main {
     align-items: center;
     padding: 0 10%;
     background-position: center;
-    
+
  }
 
  body > main > article:nth-child(1) > section{
@@ -33,8 +33,7 @@ main article:first-of-type h1 {
 }
 
 main article:first-of-type p {
-    font-size: 4rem; /* Texto grande e impactante */
-    font-weight: 800;
+    font-size: 4rem;     font-weight: 800;
     line-height: 1.1;
     margin-bottom: 2rem;
     text-wrap: balance;
@@ -46,8 +45,7 @@ main article:first-of-type p {
 main article:first-of-type a {
     display: inline-block;
     padding: 12px 35px;
-    background-color: #6366f1; /* Color púrpura/azul del botón */
-    color: white;
+    background-color: #6366f1;     color: white;
     text-decoration: none;
     font-weight: 600;
     border-radius: 4px;
@@ -62,15 +60,14 @@ main article:first-of-type a:hover {
 
 main article:nth-of-type(2) {
     display: flex;
-    flex-direction: row; 
+    flex-direction: row;
     align-items: stretch;
-    background-color: #020617; 
-    padding: 0; 
+    background-color: #020617;
+    padding: 0;
     width: 100%;
     min-height: 550px;
 }
 
-/* La parte de la imagen */
 main article:nth-of-type(2) aside {
     flex: 1;
     margin: 0;
@@ -84,7 +81,7 @@ main article:nth-of-type(2) aside img {
 }
 
 main article:nth-of-type(2) aside img {
-    object-fit: cover; 
+    object-fit: cover;
 }
 
 
@@ -133,7 +130,6 @@ main article:nth-of-type(2) a:hover {
     background-color: #0026c9;
 }
 
-/* Responsive básico para que no explote en móvil */
 @media (max-width: 800px) {
     main article:nth-of-type(2) {
         flex-direction: column;
@@ -147,7 +143,7 @@ main article:nth-of-type(2) a:hover {
 
 
 main article:nth-of-type(3) {
-    background-color: #ffffff; 
+    background-color: #ffffff;
     padding: 60px 20px;
     display: flex;
     justify-content: center;
@@ -178,7 +174,7 @@ main article:nth-of-type(4) {
 body > main > article:nth-child(4) > aside{
     width: 675px;
     flex: 1;
-    height: 500px; 
+    height: 500px;
 }
 
 main article:nth-of-type(4) aside figure,
@@ -210,7 +206,7 @@ main article:nth-of-type(4) section {
 }
 
 main article:nth-of-type(4) h2 {
-    color: #6366f1; 
+    color: #6366f1;
     font-size: 3rem;
     font-weight: 800;
     margin-bottom: 10px;
@@ -218,7 +214,7 @@ main article:nth-of-type(4) h2 {
 }
 
 main article:nth-of-type(4) p {
-    color: #475569; 
+    color: #475569;
     font-size: 1rem;
     line-height: 1.6;
     font-family: 'Montserrat', sans-serif;
@@ -239,9 +235,9 @@ main article:nth-of-type(4) p {
 
 main article:nth-of-type(5) {
     display: flex;
-    flex-direction: row; 
+    flex-direction: row;
     align-items: center;
-    background-color: #ffffff; 
+    background-color: #ffffff;
     padding: 0;
     width: 100%;
 }
@@ -253,7 +249,7 @@ main article:nth-of-type(5) section {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center; 
+    align-items: center;
     text-align: center;
 }
 
@@ -269,14 +265,14 @@ main article:nth-of-type(5) p {
     color: #000000;
     font-size: 1rem;
     line-height: 1.6;
-    max-width: 450px; 
+    max-width: 450px;
     font-family: 'Montserrat', sans-serif;
 }
 
 
 main article:nth-of-type(5) aside {
     flex: 1;
-    height: 600px; 
+    height: 600px;
 }
 
 main article:nth-of-type(5) aside figure,
@@ -291,16 +287,14 @@ main article:nth-of-type(5) aside img {
     object-position: center;
 }
 
-/* Ajuste móvil para el bloque 5 */
 @media (max-width: 800px) {
     main article:nth-of-type(5) {
-        flex-direction: column-reverse; 
+        flex-direction: column-reverse;
     }
     main article:nth-of-type(5) aside {
         height: 350px;
     }
 }
-
 
 
 main article:nth-of-type(6) {
@@ -367,8 +361,3 @@ main article:nth-of-type(6) p {
         height: 350px;
     }
 }
-
-
-
-
-
