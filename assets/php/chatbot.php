@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/connection.php';
 
+error_log("Chatbot request: method={$_SERVER['REQUEST_METHOD']}, has_message={isset($_POST['message'])}, api_key_set={!empty($_ENV['GROQ_API_KEY'])}");
+
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -11,6 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $apiKey = $_ENV['GROQ_API_KEY'] ?? '';
 if (!$apiKey || $apiKey === 'your_groq_api_key_here') {
+    error_log("API Key not configured");
     http_response_code(503);
     echo json_encode(['error' => 'Servicio de IA no configurado']);
     exit();
@@ -136,13 +139,26 @@ curl_setopt_array($ch, [
         'Authorization: Bearer ' . $apiKey,
     ],
     CURLOPT_TIMEOUT        => 30,
+    CURLOPT_SSL_VERIFYPEER => true,
+    CURLOPT_SSL_VERIFYHOST => 2,
 ]);
 
 $response = curl_exec($ch);
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $curlErr  = curl_error($ch);
+$errno    = curl_errno($ch);
+
+curl_close($ch);
+
+if ($errno) {
+    error_log("Groq cURL error ($errno): $curlErr");
+    http_response_code(503);
+    echo json_encode(['error' => 'Error de conexión con el servicio de IA']);
+    exit();
+}
 
 if ($curlErr) {
+    error_log("Groq cURL error: $curlErr");
     http_response_code(503);
     echo json_encode(['error' => 'Error de conexión con el servicio de IA']);
     exit();
