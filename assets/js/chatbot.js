@@ -73,6 +73,13 @@
       ));
 
       const res  = await fetch('assets/php/chatbot.php', { method: 'POST', body: fd });
+      
+      if (!res.ok) {
+        console.error(`HTTP Error: ${res.status} ${res.statusText}`);
+        const errorData = await res.json();
+        throw new Error(errorData.error || `HTTP ${res.status}`);
+      }
+      
       const data = await res.json();
 
       typingEl.remove();
@@ -85,8 +92,10 @@
           hasUnread = true;
           badge.classList.add('visible');
         }
+      } else if (data.error) {
+        appendMessage('bot', data.error);
       } else {
-        appendMessage('bot', data.error || 'Ha ocurrido un error. Inténtalo de nuevo.');
+        appendMessage('bot', 'Ha ocurrido un error. Inténtalo de nuevo.');
       }
     } catch {
       typingEl.remove();
