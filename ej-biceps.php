@@ -1,16 +1,18 @@
 <?php
-// Incluimos la conexión
 require_once 'assets/php/connection.php';
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="title" content="Ejercicios para Biceps - JavaFit">
-    <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords" content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <meta name="description"
+        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
+    <meta name="keywords"
+        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
     <title>Ejercicios para Biceps</title>
@@ -18,6 +20,7 @@ require_once 'assets/php/connection.php';
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/exercise-item.css">
 </head>
+
 <body>
     <?php include 'header.php'; ?>
 
@@ -26,10 +29,12 @@ require_once 'assets/php/connection.php';
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/curl-con-barra-olimpica.webp" alt="Curl con Barra Olímpica">
+                    <img src="assets/img/exercise-item/biceps/curl-con-barra-olimpica.webp"
+                        alt="Curl con Barra Olímpica">
                 </figure>
                 <h2>Curl con Barra Olímpica ???</h2>
-                <p>Un ejercicio avanzado que utiliza una barra olímpica para trabajar los bíceps con mayor resistencia.</p>
+                <p>Un ejercicio avanzado que utiliza una barra olímpica para trabajar los bíceps con mayor resistencia.
+                </p>
             </section>
         </article>
         <article>
@@ -80,7 +85,8 @@ require_once 'assets/php/connection.php';
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/culr-martillo-con-polea-y-con-mancuernas.webp" alt="Curl Martillo con Polea y con Mancuernas">
+                    <img src="assets/img/exercise-item/biceps/culr-martillo-con-polea-y-con-mancuernas.webp"
+                        alt="Curl Martillo con Polea y con Mancuernas">
                 </figure>
                 <h2>Curl Martillo con Polea y con Mancuernas</h2>
                 <p>Un ejercicio versátil que trabaja los bíceps braquiales y los antebrazos.</p>
@@ -89,7 +95,8 @@ require_once 'assets/php/connection.php';
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/culr-precicador-en-banco.webp" alt="Curl Predicador en Banco">
+                    <img src="assets/img/exercise-item/biceps/culr-precicador-en-banco.webp"
+                        alt="Curl Predicador en Banco">
                 </figure>
                 <h2>Curl Predicador en Banco</h2>
                 <p>Un ejercicio que aísla los bíceps utilizando un banco predicador.</p>
@@ -99,4 +106,5 @@ require_once 'assets/php/connection.php';
 
     <?php include 'footer.php'; ?>
 </body>
+
 </html>

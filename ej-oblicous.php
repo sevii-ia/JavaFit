@@ -1,16 +1,18 @@
 <?php
-// Incluimos la conexión
 require_once 'assets/php/connection.php';
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="title" content="Ejercicios para Oblicuos - JavaFit">
-    <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords" content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <meta name="description"
+        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
+    <meta name="keywords"
+        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
     <title>Ejercicios para Oblicuos</title>
@@ -18,6 +20,7 @@ require_once 'assets/php/connection.php';
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/exercise-item.css">
 </head>
+
 <body>
     <?php include 'header.php'; ?>
 
@@ -26,7 +29,8 @@ require_once 'assets/php/connection.php';
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/oblicuos/abdominales-oblicuos.webp" alt="Abdominales para Oblicuos">
+                    <img src="assets/img/exercise-item/oblicuos/abdominales-oblicuos.webp"
+                        alt="Abdominales para Oblicuos">
                 </figure>
                 <h2>Abdominales para Oblicuos</h2>
                 <p>Un ejercicio clásico para fortalecer los músculos oblicuos y mejorar la estabilidad del núcleo.</p>
@@ -62,4 +66,5 @@ require_once 'assets/php/connection.php';
     </main>
     <?php include 'footer.php'; ?>
 </body>
+
 </html>

@@ -1,10 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Obtener referencias a los campos del formulario
-    const fechaNacimientoInput = document.getElementById('fecha-nacimiento');
-    const alturaInput = document.getElementById('altura');
-    const pesoInput = document.getElementById('peso');
+    const fechaNacimientoInput = document.querySelector('[name="fecha-nacimiento"]');
+    const alturaInput = document.querySelector('[name="altura"]');
+    const pesoInput = document.querySelector('[name="peso"]');
 
-    // Validar fecha de nacimiento
     fechaNacimientoInput.addEventListener('input', () => {
         const currentDate = new Date();
         const minDate = new Date();
@@ -18,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Validar altura
     alturaInput.addEventListener('input', () => {
         const altura = parseFloat(alturaInput.value);
         if (altura <= 0 || altura > 300) {
@@ -28,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Validar peso
     pesoInput.addEventListener('input', () => {
         const peso = parseFloat(pesoInput.value);
         if (peso <= 0 || peso > 200) {
