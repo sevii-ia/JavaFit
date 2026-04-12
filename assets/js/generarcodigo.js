@@ -2,10 +2,9 @@ const sendCodeButton = document.createElement('button');
 sendCodeButton.textContent = 'Enviar Código';
 sendCodeButton.type = 'button';
 
-const emailInput = document.getElementById('correo');
+const emailInput = document.querySelector('[name="correo"]');
 emailInput.insertAdjacentElement('afterend', sendCodeButton);
 
-// Validar correo electrónico
 emailInput.addEventListener('input', () => {
     const email = emailInput.value.trim();
 
@@ -18,7 +17,7 @@ emailInput.addEventListener('input', () => {
     emailInput.reportValidity();
 });
 
-// Manejar el clic en el botón para enviar el código
+// Agregar evento al botón para enviar el código
 sendCodeButton.addEventListener('click', function() {
     const email = emailInput.value.trim();
     const responseP = document.querySelector('.response');
@@ -29,13 +28,13 @@ sendCodeButton.addEventListener('click', function() {
         return;
     }
 
-    // Enviar solicitud para generar y enviar el código
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
     fetch('assets/php/generarcodigo.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
         },
-        body: new URLSearchParams({ correo: email }),
+        body: new URLSearchParams({ correo: email, csrf_token: csrfToken }),
     })
     .then(response => response.text())
     .then(data => {

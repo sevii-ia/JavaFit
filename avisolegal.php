@@ -1,3 +1,7 @@
+<?php
+require_once 'assets/php/connection.php';
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -5,8 +9,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="title" content="Aviso Legal - JavaFit">
-    <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords" content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <meta name="description"
+        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
+    <meta name="keywords"
+        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
     <title>Aviso Legal</title>
@@ -29,7 +35,8 @@
                 es propiedad de:</p>
             <ul>
                 <li><strong>Titular:</strong> JavaFit</li>
-                <li><strong>Correo electrónico:</strong> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a></li>
+                <li><strong>Correo electrónico:</strong> <a
+                        href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a></li>
                 <li><strong>Dirección:</strong> C. Enriqueta Ortega, 17, 03005 Alicante</li>
             </ul>
         </section>
@@ -68,7 +75,8 @@
         <section>
             <h2>7. Contacto</h2>
             <p>Para cualquier consulta o reclamación relacionada con el presente aviso legal, puedes contactar con
-                nosotros a través del correo electrónico <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a>.</p>
+                nosotros a través del correo electrónico <a
+                    href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a>.</p>
         </section>
     </main>
     <?php include 'footer.php'; ?>

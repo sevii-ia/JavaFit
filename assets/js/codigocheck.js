@@ -1,41 +1,39 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const emailInput = document.getElementById('correo');
-    const codeInput = document.getElementById('codigo');
-    const responseP = document.querySelector('.response');
-    const form = document.querySelector('form');
-    let isCodeValid = false;
+    const emailInput = document.querySelector('[name="correo"]');
+    const codeInput  = document.querySelector('[name="codigo"]');
 
-    // Validar código en tiempo real
+    if (!emailInput || !codeInput) return;
+
+    let debounceTimer = null;
+
     codeInput.addEventListener('input', () => {
-        const correo = emailInput.value.trim();
-        const codigo = parseInt(codeInput.value.trim(), 10);
+        clearTimeout(debounceTimer);
 
-        // Validar que el correo y el código sean válidos
-        if (!correo || isNaN(codigo)) {
-            codeInput.setCustomValidity('Por favor, ingrese un correo y código válidos.');
-        } else {
-            // Validar el código con el servidor
-            fetch('assets/php/codigocheck.php', {
+        const correo = emailInput.value.trim();
+        const codigo = codeInput.value.trim();
+
+        if (!correo || codigo.length < 6) {
+            codeInput.setCustomValidity(codigo.length > 0 ? 'El código debe tener 6 dígitos.' : '');
+            return;
+        }
+
+        // Validar el código con el servidor después de un breve retraso
+        debounceTimer = setTimeout(() => {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+            fetch('assets/php/verificar_codigo.php', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: new URLSearchParams({ correo, codigo })
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ type: 'password_reset', correo, codigo, csrf_token: csrfToken })
             })
-            // Validar la respuesta del servidor
-            .then(res => res.text())
-            .then(res => {
-                if (res === 'INVALID') {
-                    codeInput.setCustomValidity('Código incorrecto.');
-                } else {
-                    codeInput.setCustomValidity('');
-                }
+            .then(res => res.json())
+            .then(data => {
+                codeInput.setCustomValidity(data.success ? '' : (data.error || 'Código incorrecto.'));
+                codeInput.reportValidity();
             })
             .catch(() => {
                 codeInput.setCustomValidity('Error al validar el código.');
+                codeInput.reportValidity();
             });
-        }
-
-        codeInput.reportValidity();
+        }, 400);
     });
 });

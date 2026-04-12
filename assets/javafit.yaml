@@ -1,4 +1,4 @@
-DROP DATABASE javafit;
+DROP DATABASE IF EXISTS javafit;
 
 CREATE DATABASE javafit;
 
@@ -21,7 +21,7 @@ CREATE TABLE usuarios (
 	quiere_newsletter BOOLEAN NOT NULL DEFAULT FALSE,
 	foto_path VARCHAR(255) NULL,
 	bloqueado BOOLEAN NOT NULL DEFAULT FALSE,
-	
+
 	creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
@@ -29,6 +29,26 @@ CREATE TABLE usuarios (
 	codigo_expiracion DATETIME NULL
 );
 
+CREATE TABLE planes (
+	id_plan INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+	nombre VARCHAR(50) NOT NULL,
+	precio DECIMAL(8,2) NOT NULL,
+	max_rutinas INT NULL COMMENT 'NULL = unlimited, 0 = none',
+	acceso_ejercicios ENUM('ninguno','basico','completo') NOT NULL DEFAULT 'ninguno',
+	creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE suscripciones (
+	id_suscripcion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+	id_usuario INT UNSIGNED NOT NULL,
+	id_plan INT UNSIGNED NOT NULL,
+	estado ENUM('activo','cancelado') NOT NULL DEFAULT 'activo',
+	fecha_inicio DATE NOT NULL,
+	fecha_fin DATE NULL COMMENT 'NULL = no expiry set',
+	creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	CONSTRAINT fk_sus_usuario FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
+	CONSTRAINT fk_sus_plan FOREIGN KEY (id_plan) REFERENCES planes(id_plan) ON DELETE RESTRICT
+);
 
 CREATE TABLE objetivos (
 	id_objetivo INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -119,31 +139,64 @@ INSERT INTO tipos_cuerpo (nombre) VALUES
 ('Grande'),
 ('Pesado');
 
+INSERT INTO planes (nombre, precio, max_rutinas, acceso_ejercicios) VALUES
+('Básico', 5.00,  3,    'basico'),
+('Pro',    12.00, NULL, 'completo'),
+('Élite',  20.00, NULL, 'completo');
+
 INSERT INTO usuarios (
-	correo,
-	password_hash,
-	telefono,
-	nombre,
-	apellido,
-	genero,
-	fecha_nacimiento,
-	altura,
-	peso,
-	role,
-	quiere_newsletter,
-	foto_path,
-	bloqueado
+	correo, password_hash, telefono, nombre, apellido,
+	genero, fecha_nacimiento, altura, peso,
+	role, quiere_newsletter, foto_path, bloqueado
 ) VALUES
-('juan.perez@example.com', 'hash1', '123456789', 'Juan', 'Perez', 'Masculino', '1990-05-15', 1.75, 70.50, 'user', FALSE, NULL, FALSE),
-('maria.gomez@example.com', 'hash2', '987654321', 'Maria', 'Gomez', 'Femenino', '1985-09-22', 1.65, 60.00, 'user', TRUE, NULL, FALSE),
-('carlos.lopez@example.com', 'hash3', '555123456', 'Carlos', 'Lopez', 'Masculino', '1992-12-01', 1.80, 80.00, 'user', FALSE, NULL, FALSE),
-('laura.martinez@example.com', 'hash4', '444987654', 'Laura', 'Martinez', 'Femenino', '1988-03-10', 1.70, 65.00, 'user', TRUE, NULL, FALSE);
+('vsevolod0823@gmail.com',
+ '$2y$10$Xg3FNHklq2RapR04DQBC6.XwzHH9BAjIGuNexfO1WBUcTqNgmY.pe',
+ '692848737', 'Vsevolod', 'Zyabkin',
+ 'Masculino', '1990-01-01', 1.80, 78.00,
+ 'admin', FALSE, 'assets/uploads/vsevolod0823_gmail_com.jpg', FALSE),
+
+('juan.perez@example.com',
+ '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+ '612345678', 'Juan', 'Perez',
+ 'Masculino', '1990-05-15', 1.75, 70.50,
+ 'user', FALSE, NULL, FALSE),
+
+('maria.gomez@example.com',
+ '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+ '698765432', 'Maria', 'Gomez',
+ 'Femenino', '1985-09-22', 1.65, 60.00,
+ 'user', TRUE, NULL, FALSE),
+
+('carlos.lopez@example.com',
+ '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+ '655123456', 'Carlos', 'Lopez',
+ 'Masculino', '1992-12-01', 1.80, 80.00,
+ 'user', FALSE, NULL, FALSE),
+
+('laura.martinez@example.com',
+ '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+ '644987654', 'Laura', 'Martinez',
+ 'Femenino', '1988-03-10', 1.70, 65.00,
+ 'user', TRUE, NULL, FALSE),
+
+('bloqueado@example.com',
+ '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+ '633000000', 'Pedro', 'Bloqueado',
+ 'Masculino', '1995-07-20', 1.72, 68.00,
+ 'user', FALSE, NULL, TRUE);
+
+INSERT INTO suscripciones (id_usuario, id_plan, estado, fecha_inicio, fecha_fin) VALUES
+(1, 3, 'activo',    '2026-03-15', '2026-12-1'),
+(2, 2, 'activo',    '2026-03-15', '2026-04-14'),
+(3, 1, 'activo',    '2026-04-01', '2026-05-01'),
+(4, 3, 'activo',    '2026-04-05', '2026-05-05'),
+(2, 1, 'cancelado', '2026-02-01', '2026-03-03');
 
 INSERT INTO rutinas (id_usuario, id_tipo_cuerpo) VALUES
-(1, 2),
-(2, 1),
-(3, 3),
-(4, 2);
+(2, 2),
+(3, 1),
+(4, 3),
+(5, 2);
 
 INSERT INTO rutina_objetivos (id_rutina, id_objetivo) VALUES
 (1, 1),

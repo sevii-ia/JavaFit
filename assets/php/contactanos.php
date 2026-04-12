@@ -1,5 +1,5 @@
 <?php
-// Incluimos la conexión
+require_once __DIR__ . '/connection.php';
 require_once __DIR__ . '/enviarcorreos.php';
 
 // Verificamos que la solicitud sea POST
@@ -7,6 +7,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     exit;
 }
+
+verifyCsrf();
 
 // Obtener y validar los datos del formulario
 $firstName = trim($_POST['first-name'] ?? '');
@@ -23,14 +25,52 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 // Preparar el contenido del correo
-$subject = 'Nuevo mensaje desde la web';
+$subject = 'Nuevo mensaje de contacto — JavaFit';
 
-$body = "
-<h3>Nuevo mensaje</h3>
-<p><strong>Nombre:</strong> {$firstName} {$lastName}</p>
-<p><strong>Email:</strong> {$email}</p>
-<p><strong>Mensaje:</strong><br>" . nl2br(htmlspecialchars($message)) . "</p>
-";
+$body = emailLayout('
+  <h1 style="margin:0 0 8px;font-size:1.4rem;font-weight:800;color:#1e293b;">
+    Nuevo mensaje de contacto 📬
+  </h1>
+  <p style="margin:0 0 28px;color:#64748b;font-size:0.9rem;">
+    Alguien ha enviado un mensaje desde el formulario de contacto de la web.
+  </p>
+
+  <table cellpadding="0" cellspacing="0" role="presentation"
+         style="width:100%;border-collapse:collapse;margin:0 0 24px;">
+    <tr>
+      <td style="padding:12px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0;
+                 font-size:0.8rem;font-weight:700;color:#94a3b8;
+                 text-transform:uppercase;letter-spacing:1px;width:30%;">Nombre</td>
+      <td style="padding:12px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0;
+                 font-size:0.95rem;color:#1e293b;font-weight:600;">
+        ' . htmlspecialchars($firstName . ' ' . $lastName) . '
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:12px 16px;border-bottom:1px solid #e2e8f0;
+                 font-size:0.8rem;font-weight:700;color:#94a3b8;
+                 text-transform:uppercase;letter-spacing:1px;">Email</td>
+      <td style="padding:12px 16px;border-bottom:1px solid #e2e8f0;
+                 font-size:0.95rem;color:#6366f1;">
+        <a href="mailto:' . htmlspecialchars($email) . '"
+           style="color:#6366f1;text-decoration:none;">' . htmlspecialchars($email) . '</a>
+      </td>
+    </tr>
+  </table>
+
+  <p style="margin:0 0 10px;font-size:0.8rem;font-weight:700;color:#94a3b8;
+             text-transform:uppercase;letter-spacing:1px;">Mensaje</p>
+  <table cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+    <tr>
+      <td style="background:#f1f5f9;border-left:4px solid #6366f1;border-radius:0 8px 8px 0;
+                 padding:16px 20px;">
+        <p style="margin:0;font-size:0.9rem;color:#334155;line-height:1.7;">
+          ' . nl2br(htmlspecialchars($message)) . '
+        </p>
+      </td>
+    </tr>
+  </table>
+');
 
 // Enviamos el correo
 $sent = sendMail(
