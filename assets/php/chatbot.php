@@ -1,46 +1,52 @@
 <?php
-require_once __DIR__ . '/connection.php';
-
-error_log("Chatbot request: method={$_SERVER['REQUEST_METHOD']}, has_message={isset($_POST['message'])}, api_key_set={!empty($_ENV['GROQ_API_KEY'])}");
-
 header('Content-Type: application/json');
+header('X-Content-Type-Options: nosniff');
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['error' => 'Método no permitido']);
+set_error_handler(function ($errno, $errstr, $errfile, $errline) {
+    error_log("PHP Error [$errno]: $errstr in $errfile:$errline");
+    http_response_code(500);
+    echo json_encode(['error' => 'Error interno del servidor: ' . $errstr]);
     exit();
-}
+});
 
-$apiKey = $_ENV['GROQ_API_KEY'] ?? '';
-if (!$apiKey || $apiKey === 'your_groq_api_key_here') {
-    error_log("API Key not configured");
-    http_response_code(503);
-    echo json_encode(['error' => 'Servicio de IA no configurado']);
-    exit();
-}
+try {
+    require_once __DIR__ . '/connection.php';
 
-$userMessage = trim($_POST['message'] ?? '');
-if ($userMessage === '') {
-    http_response_code(400);
-    echo json_encode(['error' => 'Mensaje vacío']);
-    exit();
-}
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        http_response_code(405);
+        echo json_encode(['error' => 'Método no permitido']);
+        exit();
+    }
 
-// Historia enviada por el cliente: array de {role, content}
-$rawHistory = $_POST['history'] ?? '[]';
-$history    = json_decode($rawHistory, true);
-if (!is_array($history)) $history = [];
+    $apiKey = $_ENV['GROQ_API_KEY'] ?? '';
+    if (!$apiKey || $apiKey === 'your_groq_api_key_here') {
+        http_response_code(503);
+        echo json_encode(['error' => 'Servicio de IA no configurado']);
+        exit();
+    }
 
-// Guardamos solo las últimas 20 entradas para mantenernos dentro de los límites de tokens
-$history = array_slice($history, -20);
+    $userMessage = trim($_POST['message'] ?? '');
+    if ($userMessage === '') {
+        http_response_code(400);
+        echo json_encode(['error' => 'Mensaje vacío']);
+        exit();
+    }
 
-// Solo aceptamos roles 'user' o 'assistant' y contenido no vacío
-$messages = [];
-foreach ($history as $entry) {
-    $role    = ($entry['role'] ?? '') === 'assistant' ? 'assistant' : 'user';
-    $content = trim($entry['content'] ?? '');
-    if ($content !== '') {
-        $messages[] = ['role' => $role, 'content' => $content];
+    // Historia enviada por el cliente: array de {role, content}
+    $rawHistory = $_POST['history'] ?? '[]';
+    $history    = json_decode($rawHistory, true);
+    if (!is_array($history)) $history = [];
+
+    // Guardamos solo las últimas 20 entradas para mantenernos dentro de los límites de tokens
+    $history = array_slice($history, -20);
+
+    // Solo aceptamos roles 'user' o 'assistant' y contenido no vacío
+    $messages = [];
+    foreach ($history as $entry) {
+        $role    = ($entry['role'] ?? '') === 'assistant' ? 'assistant' : 'user';
+        $content = trim($entry['content'] ?? '');
+        if ($content !== '') {
+            $messages[] = ['role' => $role, 'content' => $content];
     }
 }
 
@@ -61,9 +67,7 @@ if (!empty($_SESSION['user_id'])) {
          WHERE u.id_usuario = ?
          LIMIT 1"
     );
-    if (!$stmt) {
-        error_log('chatbot prepare failed: ' . $conn->error);
-    } else {
+    if ($stmt) {
         $stmt->bind_param('i', $uid);
         $stmt->execute();
         $profile = $stmt->get_result()->fetch_assoc();
@@ -130,6 +134,12 @@ $payload = [
 ];
 
 $ch = curl_init('https://api.groq.com/openai/v1/chat/completions');
+if (!$ch) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Error interno: no se pudo inicializar cURL']);
+    exit();
+}
+
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_POST           => true,
@@ -139,8 +149,11 @@ curl_setopt_array($ch, [
         'Authorization: Bearer ' . $apiKey,
     ],
     CURLOPT_TIMEOUT        => 30,
+    CURLOPT_CONNECTTIMEOUT => 10,
     CURLOPT_SSL_VERIFYPEER => true,
     CURLOPT_SSL_VERIFYHOST => 2,
+    CURLOPT_FOLLOWLOCATION => true,
+    CURLOPT_MAXREDIRS      => 5,
 ]);
 
 $response = curl_exec($ch);
@@ -150,24 +163,27 @@ $errno    = curl_errno($ch);
 
 curl_close($ch);
 
-if ($errno) {
-    error_log("Groq cURL error ($errno): $curlErr");
+if ($errno !== 0) {
     http_response_code(503);
-    echo json_encode(['error' => 'Error de conexión con el servicio de IA']);
+    echo json_encode(['error' => 'Error de conexión: ' . $curlErr]);
     exit();
 }
 
-if ($curlErr) {
-    error_log("Groq cURL error: $curlErr");
-    http_response_code(503);
-    echo json_encode(['error' => 'Error de conexión con el servicio de IA']);
+if (!$response) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Respuesta vacía del servicio de IA']);
     exit();
 }
 
 $data = json_decode($response, true);
 
-if ($httpCode !== 200 || empty($data['choices'][0]['message']['content'])) {
-    error_log("Groq API error ($httpCode): $response");
+if ($httpCode !== 200) {
+    http_response_code(502);
+    echo json_encode(['error' => 'El servicio de IA no respondió correctamente']);
+    exit();
+}
+
+if (empty($data['choices'][0]['message']['content'])) {
     http_response_code(502);
     echo json_encode(['error' => 'El asistente no pudo responder. Inténtalo de nuevo.']);
     exit();
@@ -176,3 +192,9 @@ if ($httpCode !== 200 || empty($data['choices'][0]['message']['content'])) {
 echo json_encode([
     'reply' => $data['choices'][0]['message']['content'],
 ]);
+
+} catch (Exception $e) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Error interno del servidor. Por favor, inténtalo de nuevo.']);
+    exit();
+}

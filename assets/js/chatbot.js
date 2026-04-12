@@ -71,17 +71,31 @@
       fd.append('history', JSON.stringify(
         history.slice(-20).map(m => ({ role: m.role, content: m.content }))
       ));
+      
+      const csrfToken = document.querySelector('input[name="csrf_token"]')?.value || 
+                        document.querySelector('meta[name="csrf-token"]')?.content;
+      if (csrfToken) {
+        fd.append('csrf_token', csrfToken);
+      }
 
-      const res  = await fetch('assets/php/chatbot.php', { method: 'POST', body: fd });
+      const chatbotPath = 'assets/php/chatbot.php';
+      
+      const res = await fetch(chatbotPath, { 
+        method: 'POST', 
+        body: fd,
+        credentials: 'same-origin'
+      });
       
       if (!res.ok) {
-        console.error(`HTTP Error: ${res.status} ${res.statusText}`);
-        const errorData = await res.json();
+        let errorData = {};
+        try {
+          errorData = await res.json();
+        } catch (e) {
+        }
         throw new Error(errorData.error || `HTTP ${res.status}`);
       }
       
       const data = await res.json();
-
       typingEl.remove();
 
       if (data.reply) {
@@ -97,7 +111,7 @@
       } else {
         appendMessage('bot', 'Ha ocurrido un error. Inténtalo de nuevo.');
       }
-    } catch {
+    } catch (error) {
       typingEl.remove();
       appendMessage('bot', 'No se pudo conectar con el asistente. Verifica tu conexión.');
     }
