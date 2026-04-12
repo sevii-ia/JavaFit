@@ -2,7 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'javafit_chat_history';
-  const MAX_HISTORY = 40;
+  const MAX_HISTORY = 200;
 
   const widget   = document.querySelector('.chat-widget');
   const toggle   = document.querySelector('.chat-toggle');
@@ -68,24 +68,25 @@
     try {
       const fd = new FormData();
       fd.append('message', text);
+      // Відправляємо весь history — PHP сам обріже старі якщо треба
       fd.append('history', JSON.stringify(
-        history.slice(-20).map(m => ({ role: m.role, content: m.content }))
+        history.map(m => ({ role: m.role, content: m.content }))
       ));
-      
-      const csrfToken = document.querySelector('input[name="csrf_token"]')?.value || 
+
+      const csrfToken = document.querySelector('input[name="csrf_token"]')?.value ||
                         document.querySelector('meta[name="csrf-token"]')?.content;
       if (csrfToken) {
         fd.append('csrf_token', csrfToken);
       }
 
-      const chatbotPath = 'assets/php/chatbot.php';
-      
-      const res = await fetch(chatbotPath, { 
-        method: 'POST', 
+      const chatbotPath = '/assets/php/chatbot.php';
+
+      const res = await fetch(chatbotPath, {
+        method: 'POST',
         body: fd,
         credentials: 'same-origin'
       });
-      
+
       if (!res.ok) {
         let errorData = {};
         try {
@@ -94,7 +95,7 @@
         }
         throw new Error(errorData.error || `HTTP ${res.status}`);
       }
-      
+
       const data = await res.json();
       typingEl.remove();
 
@@ -171,8 +172,10 @@
     history.forEach(m => appendMessage(m.role, m.content));
   }
 
+  // Guarda solo una versión truncada del mensaje para el historial, pero muestra el completo en el chat
   function addToHistory(role, content) {
-    history.push({ role, content, time: Date.now() });
+    const stored = content.length > 200 ? content.substring(0, 200) + '...' : content;
+    history.push({ role, content: stored, time: Date.now() });
     if (history.length > MAX_HISTORY) history = history.slice(-MAX_HISTORY);
     saveHistory();
   }
@@ -196,7 +199,13 @@
     } catch { return []; }
   }
 
+  // Guarda solo los últimos MAX_HISTORY mensajes para evitar exceder el almacenamiento
   function saveHistory() {
-    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history)); } catch {}
+    try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    } catch {
+        history = history.slice(-20);
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history)); } catch {}
+    }
   }
 })();
