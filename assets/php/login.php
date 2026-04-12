@@ -1,8 +1,18 @@
 <?php
-// Incluimos la conexión
 require_once 'connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Limite de intentos: máximo 10 intentos de inicio de sesión por 15 minutos por sesión
+    $now = time();
+    $attempts = $_SESSION['login_attempts'] ?? [];
+    $attempts = array_filter($attempts, fn($t) => $now - $t < 900);
+    if (count($attempts) >= 10) {
+        header('Location: ../../login.php?error=too_many_attempts');
+        exit();
+    }
+    $attempts[] = $now;
+    $_SESSION['login_attempts'] = array_values($attempts);
+
     // Recuperar datos del formulario
     $correo = trim($_POST['correo']);
     $password = $_POST['password'];
@@ -22,29 +32,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Verificar la contraseña
             if (password_verify($password, $user['password_hash'])) {
-                // Iniciar sesión y almacenar el ID del usuario y su rol
-                session_start();
                 $_SESSION['user_id'] = $user['id_usuario'];
                 $_SESSION['role'] = $user['role'];
-
-                // Redirigir a perfil.php si el inicio de sesión es exitoso
-                header('Location: ../../perfil.php');
+                session_regenerate_id(true);
+                $returnTo = isset($_POST['return']) && $_POST['return'] === 'rutina' ? 'rutina.php' : 'perfil.php';
+                header('Location: ../../' . $returnTo);
                 exit();
             } else {
-                header('Location: ../../login.php?error=incorrect_password'); // Parametro de error
+                header('Location: ../../login.php?error=invalid_credentials');
                 exit();
             }
         } else {
-            header('Location: ../../login.php?error=user_not_found'); // Parametro de error
+            // Mismo error que contraseña incorrecta para evitar enumeración de correos
+            header('Location: ../../login.php?error=invalid_credentials');
             exit();
         }
 
-        $stmt->close();
     } else {
-        echo 'Error: No se pudo preparar la consulta.';
+        error_log('Login prepare failed: ' . $conn->error);
+        header('Location: ../../login.php?error=server_error');
+        exit();
     }
-
-    // Cerrar la conexión a la base de datos
-    $conn->close();
 }
 ?>

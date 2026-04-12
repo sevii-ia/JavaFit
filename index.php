@@ -1,16 +1,18 @@
 <?php
-// Incluimos la conexión
 require_once 'assets/php/connection.php';
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="title" content="JavaFit">
-    <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords" content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <meta name="description"
+        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
+    <meta name="keywords"
+        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
     <title>JavaFit</title>
@@ -18,6 +20,7 @@ require_once 'assets/php/connection.php';
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/index.css">
 </head>
+
 <body>
     <?php include 'header.php'; ?>
 
@@ -37,7 +40,11 @@ require_once 'assets/php/connection.php';
             </aside>
             <section>
                 <h2>Sobre JavaFit</h2>
-                <p>Entendemos que cada persona es única. Por eso, te ofrecemos programas a medida en entrenamiento y nutrición, diseñados para alcanzar tus metas específicas, ya sea que busques perder peso, ganar músculo o simplemente mejorar tu salud general. Con el apoyo de nuestros expertos, la motivación y la planificación están aseguradas. Tu camino hacia una versión más fuerte y saludable de ti mismo comienza aquí.</p>
+                <p>Entendemos que cada persona es única. Por eso, te ofrecemos programas a medida en entrenamiento y
+                    nutrición, diseñados para alcanzar tus metas específicas, ya sea que busques perder peso, ganar
+                    músculo o simplemente mejorar tu salud general. Con el apoyo de nuestros expertos, la motivación y
+                    la planificación están aseguradas. Tu camino hacia una versión más fuerte y saludable de ti mismo
+                    comienza aquí.</p>
                 <a href="sobrenosotros.php">Conócenos más</a>
             </section>
         </article>
@@ -52,13 +59,17 @@ require_once 'assets/php/connection.php';
             </aside>
             <section>
                 <h2>Comunidad</h2>
-                <p>Aquí no eres un cliente, eres parte del equipo. Celebramos cada logro, empujamos en cada reto. Encuentra tu motivación, encuentra tus aliados. ¡Únete a JavaFit y siente el poder de la comunidad!</p>
+                <p>Aquí no eres un cliente, eres parte del equipo. Celebramos cada logro, empujamos en cada reto.
+                    Encuentra tu motivación, encuentra tus aliados. ¡Únete a JavaFit y siente el poder de la comunidad!
+                </p>
             </section>
         </article>
         <article>
             <section>
                 <h2>Motivación</h2>
-                <p>El esfuerzo de hoy es la fuerza de mañana. No busques excusas, busca el progreso. Cada repetición cuenta, cada gota de sudor te acerca a tu meta. ¡Empieza ahora a construir la mejor versión de ti!</p>
+                <p>El esfuerzo de hoy es la fuerza de mañana. No busques excusas, busca el progreso. Cada repetición
+                    cuenta, cada gota de sudor te acerca a tu meta. ¡Empieza ahora a construir la mejor versión de ti!
+                </p>
             </section>
             <aside>
                 <figure>
@@ -74,11 +85,14 @@ require_once 'assets/php/connection.php';
             </aside>
             <section>
                 <h2>Resultados</h2>
-                <p>No se trata de lo que sacrificaste, sino de lo que ganaste. Mira el espejo: la disciplina ha tallado tu fuerza. Siente la energía: tu esfuerzo se convirtió en poder. Disfruta los resultados, ¡te los has ganado!</p>
+                <p>No se trata de lo que sacrificaste, sino de lo que ganaste. Mira el espejo: la disciplina ha tallado
+                    tu fuerza. Siente la energía: tu esfuerzo se convirtió en poder. Disfruta los resultados, ¡te los
+                    has ganado!</p>
             </section>
         </article>
     </main>
 
     <?php include 'footer.php'; ?>
 </body>
+
 </html>

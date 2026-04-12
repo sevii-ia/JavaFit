@@ -1,16 +1,18 @@
 <?php
-// Incluimos la conexión
 require_once 'assets/php/connection.php';
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="title" content="Ejercicios para Cuádriceps - JavaFit">
-    <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords" content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <meta name="description"
+        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
+    <meta name="keywords"
+        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
     <title>Ejercicios para Cuádriceps</title>
@@ -18,6 +20,7 @@ require_once 'assets/php/connection.php';
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/exercise-item.css">
 </head>
+
 <body>
     <?php include 'header.php'; ?>
 
@@ -26,7 +29,8 @@ require_once 'assets/php/connection.php';
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/cuadriceps/curl-de-piernas-sentado.webp" alt="Curl de Pierna Sentado">
+                    <img src="assets/img/exercise-item/cuadriceps/curl-de-piernas-sentado.webp"
+                        alt="Curl de Pierna Sentado">
                 </figure>
                 <h2>Curl de Pierna Sentado</h2>
                 <p>Un ejercicio para trabajar los isquiotibiales y los cuádriceps de manera controlada.</p>
@@ -35,7 +39,8 @@ require_once 'assets/php/connection.php';
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/cuadriceps/curl-de-piernas-tumbado.webp" alt="Curl de Pierna Tumbado">
+                    <img src="assets/img/exercise-item/cuadriceps/curl-de-piernas-tumbado.webp"
+                        alt="Curl de Pierna Tumbado">
                 </figure>
                 <h2>Curl de Pierna Tumbado</h2>
                 <p>Un ejercicio para trabajar los isquiotibiales y los cuádriceps desde una posición tumbada.</p>
@@ -44,7 +49,8 @@ require_once 'assets/php/connection.php';
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/cuadriceps/extension-de-cuadriceps.webp" alt="Extensión de Cuádriceps">
+                    <img src="assets/img/exercise-item/cuadriceps/extension-de-cuadriceps.webp"
+                        alt="Extensión de Cuádriceps">
                 </figure>
                 <h2>Extensión de Cuádriceps</h2>
                 <p>Un ejercicio aislado para trabajar los cuádriceps utilizando una máquina de extensión.</p>
@@ -71,7 +77,8 @@ require_once 'assets/php/connection.php';
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/cuadriceps/press-de-pierna-sentado.webp" alt="Press de Pierna Sentado">
+                    <img src="assets/img/exercise-item/cuadriceps/press-de-pierna-sentado.webp"
+                        alt="Press de Pierna Sentado">
                 </figure>
                 <h2>Press de Pierna Sentado ???</h2>
                 <p>Fortalece los cuádriceps y los glúteos utilizando una máquina de press de pierna.</p>
@@ -80,7 +87,8 @@ require_once 'assets/php/connection.php';
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/cuadriceps/sentadilla-con-barra-y-mancuernas.webp" alt="Sentadilla con Barra y Mancuerna">
+                    <img src="assets/img/exercise-item/cuadriceps/sentadilla-con-barra-y-mancuernas.webp"
+                        alt="Sentadilla con Barra y Mancuerna">
                 </figure>
                 <h2>Sentadilla con Barra y Mancuerna</h2>
                 <p>Un ejercicio compuesto que trabaja los cuádriceps, glúteos y la estabilidad del núcleo.</p>
@@ -96,7 +104,8 @@ require_once 'assets/php/connection.php';
             </section>
         </article>
     </main>
-    
+
     <?php include 'footer.php'; ?>
 </body>
+
 </html>

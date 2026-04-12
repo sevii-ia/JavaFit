@@ -1,0 +1,314 @@
+main {
+  background-color: #020617;
+  color: #f1f5f9;
+  min-height: calc(100vh - 400px);
+  padding-bottom: 80px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.plans-header {
+  text-align: center;
+  padding: 64px 24px 48px;
+  max-width: 600px;
+  margin: 0 auto;
+  display: block;
+}
+
+.plans-header h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  margin-bottom: 12px;
+}
+
+.plans-header p {
+  font-size: 1rem;
+  color: #64748b;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+  align-items: stretch;
+}
+
+.plan-card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: relative;
+  transition: border-color 0.2s, transform 0.2s;
+  height: 100%;
+}
+
+.plan-card:hover {
+  border-color: #6366f1;
+  transform: translateY(-4px);
+}
+
+.plan-featured {
+  border-color: #6366f1;
+  background: #0d1230;
+}
+
+.plan-popular {
+  position: absolute;
+  top: -13px;
+  left: 20px;
+  background: #6366f1;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.plan-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plan-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6366f1;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.plan-amount {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  line-height: 1;
+}
+
+.plan-period {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.plan-desc {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  line-height: 1.55;
+}
+
+.plan-duration {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.plan-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.plan-features li {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  padding-left: 22px;
+  position: relative;
+  line-height: 1.4;
+}
+
+.plan-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #6366f1;
+  font-weight: 700;
+}
+
+.plan-btn {
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.plan-btn:hover {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #fff;
+}
+
+.plan-featured .plan-btn {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #fff;
+}
+
+.plan-featured .plan-btn:hover {
+  background: #4f46e5;
+  border-color: #4f46e5;
+}
+
+.plan-active {
+  border-color: #22c55e;
+}
+
+.plan-active-pill {
+  position: absolute;
+  top: -13px;
+  right: 20px;
+  background: #22c55e;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.plan-btn--active {
+  background: #22c55e !important;
+  border-color: #22c55e !important;
+  color: #fff !important;
+  cursor: default;
+  opacity: 0.9;
+}
+
+.plan-btn--login {
+  display: block;
+  text-align: center;
+  padding: 13px;
+  background: transparent;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.plan-btn--login:hover {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #fff;
+}
+
+.plans-notice {
+  margin: 20px auto 0;
+  max-width: 480px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.plans-notice--ok  { background: #14532d; color: #86efac; }
+.plans-notice--err { background: #450a0a; color: #fca5a5; }
+
+.plans-current-badge {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.plans-current-badge strong {
+  color: #f1f5f9;
+}
+
+.plans-cancel-btn {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #64748b;
+  padding: 4px 14px;
+  border-radius: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.plans-cancel-btn:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.plans-free-note {
+  max-width: 680px;
+  margin: 48px auto 0;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.plans-free-note p {
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .plan-card {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .plans-header {
+    padding: 40px 20px 32px;
+  }
+
+  .plans-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .plans-grid {
+    padding: 0 16px;
+  }
+
+  .plan-amount {
+    font-size: 2.2rem;
+  }
+}

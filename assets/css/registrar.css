@@ -1,4 +1,3 @@
-
 main {
     min-height: 90vh;
     display: flex;
@@ -54,7 +53,7 @@ main form select {
 }
 
 
-#foto_path, 
+input[type="file"],
 label[for="quiere_newsletter"],
 main form button,
 main p {
@@ -120,5 +119,3 @@ main p a {
         grid-column: span 1;
     }
 }
-
-
