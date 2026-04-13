@@ -33,6 +33,7 @@ CREATE TABLE planes (
 	id_plan INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	nombre VARCHAR(50) NOT NULL,
 	precio DECIMAL(8,2) NOT NULL,
+	stripe_price_id VARCHAR(100) NULL,
 	max_rutinas INT NULL COMMENT 'NULL = unlimited, 0 = none',
 	acceso_ejercicios ENUM('ninguno','basico','completo') NOT NULL DEFAULT 'ninguno',
 	creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -45,6 +46,7 @@ CREATE TABLE suscripciones (
 	estado ENUM('activo','cancelado') NOT NULL DEFAULT 'activo',
 	fecha_inicio DATE NOT NULL,
 	fecha_fin DATE NULL COMMENT 'NULL = no expiry set',
+	stripe_subscription_id VARCHAR(100) NULL,
 	creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT fk_sus_usuario FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
 	CONSTRAINT fk_sus_plan FOREIGN KEY (id_plan) REFERENCES planes(id_plan) ON DELETE RESTRICT
@@ -139,10 +141,10 @@ INSERT INTO tipos_cuerpo (nombre) VALUES
 ('Grande'),
 ('Pesado');
 
-INSERT INTO planes (nombre, precio, max_rutinas, acceso_ejercicios) VALUES
-('Básico', 5.00,  3,    'basico'),
-('Pro',    12.00, NULL, 'completo'),
-('Élite',  20.00, NULL, 'completo');
+INSERT INTO planes (nombre, precio, stripe_price_id, max_rutinas, acceso_ejercicios) VALUES
+('Básico', 5.00,  'price_1TLpzn6JhypfxZ9MAkEAs8on', 3,    'basico'),
+('Pro',    12.00, 'price_1TLq1F6JhypfxZ9MKqKxoSS3', NULL, 'completo'),
+('Élite',  20.00, 'price_1TLq1e6JhypfxZ9MM4ZbiEEs', NULL, 'completo');
 
 INSERT INTO usuarios (
 	correo, password_hash, telefono, nombre, apellido,

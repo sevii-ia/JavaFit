@@ -1,12 +1,11 @@
 <?php
-// ini_set для сесії ОБОВ'ЯЗКОВО до session_start()
+// ini_set para sesiones, obligatorio antes de session_start()
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.cookie_httponly', '1');
-    ini_set('session.cookie_samesite', 'Strict');
+    ini_set('session.cookie_samesite', 'Lax');
     ini_set('session.use_strict_mode', '1');
     session_start();
 }
-// Якщо сесія вже активна — просто пропускаємо ini_set, сесія вже є
 
 // Detectar si la petición es una llamada AJAX/API (no navegador)
 function isApiRequest(): bool {

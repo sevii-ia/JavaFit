@@ -92,18 +92,23 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Perfil - JavaFit">
-    <meta name="description"
-        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords"
-        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <title>Perfil - JavaFit</title>
+
+    <meta name="description" content="Gestiona tu perfil de JavaFit, actualiza tus datos personales y consulta tu rutina de entrenamiento personalizada.">
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Perfil</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Perfil - JavaFit">
+    <meta property="og:description" content="Gestiona tu perfil de JavaFit, actualiza tus datos personales y consulta tu rutina de entrenamiento personalizada.">
+    <meta property="og:image" content="assets/img/favicon.ico">
+    <meta property="og:locale" content="es_ES">
+
+    <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/perfil.css">
-    <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 </head>
 
 <body>

@@ -44,7 +44,7 @@ try {
     foreach ($history as $entry) {
         $role    = ($entry['role'] ?? '') === 'assistant' ? 'assistant' : 'user';
         $content = trim($entry['content'] ?? '');
-        // Обрізаємо дуже довгі повідомлення
+        // cortar mensajes demasiado largos
         if (mb_strlen($content) > 500) {
             $content = mb_substr($content, 0, 500) . '...';
         }
@@ -55,7 +55,7 @@ try {
 
     $messages[] = ['role' => 'user', 'content' => $userMessage];
 
-    // Видаляємо найстаріші повідомлення поки JSON не влізе в ліміт
+    // eliminar mensajes antiguos hasta que el JSON quepa en el límite de 15KB
     while (count($messages) > 2) {
         $json = json_encode($messages, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
         if (strlen($json) < 15000) break;
@@ -128,6 +128,7 @@ try {
         }
     }
 
+    // prompt del sistema con instrucciones claras y contexto del usuario
     $systemPrompt = [
         'role'    => 'system',
         'content' => 'Eres FitBot, el asistente virtual de JavaFit, una plataforma de fitness online. '
