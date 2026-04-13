@@ -142,9 +142,9 @@ INSERT INTO tipos_cuerpo (nombre) VALUES
 ('Pesado');
 
 INSERT INTO planes (nombre, precio, stripe_price_id, max_rutinas, acceso_ejercicios) VALUES
-('Básico', 5.00,  'price_1TLpzn6JhypfxZ9MAkEAs8on', 3,    'basico'),
+('Basico', 5.00,  'price_1TLpzn6JhypfxZ9MAkEAs8on', 3,    'basico'),
 ('Pro',    12.00, 'price_1TLq1F6JhypfxZ9MKqKxoSS3', NULL, 'completo'),
-('Élite',  20.00, 'price_1TLq1e6JhypfxZ9MM4ZbiEEs', NULL, 'completo');
+('Elite',  20.00, 'price_1TLq1e6JhypfxZ9MM4ZbiEEs', NULL, 'completo');
 
 INSERT INTO usuarios (
 	correo, password_hash, telefono, nombre, apellido,
