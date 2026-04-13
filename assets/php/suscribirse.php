@@ -1,8 +1,9 @@
 <?php
-require 'connection.php';
+require __DIR__ . '/connection.php';
+require_once __DIR__ . '/../../vendor/autoload.php';
 
 if (!isset($_SESSION['user_id'])) {
-    header('Location: ../../login.php');
+    header('Location: ../../planes.php');
     exit();
 }
 
@@ -16,34 +17,43 @@ verifyCsrf();
 $idPlan = (int)($_POST['id_plan'] ?? 0);
 $userId = (int)$_SESSION['user_id'];
 
-// Verficar que el plan existe
-$stmt = $conn->prepare("SELECT id_plan, nombre FROM planes WHERE id_plan = ?");
+// Verificar que el plan existe y tiene un price_id válido
+$stmt = $conn->prepare("SELECT id_plan, nombre, stripe_price_id FROM planes WHERE id_plan = ?");
 $stmt->bind_param('i', $idPlan);
 $stmt->execute();
 $plan = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
-if (!$plan) {
+if (!$plan || !$plan['stripe_price_id']) {
     header('Location: ../../planes.php?error=plan_invalido');
     exit();
 }
 
-// Esto asegura que el usuario solo tenga una suscripción activa a la vez
-$stmt = $conn->prepare("UPDATE suscripciones SET estado = 'cancelado' WHERE id_usuario = ? AND estado = 'activo'");
-$stmt->bind_param('i', $userId);
-$stmt->execute();
-$stmt->close();
+\Stripe\Stripe::setApiKey($_ENV['STRIPE_SECRET_KEY']);
 
-// Crear nueva suscripción (ciclo de facturación de 30 días)
-$hoy     = date('Y-m-d');
-$fechaFin = date('Y-m-d', strtotime('+30 days'));
-$stmt = $conn->prepare("INSERT INTO suscripciones (id_usuario, id_plan, estado, fecha_inicio, fecha_fin) VALUES (?, ?, 'activo', ?, ?)");
-$stmt->bind_param('iiss', $userId, $idPlan, $hoy, $fechaFin);
-$stmt->execute();
-$stmt->close();
+try {
+    $base = (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . 
+        rtrim(dirname(dirname(dirname($_SERVER['SCRIPT_NAME']))), '/');
 
-$conn->close();
+    $session = \Stripe\Checkout\Session::create([
+        'payment_method_types' => ['card'],
+        'mode'                 => 'subscription',
+        'line_items'           => [[
+            'price'    => $plan['stripe_price_id'],
+            'quantity' => 1,
+        ]],
+        'metadata' => [
+            'user_id' => $userId,
+            'id_plan' => $idPlan,
+        ],
+        'success_url' => $base . '/assets/php/stripe_success.php?session_id={CHECKOUT_SESSION_ID}',
+        'cancel_url'  => $base . '/planes.php?error=cancelado',
+    ]);
 
-header('Location: ../../planes.php?success=1');
-exit();
-?>
+    header('Location: ' . $session->url);
+    exit();
+
+} catch (\Exception $e) {
+    header('Location: ../../planes.php?error=stripe');
+    exit();
+}

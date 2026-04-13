@@ -8,14 +8,18 @@ require_once 'assets/php/connection.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Aviso Legal - JavaFit">
-    <meta name="description"
-        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords"
-        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <title>Aviso Legal - JavaFit</title>
+
+    <meta name="description" content="Consulta el aviso legal de JavaFit y conoce la información jurídica, titularidad y condiciones legales del sitio web.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Aviso Legal</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Aviso Legal - JavaFit">
+    <meta property="og:description" content="Consulta el aviso legal de JavaFit y conoce la información jurídica, titularidad y condiciones legales del sitio web.">
+    <meta property="og:image" content="assets/img/favicon.ico">
+    <meta property="og:locale" content="es_ES">
+
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/avisolegal.css">
