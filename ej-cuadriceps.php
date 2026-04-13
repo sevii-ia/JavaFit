@@ -8,14 +8,18 @@ require_once 'assets/php/connection.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Ejercicios para Cuádriceps - JavaFit">
-    <meta name="description"
-        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords"
-        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <title>Ejercicios para Cuádriceps - JavaFit</title>
+
+    <meta name="description" content="Descubre ejercicios para cuádriceps en JavaFit y fortalece tus piernas con rutinas enfocadas en potencia, estabilidad y desarrollo muscular.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Ejercicios para Cuádriceps</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ejercicios para Cuádriceps - JavaFit">
+    <meta property="og:description" content="Descubre ejercicios para cuádriceps en JavaFit y fortalece tus piernas con rutinas enfocadas en potencia, estabilidad y desarrollo muscular.">
+    <meta property="og:image" content="assets/img/exercise-item/cuadriceps/sentadilla-con-barra-y-mancuernas.webp">
+    <meta property="og:locale" content="es_ES">
+
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/exercise-item.css">

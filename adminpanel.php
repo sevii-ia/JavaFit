@@ -84,18 +84,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Panel de Administración - JavaFit">
-    <meta name="description"
-        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords"
-        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
-    <meta name="robots" content="index, follow">
+    <title>Panel de Administración - JavaFit</title>
+
+    <meta name="description" content="Panel interno de administración de JavaFit para gestionar usuarios, suscripciones, roles, bloqueos y configuraciones de la plataforma.">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Panel de Administración</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Panel de Administración - JavaFit">
+    <meta property="og:description" content="Panel interno de administración de JavaFit para gestionar usuarios, suscripciones, roles, bloqueos y configuraciones de la plataforma.">
+    <meta property="og:image" content="assets/img/favicon.ico">
+    <meta property="og:locale" content="es_ES">
+
+    <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/adminpanel.css">
-    <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 </head>
 
 <body>
@@ -366,99 +371,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
                 </form>
             </div>
 
-            <script>
-                document.querySelector('.js-edit-user-form')?.addEventListener('submit', async function (e) {
-                    e.preventDefault();
-                    const formData = new FormData(this);
-                    formData.set('csrf_token', document.querySelector('meta[name="csrf-token"]')?.content ?? '');
-
-                    // Determinar qué campo se está actualizando
-                    const fotoFile = formData.get('foto_path');
-                    if (fotoFile && fotoFile.name) {
-                        formData.append('field', 'foto_path');
-                    } else if (formData.get('new_password') && formData.get('new_password').trim() !== '') {
-                        formData.append('field', 'password');
-                    } else {
-                        formData.append('field', 'update_user');
-                    }
-
-                    const response = await fetch('assets/php/cambiardatos.php', {
-                        method: 'POST',
-                        body: formData
-                    });
-
-                    const data = await response.json();
-                    if (data.success) {
-                        location.href = 'adminpanel.php';
-                    } else {
-                        console.error(data.error || 'Error desconocido');
-                    }
-                });
-            </script>
+            <script src="assets/js/adminpanel-edituser.js"></script>
 
         <?php endif; ?>
     </main>
 
     <?php include 'footer.php'; ?>
-
-    <script>
-        (function () {
-            const search = document.querySelector('.js-search');
-            const selRole = document.querySelector('.js-filter-role');
-            const selPlan = document.querySelector('.js-filter-plan');
-            const selBlocked = document.querySelector('.js-filter-blocked');
-            const selNews = document.querySelector('.js-filter-newsletter');
-            const count = document.querySelector('.js-count');
-            const clearBtn = document.querySelector('.js-clear-filters');
-            const rows = Array.from(document.querySelectorAll('.js-admin-table tbody tr'));
-            const total = rows.length;
-
-            function applyFilters() {
-                const q = search.value.toLowerCase().trim();
-                const role = selRole.value;
-                const plan = selPlan.value;
-                const blocked = selBlocked.value;
-                const news = selNews.value;
-
-                let visible = 0;
-
-                rows.forEach(row => {
-                    const match =
-                        (!q || row.dataset.search.includes(q)) &&
-                        (!role || row.dataset.role === role) &&
-                        (!plan || row.dataset.plan === plan) &&
-                        (!blocked || row.dataset.blocked === blocked) &&
-                        (!news || row.dataset.newsletter === news);
-
-                    row.hidden = !match;
-                    if (match) visible++;
-                });
-
-                count.textContent = visible === total
-                    ? `${total} usuarios`
-                    : `${visible} de ${total} usuarios`;
-
-                const hasFilter = q || role || plan || blocked || news;
-                clearBtn.hidden = !hasFilter;
-            }
-
-            function clearAll() {
-                search.value = '';
-                selRole.value = selPlan.value = selBlocked.value = selNews.value = '';
-                applyFilters();
-                search.focus();
-            }
-
-            search.addEventListener('input', applyFilters);
-            selRole.addEventListener('change', applyFilters);
-            selPlan.addEventListener('change', applyFilters);
-            selBlocked.addEventListener('change', applyFilters);
-            selNews.addEventListener('change', applyFilters);
-            clearBtn.addEventListener('click', clearAll);
-
-            applyFilters();
-        })();
-    </script>
+    <script src="assets/js/adminpanel-filters.js"></script>
 </body>
 
 </html>

@@ -33,18 +33,23 @@ if ($stmt = $conn->prepare($sql)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Cambiar Contraseña - JavaFit">
-    <meta name="description"
-        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords"
-        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
-    <meta name="robots" content="index, follow">
+    <title>Cambiar Contraseña - JavaFit</title>
+
+    <meta name="description" content="Cambia tu contraseña de JavaFit de forma segura para mantener protegida tu cuenta y tu información personal.">
+    <meta name="robots" content="noindex, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Cambiar Contraseña</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cambiar Contraseña - JavaFit">
+    <meta property="og:description" content="Cambia tu contraseña de JavaFit de forma segura para mantener protegida tu cuenta y tu información personal.">
+    <meta property="og:image" content="assets/img/favicon.ico">
+    <meta property="og:locale" content="es_ES">
+
+    <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/changepassword.css">
-    <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 </head>
 
 <body>
