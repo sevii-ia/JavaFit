@@ -8,14 +8,18 @@ require_once 'assets/php/connection.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Sobre nosotros - JavaFit">
-    <meta name="description"
-        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable. Ideal para quienes buscan mejorar su condición física y bienestar diario.">
-    <meta name="keywords"
-        content="fitness, planificador de entrenamiento, salud, ejercicio, nutrición, dieta, gimnasio, entrenamiento personalizado, pérdida de peso, musculación, bienestar, actividad física, rutinas de ejercicio, motivación fitness, estilo de vida saludable">
+    <title>Sobre nosotros - JavaFit</title>
+
+    <meta name="description" content="Conoce al equipo de JavaFit, nuestra filosofía de entrenamiento y cómo ayudamos a mejorar tu bienestar físico con planes personalizados.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Sobre nosotros</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sobre nosotros - JavaFit">
+    <meta property="og:description" content="Conoce al equipo de JavaFit, nuestra filosofía de entrenamiento y cómo ayudamos a mejorar tu bienestar físico con planes personalizados.">
+    <meta property="og:image" content="assets/img/foto_empresa.avif">
+    <meta property="og:locale" content="es_ES">
+
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/sobrenosotros.css">

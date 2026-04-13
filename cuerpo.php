@@ -7,12 +7,18 @@ require_once 'assets/php/connection.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Mapa Muscular - JavaFit">
-    <meta name="description"
-        content="Explora el mapa muscular interactivo de JavaFit y descubre los grupos musculares del cuerpo humano.">
+    <title>Mapa Muscular - JavaFit</title>
+
+    <meta name="description" content="Explora el mapa muscular interactivo de JavaFit y descubre los principales grupos musculares del cuerpo humano para mejorar tu conocimiento fitness.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Mapa Muscular - JavaFit</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mapa Muscular - JavaFit">
+    <meta property="og:description" content="Explora el mapa muscular interactivo de JavaFit y descubre los principales grupos musculares del cuerpo humano para mejorar tu conocimiento fitness.">
+    <meta property="og:image" content="assets/img/cuerpo.avif">
+    <meta property="og:locale" content="es_ES">
+
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/cuerpo.css">

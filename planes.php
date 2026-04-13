@@ -22,12 +22,18 @@ $error = $_GET['error'] ?? null;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Planes - JavaFit">
-    <meta name="description"
-        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable.">
+    <title>Planes - JavaFit</title>
+
+    <meta name="description" content="Descubre los planes de suscripción de JavaFit y elige la opción perfecta para acceder a rutinas personalizadas, seguimiento de progreso y funciones premium.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Planes - JavaFit</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Planes - JavaFit">
+    <meta property="og:description" content="Descubre los planes de suscripción de JavaFit y elige la opción perfecta para acceder a rutinas personalizadas, seguimiento de progreso y funciones premium.">
+    <meta property="og:image" content="assets/img/favicon.ico">
+    <meta property="og:locale" content="es_ES">
+
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/planes.css">
@@ -67,44 +73,44 @@ $error = $_GET['error'] ?? null;
             <?php
             // Definir metadatos de planes para mostrar características y etiquetas
             $planMeta = [
-                'Básico' => [
-                    'badge' => 'Básico',
-                    'featured' => false,
-                    'popular' => false,
-                    'features' => [
-                        'Generador de rutinas personalizado',
-                        'Hasta 3 rutinas guardadas',
-                        'Acceso a 5 categorías de ejercicios',
-                        'Seguimiento de peso y altura',
-                    ],
+            1 => [  // Básico
+                'badge' => 'Básico',
+                'featured' => false,
+                'popular' => false,
+                'features' => [
+                    'Generador de rutinas personalizado',
+                    'Hasta 3 rutinas guardadas',
+                    'Acceso a 5 categorías de ejercicios',
+                    'Seguimiento de peso y altura',
                 ],
-                'Pro' => [
-                    'badge' => 'Pro',
-                    'featured' => true,
-                    'popular' => true,
-                    'features' => [
-                        'Todo lo del plan Básico',
-                        'Rutinas guardadas ilimitadas',
-                        'Acceso completo a todos los ejercicios',
-                        'Historial de progreso completo',
-                    ],
+            ],
+            2 => [  // Pro
+                'badge' => 'Pro',
+                'featured' => true,
+                'popular' => true,
+                'features' => [
+                    'Todo lo del plan Básico',
+                    'Rutinas guardadas ilimitadas',
+                    'Acceso completo a todos los ejercicios',
+                    'Historial de progreso completo',
                 ],
-                'Élite' => [
-                    'badge' => 'Élite',
-                    'featured' => false,
-                    'popular' => false,
-                    'features' => [
-                        'Todo lo del plan Pro',
-                        'Actualización semanal de rutinas',
-                        'Soporte prioritario',
-                        'Acceso anticipado a nuevas funciones',
-                        'Newsletter con consejos exclusivos',
-                    ],
+            ],
+            3 => [  // Élite
+                'badge' => 'Élite',
+                'featured' => false,
+                'popular' => false,
+                'features' => [
+                    'Todo lo del plan Pro',
+                    'Actualización semanal de rutinas',
+                    'Soporte prioritario',
+                    'Acceso anticipado a nuevas funciones',
+                    'Newsletter con consejos exclusivos',
                 ],
-            ];
+            ],
+        ];
 
             foreach ($planes as $plan):
-                $meta = $planMeta[$plan['nombre']] ?? ['badge' => $plan['nombre'], 'featured' => false, 'popular' => false, 'features' => []];
+                $meta = $planMeta[(int)$plan['id_plan']] ?? ['badge' => $plan['nombre'], 'featured' => false, 'popular' => false, 'features' => []];
                 $isActive = $currentPlanId !== null && (int) $plan['id_plan'] === $currentPlanId;
                 $precio = number_format((float) $plan['precio'], 0, ',', '.');
                 ?>

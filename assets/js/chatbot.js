@@ -68,7 +68,7 @@
     try {
       const fd = new FormData();
       fd.append('message', text);
-      // Відправляємо весь history — PHP сам обріже старі якщо треба
+      // mandamos solo rol y content para evitar enviar timestamps y otros datos innecesarios
       fd.append('history', JSON.stringify(
         history.map(m => ({ role: m.role, content: m.content }))
       ));
@@ -79,7 +79,7 @@
         fd.append('csrf_token', csrfToken);
       }
 
-      const chatbotPath = '/assets/php/chatbot.php';
+      const chatbotPath = 'assets/php/chatbot.php';
 
       const res = await fetch(chatbotPath, {
         method: 'POST',

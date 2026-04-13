@@ -32,13 +32,20 @@ if (isset($_SESSION['user_id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="title" content="Rutina - JavaFit">
-    <meta name="description"
-        content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mantener un estilo de vida saludable.">
+    <title>Rutina - JavaFit</title>
+
+    <meta name="description" content="Crea tu rutina de entrenamiento personalizada en JavaFit según tu edad, días disponibles, tipo de cuerpo y objetivo físico.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
-    <title>Rutina - JavaFit</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Rutina - JavaFit">
+    <meta property="og:description" content="Crea tu rutina de entrenamiento personalizada en JavaFit según tu edad, días disponibles, tipo de cuerpo y objetivo físico.">
+    <meta property="og:image" content="assets/img/rutina/meta/ganar-musculo.webp">
+    <meta property="og:locale" content="es_ES">
+
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/rutina.css">
