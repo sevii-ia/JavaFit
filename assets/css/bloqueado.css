@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 *, *::before, *::after { box-sizing: border-box; }
 
 body {

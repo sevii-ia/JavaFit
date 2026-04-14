@@ -11,7 +11,7 @@ require_once 'assets/php/connection.php';
 
     <meta name="description" content="Recupera el acceso a tu cuenta de JavaFit restableciendo tu contraseña de forma segura mediante verificación por código.">
     <meta name="robots" content="noindex, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Recuperar Contraseña - JavaFit">

@@ -96,7 +96,7 @@ try {
 
     <meta name="description" content="Gestiona tu perfil de JavaFit, actualiza tus datos personales y consulta tu rutina de entrenamiento personalizada.">
     <meta name="robots" content="noindex, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Perfil - JavaFit">

@@ -26,7 +26,7 @@ $error = $_GET['error'] ?? null;
 
     <meta name="description" content="Descubre los planes de suscripción de JavaFit y elige la opción perfecta para acceder a rutinas personalizadas, seguimiento de progreso y funciones premium.">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa, Hector Giner">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Planes - JavaFit">

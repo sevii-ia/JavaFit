@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 // JavaScript para manejar la lógica del generador de rutinas personalizadas en rutina.php
 document.addEventListener("DOMContentLoaded", () => {
   const resultEl     = document.querySelector(".routine-result");

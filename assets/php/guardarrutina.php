@@ -1,4 +1,5 @@
 <?php
+/* Author: Vsevolod Zyabkin */
 require 'connection.php';
 
 header('Content-Type: application/json');

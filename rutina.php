@@ -36,7 +36,7 @@ if (isset($_SESSION['user_id'])) {
 
     <meta name="description" content="Crea tu rutina de entrenamiento personalizada en JavaFit según tu edad, días disponibles, tipo de cuerpo y objetivo físico.">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa, Hector Giner">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Rutina - JavaFit">
