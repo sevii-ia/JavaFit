@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 (function () {
     const search = document.querySelector('.js-search');
     const selRole = document.querySelector('.js-filter-role');

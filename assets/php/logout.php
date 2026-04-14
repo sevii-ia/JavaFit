@@ -1,4 +1,5 @@
 <?php
+/* Author: Vsevolod Zyabkin */
 session_start();
 
 // Destruimos la sesión actual y todos sus datos

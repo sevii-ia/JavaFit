@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
 
     <meta name="description" content="Panel interno de administración de JavaFit para gestionar usuarios, suscripciones, roles, bloqueos y configuraciones de la plataforma.">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Panel de Administración - JavaFit">

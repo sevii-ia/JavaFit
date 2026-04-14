@@ -12,7 +12,7 @@ http_response_code(404);
 
     <meta name="description" content="La página que buscas no existe o ha sido movida. Vuelve a JavaFit para seguir entrenando y explorando nuestros recursos fitness.">
     <meta name="robots" content="noindex, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Error 404 - Página no encontrada | JavaFit">

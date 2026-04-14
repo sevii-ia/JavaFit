@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 document.addEventListener('DOMContentLoaded', () => {
     const fechaNacimientoInput = document.querySelector('[name="fecha-nacimiento"]');
     const alturaInput = document.querySelector('[name="altura"]');

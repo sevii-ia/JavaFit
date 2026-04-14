@@ -1,4 +1,5 @@
 <?php
+/* Author: Vsevolod Zyabkin */
 require 'connection.php';
 
 // Tiene que ser admin o el mismo usuario para modificar datos
