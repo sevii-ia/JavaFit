@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 const article = document.querySelector('article');
 const userId = article.dataset.userId;
 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';

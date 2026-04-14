@@ -12,7 +12,7 @@ require_once 'assets/php/connection.php';
 
     <meta name="description" content="JavaFit te ayuda a crear rutinas de entrenamiento personalizadas, seguir tu progreso y mejorar tu salud con asesorías fitness adaptadas a tus objetivos.">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa, Hector Giner">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="JavaFit - Asesorías Fitness y Rutinas Personalizadas">

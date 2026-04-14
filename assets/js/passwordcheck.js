@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 document.addEventListener('DOMContentLoaded', () => {
     const passwordInput = document.querySelector('[name="password"]');
     const confirmPasswordInput = document.querySelector('[name="confirm-password"]');

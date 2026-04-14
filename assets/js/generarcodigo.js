@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 const sendCodeButton = document.createElement('button');
 sendCodeButton.textContent = 'Enviar Código';
 sendCodeButton.type = 'button';

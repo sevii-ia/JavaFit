@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 document.addEventListener("DOMContentLoaded", () => {
     const passwordFields = [
         "password",

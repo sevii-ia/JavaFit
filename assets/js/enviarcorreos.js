@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 (function () {
     // Badge de destinatarios
     const sel   = document.getElementById('audience');

@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 document.querySelector('.contactForm').addEventListener('submit', function(e){
     e.preventDefault();
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';

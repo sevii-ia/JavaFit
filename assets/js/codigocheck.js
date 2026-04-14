@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 document.addEventListener('DOMContentLoaded', () => {
     const emailInput = document.querySelector('[name="correo"]');
     const codeInput  = document.querySelector('[name="codigo"]');

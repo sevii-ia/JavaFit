@@ -11,7 +11,7 @@ require_once 'assets/php/connection.php';
 
     <meta name="description" content="Explora el mapa muscular interactivo de JavaFit y descubre los principales grupos musculares del cuerpo humano para mejorar tu conocimiento fitness.">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin, Hector">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Mapa Muscular - JavaFit">

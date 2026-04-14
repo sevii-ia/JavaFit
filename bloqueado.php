@@ -18,7 +18,7 @@ if (empty($_SESSION['bloqueado']) || $_SESSION['bloqueado'] == 0) {
 
     <meta name="description" content="Tu cuenta de JavaFit ha sido suspendida temporalmente. Contacta con el administrador si consideras que se trata de un error.">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Cuenta Bloqueada - JavaFit">

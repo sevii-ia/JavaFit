@@ -35,7 +35,7 @@ if (isset($_GET['success']) && $_GET['success'] === 'password_changed') {
 
     <meta name="description" content="Inicia sesión en JavaFit para acceder a tu perfil, rutinas personalizadas y seguimiento de progreso fitness.">
     <meta name="robots" content="noindex, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Iniciar Sesión - JavaFit">

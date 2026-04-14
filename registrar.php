@@ -28,7 +28,7 @@ if (isset($_GET['error'])) {
 
     <meta name="description" content="Crea tu cuenta en JavaFit y accede a rutinas personalizadas, seguimiento de progreso y herramientas para mejorar tu condición física.">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Registrar - JavaFit">

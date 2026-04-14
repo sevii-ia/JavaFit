@@ -31,7 +31,7 @@ function tieneAcceso(string $nivelEjercicio, string $nivelUsuario): bool
 
     <meta name="description" content="Explora los ejercicios disponibles en JavaFit por grupos musculares y accede a entrenamientos adaptados a tu plan de suscripción.">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa, Hector Giner">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ejercicios - JavaFit">

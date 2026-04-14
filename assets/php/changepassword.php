@@ -1,4 +1,5 @@
 <?php
+/* Author: Vsevolod Zyabkin */
 require_once 'connection.php';
 require_once 'enviarcorreos.php';
 
