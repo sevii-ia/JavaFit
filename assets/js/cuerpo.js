@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin, Hector Giner */
+
 document.addEventListener('DOMContentLoaded', function () {
   const img     = document.querySelector('.image-map-wrapper img');
   const canvas  = document.querySelector('.image-map-wrapper canvas');

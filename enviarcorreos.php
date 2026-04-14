@@ -154,7 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <meta name="description" content="Panel de administración de JavaFit para enviar correos masivos a usuarios, suscriptores y miembros de planes activos.">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Enviar Correos - JavaFit">

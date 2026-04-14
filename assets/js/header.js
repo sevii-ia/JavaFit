@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 // Controla la apertura y cierre del menú de navegación móvil
 (function () {
     const toggle = document.querySelector('.nav-toggle');

@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 document.addEventListener('DOMContentLoaded', () => {
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
     const emailInput = document.getElementById('correo');

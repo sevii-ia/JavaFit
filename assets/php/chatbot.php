@@ -1,4 +1,5 @@
 <?php
+/* Author: Vsevolod Zyabkin */
 ob_start();
 
 header('Content-Type: application/json');

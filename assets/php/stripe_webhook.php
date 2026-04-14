@@ -1,4 +1,5 @@
 <?php
+/* Author: Vsevolod Zyabkin */
 require_once 'assets/php/connection.php';
 require_once 'vendor/autoload.php';
 

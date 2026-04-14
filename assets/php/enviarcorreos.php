@@ -1,4 +1,5 @@
 <?php
+/* Author: Vsevolod Zyabkin */
 // PHPMailer importes
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;

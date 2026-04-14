@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 document.querySelector('.js-edit-user-form')?.addEventListener('submit', async function (e) {
     e.preventDefault();
     const formData = new FormData(this);

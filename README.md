@@ -64,7 +64,7 @@ Desarrollar una **página web responsive** que permita al usuario:
 | **Diseño UI/UX**         | Figma, Canva, Adobe Color                    |
 | **Control de versiones** | GitHub                                       |
 | **Base de Datos**        | MariaDB + phpMyAdmin                         |
-| **Back-End & Server**    | Docker (PHP + Apache + MariaDB + phpMyAdmin) |
+| **Back-End & Server**    | PHP                                          |
 | **Emailing**             | PHPMailer                                    |
 
 ---

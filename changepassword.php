@@ -37,7 +37,7 @@ if ($stmt = $conn->prepare($sql)) {
 
     <meta name="description" content="Cambia tu contraseña de JavaFit de forma segura para mantener protegida tu cuenta y tu información personal.">
     <meta name="robots" content="noindex, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Cambiar Contraseña - JavaFit">

@@ -12,7 +12,7 @@ require_once 'assets/php/connection.php';
 
     <meta name="description" content="Descubre ejercicios para antebrazos en JavaFit y mejora tu fuerza de agarre, resistencia muscular y estabilidad en los brazos.">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Sebastian, Israel, Alejandro, Hector">
+    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa, Hector Giner">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ejercicios para Antebrazos - JavaFit">

@@ -1,3 +1,5 @@
+/* Author: Vsevolod Zyabkin */
+
 (function () {
   'use strict';
 
