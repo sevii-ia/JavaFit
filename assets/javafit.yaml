@@ -127,13 +127,13 @@ INSERT INTO dias (nombre) VALUES
 
 INSERT INTO grupos_musculares (nombre) VALUES
 ('Abdomen'),
-('Antebrazo'),
 ('Bíceps'),
-('Cuádriceps'),
+('Piernas'),
 ('Gemelos'),
 ('Hombros'),
-('Oblicuos'),
-('Tríceps');
+('Tríceps'),
+('Espalda'),
+('Pectorales');
 
 INSERT INTO tipos_cuerpo (nombre) VALUES
 ('Delgado'),
@@ -214,6 +214,6 @@ INSERT INTO rutina_dias (id_rutina, id_dia) VALUES
 
 INSERT INTO rutina_grupos_musculares (id_rutina, id_grupo_muscular) VALUES
 (1, 1),
-(1, 4),
-(2, 3),
-(2, 6);
+(1, 3),
+(2, 2),
+(2, 5);

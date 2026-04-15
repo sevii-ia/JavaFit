@@ -1,7 +1,6 @@
 <?php
 require_once 'assets/php/connection.php';
 
-// Revisar si hay un parámetro de error en la URL
 $error = '';
 $success = '';
 $returnTo = isset($_GET['return']) && $_GET['return'] === 'rutina' ? 'rutina' : '';
@@ -14,34 +13,33 @@ if (isset($_GET['error'])) {
             $error = 'invalid_credentials';
             break;
         case 'user_deleted':
-            $error = 'Error: Su cuenta ha sido eliminada.';
+            $error = 'user_deleted';
             break;
         default:
-            $error = 'Error desconocido.';
+            $error = 'unknown';
     }
 }
 
 if (isset($_GET['success']) && $_GET['success'] === 'password_changed') {
-    $success = 'Contraseña cambiada correctamente. Ya puedes iniciar sesión.';
+    $success = 'pw_changed';
 }
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión - JavaFit</title>
+    <title><?= t('login.title') ?></title>
 
-    <meta name="description" content="Inicia sesión en JavaFit para acceder a tu perfil, rutinas personalizadas y seguimiento de progreso fitness.">
+    <meta name="description" content="<?= t('login.meta_desc') ?>">
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Iniciar Sesión - JavaFit">
-    <meta property="og:description" content="Inicia sesión en JavaFit para acceder a tu perfil, rutinas personalizadas y seguimiento de progreso fitness.">
+    <meta property="og:title" content="<?= t('login.title') ?>">
+    <meta property="og:description" content="<?= t('login.meta_desc') ?>">
     <meta property="og:image" content="assets/img/favicon.ico">
-    <meta property="og:locale" content="es_ES">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
@@ -52,30 +50,35 @@ if (isset($_GET['success']) && $_GET['success'] === 'password_changed') {
     <?php include 'header.php'; ?>
 
     <main>
-        <h1>Iniciar Sesión</h1>
+        <h1><?= t('login.h1') ?></h1>
         <article>
             <section>
                 <form action="assets/php/login.php" method="POST">
                     <?php if ($returnTo): ?>
                         <input type="hidden" name="return" value="<?= htmlspecialchars($returnTo) ?>">
                     <?php endif; ?>
-                    <label for="correo">Email</label>
+                    <label for="correo"><?= t('login.email') ?></label>
                     <input type="email" id="correo" name="correo" required>
-                    <label for="password">Contraseña</label>
+                    <label for="password"><?= t('login.password') ?></label>
                     <input type="password" id="password" name="password" required>
-                    <button type="submit">Iniciar Sesión</button>
+                    <button type="submit"><?= t('login.btn') ?></button>
                 </form>
-                <?php if ($success): ?>
-                    <p style="color: green;"><?php echo htmlspecialchars($success); ?></p>
+                <?php if ($success === 'pw_changed'): ?>
+                    <p style="color: green;"><?= t('login.pw_changed') ?></p>
                 <?php elseif ($error === 'invalid_credentials'): ?>
-                    <p style="color: red;">Error: Email o contraseña incorrectos.</p>
-                    <p>¿Olvidaste tu contraseña? <a href="forgotpassword.php">Recupérala aquí</a></p>
+                    <p style="color: red;"><?= t('login.err_credentials') ?></p>
+                    <p><?= t_raw('login.forgot') ?></p>
+                <?php elseif ($error === 'user_deleted'): ?>
+                    <p style="color: red;"><?= t('login.deleted') ?></p>
                 <?php elseif ($error): ?>
-                    <p style="color: red;"><?php echo htmlspecialchars($error); ?></p>
+                    <p style="color: red;"><?= t('login.unknown_err') ?></p>
                 <?php endif; ?>
-                <p>¿No tienes una cuenta? <a
-                        href="registrar.php<?= $returnTo ? '?return=' . htmlspecialchars($returnTo) : '' ?>">Regístrate
-                        aquí</a></p>
+                <?php
+                $returnParam = $returnTo ? '?return=' . htmlspecialchars($returnTo) : '';
+                $noAccountKey = 'login.no_account';
+                $noAccountText = str_replace(':return', $returnParam, t_raw($noAccountKey));
+                ?>
+                <p><?= $noAccountText ?></p>
             </section>
         </article>
     </main>

@@ -4,38 +4,41 @@ http_response_code(404);
 ?>
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Error 404 - Página no encontrada | JavaFit</title>
+    <title><?= t('404.title') ?></title>
 
-    <meta name="description" content="La página que buscas no existe o ha sido movida. Vuelve a JavaFit para seguir entrenando y explorando nuestros recursos fitness.">
+    <meta name="description" content="<?= t('404.meta_desc') ?>">
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Error 404 - Página no encontrada | JavaFit">
-    <meta property="og:description" content="La página que buscas no existe o ha sido movida. Vuelve a JavaFit para seguir entrenando y explorando nuestros recursos fitness.">
+    <meta property="og:title" content="<?= t('404.title') ?>">
+    <meta property="og:description" content="<?= t('404.meta_desc') ?>">
     <meta property="og:image" content="assets/img/favicon.ico">
-    <meta property="og:locale" content="es_ES">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/404.css">
 </head>
 <body>
+    <?php include 'header.php'; ?>
+
     <main class="error-page">
         <section class="error-card">
-            <h1>404</h1>
-            <h2>Página no encontrada</h2>
-            <p>La página que intentas visitar no existe o ha sido movida.</p>
+            <h1><?= t('404.heading') ?></h1>
+            <h2><?= t('404.subheading') ?></h2>
+            <p><?= t('404.body') ?></p>
 
             <div class="error-actions">
-                <a href="index.php">Volver al inicio</a>
-                <a href="rutina.php">Ir a Rutinas</a>
+                <a href="index.php"><?= t('404.btn_home') ?></a>
+                <a href="rutina.php"><?= t('404.btn_routines') ?></a>
             </div>
         </section>
     </main>
+
+    <?php include 'footer.php'; ?>
 </body>
 </html>

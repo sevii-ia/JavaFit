@@ -1,24 +1,22 @@
 <?php
 require_once 'assets/php/connection.php';
 ?>
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicios para Gemelos - JavaFit</title>
+    <title><?= t('ej.gemelos.title') ?></title>
 
-    <meta name="description" content="Descubre ejercicios para gemelos en JavaFit y fortalece la parte inferior de tus piernas con entrenamientos específicos para pantorrillas.">
+    <meta name="description" content="<?= t('ej.gemelos.meta_desc') ?>">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa, Hector Giner">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Ejercicios para Gemelos - JavaFit">
-    <meta property="og:description" content="Descubre ejercicios para gemelos en JavaFit y fortalece la parte inferior de tus piernas con entrenamientos específicos para pantorrillas.">
+    <meta property="og:title" content="<?= t('ej.gemelos.title') ?>">
+    <meta property="og:description" content="<?= t('ej.gemelos.meta_desc') ?>">
     <meta property="og:image" content="assets/img/exercise-item/gemelos/elevacion-de-gemelos-de-pie.webp">
-    <meta property="og:locale" content="es_ES">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
@@ -29,25 +27,24 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
 
     <main>
-        <h1>Ejercicios para Gemelos</h1>
+        <a href="ejercicios.php" class="ej-back">&#8592; <?= t('exercises.back') ?></a>
+        <h1><?= t('ej.gemelos.h1') ?></h1>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/gemelos/elevacion-de-gemelos-de-pie.webp"
-                        alt="Elevación de Gemelos de Pie">
+                    <img src="assets/img/exercise-item/gemelos/elevacion-de-gemelos-de-pie.webp" alt="<?= t('ej.gemelos.e1.name') ?>">
                 </figure>
-                <h2>Elevación de Gemelos de Pie</h2>
-                <p>Fortalece los gemelos utilizando el peso corporal o una máquina de elevación de pie.</p>
+                <h2><?= t('ej.gemelos.e1.name') ?></h2>
+                <p><?= t('ej.gemelos.e1.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/gemelos/elevacion-de-gemelos-sentado.webp"
-                        alt="Elevación de Gemelos Sentado">
+                    <img src="assets/img/exercise-item/gemelos/elevacion-de-gemelos-sentado.webp" alt="<?= t('ej.gemelos.e2.name') ?>">
                 </figure>
-                <h2>Elevación de Gemelos Sentado</h2>
-                <p>Un ejercicio aislado para trabajar los músculos de los gemelos desde una posición sentada.</p>
+                <h2><?= t('ej.gemelos.e2.name') ?></h2>
+                <p><?= t('ej.gemelos.e2.desc') ?></p>
             </section>
         </article>
     </main>

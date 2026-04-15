@@ -1,26 +1,24 @@
 <?php
 require_once 'assets/php/connection.php';
 ?>
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicios para Hombros - JavaFit</title>
+    <title><?= t('ej.hombros.title') ?></title>
 
-    <meta name="description" content="Descubre ejercicios para hombros en JavaFit y mejora fuerza, estabilidad y desarrollo muscular con entrenamientos específicos para deltoides.">
+    <meta name="description" content="<?= t('ej.hombros.meta_desc') ?>">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa, Hector Giner">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Ejercicios para Hombros - JavaFit">
-    <meta property="og:description" content="Descubre ejercicios para hombros en JavaFit y mejora fuerza, estabilidad y desarrollo muscular con entrenamientos específicos para deltoides.">
-    <meta property="og:image" content="assets/img/exercise-item/hombros/press-militar-con-barra.webp">
-    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="<?= t('ej.hombros.title') ?>">
+    <meta property="og:description" content="<?= t('ej.hombros.meta_desc') ?>">
+    <meta property="og:image" content="assets/img/exercise-item/hombros/press-de-hombro-con-mancuernas.webp">
 
-    <link rel="icon" href="../assets/img/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/exercise-item.css">
 </head>
@@ -29,64 +27,78 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
 
     <main>
-        <h1>Ejercicios para Hombros</h1>
+        <a href="ejercicios.php" class="ej-back">&#8592; <?= t('exercises.back') ?></a>
+        <h1><?= t('ej.hombros.h1') ?></h1>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/hombros/deltoide-posterior-en-maquina.webp"
-                        alt="Deltoide Posterior en Máquina">
+                    <img src="assets/img/exercise-item/hombros/press-de-hombro-con-mancuernas.webp" alt="<?= t('ej.hombros.e1.name') ?>">
                 </figure>
-                <h2>Deltoide Posterior en Máquina ???</h2>
-                <p>Trabaja los deltoides posteriores de manera controlada con una máquina de gimnasio.</p>
+                <h2><?= t('ej.hombros.e1.name') ?></h2>
+                <p><?= t('ej.hombros.e1.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/hombros/deltoide-posterior-en-polea.webp"
-                        alt="Deltoide Posterior en Polea">
+                    <img src="assets/img/exercise-item/hombros/press-de-hombros-en-maquina-smith.webp" alt="<?= t('ej.hombros.e2.name') ?>">
                 </figure>
-                <h2>Deltoide Posterior en Polea???</h2>
-                <p>Un ejercicio que aísla los deltoides posteriores utilizando una polea.</p>
+                <h2><?= t('ej.hombros.e2.name') ?></h2>
+                <p><?= t('ej.hombros.e2.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/hombros/elevaciones-frontales.webp" alt="Elevaciones Frontales">
+                    <img src="assets/img/exercise-item/hombros/remo-alto-con-barra.webp" alt="<?= t('ej.hombros.e3.name') ?>">
                 </figure>
-                <h2>Elevaciones Frontales???</h2>
-                <p>Fortalece los deltoides frontales utilizando mancuernas o una barra.</p>
+                <h2><?= t('ej.hombros.e3.name') ?></h2>
+                <p><?= t('ej.hombros.e3.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/hombros/elevaciones-laterales-con-polea-y-mancuernas.webp"
-                        alt="Elevaciones Laterales con Polea y con Mancuernas">
+                    <img src="assets/img/exercise-item/hombros/elevacion-frontal-con-mancuernas.webp" alt="<?= t('ej.hombros.e4.name') ?>">
                 </figure>
-                <h2>Elevaciones Laterales con Polea y con Mancuernas ???</h2>
-                <p>Un ejercicio esencial para trabajar los deltoides laterales y mejorar la amplitud de los hombros.</p>
+                <h2><?= t('ej.hombros.e4.name') ?></h2>
+                <p><?= t('ej.hombros.e4.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/hombros/press-militar-con-barra.webp"
-                        alt="Press Militar con Barra">
+                    <img src="assets/img/exercise-item/hombros/elevacion-lateral-con-mancuernas.webp" alt="<?= t('ej.hombros.e5.name') ?>">
                 </figure>
-                <h2>Press Militar con Barra</h2>
-                <p>Un ejercicio compuesto que fortalece los deltoides y los tríceps utilizando una barra.</p>
+                <h2><?= t('ej.hombros.e5.name') ?></h2>
+                <p><?= t('ej.hombros.e5.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/hombros/press-militar-con-mancuerna.webp"
-                        alt="Press Militar con Mancuernas">
+                    <img src="assets/img/exercise-item/hombros/elevacion-lateral-con-cable-a-una-mano.webp" alt="<?= t('ej.hombros.e6.name') ?>">
                 </figure>
-                <h2>Press Militar con Mancuernas</h2>
-                <p>Una variación del press militar que permite un rango de movimiento más amplio.</p>
+                <h2><?= t('ej.hombros.e6.name') ?></h2>
+                <p><?= t('ej.hombros.e6.desc') ?></p>
+            </section>
+        </article>
+        <article>
+            <section>
+                <figure>
+                    <img src="assets/img/exercise-item/hombros/elevaciones-posteriores-para-hombros-pajaro.webp" alt="<?= t('ej.hombros.e7.name') ?>">
+                </figure>
+                <h2><?= t('ej.hombros.e7.name') ?></h2>
+                <p><?= t('ej.hombros.e7.desc') ?></p>
+            </section>
+        </article>
+        <article>
+            <section>
+                <figure>
+                    <img src="assets/img/exercise-item/hombros/cruces-inversos-en-polea-alta.webp" alt="<?= t('ej.hombros.e8.name') ?>">
+                </figure>
+                <h2><?= t('ej.hombros.e8.name') ?></h2>
+                <p><?= t('ej.hombros.e8.desc') ?></p>
             </section>
         </article>
     </main>

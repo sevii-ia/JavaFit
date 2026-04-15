@@ -1,9 +1,10 @@
-/* Author: Israel Fernandez, Alejandro Manresa */
+/* Author: Israel Fernandez, Alejandro Manresa, Vsevolod Zyabkin */
 
 main {
-    background-color: #020617;
-    color: white;
+    background-color: var(--bg);
+    color: var(--text);
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .hero-section {
@@ -46,6 +47,7 @@ main {
     font-family: 'Montserrat', sans-serif;
     transition: transform 0.2s, background-color 0.2s;
 }
+
 .hero-btn:hover {
     background-color: #4f46e5;
     color: white;
@@ -53,9 +55,11 @@ main {
 }
 
 .about-section {
-    background-color: #020617;
+    background-color: var(--bg);
     min-height: 550px;
+    transition: background-color 0.25s ease;
 }
+
 .about-section aside {
     flex: 0 0 50%;
 }
@@ -64,23 +68,27 @@ main {
     flex: 0 0 50%;
 }
 
-.about-img-wrap { min-height: 300px; }
+.about-img-wrap {
+    min-height: 300px;
+}
 
 .about-text h2 {
-    color: #ffffff;
+    color: var(--text);
     font-size: 3rem;
     font-weight: 800;
     font-family: 'Montserrat', sans-serif;
     margin-bottom: 20px;
+    transition: color 0.25s ease;
 }
 
 .about-text p {
-    color: #cbd5e1;
+    color: var(--text-secondary);
     font-size: 1.1rem;
     line-height: 1.8;
     max-width: 500px;
     font-family: 'Montserrat', sans-serif;
     margin-bottom: 30px;
+    transition: color 0.25s ease;
 }
 
 .about-btn {
@@ -92,14 +100,16 @@ main {
     font-family: 'Montserrat', sans-serif;
     transition: background 0.3s;
 }
+
 .about-btn:hover {
     background-color: #0026c9;
     color: white;
 }
 
 .quote-section {
-    background-color: #ffffff;
+    background-color: var(--surface-light);
     padding: 60px 20px;
+    transition: background-color 0.25s ease;
 }
 
 .quote-section p {
@@ -112,21 +122,50 @@ main {
 }
 
 .info-section {
-    background-color: #ffffff;
-    min-height: 400px;
+    display: flex !important;
+    flex-direction: row;
+    align-items: stretch;
+    background-color: var(--surface-light);
+    height: 720px;
+    transition: background-color 0.25s ease;
 }
 
-.info-img-wrap { 
-    height: 500px;
-    object-fit: cover;
-    width: 25%;
- }
- .info-img-wrap img {
+/* Reversed rows: image on the right */
+.info-section.flex-md-row-reverse {
+    flex-direction: row-reverse;
+}
+
+/* Both halves exactly 50% — overrides Bootstrap flex-fill !important */
+.info-img-wrap,
+.info-section > section {
+    flex: 0 0 50% !important;
+}
+
+.info-img-wrap {
+    overflow: hidden;
+    position: relative;
+}
+
+.info-img-wrap figure {
+    margin: 0;
+    height: 100%;
+}
+
+/* Absolute fill — bypasses height:100% chain issues entirely */
+.info-img-wrap img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: 400px;
+    height: 100%;
     object-fit: cover;
+    object-position: top center;
     display: block;
 }
+
+/* Per-image focal points — adjust % as needed */
+.info-section:nth-of-type(3) .info-img-wrap img { object-position: 50% 20%; } /* Comunidad  */
+.info-section:nth-of-type(4) .info-img-wrap img { object-position: 50% 30%; } /* Motivación */
+.info-section:nth-of-type(5) .info-img-wrap img { object-position: 50% 15%; } /* Resultados */
 
 .info-section h2 {
     color: #6366f1;
@@ -137,44 +176,62 @@ main {
 }
 
 .info-section p {
-    color: #475569;
+    color: var(--text-on-light);
     font-size: 1rem;
     line-height: 1.6;
     max-width: 450px;
     font-family: 'Montserrat', sans-serif;
+    transition: color 0.25s ease;
 }
 
 @media (max-width: 768px) {
     .hero-content {
         width: 100%;
         margin-right: 0;
-         margin-left: 0;
+        margin-left: 0;
     }
+
     .hero-section {
-    background-image: url(../img/index/intro.avif);
-    background-position: 1400px;
-    background-size: cover;
-    min-height: 900px;
+        background-image: url(../img/index/intro.avif);
+        background-position: 1400px;
+        background-size: cover;
+        min-height: 900px;
     }
-    .hero-section p { font-size: 3rem; }
-    .quote-section p { font-size: 1.8rem; }
+
+    .hero-section p {
+        font-size: 3rem;
+    }
+
+    .quote-section p {
+        font-size: 1.8rem;
+    }
+
     .about-text h2,
-    .info-section h2 { font-size: 3rem; }
+    .info-section h2 {
+        font-size: 3rem;
+    }
+
+    .info-section,
+    .info-section.flex-md-row-reverse {
+        flex-direction: column !important;
+        height: auto;
+    }
+
     .info-img-wrap {
-        width: 100%;
-        min-height: 300px;
+        flex: 0 0 auto !important;
+        height: 500px;
     }
-    .info-img-wrap img {
-        width: 100%;
-        height: 300px;
-    }
-    .info-section .flex-fill {
+
+    .info-section > section {
+        flex: 0 0 auto !important;
         width: 100%;
     }
+
     .about-section aside {
         flex: 0 0 100%;
         height: 300px;
     }
+
     .about-section section {
         flex: 0 0 100%;
     }

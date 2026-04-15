@@ -1,21 +1,11 @@
 /* Author: Vsevolod Zyabkin */
 
-:root {
-  --bg:       #020617;
-  --accent:   #6366f1;
-  --accent2:  #4f46e5;
-  --card-bg:  #0f172a;
-  --card-border: #1e293b;
-  --text:     #f1f5f9;
-  --muted:    #94a3b8;
-  --font:     'Montserrat', sans-serif;
-}
-
 main {
   background-color: var(--bg);
   color: var(--text);
   min-height: calc(100vh - 300px);
   padding-bottom: 60px;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .routine-progress-bar {
@@ -42,7 +32,7 @@ main {
   height: 36px;
   border-radius: 50%;
   background: var(--card-bg);
-  border: 2px solid var(--card-border);
+  border: 2px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -58,6 +48,7 @@ main {
   font-family: var(--font);
   font-weight: 600;
   letter-spacing: 0.5px;
+  transition: color 0.25s ease;
 }
 
 .routine-progress-steps .step.active span {
@@ -74,9 +65,10 @@ main {
 
 .routine-progress-track {
   height: 4px;
-  background: var(--card-border);
+  background: var(--border);
   border-radius: 2px;
   overflow: hidden;
+  transition: background-color 0.25s ease;
 }
 
 .routine-progress-fill {
@@ -98,6 +90,7 @@ main > article:not(.routine-result) > h1 {
   text-align: center;
   margin-bottom: 40px;
   color: var(--text);
+  transition: color 0.25s ease;
 }
 
 .routine-grid {
@@ -122,8 +115,8 @@ main > article:not(.routine-result) > h1 {
   border-radius: 12px;
   overflow: hidden;
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background-color 0.25s ease;
   cursor: pointer;
 }
 
@@ -208,6 +201,7 @@ main > article:not(.routine-result) > h1 {
   font-weight: 800;
   color: var(--text);
   margin-bottom: 16px;
+  transition: color 0.25s ease;
 }
 
 .routine-description {
@@ -217,6 +211,7 @@ main > article:not(.routine-result) > h1 {
   max-width: 600px;
   margin: 0 auto;
   line-height: 1.7;
+  transition: color 0.25s ease;
 }
 
 .routine-result-cards {
@@ -228,10 +223,11 @@ main > article:not(.routine-result) > h1 {
 
 .info-card {
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 28px 20px;
   text-align: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .info-card-icon {
@@ -247,6 +243,7 @@ main > article:not(.routine-result) > h1 {
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 8px;
+  transition: color 0.25s ease;
 }
 
 .info-card p {
@@ -272,12 +269,14 @@ main > article:not(.routine-result) > h1 {
   font-size: 0.9rem;
   line-height: 1.65;
   color: var(--muted);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .result-note strong {
   color: var(--text);
   display: block;
   margin-bottom: 4px;
+  transition: color 0.25s ease;
 }
 
 .routine-weekly-plan > h2 {
@@ -286,6 +285,7 @@ main > article:not(.routine-result) > h1 {
   font-weight: 800;
   margin-bottom: 24px;
   color: var(--text);
+  transition: color 0.25s ease;
 }
 
 .routine-days-grid {
@@ -296,9 +296,10 @@ main > article:not(.routine-result) > h1 {
 
 .routine-day {
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .routine-day.rest-day {
@@ -307,8 +308,9 @@ main > article:not(.routine-result) > h1 {
 
 .routine-day-header {
   padding: 16px 20px;
-  background: #0d1526;
-  border-bottom: 1px solid var(--card-border);
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .routine-day-header h3 {
@@ -317,6 +319,7 @@ main > article:not(.routine-result) > h1 {
   font-weight: 800;
   color: var(--text);
   margin-bottom: 2px;
+  transition: color 0.25s ease;
 }
 
 .routine-day-focus {
@@ -343,6 +346,7 @@ main > article:not(.routine-result) > h1 {
   padding-left: 16px;
   position: relative;
   line-height: 1.4;
+  transition: color 0.25s ease;
 }
 
 .routine-day ul li::before {
@@ -376,7 +380,7 @@ main > article:not(.routine-result) > h1 {
 }
 
 .routine-lock-card {
-  background: #0d1226;
+  background: var(--card-bg);
   border: 1px solid var(--accent);
   border-radius: 20px;
   padding: 48px 40px;
@@ -384,6 +388,7 @@ main > article:not(.routine-result) > h1 {
   max-width: 440px;
   width: 100%;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+  transition: background-color 0.25s ease;
 }
 
 .routine-lock-emoji {
@@ -398,6 +403,7 @@ main > article:not(.routine-result) > h1 {
   font-weight: 800;
   color: var(--text);
   margin-bottom: 12px;
+  transition: color 0.25s ease;
 }
 
 .routine-lock-card p {
@@ -406,6 +412,7 @@ main > article:not(.routine-result) > h1 {
   color: var(--muted);
   line-height: 1.7;
   margin-bottom: 28px;
+  transition: color 0.25s ease;
 }
 
 .routine-lock-btns {
@@ -437,8 +444,9 @@ main > article:not(.routine-result) > h1 {
 
 .lock-btn--secondary {
   background: transparent;
-  border: 1px solid #334155;
+  border: 1px solid var(--border-subtle);
   color: var(--muted);
+  transition: border-color 0.2s, color 0.2s;
 }
 
 .lock-btn--secondary:hover {
@@ -447,7 +455,7 @@ main > article:not(.routine-result) > h1 {
 }
 
 .routine-upgrade-banner {
-  background: #1e1a2e;
+  background: var(--card-bg);
   border: 1px solid #6366f1;
   border-radius: 10px;
   padding: 18px 24px;
@@ -457,10 +465,12 @@ main > article:not(.routine-result) > h1 {
   font-size: 0.9rem;
   color: var(--muted);
   line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .routine-upgrade-banner strong {
   color: var(--text);
+  transition: color 0.25s ease;
 }
 
 .restart-btn {
@@ -487,6 +497,7 @@ main > article:not(.routine-result) > h1 {
   font-family: var(--font);
   color: var(--muted);
   font-size: 1.1rem;
+  transition: color 0.25s ease;
 }
 
 .routine-empty-state {
@@ -501,7 +512,8 @@ main > article:not(.routine-result) > h1 {
 .routine-empty-state p {
   font-family: var(--font);
   font-size: 1.2rem;
-  color: #94a3b8;
+  color: var(--muted);
+  transition: color 0.25s ease;
 }
 
 .days-card {
@@ -527,6 +539,7 @@ main > article:not(.routine-result) > h1 {
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 8px;
+  transition: color 0.25s ease;
 }
 
 .days-schedule {
@@ -535,6 +548,7 @@ main > article:not(.routine-result) > h1 {
   color: var(--text);
   opacity: 0.7;
   margin-bottom: 0;
+  transition: color 0.25s ease;
 }
 
 @media (max-width: 900px) {
