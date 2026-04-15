@@ -8,6 +8,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+require_once __DIR__ . '/lang.php';
+init_lang();
+
 // Detectar si la petición es una llamada AJAX/API (no navegador)
 function isApiRequest(): bool {
     return (

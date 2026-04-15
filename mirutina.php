@@ -44,7 +44,6 @@ try {
     error_log('Error al cargar rutina: ' . $e->getMessage());
 }
 
-// Mapa de tipos de cuerpo y objetivos a slugs amigables para JS/CSS
 $cuerpoSlugMap = [
     'Delgado' => 'slim',
     'Promedio' => 'average',
@@ -66,7 +65,6 @@ $numDias = (int) ($rutina['num_dias'] ?? 0);
 if ($numDias < 3 || $numDias > 6)
     $numDias = 3;
 
-// Usar la edad guardada; si no, intentar auto-detectar a partir de fecha_nacimiento
 $edad = $rutina['edad'] ?? '';
 if (empty($edad) && !empty($rutina['fecha_nacimiento'])) {
     $age = (new DateTime)->diff(new DateTime($rutina['fecha_nacimiento']))->y;
@@ -85,22 +83,21 @@ if (empty($edad))
 $hasRoutine = $rutina && $bodyTypeSlug && $goalSlug;
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Rutina - JavaFit</title>
+    <title><?= t('myrutine.title') ?></title>
 
-    <meta name="description" content="Consulta tu rutina de entrenamiento personalizada en JavaFit y sigue tu plan adaptado a tus objetivos y características físicas.">
+    <meta name="description" content="<?= t('myrutine.meta_desc') ?>">
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Mi Rutina - JavaFit">
-    <meta property="og:description" content="Consulta tu rutina de entrenamiento personalizada en JavaFit y sigue tu plan adaptado a tus objetivos y características físicas.">
+    <meta property="og:title" content="<?= t('myrutine.title') ?>">
+    <meta property="og:description" content="<?= t('myrutine.meta_desc') ?>">
     <meta property="og:image" content="assets/img/rutina/meta/ganar-musculo.webp">
-    <meta property="og:locale" content="es_ES">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
@@ -117,17 +114,15 @@ $hasRoutine = $rutina && $bodyTypeSlug && $goalSlug;
                 data-gender="<?= $generoSlug ?>" data-days="<?= $numDias ?>"
                 data-body-type="<?= htmlspecialchars($bodyTypeSlug) ?>" data-goal="<?= htmlspecialchars($goalSlug) ?>">
                 <div class="routine-loading">
-                    <p>Cargando tu rutina&hellip;</p>
+                    <p><?= t('routine.loading') ?></p>
                 </div>
             </article>
         <?php else: ?>
             <div class="routine-empty-state"
                 style="padding:100px 10%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px;">
-                <p style="color:#94a3b8;font-size:1.2rem;font-family:sans-serif;">Todavía no tienes ninguna rutina guardada.
-                </p>
+                <p style="color:#94a3b8;font-size:1.2rem;font-family:sans-serif;"><?= t('myrutine.empty') ?></p>
                 <a href="rutina.php" class="restart-btn"
-                    style="display:inline-block;padding:14px 40px;background:#6366f1;color:#fff;border-radius:6px;font-weight:700;font-family:sans-serif;">Crear
-                    mi rutina</a>
+                    style="display:inline-block;padding:14px 40px;background:#6366f1;color:#fff;border-radius:6px;font-weight:700;font-family:sans-serif;"><?= t('myrutine.create_btn') ?></a>
             </div>
         <?php endif; ?>
 

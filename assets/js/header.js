@@ -20,3 +20,34 @@
         });
     });
 })();
+
+// Controla el cambio de tema claro/oscuro
+(function () {
+    var STORAGE_KEY = 'javafit-theme';
+    var html = document.documentElement;
+    var btn = document.querySelector('.theme-toggle');
+    if (!btn) return;
+
+    function isLight() {
+        return html.getAttribute('data-theme') === 'light';
+    }
+
+    function updateButton(light) {
+        btn.setAttribute('aria-label', light ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+        btn.setAttribute('data-label', light ? 'Tema oscuro' : 'Tema claro');
+    }
+
+    // Sync button state with current theme (set by anti-FOUC script)
+    updateButton(isLight());
+
+    btn.addEventListener('click', function () {
+        var light = !isLight();
+        if (light) {
+            html.setAttribute('data-theme', 'light');
+        } else {
+            html.removeAttribute('data-theme');
+        }
+        localStorage.setItem(STORAGE_KEY, light ? 'light' : 'dark');
+        updateButton(light);
+    });
+})();

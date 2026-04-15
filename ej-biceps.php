@@ -1,24 +1,22 @@
 <?php
 require_once 'assets/php/connection.php';
 ?>
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicios para Bíceps - JavaFit</title>
+    <title><?= t('ej.biceps.title') ?></title>
 
-    <meta name="description" content="Descubre ejercicios para bíceps en JavaFit y fortalece tus brazos con rutinas enfocadas en hipertrofia, fuerza y técnica correcta.">
+    <meta name="description" content="<?= t('ej.biceps.meta_desc') ?>">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa, Hector Giner">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Ejercicios para Bíceps - JavaFit">
-    <meta property="og:description" content="Descubre ejercicios para bíceps en JavaFit y fortalece tus brazos con rutinas enfocadas en hipertrofia, fuerza y técnica correcta.">
-    <meta property="og:image" content="assets/img/exercise-item/biceps/curl-con-barra-z.webp">
-    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="<?= t('ej.biceps.title') ?>">
+    <meta property="og:description" content="<?= t('ej.biceps.meta_desc') ?>">
+    <meta property="og:image" content="assets/img/exercise-item/biceps/curl-con-barra.webp">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
@@ -29,81 +27,78 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
 
     <main>
-        <h1>Ejercicios para Biceps</h1>
+        <a href="ejercicios.php" class="ej-back">&#8592; <?= t('exercises.back') ?></a>
+        <h1><?= t('ej.biceps.h1') ?></h1>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/curl-con-barra-olimpica.webp"
-                        alt="Curl con Barra Olímpica">
+                    <img src="assets/img/exercise-item/biceps/curl-con-barra.webp" alt="<?= t('ej.biceps.e1.name') ?>">
                 </figure>
-                <h2>Curl con Barra Olímpica ???</h2>
-                <p>Un ejercicio avanzado que utiliza una barra olímpica para trabajar los bíceps con mayor resistencia.
-                </p>
+                <h2><?= t('ej.biceps.e1.name') ?></h2>
+                <p><?= t('ej.biceps.e1.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/curl-con-barra-z.webp" alt="Curl con Barra Z">
+                    <img src="assets/img/exercise-item/biceps/curl-con-barra-ez.webp" alt="<?= t('ej.biceps.e2.name') ?>">
                 </figure>
-                <h2>Curl con Barra Z</h2>
-                <p>Un ejercicio clásico que utiliza una barra Z para reducir la tensión en las muñecas.</p>
+                <h2><?= t('ej.biceps.e2.name') ?></h2>
+                <p><?= t('ej.biceps.e2.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/curl-con-polea.webp" alt="Curl con Polea">
+                    <img src="assets/img/exercise-item/biceps/curl-alterno-con-mancuernas.webp" alt="<?= t('ej.biceps.e3.name') ?>">
                 </figure>
-                <h2>Curl con Polea</h2>
-                <p>Un ejercicio asistido con polea para mantener una tensión constante en los bíceps.</p>
+                <h2><?= t('ej.biceps.e3.name') ?></h2>
+                <p><?= t('ej.biceps.e3.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/curl-concentrado.webp" alt="Curl Concentrado">
+                    <img src="assets/img/exercise-item/biceps/curl-alterno-de-martillo-con-mancuernas.webp" alt="<?= t('ej.biceps.e4.name') ?>">
                 </figure>
-                <h2>Curl Concentrado</h2>
-                <p>Un ejercicio que aísla los bíceps al realizar el curl de manera unilateral.</p>
+                <h2><?= t('ej.biceps.e4.name') ?></h2>
+                <p><?= t('ej.biceps.e4.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/curl-declinado.webp" alt="Curl Declinado">
+                    <img src="assets/img/exercise-item/biceps/curl-inclinado-con-mancuernas.webp" alt="<?= t('ej.biceps.e5.name') ?>">
                 </figure>
-                <h2>Curl Declinado ???</h2>
-                <p>Trabaja los bíceps desde un ángulo diferente utilizando un banco declinado.</p>
+                <h2><?= t('ej.biceps.e5.name') ?></h2>
+                <p><?= t('ej.biceps.e5.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/curl-inclinado.webp" alt="Curl Inclinado">
+                    <img src="assets/img/exercise-item/biceps/curl-concentrado-con-mancuerna.webp" alt="<?= t('ej.biceps.e6.name') ?>">
                 </figure>
-                <h2>Curl Inclinado</h2>
-                <p>Un ejercicio que aísla los bíceps al realizar el curl en un banco inclinado.</p>
+                <h2><?= t('ej.biceps.e6.name') ?></h2>
+                <p><?= t('ej.biceps.e6.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/culr-martillo-con-polea-y-con-mancuernas.webp"
-                        alt="Curl Martillo con Polea y con Mancuernas">
+                    <img src="assets/img/exercise-item/biceps/curl-con-cuerda-en-polea.webp" alt="<?= t('ej.biceps.e7.name') ?>">
                 </figure>
-                <h2>Curl Martillo con Polea y con Mancuernas</h2>
-                <p>Un ejercicio versátil que trabaja los bíceps braquiales y los antebrazos.</p>
+                <h2><?= t('ej.biceps.e7.name') ?></h2>
+                <p><?= t('ej.biceps.e7.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/biceps/culr-precicador-en-banco.webp"
-                        alt="Curl Predicador en Banco">
+                    <img src="assets/img/exercise-item/biceps/curl-de-predicador-con-barra-ez.webp" alt="<?= t('ej.biceps.e8.name') ?>">
                 </figure>
-                <h2>Curl Predicador en Banco</h2>
-                <p>Un ejercicio que aísla los bíceps utilizando un banco predicador.</p>
+                <h2><?= t('ej.biceps.e8.name') ?></h2>
+                <p><?= t('ej.biceps.e8.desc') ?></p>
             </section>
         </article>
     </main>

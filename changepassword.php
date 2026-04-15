@@ -17,33 +17,29 @@ if ($stmt = $conn->prepare($sql)) {
         $user = $result->fetch_assoc();
         $email = $user['correo'];
     } else {
-        echo "Error: Usuario no encontrado.";
         exit();
     }
     $stmt->close();
 } else {
-    echo "Error: No se pudo preparar la consulta.";
     exit();
 }
 ?>
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cambiar Contraseña - JavaFit</title>
+    <title><?= t('changepw.title') ?></title>
 
-    <meta name="description" content="Cambia tu contraseña de JavaFit de forma segura para mantener protegida tu cuenta y tu información personal.">
+    <meta name="description" content="<?= t('changepw.meta_desc') ?>">
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Cambiar Contraseña - JavaFit">
-    <meta property="og:description" content="Cambia tu contraseña de JavaFit de forma segura para mantener protegida tu cuenta y tu información personal.">
+    <meta property="og:title" content="<?= t('changepw.title') ?>">
+    <meta property="og:description" content="<?= t('changepw.meta_desc') ?>">
     <meta property="og:image" content="assets/img/favicon.ico">
-    <meta property="og:locale" content="es_ES">
 
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
@@ -56,22 +52,20 @@ if ($stmt = $conn->prepare($sql)) {
     <?php include 'header.php'; ?>
 
     <main>
-        <h1>Cambiar Contraseña</h1>
+        <h1><?= t('changepw.h1') ?></h1>
         <article>
             <section>
                 <form action="assets/php/changepassword.php" method="POST" id="changePasswordForm">
-                    <input type="hidden" name="csrf_token"
-                        value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
-                    <label for="correo">Email</label>
-                    <input type="email" id="correo" name="correo" value="<?php echo htmlspecialchars($email); ?>"
-                        readonly required>
-                    <label for="codigo">Codigo</label>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+                    <label for="correo"><?= t('changepw.email') ?></label>
+                    <input type="email" id="correo" name="correo" value="<?php echo htmlspecialchars($email); ?>" readonly required>
+                    <label for="codigo"><?= t('changepw.code') ?></label>
                     <input type="number" id="codigo" name="codigo" required>
-                    <label for="npassword">Nueva Contraseña</label>
+                    <label for="password"><?= t('changepw.new_pw') ?></label>
                     <input type="password" id="password" name="password" required>
-                    <label for="confirm-password">Confirmar Contraseña</label>
+                    <label for="confirm-password"><?= t('changepw.confirm_pw') ?></label>
                     <input type="password" id="confirm-password" name="confirm-password" required>
-                    <button type="submit">Cambiar Contraseña</button>
+                    <button type="submit"><?= t('changepw.btn') ?></button>
                 </form>
                 <p class="response"></p>
             </section>
@@ -84,7 +78,6 @@ if ($stmt = $conn->prepare($sql)) {
     <script src="assets/js/codigocheck.js"></script>
     <script src="assets/js/generarcodigo.js"></script>
     <script src="assets/js/showpassword.js"></script>
-
 </body>
 
 </html>

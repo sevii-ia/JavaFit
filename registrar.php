@@ -1,40 +1,37 @@
 <?php
 require_once 'assets/php/connection.php';
 
-// Revisar si hay un parámetro de error en la URL
 $error = '';
 $returnTo = isset($_GET['return']) && $_GET['return'] === 'rutina' ? 'rutina' : '';
 if (isset($_GET['error'])) {
     switch ($_GET['error']) {
         case 'user_exists':
-            $error = 'Error: Ya existe un usuario con este correo electrónico.';
+            $error = 'exists';
             break;
         case 'password_mismatch':
-            $error = 'Error: Las contraseñas no coinciden.';
+            $error = 'mismatch';
             break;
         default:
-            $error = 'Error desconocido.';
+            $error = 'unknown';
     }
 }
 ?>
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrar - JavaFit</title>
+    <title><?= t('register.title') ?></title>
 
-    <meta name="description" content="Crea tu cuenta en JavaFit y accede a rutinas personalizadas, seguimiento de progreso y herramientas para mejorar tu condición física.">
+    <meta name="description" content="<?= t('register.meta_desc') ?>">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Registrar - JavaFit">
-    <meta property="og:description" content="Crea tu cuenta en JavaFit y accede a rutinas personalizadas, seguimiento de progreso y herramientas para mejorar tu condición física.">
+    <meta property="og:title" content="<?= t('register.title') ?>">
+    <meta property="og:description" content="<?= t('register.meta_desc') ?>">
     <meta property="og:image" content="assets/img/favicon.ico">
-    <meta property="og:locale" content="es_ES">
 
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
@@ -47,7 +44,7 @@ if (isset($_GET['error'])) {
     <?php include 'header.php'; ?>
 
     <main>
-        <h1>Registrar</h1>
+        <h1><?= t('register.h1') ?></h1>
         <article>
             <section>
                 <form id="register-form" enctype="multipart/form-data">
@@ -55,70 +52,75 @@ if (isset($_GET['error'])) {
                         <input type="hidden" name="return" value="<?= htmlspecialchars($returnTo) ?>">
                     <?php endif; ?>
 
-                    <label for="nombre">Nombre</label>
+                    <label for="nombre"><?= t('register.name') ?></label>
                     <input type="text" id="nombre" name="nombre" required>
 
-                    <label for="apellido">Apellidos</label>
+                    <label for="apellido"><?= t('register.lastname') ?></label>
                     <input type="text" id="apellido" name="apellido" required>
 
-                    <label for="correo">Email</label>
+                    <label for="correo"><?= t('register.email') ?></label>
                     <input type="email" id="correo" name="correo" required>
 
-                    <label for="telefono">Teléfono</label>
+                    <label for="telefono"><?= t('register.phone') ?></label>
                     <input type="number" id="telefono" name="telefono" required>
 
-                    <label for="password">Contraseña</label>
+                    <label for="password"><?= t('register.password') ?></label>
                     <input type="password" id="password" name="password" required>
 
-                    <label for="confirm-password">Confirmar Contraseña</label>
+                    <label for="confirm-password"><?= t('register.confirm_pw') ?></label>
                     <input type="password" id="confirm-password" name="confirm-password" required>
 
-                    <label for="genero">Género</label>
+                    <label for="genero"><?= t('register.gender') ?></label>
                     <select id="genero" name="genero" required>
-                        <option value="Masculino">Masculino</option>
-                        <option value="Femenino">Femenino</option>
-                        <option value="Otro">Otro</option>
+                        <option value="Masculino"><?= t('register.gender_male') ?></option>
+                        <option value="Femenino"><?= t('register.gender_female') ?></option>
+                        <option value="Otro"><?= t('register.gender_other') ?></option>
                     </select>
 
-                    <label for="fecha-nacimiento">Fecha de Nacimiento</label>
+                    <label for="fecha-nacimiento"><?= t('register.birthdate') ?></label>
                     <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required>
 
-                    <label for="altura">Altura (cm)</label>
+                    <label for="altura"><?= t('register.height') ?></label>
                     <input type="number" id="altura" name="altura" step="0.1" required>
 
-                    <label for="peso">Peso (kg)</label>
+                    <label for="peso"><?= t('register.weight') ?></label>
                     <input type="number" id="peso" name="peso" step="0.1" required>
 
                     <label for="quiere_newsletter">
-                        <input type="checkbox" id="quiere_newsletter" name="quiere_newsletter"> ¿Desea recibir el
-                        boletín?
+                        <input type="checkbox" id="quiere_newsletter" name="quiere_newsletter"> <?= t('register.newsletter') ?>
                     </label>
 
-                    <label for="foto_path">Foto de Perfil (opcional)</label>
+                    <label for="foto_path"><?= t('register.photo') ?></label>
                     <input type="file" id="foto_path" name="foto_path" accept="image/*">
 
                     <p id="register-error" style="color:red;display:none;margin:8px 0 0;"></p>
 
-                    <button type="submit" id="register-submit">Registrar</button>
+                    <button type="submit" id="register-submit"><?= t('register.btn') ?></button>
                 </form>
 
                 <div id="verify-panel" hidden>
                     <p id="verify-info" style="margin:0 0 16px;"></p>
-                    <label for="codigo-registro">Código de verificación</label>
+                    <label for="codigo-registro"><?= t('register.verify_code') ?></label>
                     <input type="text" id="codigo-registro" maxlength="6" inputmode="numeric" pattern="[0-9]{6}"
                         placeholder="123456" autocomplete="one-time-code">
                     <p id="verify-error" style="color:red;display:none;margin:8px 0 0;"></p>
-                    <button type="button" id="verify-submit">Verificar</button>
+                    <button type="button" id="verify-submit"><?= t('register.verify_btn') ?></button>
                     <button type="button" id="verify-back" style="margin-top:8px;background:transparent;border:1px solid #334155;
-                                   color:#94a3b8;cursor:pointer;">← Volver al formulario</button>
+                                   color:#94a3b8;cursor:pointer;"><?= t('register.verify_back') ?></button>
                 </div>
 
-                <?php if ($error): ?>
-                    <p style="color:red;"><?= htmlspecialchars($error) ?></p>
+                <?php if ($error === 'exists'): ?>
+                    <p style="color:red;"><?= t('register.err_exists') ?></p>
+                <?php elseif ($error === 'mismatch'): ?>
+                    <p style="color:red;"><?= t('register.err_mismatch') ?></p>
+                <?php elseif ($error): ?>
+                    <p style="color:red;"><?= t('register.err_unknown') ?></p>
                 <?php endif; ?>
-                <p>¿Ya tienes una cuenta? <a
-                        href="login.php<?= $returnTo ? '?return=' . htmlspecialchars($returnTo) : '' ?>">Inicia sesión
-                        aquí</a></p>
+                <?php
+                $returnParam = $returnTo ? '?return=' . htmlspecialchars($returnTo) : '';
+                $hasAccountText = str_replace(':return', $returnParam, t_raw('register.has_account'));
+                ?>
+                <p><?= $hasAccountText ?></p>
             </section>
         </article>
     </main>

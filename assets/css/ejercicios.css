@@ -1,20 +1,11 @@
 /* Author: Vsevolod Zyabkin */
 
-:root {
-  --bg:      #020617;
-  --card-bg: #0f172a;
-  --border:  #1e293b;
-  --text:    #f1f5f9;
-  --muted:   #94a3b8;
-  --accent:  #6366f1;
-  --font:    'Montserrat', sans-serif;
-}
-
 main {
   background-color: var(--bg);
   color: var(--text);
   min-height: calc(100vh - 300px);
   padding-bottom: 80px;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .ej-header {
@@ -28,12 +19,14 @@ main {
   font-weight: 800;
   color: var(--text);
   margin-bottom: 12px;
+  transition: color 0.25s ease;
 }
 
 .ej-access-note {
   font-family: var(--font);
   font-size: 0.88rem;
   color: var(--muted);
+  transition: color 0.25s ease;
 }
 
 .ej-access-note a {
@@ -56,7 +49,7 @@ main {
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background-color 0.25s ease;
 }
 
 .ej-item:not(.ej-item--locked):hover {
@@ -104,7 +97,7 @@ main {
 }
 
 .ej-item--locked:hover {
-  border-color: #475569;
+  border-color: var(--border-subtle);
 }
 
 .ej-img-blur {

@@ -3,14 +3,16 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-    background: #020617;
+    background: var(--bg);
+    transition: background-color 0.25s ease;
 }
 
 main {
-    background: #020617;
+    background: var(--bg);
     min-height: calc(100vh - 64px);
     padding: 48px 32px 80px;
     font-family: 'Montserrat', sans-serif;
+    transition: background-color 0.25s ease;
 }
 
 .cuerpo-header {
@@ -21,14 +23,16 @@ main {
 .cuerpo-header h1 {
     font-size: clamp(1.6rem, 3vw, 2.2rem);
     font-weight: 800;
-    color: #f1f5f9;
+    color: var(--text);
     margin-bottom: 8px;
+    transition: color 0.25s ease;
 }
 
 .cuerpo-header p {
     font-size: 0.9rem;
-    color: #64748b;
+    color: var(--text-faint);
     font-weight: 500;
+    transition: color 0.25s ease;
 }
 
 .cuerpo-layout {
@@ -57,7 +61,8 @@ main {
     width: 100%;
     height: auto;
     border-radius: 12px;
-    border: 1px solid #1e293b;
+    border: 1px solid var(--border);
+    transition: border-color 0.25s ease;
 }
 
 .image-map-wrapper canvas {
@@ -78,8 +83,8 @@ main {
 }
 
 .cuerpo-info-idle {
-    background: #0f172a;
-    border: 1px solid #1e293b;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 28px 20px;
     display: flex;
@@ -87,23 +92,26 @@ main {
     align-items: center;
     gap: 14px;
     text-align: center;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .cuerpo-info-idle p {
     font-size: 0.82rem;
-    color: #475569;
+    color: var(--text-disabled);
     line-height: 1.6;
     margin: 0;
+    transition: color 0.25s ease;
 }
 
 .cuerpo-info-active {
-    background: #0f172a;
+    background: var(--card-bg);
     border: 1px solid #6366f1;
     border-radius: 14px;
     padding: 24px 20px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    transition: background-color 0.25s ease;
 }
 
 .cuerpo-muscle-label {
@@ -117,15 +125,17 @@ main {
 .cuerpo-muscle-name {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #f1f5f9;
+    color: var(--text);
     line-height: 1.3;
+    transition: color 0.25s ease;
 }
 
 .cuerpo-toggle {
-    background: #0f172a;
-    border: 1px solid #1e293b;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 14px 16px;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .cuerpo-toggle-label {
@@ -135,8 +145,9 @@ main {
     cursor: pointer;
     font-size: 0.84rem;
     font-weight: 600;
-    color: #94a3b8;
+    color: var(--muted);
     user-select: none;
+    transition: color 0.25s ease;
 }
 
 .cuerpo-toggle-label input[type="checkbox"] {
@@ -149,8 +160,8 @@ main {
 
 .cuerpo-tooltip {
     position: fixed;
-    background: #1e293b;
-    color: #f1f5f9;
+    background: var(--card-bg);
+    color: var(--text);
     font-family: 'Montserrat', sans-serif;
     font-size: 0.8rem;
     font-weight: 600;
@@ -159,7 +170,7 @@ main {
     pointer-events: none;
     z-index: 9000;
     white-space: nowrap;
-    border: 1px solid #334155;
+    border: 1px solid var(--border-subtle);
     box-shadow: 0 4px 16px rgba(0,0,0,0.4);
     transform: translate(12px, -50%);
 }
