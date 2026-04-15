@@ -4,6 +4,7 @@ require_once 'assets/php/connection.php';
 
 <link rel="stylesheet" href="assets/css/footer.css">
 <link rel="stylesheet" href="assets/css/chatbot.css">
+<link rel="stylesheet" href="assets/css/cookie-banner.css">
 
 <footer>
   <article>
@@ -37,13 +38,16 @@ require_once 'assets/php/connection.php';
   <article>
     <section>
       <ul>
-        <li><a href="index.php"><?= t('footer.nav.home') ?></a></li>
-        <li><a href="sobrenosotros.php"><?= t('footer.nav.about') ?></a></li>
-        <li><a href="planes.php"><?= t('footer.nav.plans') ?></a></li>
-        <li><a href="ejercicios.php"><?= t('footer.nav.exercises') ?></a></li>
-        <li><a href="rutina.php"><?= t('footer.nav.routine') ?></a></li>
-        <li><a href="politicaprivacidad.php"><?= t('footer.nav.privacy') ?></a></li>
-        <li><a href="avisolegal.php"><?= t('footer.nav.legal') ?></a></li>
+        <li><a href="./"><?= t('footer.nav.home') ?></a></li>
+        <li><a href="sobrenosotros"><?= t('footer.nav.about') ?></a></li>
+        <li><a href="planes"><?= t('footer.nav.plans') ?></a></li>
+        <li><a href="ejercicios"><?= t('footer.nav.exercises') ?></a></li>
+        <li><a href="rutina"><?= t('footer.nav.routine') ?></a></li>
+        <li><a href="politicaprivacidad"><?= t('footer.nav.privacy') ?></a></li>
+        <li><a href="politicacookies"><?= t('footer.nav.cookies') ?></a></li>
+        <li><a href="terminoscondiciones"><?= t('footer.nav.terms') ?></a></li>
+        <li><a href="condicionescontratacion"><?= t('footer.nav.contracting') ?></a></li>
+        <li><a href="avisolegal"><?= t('footer.nav.legal') ?></a></li>
       </ul>
     </section>
   </article>
@@ -118,3 +122,15 @@ require_once 'assets/php/connection.php';
 </div>
 
 <script src="assets/js/chatbot.js"></script>
+
+<div id="cookie-banner" role="region" aria-label="Cookie consent">
+  <p>
+    <?= t('cookie.text') ?>
+    <a href="politicaprivacidad"><?= t('cookie.policy') ?></a>.
+  </p>
+  <div class="cookie-actions">
+    <button class="cookie-decline"><?= t('cookie.decline') ?></button>
+    <button class="cookie-accept"><?= t('cookie.accept') ?></button>
+  </div>
+</div>
+<script src="assets/js/cookie-banner.js"></script>
