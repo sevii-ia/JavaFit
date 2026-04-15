@@ -195,17 +195,28 @@ tbody td:first-child {
 tbody td:nth-child(2) {
   color: var(--text);
   font-weight: 500;
-  max-width: 200px;
+  max-width: 180px;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-tbody td:nth-child(12) {
-  max-width: 120px;
+.admin-email {
   overflow: hidden;
   text-overflow: ellipsis;
-  color: var(--text-disabled);
-  font-size: 0.72rem;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.admin-card-avatar {
+  display: none;
+}
+
+
+tbody td:nth-child(12) {
+  width: 56px;
+  min-width: 56px;
+  max-width: 56px;
 }
 
 tbody td:nth-child(14),
@@ -478,13 +489,18 @@ main > a[href="enviarcorreos.php"]:hover {
 }
 
 .admin-user-photo {
+  display: block;
   width: 40px;
   height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
+  overflow: hidden;
   border: 2px solid var(--border);
   background: var(--border);
-  display: block;
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
@@ -625,7 +641,7 @@ main > a[href="enviarcorreos.php"]:hover {
   .edit-plan-btn { width: 100%; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   main {
     padding: 20px 12px 60px;
   }
@@ -672,17 +688,47 @@ main > a[href="enviarcorreos.php"]:hover {
     background: rgba(99, 102, 241, 0.05);
   }
 
-  /* ID row — compact header strip */
+  /* ID row — compact header strip with avatar */
   tbody td:first-child {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 7px 14px;
+    gap: 10px;
+    padding: 8px 14px;
     background: rgba(99, 102, 241, 0.07);
     font-size: 0.72rem;
     font-weight: 700;
     color: var(--text-disabled);
     border-bottom: 1px solid var(--border);
+  }
+
+  .admin-card-avatar {
+    display: block;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  /* Email row — override desktop max-width so full width is available */
+  tbody td:nth-child(2) {
+    max-width: none;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .admin-email {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: right;
+    font-size: 0.8rem;
   }
 
   /* All other tds: label on left, value on right */
@@ -716,11 +762,20 @@ main > a[href="enviarcorreos.php"]:hover {
     border-bottom: none;
     flex-wrap: wrap;
     gap: 6px;
-    justify-content: flex-end;
+    justify-content: flex-start;
+    padding: 12px 14px;
   }
 
-  /* Hide unimportant columns */
-  tbody td:nth-child(2),   /* email */
+  tbody td:last-child a,
+  tbody td:last-child button {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    min-width: 70px;
+  }
+
+  /* Hide unimportant columns on mobile */
   tbody td:nth-child(3),   /* phone */
   tbody td:nth-child(5),   /* lastname */
   tbody td:nth-child(6),   /* gender */
@@ -728,7 +783,7 @@ main > a[href="enviarcorreos.php"]:hover {
   tbody td:nth-child(8),   /* height */
   tbody td:nth-child(9),   /* weight */
   tbody td:nth-child(11),  /* newsletter */
-  tbody td:nth-child(14),  /* blocked */
+  tbody td:nth-child(12),  /* photo */
   tbody td:nth-child(15),  /* created */
   tbody td:nth-child(16) { /* updated */
     display: none;

@@ -34,7 +34,7 @@ require_once 'assets/php/connection.php';
 
         <section>
             <h2><?= t('privacy.s1.h') ?></h2>
-            <p><?= t('privacy.s1.intro') ?></p>
+            <p><?= t('privacy.s1.p') ?></p>
             <ul>
                 <li><?= t_raw('privacy.s1.li1') ?></li>
                 <li><?= t_raw('privacy.s1.li2') ?></li>
@@ -44,12 +44,13 @@ require_once 'assets/php/connection.php';
 
         <section>
             <h2><?= t('privacy.s2.h') ?></h2>
+            <p><?= t('privacy.s2.intro') ?></p>
             <ul>
-                <li><?= t('privacy.s2.li1') ?></li>
-                <li><?= t('privacy.s2.li2') ?></li>
-                <li><?= t('privacy.s2.li3') ?></li>
-                <li><?= t('privacy.s2.li4') ?></li>
-                <li><?= t('privacy.s2.li5') ?></li>
+                <li><?= t_raw('privacy.s2.li1') ?></li>
+                <li><?= t_raw('privacy.s2.li2') ?></li>
+                <li><?= t_raw('privacy.s2.li3') ?></li>
+                <li><?= t_raw('privacy.s2.li4') ?></li>
+                <li><?= t_raw('privacy.s2.li5') ?></li>
             </ul>
         </section>
 
@@ -57,9 +58,10 @@ require_once 'assets/php/connection.php';
             <h2><?= t('privacy.s3.h') ?></h2>
             <p><?= t('privacy.s3.intro') ?></p>
             <ul>
-                <li><?= t('privacy.s3.li1') ?></li>
-                <li><?= t('privacy.s3.li2') ?></li>
-                <li><?= t('privacy.s3.li3') ?></li>
+                <li><?= t_raw('privacy.s3.li1') ?></li>
+                <li><?= t_raw('privacy.s3.li2') ?></li>
+                <li><?= t_raw('privacy.s3.li3') ?></li>
+                <li><?= t_raw('privacy.s3.li4') ?></li>
             </ul>
         </section>
 
@@ -71,18 +73,16 @@ require_once 'assets/php/connection.php';
         <section>
             <h2><?= t('privacy.s5.h') ?></h2>
             <p><?= t('privacy.s5.p') ?></p>
+            <ul>
+                <li><?= t_raw('privacy.s5.li1') ?></li>
+                <li><?= t_raw('privacy.s5.li2') ?></li>
+                <li><?= t_raw('privacy.s5.li3') ?></li>
+            </ul>
         </section>
 
         <section>
             <h2><?= t('privacy.s6.h') ?></h2>
             <p><?= t('privacy.s6.intro') ?></p>
-            <ul>
-                <li><?= t('privacy.s6.li1') ?></li>
-                <li><?= t('privacy.s6.li2') ?></li>
-                <li><?= t('privacy.s6.li3') ?></li>
-                <li><?= t('privacy.s6.li4') ?></li>
-                <li><?= t('privacy.s6.li5') ?></li>
-            </ul>
         </section>
 
         <section>
@@ -92,26 +92,40 @@ require_once 'assets/php/connection.php';
 
         <section>
             <h2><?= t('privacy.s8.h') ?></h2>
-            <p><?= t('privacy.s8.p') ?></p>
-
-            <h3><?= t('privacy.s8.types') ?></h3>
+            <p><?= t('privacy.s8.intro') ?></p>
             <ul>
                 <li><?= t_raw('privacy.s8.li1') ?></li>
                 <li><?= t_raw('privacy.s8.li2') ?></li>
                 <li><?= t_raw('privacy.s8.li3') ?></li>
                 <li><?= t_raw('privacy.s8.li4') ?></li>
+                <li><?= t_raw('privacy.s8.li5') ?></li>
+                <li><?= t_raw('privacy.s8.li6') ?></li>
+                <li><?= t_raw('privacy.s8.li7') ?></li>
+                <li><?= t_raw('privacy.s8.li8') ?></li>
             </ul>
-
-            <h3><?= t('privacy.s8.mgmt') ?></h3>
-            <p><?= t('privacy.s8.mgmt_p') ?></p>
         </section>
 
         <section>
             <h2><?= t('privacy.s9.h') ?></h2>
-            <p><?= t('privacy.s9.intro') ?></p>
+            <p><?= t('privacy.s9.p') ?></p>
+        </section>
+
+        <section>
+            <h2><?= t('privacy.s10.h') ?></h2>
+            <p><?= t('privacy.s10.p') ?> <a href="politicacookies"><?= t('footer.nav.cookies') ?></a>.</p>
+        </section>
+
+        <section>
+            <h2><?= t('privacy.s11.h') ?></h2>
+            <p><?= t('privacy.s11.p') ?></p>
+        </section>
+
+        <section>
+            <h2><?= t('privacy.s12.h') ?></h2>
+            <p><?= t('privacy.s12.intro') ?></p>
             <address>
-                <strong><?= t('privacy.s9.email') ?>:</strong> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a><br>
-                <?= t('privacy.s9.address') ?>
+                <strong><?= t('privacy.s12.email') ?>:</strong> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a><br>
+                <?= t('privacy.s12.address') ?>
             </address>
         </section>
     </main>

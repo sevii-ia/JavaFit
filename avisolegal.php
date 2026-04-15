@@ -20,7 +20,7 @@ require_once 'assets/php/connection.php';
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/avisolegal.css">
+    <link rel="stylesheet" href="assets/css/politicaprivacidad.css">
 </head>
 
 <body>
@@ -61,7 +61,11 @@ require_once 'assets/php/connection.php';
         </section>
         <section>
             <h2><?= t('legal.s7.h') ?></h2>
-            <p><?= t('legal.s7.p') ?> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a>.</p>
+            <p><?= t('legal.s7.p') ?></p>
+        </section>
+        <section>
+            <h2><?= t('legal.s8.h') ?></h2>
+            <p><?= t('legal.s8.p') ?> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a>.</p>
         </section>
     </main>
     <?php include 'footer.php'; ?>
