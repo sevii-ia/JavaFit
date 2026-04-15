@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/adminpanel.css?v=<?= filemtime('assets/css/adminpanel.css') ?>">
+    <link rel="stylesheet" href="assets/css/adminpanel.css?v=7">
 </head>
 
 <body>
@@ -182,8 +182,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
                             data-plan="<?= $user['plan_nombre'] ? htmlspecialchars(strtolower($user['plan_nombre'])) : 'sin-plan' ?>"
                             data-blocked="<?= $user['bloqueado'] ? '1' : '0' ?>"
                             data-newsletter="<?= $user['quiere_newsletter'] ? '1' : '0' ?>">
-                            <td><?= htmlspecialchars($user['id_usuario']) ?></td>
-                            <td><?= htmlspecialchars($user['correo']) ?></td>
+                            <td>
+                                <img src="<?= htmlspecialchars($user['foto_path'] ?: 'assets/uploads/default.png') ?>" class="admin-card-avatar" alt="">
+                                <?= htmlspecialchars($user['id_usuario']) ?>
+                            </td>
+                            <td data-label="<?= t('admin.th_email') ?>"><span class="admin-email"><?= htmlspecialchars($user['correo']) ?></span></td>
                             <td><?= htmlspecialchars($user['telefono']) ?></td>
                             <td data-label="<?= t('admin.th_name') ?>"><?= htmlspecialchars($user['nombre']) ?></td>
                             <td><?= htmlspecialchars($user['apellido']) ?></td>
@@ -210,11 +213,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
                                     <span class="badge badge-sin-plan"><?= t('admin.no_plan') ?></span>
                                 <?php endif; ?>
                             </td>
-                            <td><span class="badge badge-<?= $user['bloqueado'] ? 'bloqueado' : 'activo' ?>"><?= $user['bloqueado'] ? t('admin.yes') : t('admin.no') ?></span></td>
+                            <td data-label="<?= t('admin.th_blocked') ?>"><span class="badge badge-<?= $user['bloqueado'] ? 'bloqueado' : 'activo' ?>"><?= $user['bloqueado'] ? t('admin.yes') : t('admin.no') ?></span></td>
                             <td><?= htmlspecialchars($user['creado_en']) ?></td>
                             <td><?= htmlspecialchars($user['actualizado_en']) ?></td>
                             <td>
-                                <a href="?edit_user=<?= $user['id_usuario'] ?>"><?= t('admin.edit') ?></a>
+                                <a href="?edit_user=<?= $user['id_usuario'] ?>#edit-section"><?= t('admin.edit') ?></a>
                                 <form method="POST" style="display:inline;">
                                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
                                     <input type="hidden" name="user_id" value="<?= $user['id_usuario'] ?>">
@@ -236,6 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
         <a href="enviarcorreos.php"><?= t('admin.send_emails') ?></a>
 
         <!-- Edit form -->
+        <div id="edit-section"></div>
         <?php if (isset($_GET['edit_user'])): ?>
             <?php
             $userId = intval($_GET['edit_user']);

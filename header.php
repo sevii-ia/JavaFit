@@ -34,27 +34,27 @@ $activeLang = current_lang();
         <ul>
             <?php
             $navLinks = [
-                'index.php'         => t('nav.home'),
-                'sobrenosotros.php' => t('nav.about'),
-                'planes.php'        => t('nav.plans'),
-                'ejercicios.php'    => t('nav.exercises'),
-                'cuerpo.php'        => t('nav.body'),
-                'rutina.php'        => t('nav.routine'),
+                'index.php'         => ['href' => './',              'label' => t('nav.home')],
+                'sobrenosotros.php' => ['href' => 'sobrenosotros',   'label' => t('nav.about')],
+                'planes.php'        => ['href' => 'planes',          'label' => t('nav.plans')],
+                'ejercicios.php'    => ['href' => 'ejercicios',      'label' => t('nav.exercises')],
+                'cuerpo.php'        => ['href' => 'cuerpo',          'label' => t('nav.body')],
+                'rutina.php'        => ['href' => 'rutina',          'label' => t('nav.routine')],
             ];
             if (($_SESSION['role'] ?? '') === 'admin') {
-                $navLinks['adminpanel.php'] = t('nav.admin');
+                $navLinks['adminpanel.php'] = ['href' => 'adminpanel', 'label' => t('nav.admin')];
             }
-            foreach ($navLinks as $file => $label):
+            foreach ($navLinks as $file => $nav):
                 $isActive = ($currentPage === $file);
                 ?>
-                <li><a href="<?= $file ?>" <?= $isActive ? ' class="active" aria-current="page"' : '' ?>><?= $label ?></a>
+                <li><a href="<?= $nav['href'] ?>" <?= $isActive ? ' class="active" aria-current="page"' : '' ?>><?= $nav['label'] ?></a>
                 </li>
             <?php endforeach; ?>
         </ul>
 
         <div class="nav-end">
         <?php if (!empty($_SESSION['user_name'])): ?>
-            <a class="nav-user" href="perfil.php">
+            <a class="nav-user" href="perfil">
                 <?= htmlspecialchars($_SESSION['user_name']) ?>
                 <?php if ($headerFoto): ?>
                     <img class="nav-photo" src="<?= htmlspecialchars($headerFoto) ?>" alt="Foto de perfil">
@@ -63,7 +63,7 @@ $activeLang = current_lang();
                 <?php endif; ?>
             </a>
         <?php else: ?>
-            <a class="nav-login" href="login.php"><?= t('nav.login') ?></a>
+            <a class="nav-login" href="login"><?= t('nav.login') ?></a>
         <?php endif; ?>
 
         <div class="lang-switcher" aria-label="Language / Idioma">

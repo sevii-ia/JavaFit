@@ -90,6 +90,16 @@ if (isset($_GET['error'])) {
                         <input type="checkbox" id="quiere_newsletter" name="quiere_newsletter"> <?= t('register.newsletter') ?>
                     </label>
 
+                    <label class="register-check-required">
+                        <input type="checkbox" name="accept_privacy" required>
+                        <?= t_raw('register.privacy_check') ?>
+                    </label>
+
+                    <label class="register-check-required">
+                        <input type="checkbox" name="accept_terms" required>
+                        <?= t_raw('register.terms_check') ?>
+                    </label>
+
                     <label for="foto_path"><?= t('register.photo') ?></label>
                     <input type="file" id="foto_path" name="foto_path" accept="image/*">
 
