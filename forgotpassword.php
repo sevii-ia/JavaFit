@@ -2,22 +2,21 @@
 require_once 'assets/php/connection.php';
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recuperar Contraseña - JavaFit</title>
+    <title><?= t('forgotpw.title') ?></title>
 
-    <meta name="description" content="Recupera el acceso a tu cuenta de JavaFit restableciendo tu contraseña de forma segura mediante verificación por código.">
+    <meta name="description" content="<?= t('forgotpw.meta_desc') ?>">
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Recuperar Contraseña - JavaFit">
-    <meta property="og:description" content="Recupera el acceso a tu cuenta de JavaFit restableciendo tu contraseña de forma segura mediante verificación por código.">
+    <meta property="og:title" content="<?= t('forgotpw.title') ?>">
+    <meta property="og:description" content="<?= t('forgotpw.meta_desc') ?>">
     <meta property="og:image" content="assets/img/favicon.ico">
-    <meta property="og:locale" content="es_ES">
 
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
@@ -31,29 +30,29 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
 
     <main>
-        <h1>Recuperar Contraseña</h1>
+        <h1><?= t('forgotpw.h1') ?></h1>
         <article>
             <section>
                 <form id="changePasswordForm">
-                    <label for="correo">Email</label>
+                    <label for="correo"><?= t('forgotpw.email') ?></label>
                     <input type="email" id="correo" name="correo" required autocomplete="email">
 
-                    <button type="button" id="sendCodeBtn" class="send-code-btn">Enviar código</button>
+                    <button type="button" id="sendCodeBtn" class="send-code-btn"><?= t('forgotpw.send_code') ?></button>
 
-                    <label for="codigo">Código de verificación</label>
-                    <input type="number" id="codigo" name="codigo" placeholder="6 dígitos" required>
+                    <label for="codigo"><?= t('forgotpw.code') ?></label>
+                    <input type="number" id="codigo" name="codigo" placeholder="<?= t('forgotpw.code_hint') ?>" required>
 
-                    <label for="password">Nueva contraseña</label>
+                    <label for="password"><?= t('forgotpw.new_pw') ?></label>
                     <input type="password" id="password" name="password" required>
 
-                    <label for="confirm-password">Confirmar contraseña</label>
+                    <label for="confirm-password"><?= t('forgotpw.confirm_pw') ?></label>
                     <input type="password" id="confirm-password" name="confirm-password" required>
 
-                    <button type="submit">Cambiar Contraseña</button>
+                    <button type="submit"><?= t('forgotpw.btn') ?></button>
                 </form>
 
                 <p class="response"></p>
-                <p class="back-link">¿Ya recordaste tu contraseña? <a href="login.php">Iniciar sesión</a></p>
+                <p class="back-link"><?= t_raw('forgotpw.remembered') ?></p>
             </section>
         </article>
     </main>

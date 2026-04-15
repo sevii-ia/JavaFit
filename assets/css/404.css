@@ -1,118 +1,107 @@
 /* Author: Vsevolod Zyabkin */
 
 .error-page {
-    min-height: 100vh;
+    min-height: calc(100vh - 64px);
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    padding: 20px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    padding: 40px 20px;
+    font-family: var(--font);
 }
 
 .error-card {
-    background: white;
-    border-radius: 15px;
-    padding: 60px 40px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 60px 48px;
     text-align: center;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    max-width: 600px;
+    max-width: 560px;
     width: 100%;
-    animation: slideInUp 0.6s ease-out;
+    animation: slideInUp 0.5s ease-out;
 }
 
 .error-card h1 {
-    font-size: 120px;
+    font-size: 112px;
     font-weight: 900;
-    margin: 0;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
     line-height: 1;
+    margin: 0 0 8px;
+    color: var(--accent);
+    letter-spacing: -4px;
 }
 
 .error-card h2 {
-    font-size: 32px;
-    margin: 20px 0 15px;
-    color: #333;
+    font-size: 1.6rem;
     font-weight: 700;
+    color: var(--text);
+    margin: 0 0 14px;
 }
 
 .error-card p {
-    font-size: 16px;
-    color: #666;
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.65;
     margin: 0 0 40px;
-    line-height: 1.6;
 }
 
 .error-actions {
     display: flex;
-    gap: 15px;
+    gap: 12px;
     justify-content: center;
     flex-wrap: wrap;
 }
 
 .error-actions a {
     display: inline-block;
-    padding: 12px 30px;
+    padding: 11px 28px;
     border-radius: 8px;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 0.9rem;
     font-weight: 600;
-    transition: all 0.3s ease;
-    border: 2px solid transparent;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .error-actions a:first-child {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
 }
 
 .error-actions a:first-child:hover {
+    background: var(--accent2);
+    border-color: var(--accent2);
     transform: translateY(-2px);
-    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
 }
 
 .error-actions a:last-child {
-    background: white;
-    color: #667eea;
-    border: 2px solid #667eea;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
 }
 
 .error-actions a:last-child:hover {
-    background: #667eea;
-    color: white;
+    background: rgba(99, 102, 241, 0.1);
     transform: translateY(-2px);
 }
 
 @keyframes slideInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Responsive Design */
 @media (max-width: 600px) {
     .error-card {
-        padding: 40px 20px;
+        padding: 44px 28px;
     }
 
     .error-card h1 {
         font-size: 80px;
+        letter-spacing: -2px;
     }
 
     .error-card h2 {
-        font-size: 24px;
-    }
-
-    .error-card p {
-        font-size: 14px;
+        font-size: 1.3rem;
     }
 
     .error-actions {
@@ -127,19 +116,10 @@
 
 @media (max-width: 400px) {
     .error-card {
-        padding: 30px 15px;
+        padding: 32px 18px;
     }
 
     .error-card h1 {
-        font-size: 60px;
-    }
-
-    .error-card h2 {
-        font-size: 20px;
-    }
-
-    .error-actions a {
-        padding: 10px 20px;
-        font-size: 14px;
+        font-size: 64px;
     }
 }

@@ -1,24 +1,22 @@
 <?php
 require_once 'assets/php/connection.php';
 ?>
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicios para Tríceps - JavaFit</title>
+    <title><?= t('ej.triceps.title') ?></title>
 
-    <meta name="description" content="Descubre ejercicios para tríceps en JavaFit con técnicas y recomendaciones para fortalecer y desarrollar tus brazos eficazmente.">
+    <meta name="description" content="<?= t('ej.triceps.meta_desc') ?>">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa, Hector Giner">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Ejercicios para Tríceps - JavaFit">
-    <meta property="og:description" content="Descubre ejercicios para tríceps en JavaFit con técnicas y recomendaciones para fortalecer y desarrollar tus brazos eficazmente.">
-    <meta property="og:image" content="assets/img/exercise-item/triceps/extension-de-triceps-en-polea-agarre-v.webp">
-    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="<?= t('ej.triceps.title') ?>">
+    <meta property="og:description" content="<?= t('ej.triceps.meta_desc') ?>">
+    <meta property="og:image" content="assets/img/exercise-item/triceps/extension-de-triceps-en-polea.webp">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
@@ -29,71 +27,82 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
 
     <main>
-        <h1>Ejercicios para Tríceps</h1>
+        <a href="ejercicios.php" class="ej-back">&#8592; <?= t('exercises.back') ?></a>
+        <h1><?= t('ej.triceps.h1') ?></h1>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/triceps/extension-agarre-una-mano-polea.webp"
-                        alt="Extensión Agarre Una Mano Polea">
+                    <img src="assets/img/exercise-item/triceps/extension-de-triceps-en-polea.webp" alt="<?= t('ej.triceps.e1.name') ?>">
                 </figure>
-                <h2>Extensión Agarre Una Mano Polea ???</h2>
-                <p>Un ejercicio unilateral que permite trabajar cada tríceps de forma aislada para un desarrollo
-                    equilibrado.</p>
+                <h2><?= t('ej.triceps.e1.name') ?></h2>
+                <p><?= t('ej.triceps.e1.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/triceps/extension-de-triceps-en-polea-agarre-v.webp"
-                        alt="Extensión de Tríceps en Polea Agarre V">
+                    <img src="assets/img/exercise-item/triceps/extension-de-triceps-en-polea-con-cuerda.webp" alt="<?= t('ej.triceps.e2.name') ?>">
                 </figure>
-                <h2>Extensión de Tríceps en Polea Agarre V</h2>
-                <p>Fortalece los tríceps utilizando una polea con agarre en forma de V para un rango de movimiento
-                    óptimo.</p>
+                <h2><?= t('ej.triceps.e2.name') ?></h2>
+                <p><?= t('ej.triceps.e2.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/triceps/extension-de-triceps-tumbado.webp"
-                        alt="Extensión de Tríceps Tumbado">
+                    <img src="assets/img/exercise-item/triceps/extension-de-triceps-con-cable-a-una-mano.webp" alt="<?= t('ej.triceps.e3.name') ?>">
                 </figure>
-                <h2>Extensión de Tríceps Tumbado</h2>
-                <p>Un ejercicio clásico para trabajar los tríceps desde una posición tumbada, ideal para el desarrollo
-                    muscular.</p>
+                <h2><?= t('ej.triceps.e3.name') ?></h2>
+                <p><?= t('ej.triceps.e3.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/triceps/extension-en-polea-con-cuerda.webp"
-                        alt="Extensión en Polea con Cuerda">
+                    <img src="assets/img/exercise-item/triceps/extension-de-triceps-con-cable-de-agarre-inverso-con-barra.webp" alt="<?= t('ej.triceps.e4.name') ?>">
                 </figure>
-                <h2>Extensión en Polea con Cuerda</h2>
-                <p>Un ejercicio versátil que permite trabajar los tríceps con un enfoque en la técnica y el control.</p>
+                <h2><?= t('ej.triceps.e4.name') ?></h2>
+                <p><?= t('ej.triceps.e4.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/triceps/fondos-en-banco.webp" alt="Fondos en Banco">
+                    <img src="assets/img/exercise-item/triceps/extension-de-triceps-tumbado.webp" alt="<?= t('ej.triceps.e5.name') ?>">
                 </figure>
-                <h2>Fondos en Banco ???</h2>
-                <p>Un ejercicio efectivo para trabajar los tríceps utilizando el peso corporal y un banco.</p>
+                <h2><?= t('ej.triceps.e5.name') ?></h2>
+                <p><?= t('ej.triceps.e5.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/triceps/press-de-banca-agarre-cerrado.webp"
-                        alt="Press de Banca Agarre Cerrado">
+                    <img src="assets/img/exercise-item/triceps/extension-de-triceps-sobre-la-cabeza.webp" alt="<?= t('ej.triceps.e6.name') ?>">
                 </figure>
-                <h2>Press de Banca Agarre Cerrado</h2>
-                <p>Un ejercicio compuesto que trabaja los tríceps y el pecho utilizando un agarre cerrado en la barra.
-                </p>
+                <h2><?= t('ej.triceps.e6.name') ?></h2>
+                <p><?= t('ej.triceps.e6.desc') ?></p>
+            </section>
+        </article>
+        <article>
+            <section>
+                <figure>
+                    <img src="assets/img/exercise-item/triceps/press-banca-con-agarre-cerrado.webp" alt="<?= t('ej.triceps.e7.name') ?>">
+                </figure>
+                <h2><?= t('ej.triceps.e7.name') ?></h2>
+                <p><?= t('ej.triceps.e7.desc') ?></p>
+            </section>
+        </article>
+        <article>
+            <section>
+                <figure>
+                    <img src="assets/img/exercise-item/triceps/patadas-traseras.webp" alt="<?= t('ej.triceps.e8.name') ?>">
+                </figure>
+                <h2><?= t('ej.triceps.e8.name') ?></h2>
+                <p><?= t('ej.triceps.e8.desc') ?></p>
             </section>
         </article>
     </main>
+
     <?php include 'footer.php'; ?>
 </body>
 

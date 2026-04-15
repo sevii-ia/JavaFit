@@ -8,18 +8,18 @@ require_once 'assets/php/connection.php';
 <footer>
   <article>
     <section>
-      <h2>Contactanos</h2>
-      <p>Escribe tu mensaje aqui...</p>
+      <h2><?= t('footer.contact.title') ?></h2>
+      <p><?= t('footer.contact.intro') ?></p>
       <form action="assets/php/contactanos.php" method="post" class="contactForm">
-        <label for="first-name">Nombre</label>
-        <input type="text" id="first-name" name="first-name" placeholder="Nombre" required>
-        <label for="last-name">Apellidos</label>
-        <input type="text" id="last-name" name="last-name" placeholder="Apellidos" required>
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="Email" required>
-        <label for="message">Escribe tu mensaje aqui...</label>
-        <textarea name="message" id="message" placeholder="Escribe tu mensaje aqui..." required></textarea>
-        <button type="submit">Enviar</button>
+        <label for="first-name"><?= t('footer.contact.name') ?></label>
+        <input type="text" id="first-name" name="first-name" placeholder="<?= t('footer.contact.name') ?>" required>
+        <label for="last-name"><?= t('footer.contact.lastname') ?></label>
+        <input type="text" id="last-name" name="last-name" placeholder="<?= t('footer.contact.lastname') ?>" required>
+        <label for="email"><?= t('footer.contact.email') ?></label>
+        <input type="email" id="email" name="email" placeholder="<?= t('footer.contact.email') ?>" required>
+        <label for="message"><?= t('footer.contact.message') ?></label>
+        <textarea name="message" id="message" placeholder="<?= t('footer.contact.message') ?>" required></textarea>
+        <button type="submit"><?= t('footer.contact.send') ?></button>
       </form>
       <p class="response"></p>
     </section>
@@ -37,26 +37,26 @@ require_once 'assets/php/connection.php';
   <article>
     <section>
       <ul>
-        <li><a href="index.php">Inicio</a></li>
-        <li><a href="sobrenosotros.php">Sobre nosotros</a></li>
-        <li><a href="planes.php">Planes</a></li>
-        <li><a href="ejercicios.php">Ejercicios</a></li>
-        <li><a href="rutina.php">Rutina</a></li>
-        <li><a href="politicaprivacidad.php">Política de privacidad</a></li>
-        <li><a href="avisolegal.php">Aviso Legal</a></li>
+        <li><a href="index.php"><?= t('footer.nav.home') ?></a></li>
+        <li><a href="sobrenosotros.php"><?= t('footer.nav.about') ?></a></li>
+        <li><a href="planes.php"><?= t('footer.nav.plans') ?></a></li>
+        <li><a href="ejercicios.php"><?= t('footer.nav.exercises') ?></a></li>
+        <li><a href="rutina.php"><?= t('footer.nav.routine') ?></a></li>
+        <li><a href="politicaprivacidad.php"><?= t('footer.nav.privacy') ?></a></li>
+        <li><a href="avisolegal.php"><?= t('footer.nav.legal') ?></a></li>
       </ul>
     </section>
   </article>
   <article>
     <section>
-      <p>© <?= date('Y') ?> JavaFit. All rights reserved.</p>
+      <p><?= t('footer.rights', ['year' => date('Y')]) ?></p>
     </section>
   </article>
 </footer>
 
 <div class="chat-widget">
 
-  <button class="chat-toggle" aria-label="Abrir asistente FitBot">
+  <button class="chat-toggle" aria-label="<?= t('chat.open') ?>">
     <svg class="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
       stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -68,7 +68,7 @@ require_once 'assets/php/connection.php';
     <span class="chat-badge"></span>
   </button>
 
-  <div class="chat-box" role="dialog" aria-label="Chat con FitBot">
+  <div class="chat-box" role="dialog" aria-label="<?= t('chat.dialog') ?>">
 
     <header>
       <div class="chat-avatar">
@@ -79,9 +79,9 @@ require_once 'assets/php/connection.php';
       </div>
       <div class="chat-info">
         <div class="chat-name">FitBot</div>
-        <div class="chat-status">En línea</div>
+        <div class="chat-status"><?= t('chat.online') ?></div>
       </div>
-      <button class="chat-clear" title="Borrar historial" aria-label="Borrar historial">
+      <button class="chat-clear" title="<?= t('chat.clear') ?>" aria-label="<?= t('chat.clear') ?>">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round">
           <polyline points="3 6 5 6 21 6" />
@@ -98,14 +98,14 @@ require_once 'assets/php/connection.php';
           stroke-linejoin="round">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </svg>
-        <p>¡Hola! Soy FitBot.<br>Pregúntame sobre ejercicios, rutinas o tu plan.</p>
+        <p><?= t_raw('chat.greeting') ?></p>
       </div>
     </div>
 
     <form autocomplete="off">
-      <input type="text" class="chat-input" placeholder="Escribe tu mensaje…" maxlength="500"
-        aria-label="Mensaje para FitBot">
-      <button type="submit" class="chat-send" aria-label="Enviar">
+      <input type="text" class="chat-input" placeholder="<?= t('chat.placeholder') ?>" maxlength="500"
+        aria-label="<?= t('chat.placeholder') ?>">
+      <button type="submit" class="chat-send" aria-label="<?= t('chat.send') ?>">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13" />

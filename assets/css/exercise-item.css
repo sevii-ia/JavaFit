@@ -24,7 +24,31 @@ main {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px 80px;
-  align-items: start;
+  align-items: stretch;
+}
+
+.ej-back {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  margin-top: 32px;
+  width: fit-content;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.ej-back:hover {
+  color: var(--text);
+  border-color: var(--accent);
 }
 
 main > h1 {
@@ -33,7 +57,7 @@ main > h1 {
   font-size: 2.2rem;
   font-weight: 800;
   text-align: center;
-  padding: 56px 0 24px;
+  padding: 16px 0 24px;
   color: var(--text);
 }
 
@@ -42,6 +66,8 @@ main > article {
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -54,6 +80,7 @@ main > article:hover {
 main > article > section {
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 
 main > article figure {
@@ -90,6 +117,7 @@ main > article p {
   color: var(--muted);
   padding: 0 18px 18px;
   line-height: 1.55;
+  flex: 1;
 }
 
 @media (max-width: 900px) {
