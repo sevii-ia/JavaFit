@@ -1,24 +1,22 @@
 <?php
 require_once 'assets/php/connection.php';
 ?>
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicios para Abdomen - JavaFit</title>
+    <title><?= t('ej.abdomen.title') ?></title>
 
-    <meta name="description" content="Descubre ejercicios para abdomen en JavaFit y fortalece tu core con rutinas enfocadas en estabilidad, resistencia y definición abdominal.">
+    <meta name="description" content="<?= t('ej.abdomen.meta_desc') ?>">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa, Hector Giner">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Ejercicios para Abdomen - JavaFit">
-    <meta property="og:description" content="Descubre ejercicios para abdomen en JavaFit y fortalece tu core con rutinas enfocadas en estabilidad, resistencia y definición abdominal.">
+    <meta property="og:title" content="<?= t('ej.abdomen.title') ?>">
+    <meta property="og:description" content="<?= t('ej.abdomen.meta_desc') ?>">
     <meta property="og:image" content="assets/img/exercise-item/abdomen/plancha.webp">
-    <meta property="og:locale" content="es_ES">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
@@ -29,61 +27,78 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
 
     <main>
-        <h1>Ejercicios para Abdomen</h1>
+        <a href="ejercicios.php" class="ej-back">&#8592; <?= t('exercises.back') ?></a>
+        <h1><?= t('ej.abdomen.h1') ?></h1>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/abdomen/abdominal-corto.webp" alt="Abdominal Corto">
+                    <img src="assets/img/exercise-item/abdomen/crunch.webp" alt="<?= t('ej.abdomen.e1.name') ?>">
                 </figure>
-                <h2>Abdominal Corto</h2>
-                <p>Un ejercicio clásico para trabajar los músculos rectos del abdomen.</p>
+                <h2><?= t('ej.abdomen.e1.name') ?></h2>
+                <p><?= t('ej.abdomen.e1.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/abdomen/abdominal-corto-con-cable.webp"
-                        alt="Abdominal Corto con Cable">
+                    <img src="assets/img/exercise-item/abdomen/crunch-oblicuo.webp" alt="<?= t('ej.abdomen.e2.name') ?>">
                 </figure>
-                <h2>Abdominal Corto con Cable</h2>
-                <p>Un ejercicio asistido con cable para añadir resistencia al entrenamiento abdominal.</p>
+                <h2><?= t('ej.abdomen.e2.name') ?></h2>
+                <p><?= t('ej.abdomen.e2.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/abdomen/elevacion-de-piernas.webp" alt="Elevación de Piernas">
+                    <img src="assets/img/exercise-item/abdomen/abdominales-con-brazos-estirados.webp" alt="<?= t('ej.abdomen.e3.name') ?>">
                 </figure>
-                <h2>Elevación de Piernas</h2>
-                <p>Fortalece los abdominales inferiores y mejora la flexibilidad.</p>
+                <h2><?= t('ej.abdomen.e3.name') ?></h2>
+                <p><?= t('ej.abdomen.e3.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/abdomen/plancha.webp" alt="Plancha">
+                    <img src="assets/img/exercise-item/abdomen/abdominales-con-cuerda-en-polea-alta.webp" alt="<?= t('ej.abdomen.e4.name') ?>">
                 </figure>
-                <h2>Plancha</h2>
-                <p>Un ejercicio isométrico que fortalece el core y mejora la estabilidad.</p>
+                <h2><?= t('ej.abdomen.e4.name') ?></h2>
+                <p><?= t('ej.abdomen.e4.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/abdomen/rueda-abdominal.webp" alt="Rueda Abdominal">
+                    <img src="assets/img/exercise-item/abdomen/abdominales-en-maquina.webp" alt="<?= t('ej.abdomen.e5.name') ?>">
                 </figure>
-                <h2>Rueda Abdominal ???</h2>
-                <p>Fortalece el abdomen y la zona lumbar utilizando una rueda de ejercicio.</p>
+                <h2><?= t('ej.abdomen.e5.name') ?></h2>
+                <p><?= t('ej.abdomen.e5.desc') ?></p>
             </section>
         </article>
         <article>
             <section>
                 <figure>
-                    <img src="assets/img/exercise-item/abdomen/toque-de-pies-abdominales.webp"
-                        alt="Toque de Pies Abdominales">
+                    <img src="assets/img/exercise-item/abdomen/encogimientos-de-rodillas-para-abdominales.webp" alt="<?= t('ej.abdomen.e6.name') ?>">
                 </figure>
-                <h2>Toque de Pies Abdominales ???</h2>
-                <p>Trabaja los abdominales superiores tocando los pies con las manos.</p>
+                <h2><?= t('ej.abdomen.e6.name') ?></h2>
+                <p><?= t('ej.abdomen.e6.desc') ?></p>
+            </section>
+        </article>
+        <article>
+            <section>
+                <figure>
+                    <img src="assets/img/exercise-item/abdomen/elevacion-de-piernas.webp" alt="<?= t('ej.abdomen.e7.name') ?>">
+                </figure>
+                <h2><?= t('ej.abdomen.e7.name') ?></h2>
+                <p><?= t('ej.abdomen.e7.desc') ?></p>
+            </section>
+        </article>
+        <article>
+            <section>
+                <figure>
+                    <img src="assets/img/exercise-item/abdomen/plancha.webp" alt="<?= t('ej.abdomen.e8.name') ?>">
+                </figure>
+                <h2><?= t('ej.abdomen.e8.name') ?></h2>
+                <p><?= t('ej.abdomen.e8.desc') ?></p>
             </section>
         </article>
     </main>

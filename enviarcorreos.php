@@ -18,7 +18,6 @@ if (!$adminUser || $adminUser['role'] !== 'admin') {
     exit();
 }
 
-// Devuelve un array de ['correo' => ..., 'nombre' => ...] para la audiencia dada.
 function getAudienceRecipients(mysqli $conn, string $audience): array {
     try {
         switch ($audience) {
@@ -70,28 +69,25 @@ function getAudienceRecipients(mysqli $conn, string $audience): array {
     }
 }
 
-// Obtenemos el conteo para cada audiencia
 function audienceCount(mysqli $conn, string $key): int {
-    $res = getAudienceRecipients($conn, $key);
-    return count($res);
+    return count(getAudienceRecipients($conn, $key));
 }
 
-$audienceOptions = [
-    'newsletter' => 'Suscriptores del newsletter',
-    'todos'      => 'Todos los usuarios',
-    'activos'    => 'Usuarios con plan activo',
-    'basico'     => 'Plan Básico',
-    'pro'        => 'Plan Pro',
-    'elite'      => 'Plan Élite',
+$audienceKeys = ['newsletter', 'todos', 'activos', 'basico', 'pro', 'elite'];
+$audienceLabelKeys = [
+    'newsletter' => 'ec.aud_newsletter',
+    'todos'      => 'ec.aud_todos',
+    'activos'    => 'ec.aud_activos',
+    'basico'     => 'ec.aud_basico',
+    'pro'        => 'ec.aud_pro',
+    'elite'      => 'ec.aud_elite',
 ];
 
-// Construimos un array de conteos para cada audiencia.
 $audienceCounts = [];
-foreach (array_keys($audienceOptions) as $k) {
+foreach ($audienceKeys as $k) {
     $audienceCounts[$k] = audienceCount($conn, $k);
 }
 
-// Procesamiento del formulario de envío de correos, incluyendo validación, obtención de destinatarios, envío y preparación de mensaje de resultado.
 $sendResult = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verifyCsrf();
@@ -101,14 +97,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $audience  = $_POST['audience']       ?? 'newsletter';
 
     if (!$subject || !$bodyText) {
-        $sendResult = ['type' => 'error', 'msg' => 'El asunto y el mensaje son obligatorios.'];
-    } elseif (!array_key_exists($audience, $audienceOptions)) {
-        $sendResult = ['type' => 'error', 'msg' => 'Audiencia no válida.'];
+        $sendResult = ['type' => 'error', 'msg' => t('ec.err_required')];
+    } elseif (!in_array($audience, $audienceKeys, true)) {
+        $sendResult = ['type' => 'error', 'msg' => t('ec.err_audience')];
     } else {
         $recipients = getAudienceRecipients($conn, $audience);
 
         if (empty($recipients)) {
-            $sendResult = ['type' => 'error', 'msg' => 'No hay destinatarios para la audiencia seleccionada.'];
+            $sendResult = ['type' => 'error', 'msg' => t('ec.err_no_recip')];
         } else {
             $htmlBody = emailLayout('
                 <h1 style="margin:0 0 20px;font-size:1.4rem;font-weight:800;color:#1e293b;">
@@ -132,11 +128,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $ok ? $sent++ : $failed++;
             }
 
-            $msg = "Enviados: {$sent}";
-            if ($failed) $msg .= " · Fallidos: {$failed}";
+            $msg = t('ec.recipients', ['count' => $sent]);
+            if ($failed) $msg .= " · " . t('ec.recipients', ['count' => $failed]) . " failed";
             $sendResult = [
                 'type'   => $failed === 0 ? 'success' : 'warn',
-                'msg'    => $msg,
+                'msg'    => "Enviados: {$sent}" . ($failed ? " · Fallidos: {$failed}" : ''),
                 'sent'   => $sent,
                 'failed' => $failed,
             ];
@@ -145,22 +141,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<?= t('html.lang') ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enviar Correos - JavaFit</title>
+    <title><?= t('ec.title') ?></title>
 
-    <meta name="description" content="Panel de administración de JavaFit para enviar correos masivos a usuarios, suscriptores y miembros de planes activos.">
+    <meta name="description" content="<?= t('ec.meta_desc') ?>">
     <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Enviar Correos - JavaFit">
-    <meta property="og:description" content="Panel de administración de JavaFit para enviar correos masivos a usuarios, suscriptores y miembros de planes activos.">
+    <meta property="og:title" content="<?= t('ec.title') ?>">
+    <meta property="og:description" content="<?= t('ec.meta_desc') ?>">
     <meta property="og:image" content="assets/img/favicon.ico">
-    <meta property="og:locale" content="es_ES">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
@@ -172,8 +167,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <main>
         <div class="ec-header">
-            <h1>Enviar Correos</h1>
-            <a href="adminpanel.php" class="ec-back-btn">← Admin Panel</a>
+            <h1><?= t('ec.h1') ?></h1>
+            <a href="adminpanel.php" class="ec-back-btn"><?= t('ec.back') ?></a>
         </div>
 
         <?php if ($sendResult): ?>
@@ -186,44 +181,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
             <div class="ec-field">
-                <label for="audience">Destinatarios</label>
+                <label for="audience"><?= t('ec.audience_label') ?></label>
                 <div class="ec-audience-wrap">
                     <select id="audience" name="audience" class="ec-select">
-                        <?php foreach ($audienceOptions as $key => $label): ?>
+                        <?php foreach ($audienceKeys as $key): ?>
                         <option value="<?= $key ?>"
                             data-count="<?= $audienceCounts[$key] ?>"
                             <?= (($_POST['audience'] ?? 'newsletter') === $key) ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($label) ?>
+                            <?= t($audienceLabelKeys[$key]) ?>
                         </option>
                         <?php endforeach; ?>
                     </select>
                     <span id="ec-count-badge" class="ec-count-badge">
-                        <?= $audienceCounts[$_POST['audience'] ?? 'newsletter'] ?? 0 ?> destinatario(s)
+                        <?= t('ec.recipients', ['count' => $audienceCounts[$_POST['audience'] ?? 'newsletter'] ?? 0]) ?>
                     </span>
                 </div>
             </div>
 
             <div class="ec-field">
-                <label for="subject">Asunto</label>
+                <label for="subject"><?= t('ec.subject_label') ?></label>
                 <input type="text" id="subject" name="subject"
-                       placeholder="Asunto del correo…"
+                       placeholder="<?= t('ec.subject_ph') ?>"
                        value="<?= htmlspecialchars($_POST['subject'] ?? '') ?>"
                        required>
             </div>
 
             <div class="ec-field">
-                <label for="body">Mensaje</label>
+                <label for="body"><?= t('ec.body_label') ?></label>
                 <textarea id="body" name="body" required
-                          placeholder="Escribe el contenido del correo…"><?= htmlspecialchars($_POST['body'] ?? '') ?></textarea>
-                <p class="ec-hint">El mensaje se enviará con el diseño de marca de JavaFit.</p>
+                          placeholder="<?= t('ec.body_ph') ?>"><?= htmlspecialchars($_POST['body'] ?? '') ?></textarea>
+                <p class="ec-hint"><?= t('ec.hint') ?></p>
             </div>
 
             <div class="ec-actions">
                 <button type="button" id="ec-preview-btn" class="ec-btn ec-btn--secondary">
-                    Vista previa
+                    <?= t('ec.preview') ?>
                 </button>
                 <button type="submit" class="ec-btn ec-btn--primary">
-                    Enviar correos
+                    <?= t('ec.send') ?>
                 </button>
             </div>
         </form>
@@ -231,11 +226,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div id="ec-preview-modal" class="ec-modal" hidden>
             <div class="ec-modal-box">
                 <div class="ec-modal-header">
-                    <span>Vista previa del correo</span>
+                    <span><?= t('ec.preview_title') ?></span>
                     <button type="button" id="ec-preview-close" class="ec-modal-close">✕</button>
                 </div>
                 <div class="ec-modal-body">
-                    <iframe id="ec-preview-frame" title="Vista previa"></iframe>
+                    <iframe id="ec-preview-frame" title="<?= t('ec.preview_title') ?>"></iframe>
                 </div>
             </div>
         </div>

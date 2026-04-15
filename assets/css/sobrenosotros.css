@@ -1,17 +1,13 @@
-:root {
-  --bg:      #020617;
-  --text:    #f1f5f9;
-  --muted:   #cbd5e1;
-  --accent:  #6366f1;
-  --font:    'Montserrat', sans-serif;
-}
+/* Author: Israel Fernandez */
 
 body {
   background-color: var(--bg);
+  transition: background-color 0.25s ease;
 }
 
 main {
   color: var(--text);
+  transition: color 0.25s ease;
 }
 
 main > article {
@@ -21,7 +17,8 @@ main > article {
 }
 
 main > article + article {
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid var(--border);
+  transition: border-color 0.25s ease;
 }
 
 main > article aside {
@@ -78,6 +75,7 @@ main > article:nth-child(even) aside {
 main > article:nth-child(even) section {
   order: 1;
   background: var(--bg);
+  transition: background-color 0.25s ease;
 }
 
 main > article:nth-child(even) section h2 {
@@ -85,11 +83,13 @@ main > article:nth-child(even) section h2 {
 }
 
 main > article:nth-child(even) section p:first-of-type {
-  color: #475569;
+  color: var(--text-disabled);
+  transition: color 0.25s ease;
 }
 
 main > article:nth-child(even) section p:not(:first-of-type) {
-  color: var(--muted);
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
 }
 
 main > article section h2 {

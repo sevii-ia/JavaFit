@@ -1,11 +1,12 @@
 /* Author: Vsevolod Zyabkin */
 
 main {
-  background-color: #020617;
-  color: #f1f5f9;
+  background-color: var(--bg);
+  color: var(--text);
   min-height: calc(100vh - 400px);
   padding-bottom: 80px;
   font-family: 'Montserrat', sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .plans-header {
@@ -19,15 +20,17 @@ main {
 .plans-header h1 {
   font-size: 2.4rem;
   font-weight: 800;
-  color: #f1f5f9;
+  color: var(--text);
   margin-bottom: 12px;
+  transition: color 0.25s ease;
 }
 
 .plans-header p {
   font-size: 1rem;
-  color: #64748b;
+  color: var(--text-faint);
   font-weight: 500;
   line-height: 1.6;
+  transition: color 0.25s ease;
 }
 
 .plans-grid {
@@ -41,15 +44,15 @@ main {
 }
 
 .plan-card {
-  background: #0f172a;
-  border: 1px solid #1e293b;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 32px 28px;
   display: flex;
   flex-direction: column;
   gap: 28px;
   position: relative;
-  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color 0.2s, transform 0.2s, background-color 0.25s ease;
   height: 100%;
 }
 
@@ -60,7 +63,7 @@ main {
 
 .plan-featured {
   border-color: #6366f1;
-  background: #0d1230;
+  background: var(--card-bg);
 }
 
 .plan-popular {
@@ -101,28 +104,32 @@ main {
 .plan-amount {
   font-size: 2.8rem;
   font-weight: 800;
-  color: #f1f5f9;
+  color: var(--text);
   line-height: 1;
+  transition: color 0.25s ease;
 }
 
 .plan-period {
   font-size: 0.95rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--text-faint);
+  transition: color 0.25s ease;
 }
 
 .plan-desc {
   font-size: 0.88rem;
-  color: #94a3b8;
+  color: var(--muted);
   line-height: 1.55;
+  transition: color 0.25s ease;
 }
 
 .plan-duration {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #475569;
+  color: var(--text-disabled);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  transition: color 0.25s ease;
 }
 
 .plan-features {
@@ -135,10 +142,11 @@ main {
 
 .plan-features li {
   font-size: 0.88rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   padding-left: 22px;
   position: relative;
   line-height: 1.4;
+  transition: color 0.25s ease;
 }
 
 .plan-features li::before {
@@ -153,8 +161,8 @@ main {
   width: 100%;
   padding: 13px;
   background: transparent;
-  border: 1px solid #334155;
-  color: #94a3b8;
+  border: 1px solid var(--border-subtle);
+  color: var(--muted);
   border-radius: 8px;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.9rem;
@@ -212,8 +220,8 @@ main {
   text-align: center;
   padding: 13px;
   background: transparent;
-  border: 1px solid #334155;
-  color: #94a3b8;
+  border: 1px solid var(--border-subtle);
+  color: var(--muted);
   border-radius: 8px;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.9rem;
@@ -243,22 +251,24 @@ main {
 .plans-current-badge {
   margin-top: 16px;
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: var(--muted);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
+  transition: color 0.25s ease;
 }
 
 .plans-current-badge strong {
-  color: #f1f5f9;
+  color: var(--text);
+  transition: color 0.25s ease;
 }
 
 .plans-cancel-btn {
   background: transparent;
-  border: 1px solid #475569;
-  color: #64748b;
+  border: 1px solid var(--text-disabled);
+  color: var(--text-faint);
   padding: 4px 14px;
   border-radius: 6px;
   font-family: 'Montserrat', sans-serif;
@@ -282,8 +292,9 @@ main {
 
 .plans-free-note p {
   font-size: 0.82rem;
-  color: #475569;
+  color: var(--text-disabled);
   line-height: 1.6;
+  transition: color 0.25s ease;
 }
 
 @media (max-width: 900px) {
