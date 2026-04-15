@@ -34,7 +34,7 @@ require_once 'assets/php/connection.php';
             <section class="text-center hero-content ">
                 <h1><?= t('index.hero.title') ?></h1>
                 <p><?= t('index.hero.sub') ?></p>
-                <a href="registrar.php" class="btn hero-btn"><?= t('index.hero.btn') ?></a>
+                <a href="registrar" class="btn hero-btn"><?= t('index.hero.btn') ?></a>
             </section>
         </article>
 
@@ -48,7 +48,7 @@ require_once 'assets/php/connection.php';
             <section class="d-flex flex-column justify-content-center align-items-center text-center about-text p-5">
                 <h2><?= t('index.about.title') ?></h2>
                 <p><?= t('index.about.body') ?></p>
-                <a href="sobrenosotros.php" class="btn about-btn"><?= t('index.about.btn') ?></a>
+                <a href="sobrenosotros" class="btn about-btn"><?= t('index.about.btn') ?></a>
             </section>
         </article>
 

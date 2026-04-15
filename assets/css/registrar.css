@@ -108,16 +108,50 @@ main p a {
     font-weight: 700;
 }
 
+.register-check-required {
+    grid-column: span 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.register-check-required input[type="checkbox"] {
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    accent-color: #6366f1;
+    cursor: pointer;
+}
+
+.register-check-required a {
+    color: #6366f1;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.register-check-required a:hover {
+    color: #4f46e5;
+}
+
 @media (max-width: 768px) {
     main form {
         grid-template-columns: 1fr; 
     }
     
-    main form label, 
-    main form input, 
-    main form select, 
-    main form button, 
+    main form label,
+    main form input,
+    main form select,
+    main form button,
     main p {
+        grid-column: span 1;
+    }
+
+    .register-check-required {
         grid-column: span 1;
     }
 }
