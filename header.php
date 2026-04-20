@@ -18,7 +18,7 @@ if (!empty($_SESSION['user_id'])) {
     $stmt->close();
 }
 
-// Build lang-switcher URLs preserving the current path but switching lang
+// Construir URLs del selector de idioma conservando la ruta actual
 $currentUrl = strtok($_SERVER['REQUEST_URI'], '?');
 $langEs  = $currentUrl . '?lang=es';
 $langEn  = $currentUrl . '?lang=en';
@@ -26,6 +26,7 @@ $activeLang = current_lang();
 ?>
 
 <script>(function(){var t=localStorage.getItem('javafit-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}());</script>
+<script>window.UI_LABELS={showPw:<?= json_encode(t('ui.show_pw')) ?>,hidePw:<?= json_encode(t('ui.hide_pw')) ?>};</script>
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/header.css">
 

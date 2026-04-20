@@ -1,5 +1,23 @@
 /* Author: Vsevolod Zyabkin */
 
+// Preserve scroll position across lang/param reloads
+(function () {
+    var key = 'javafit-scroll-restore';
+
+    var saved = sessionStorage.getItem(key);
+    if (saved !== null) {
+        sessionStorage.removeItem(key);
+        window.addEventListener('load', function () {
+            window.scrollTo(0, parseInt(saved, 10));
+        });
+    }
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.lang-btn');
+        if (btn) sessionStorage.setItem(key, window.scrollY);
+    });
+})();
+
 // Controla la apertura y cierre del menú de navegación móvil
 (function () {
     const toggle = document.querySelector('.nav-toggle');
@@ -37,7 +55,7 @@
         btn.setAttribute('data-label', light ? 'Tema oscuro' : 'Tema claro');
     }
 
-    // Sync button state with current theme (set by anti-FOUC script)
+    // Sincronizar estado del botón con el tema actual (definido por el script anti-FOUC)
     updateButton(isLight());
 
     btn.addEventListener('click', function () {

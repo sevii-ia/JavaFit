@@ -134,7 +134,7 @@ main > article:not(.routine-result) > h1 {
 
 .routine-item figure {
   width: 100%;
-  aspect-ratio: 4/3;
+  aspect-ratio: 3/4;
   overflow: hidden;
   margin: 0;
 }
@@ -143,8 +143,11 @@ main > article:not(.routine-result) > h1 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
   transition: transform 0.35s;
+  image-rendering: auto;
+  filter: contrast(1.05) saturate(1.1);
 }
 
 .routine-item:hover figure img {
@@ -211,6 +214,7 @@ main > article:not(.routine-result) > h1 {
   max-width: 600px;
   margin: 0 auto;
   line-height: 1.7;
+  min-height: 3.57rem;
   transition: color 0.25s ease;
 }
 
@@ -364,6 +368,11 @@ main > article:not(.routine-result) > h1 {
 .routine-result-actions {
   text-align: center;
   margin-top: 48px;
+}
+
+.placeholder-text {
+  color: var(--text-disabled) !important;
+  letter-spacing: 0.05em;
 }
 
 .routine-paywall {
