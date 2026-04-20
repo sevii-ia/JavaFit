@@ -99,9 +99,17 @@ return [
     'exercises.h1'         => 'What do you want to train today?',
     'exercises.free_note'  => 'Free access: 3 categories available. <a href="planes.php">Subscribe</a> to unlock all.',
     'exercises.basic_note' => 'Basic plan: 5 categories available. <a href="planes.php">Upgrade to Pro</a> for full access.',
-    'exercises.lock_basic' => 'Basic Plan',
-    'exercises.lock_pro'   => 'Pro Plan',
-    'exercises.back'       => 'Exercises',
+    'exercises.lock_basic'     => 'Basic Plan',
+    'exercises.lock_pro'       => 'Pro Plan',
+    'exercises.back'           => 'Exercises',
+    'exercises.cat.abdomen'    => 'Abs',
+    'exercises.cat.biceps'     => 'Biceps',
+    'exercises.cat.gemelos'    => 'Calves',
+    'exercises.cat.piernas'    => 'Legs',
+    'exercises.cat.espalda'    => 'Back',
+    'exercises.cat.pectorales' => 'Chest',
+    'exercises.cat.hombros'    => 'Shoulders',
+    'exercises.cat.triceps'    => 'Triceps',
 
     // ── Body map page ────────────────────────────────────────────────
     'body.title'       => 'Muscle Map - JavaFit',
@@ -145,8 +153,10 @@ return [
     'routine.create_btn'    => 'Create my routine',
 
     // ── My routine page ──────────────────────────────────────────────
-    'myrutine.title'     => 'My Routine - JavaFit',
-    'myrutine.meta_desc' => 'View your personalised training routine on JavaFit and follow your plan tailored to your goals and physical characteristics.',
+    'myrutine.title'      => 'My Routine - JavaFit',
+    'myrutine.meta_desc'  => 'View your personalised training routine on JavaFit and follow your plan tailored to your goals and physical characteristics.',
+    'myrutine.empty'      => 'You have not saved any routine yet.',
+    'myrutine.create_btn' => 'Create my routine',
 
     // ── Profile page ─────────────────────────────────────────────────
     'profile.title'        => 'Profile - JavaFit',
@@ -769,6 +779,10 @@ return [
     'chat.placeholder' => 'Type your message…',
     'chat.send'        => 'Send',
     'chat.dialog'      => 'Chat with FitBot',
+
+    // ── UI labels (shared across pages) ─────────────────────────────
+    'ui.show_pw' => 'Show password',
+    'ui.hide_pw' => 'Hide password',
 
     // ── Cookie banner ────────────────────────────────────────────────
     'cookie.text'    => 'We use cookies to improve your experience and analyse traffic. By continuing to browse you accept our',

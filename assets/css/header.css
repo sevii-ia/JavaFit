@@ -102,7 +102,7 @@ nav ul li a.active {
     background: rgba(99, 102, 241, 0.1);
 }
 
-/* === Nav right group === */
+/* === Grupo derecho del nav === */
 .nav-end {
     display: flex;
     align-items: center;
@@ -110,7 +110,7 @@ nav ul li a.active {
     flex-shrink: 0;
 }
 
-/* === Language Switcher === */
+/* === Selector de idioma === */
 .lang-switcher {
     display: flex;
     align-items: center;
@@ -146,7 +146,7 @@ nav ul li a.active {
     background: rgba(99, 102, 241, 0.12);
 }
 
-/* === Theme Toggle === */
+/* === Botón de tema === */
 .theme-toggle {
     display: flex;
     align-items: center;
@@ -179,7 +179,7 @@ nav ul li a.active {
 html[data-theme="light"] .theme-toggle .icon-sun  { display: block; }
 html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
-/* === Hamburger === */
+/* === Menú hamburguesa === */
 .nav-toggle {
     display: none;
     flex-direction: column;

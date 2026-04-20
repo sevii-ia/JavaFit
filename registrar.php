@@ -92,12 +92,12 @@ if (isset($_GET['error'])) {
 
                     <label class="register-check-required">
                         <input type="checkbox" name="accept_privacy" required>
-                        <?= t_raw('register.privacy_check') ?>
+                        <span><?= t_raw('register.privacy_check') ?></span>
                     </label>
 
                     <label class="register-check-required">
                         <input type="checkbox" name="accept_terms" required>
-                        <?= t_raw('register.terms_check') ?>
+                        <span><?= t_raw('register.terms_check') ?></span>
                     </label>
 
                     <label for="foto_path"><?= t('register.photo') ?></label>

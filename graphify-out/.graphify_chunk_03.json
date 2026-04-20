@@ -1,0 +1,79 @@
+{
+  "nodes": [
+    {"id": "js_rutina", "label": "rutina.js — Wizard Step Controller", "file_type": "code", "source_file": "assets/js/rutina.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_chatbot", "label": "chatbot.js — FitBot Chat UI", "file_type": "code", "source_file": "assets/js/chatbot.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_adminpanel_edituser", "label": "adminpanel-edituser.js — Edit User Modal", "file_type": "code", "source_file": "assets/js/adminpanel-edituser.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_adminpanel_filters", "label": "adminpanel-filters.js — Admin Table Filters", "file_type": "code", "source_file": "assets/js/adminpanel-filters.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_perfil", "label": "perfil.js — Profile Form Handler", "file_type": "code", "source_file": "assets/js/perfil.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_registrar", "label": "registrar.js — Registration Form JS", "file_type": "code", "source_file": "assets/js/registrar.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_registercheck", "label": "registercheck.js — Frontend Validation", "file_type": "code", "source_file": "assets/js/registercheck.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_codigocheck", "label": "codigocheck.js — Verification Code Input UI", "file_type": "code", "source_file": "assets/js/codigocheck.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_generarcodigo", "label": "generarcodigo.js — Code Request JS", "file_type": "code", "source_file": "assets/js/generarcodigo.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_contactanos", "label": "contactanos.js — Contact Form AJAX", "file_type": "code", "source_file": "assets/js/contactanos.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_enviarcorreos", "label": "enviarcorreos.js — Admin Email Blast JS", "file_type": "code", "source_file": "assets/js/enviarcorreos.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_cuerpo", "label": "cuerpo.js — Body Type Selection JS", "file_type": "code", "source_file": "assets/js/cuerpo.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_header", "label": "header.js — Navigation & Language Toggle", "file_type": "code", "source_file": "assets/js/header.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "js_cookie_banner", "label": "cookie-banner.js — Cookie Consent Banner", "file_type": "code", "source_file": "assets/js/cookie-banner.js", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "lang_es", "label": "lang/es.php — Spanish Translations", "file_type": "code", "source_file": "assets/lang/es.php", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "lang_en", "label": "lang/en.php — English Translations", "file_type": "code", "source_file": "assets/lang/en.php", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null},
+    {"id": "doc_readme", "label": "README.md — Project Overview", "file_type": "document", "source_file": "README.md", "source_location": null, "source_url": null, "captured_at": null, "author": "Sebastián (Team Lead)", "contributor": null},
+    {"id": "doc_gantt", "label": "Diagrama de Gantt — Development Timeline", "file_type": "document", "source_file": "assets/docs/Diagrama de Gantt.md", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null}
+  ],
+  "edges": [
+    {"source": "js_chatbot", "target": "chatbot_php", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "assets/js/chatbot.js", "source_location": null, "weight": 1.0},
+    {"source": "js_rutina", "target": "guardarrutina_php", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "assets/js/rutina.js", "source_location": null, "weight": 1.0},
+    {"source": "js_registrar", "target": "generarcodigo_php", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "assets/js/registrar.js", "source_location": null, "weight": 1.0},
+    {"source": "js_registrar", "target": "verificar_codigo_php", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "assets/js/registrar.js", "source_location": null, "weight": 1.0},
+    {"source": "js_generarcodigo", "target": "generarcodigo_php", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 0.9, "source_file": "assets/js/generarcodigo.js", "source_location": null, "weight": 1.0},
+    {"source": "js_codigocheck", "target": "verificar_codigo_php", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 0.9, "source_file": "assets/js/codigocheck.js", "source_location": null, "weight": 1.0},
+    {"source": "js_perfil", "target": "cambiardatos_php", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "assets/js/perfil.js", "source_location": null, "weight": 1.0},
+    {"source": "js_adminpanel_edituser", "target": "cambiardatos_php", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "assets/js/adminpanel-edituser.js", "source_location": null, "weight": 1.0},
+    {"source": "js_contactanos", "target": "contactanos_php", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "assets/js/contactanos.js", "source_location": null, "weight": 1.0},
+    {"source": "js_enviarcorreos", "target": "enviarcorreos_page", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 0.9, "source_file": "assets/js/enviarcorreos.js", "source_location": null, "weight": 1.0},
+    {"source": "js_header", "target": "lang_php", "relation": "calls", "confidence": "INFERRED", "confidence_score": 0.8, "source_file": "assets/js/header.js", "source_location": null, "weight": 0.8},
+    {"source": "lang_php", "target": "lang_es", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "assets/php/lang.php", "source_location": null, "weight": 1.0},
+    {"source": "lang_php", "target": "lang_en", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "assets/php/lang.php", "source_location": null, "weight": 1.0},
+    {"source": "rutina_php", "target": "js_rutina", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 0.95, "source_file": "rutina.php", "source_location": null, "weight": 1.0},
+    {"source": "perfil_php", "target": "js_perfil", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 0.95, "source_file": "perfil.php", "source_location": null, "weight": 1.0},
+    {"source": "adminpanel_php", "target": "js_adminpanel_edituser", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 0.95, "source_file": "adminpanel.php", "source_location": null, "weight": 1.0},
+    {"source": "adminpanel_php", "target": "js_adminpanel_filters", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 0.95, "source_file": "adminpanel.php", "source_location": null, "weight": 1.0},
+    {"source": "registrar_page_php", "target": "js_registrar", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 0.95, "source_file": "registrar.php", "source_location": null, "weight": 1.0},
+    {"source": "registrar_page_php", "target": "js_registercheck", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 0.95, "source_file": "registrar.php", "source_location": null, "weight": 1.0},
+    {"source": "doc_readme", "target": "index_php", "relation": "references", "confidence": "INFERRED", "confidence_score": 0.7, "source_file": "README.md", "source_location": null, "weight": 0.7},
+    {"source": "doc_gantt", "target": "doc_readme", "relation": "references", "confidence": "INFERRED", "confidence_score": 0.8, "source_file": "assets/docs/Diagrama de Gantt.md", "source_location": null, "weight": 0.8},
+    {"source": "header_php", "target": "js_chatbot", "relation": "references", "confidence": "INFERRED", "confidence_score": 0.85, "source_file": "header.php", "source_location": null, "weight": 0.85},
+    {"source": "header_php", "target": "js_cookie_banner", "relation": "references", "confidence": "INFERRED", "confidence_score": 0.85, "source_file": "header.php", "source_location": null, "weight": 0.85},
+    {"source": "header_php", "target": "js_header", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 0.95, "source_file": "header.php", "source_location": null, "weight": 1.0}
+  ],
+  "hyperedges": [
+    {
+      "id": "frontend_js_layer",
+      "label": "Frontend JavaScript Layer",
+      "nodes": ["js_rutina", "js_chatbot", "js_perfil", "js_registrar", "js_registercheck", "js_codigocheck", "js_generarcodigo", "js_contactanos", "js_adminpanel_edituser", "js_adminpanel_filters", "js_cuerpo", "js_header", "js_cookie_banner", "js_enviarcorreos"],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "assets/js/rutina.js"
+    },
+    {
+      "id": "i18n_system",
+      "label": "Internationalisation System (ES/EN)",
+      "nodes": ["lang_php", "lang_es", "lang_en", "js_header", "header_php"],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.93,
+      "source_file": "assets/php/lang.php"
+    },
+    {
+      "id": "registration_flow",
+      "label": "Two-Step Registration with Email Verification",
+      "nodes": ["registrar_page_php", "js_registrar", "js_registercheck", "generarcodigo_php", "generarcodigo_registro", "verificar_codigo_php", "enviarcorreos_php", "enviarcorreos_codigo", "db_usuarios"],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.97,
+      "source_file": "assets/php/generarcodigo.php"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

@@ -1,42 +1,39 @@
 /* Author: Israel, Manresa */
 
 main {
-    min-height: 80vh; 
+    min-height: 80vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #ffffff; 
-    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg);
+    font-family: var(--font);
     padding: 40px 20px;
 }
 
-
 main h1 {
-    font-size: 3.5rem;
+    font-size: clamp(1.6rem, 5vw, 3.5rem);
     font-weight: 900;
-    color: #020617; 
+    color: var(--text);
     margin-bottom: 10px;
 }
 
-
 main article p {
     font-size: 1rem;
-    color: #64748b;
+    color: var(--muted);
     margin-top: 20px;
     text-align: center;
 }
 
 main article a {
-    color: #6366f1;
+    color: var(--accent);
     text-decoration: none;
     font-weight: 600;
 }
 
-
 main section {
     width: 100%;
-    max-width: 400px; 
+    max-width: 400px;
 }
 
 main form {
@@ -46,36 +43,33 @@ main form {
     margin-top: 30px;
 }
 
-
 main form label {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #020617;
+    color: var(--text);
     margin-bottom: -15px;
 }
-
 
 main form input {
     background: transparent;
     border: none;
-    border-bottom: 2px solid #020617;
+    border-bottom: 2px solid var(--text);
     padding: 10px 0;
     font-size: 1.1rem;
-    color: #020617;
+    color: var(--text);
     outline: none;
     transition: border-color 0.3s;
 }
 
 main form input:focus {
-    border-bottom-color: #6366f1;
+    border-bottom-color: var(--accent);
 }
 
-
-main form button {
+main form button[type="submit"] {
     margin-top: 20px;
-    background-color: #ffffff;
-    color: #020617;
-    border: 1px solid #cbd5e1;
+    background-color: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--border-subtle);
     padding: 12px;
     font-size: 1rem;
     font-weight: 500;
@@ -83,14 +77,14 @@ main form button {
     transition: all 0.3s;
 }
 
-main form button:hover {
-    background-color: #f8fafc;
-    border-color: #020617;
+main form button[type="submit"]:hover {
+    background-color: var(--bg);
+    border-color: var(--text);
 }
-
 
 main p[style*="color: red"] {
     background-color: #fee2e2;
+    color: #b91c1c !important;
     padding: 10px;
     border-radius: 4px;
     font-size: 0.9rem;
@@ -101,26 +95,26 @@ main p[style*="color: red"] {
 
 main p[style*="color: green"] {
     background-color: #dcfce7;
+    color: #16a34a !important;
     padding: 10px;
     border-radius: 4px;
     font-size: 0.9rem;
     margin-top: 15px;
     text-align: center;
     width: 100%;
-    color: #16a34a !important;
 }
-
 
 @media (max-width: 480px) {
     main h1 {
-        font-size: 2.5rem;
+        text-align: center;
+        line-height: 1.15;
     }
 
     main {
         padding: 28px 16px;
     }
 
-    main form button {
+    main form button[type="submit"] {
         padding: 14px;
     }
 }

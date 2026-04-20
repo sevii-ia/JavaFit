@@ -1,6 +1,6 @@
 /* Author: Vsevolod Zyabkin */
 
-/* === Dark theme (default) === */
+/* === Tema oscuro (por defecto) === */
 :root {
   --bg:             #020617;
   --bg-header:      #020617;
@@ -22,7 +22,7 @@
   --font:           'Montserrat', sans-serif;
 }
 
-/* === Light theme === */
+/* === Tema claro === */
 html[data-theme="light"] {
   --bg:             #f8fafc;
   --bg-header:      #ffffff;
@@ -42,4 +42,50 @@ html[data-theme="light"] {
   --accent:         #6366f1;
   --accent2:        #4f46e5;
   --font:           'Montserrat', sans-serif;
+}
+
+/* === Override de autocompletado === */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset !important;
+  -webkit-text-fill-color: var(--text) !important;
+  caret-color: var(--text);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* === Botón de mostrar contraseña (compartido) === */
+.pw-field-wrapper {
+  position: relative;
+}
+
+.pw-field-wrapper input {
+  width: 100%;
+  padding-right: 7rem;
+}
+
+.show-pw-btn {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  margin-top: 0;
+  width: 8.5rem;
+  text-align: center;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: none;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.show-pw-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: transparent;
 }

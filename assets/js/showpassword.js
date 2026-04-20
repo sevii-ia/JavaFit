@@ -1,28 +1,36 @@
 /* Author: Vsevolod Zyabkin */
 
 document.addEventListener("DOMContentLoaded", () => {
+    const showLabel = window.UI_LABELS?.showPw ?? "Show password";
+    const hideLabel = window.UI_LABELS?.hidePw ?? "Hide password";
+
     const passwordFields = [
         "password",
         "new-password",
         "confirm-password"
     ];
 
-    // Agregar botones de mostrar/ocultar para cada campo de contraseña
     passwordFields.forEach(name => {
         const input = document.querySelector(`[name="${name}"]`);
         if (!input) return;
 
+        const wrapper = document.createElement("div");
+        wrapper.className = "pw-field-wrapper";
+
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+
         const toggle = document.createElement("button");
         toggle.type = "button";
-        toggle.innerText = "Mostrar contraseña";
-        toggle.style.marginLeft = "8px";
-        toggle.style.cursor = "pointer";
+        toggle.textContent = showLabel;
+        toggle.className = "show-pw-btn";
+
+        wrapper.appendChild(toggle);
 
         toggle.addEventListener("click", () => {
-            input.type = input.type === "password" ? "text" : "password";
-            toggle.innerText = input.type === "password" ? "Mostrar contraseña" : "Ocultar contraseña";
+            const isHidden = input.type === "password";
+            input.type = isHidden ? "text" : "password";
+            toggle.textContent = isHidden ? hideLabel : showLabel;
         });
-
-        input.after(toggle);
     });
 });
