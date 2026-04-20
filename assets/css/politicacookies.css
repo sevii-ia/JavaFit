@@ -1,10 +1,11 @@
 /* Author: Vsevolod Zyabkin */
 
 .cookie-table-wrap {
-  overflow-x: auto;
   margin: 16px 0 0;
   border-radius: 10px;
   border: 1px solid var(--border);
+  width: 100%;
+  overflow: hidden;
 }
 
 .cookie-table {
@@ -54,4 +55,61 @@
   padding: 2px 6px;
   border-radius: 4px;
   white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .cookie-table-wrap {
+    border: none;
+    border-radius: 0;
+  }
+
+  .cookie-table thead {
+    display: none;
+  }
+
+  .cookie-table,
+  .cookie-table tbody,
+  .cookie-table tr,
+  .cookie-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .cookie-table tbody tr {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .cookie-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .cookie-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  .cookie-table td:last-child {
+    border-bottom: none;
+  }
+
+  .cookie-table td::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-disabled);
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+
+  .cookie-table tbody tr:hover td {
+    background: transparent;
+  }
 }
