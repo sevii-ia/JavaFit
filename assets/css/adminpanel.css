@@ -650,7 +650,7 @@ main > a[href="enviarcorreos.php"]:hover {
     font-size: 1.1rem;
   }
 
-  /* Card layout — no horizontal scroll */
+  /* Diseño de tarjeta — sin scroll horizontal */
   .table-wrapper {
     border: none;
     border-radius: 0;
@@ -688,7 +688,7 @@ main > a[href="enviarcorreos.php"]:hover {
     background: rgba(99, 102, 241, 0.05);
   }
 
-  /* ID row — compact header strip with avatar */
+  /* Fila ID — cabecera compacta con avatar */
   tbody td:first-child {
     display: flex;
     align-items: center;
@@ -714,7 +714,7 @@ main > a[href="enviarcorreos.php"]:hover {
     flex-shrink: 0;
   }
 
-  /* Email row — override desktop max-width so full width is available */
+  /* Fila email — anula el max-width de escritorio para usar el ancho completo */
   tbody td:nth-child(2) {
     max-width: none;
     white-space: nowrap;
@@ -731,7 +731,7 @@ main > a[href="enviarcorreos.php"]:hover {
     font-size: 0.8rem;
   }
 
-  /* All other tds: label on left, value on right */
+  /* Resto de celdas: etiqueta a la izquierda, valor a la derecha */
   tbody td {
     display: flex;
     justify-content: space-between;
@@ -757,7 +757,7 @@ main > a[href="enviarcorreos.php"]:hover {
     margin-right: 12px;
   }
 
-  /* Actions row */
+  /* Fila de acciones */
   tbody td:last-child {
     border-bottom: none;
     flex-wrap: wrap;
@@ -775,17 +775,17 @@ main > a[href="enviarcorreos.php"]:hover {
     min-width: 70px;
   }
 
-  /* Hide unimportant columns on mobile */
-  tbody td:nth-child(3),   /* phone */
-  tbody td:nth-child(5),   /* lastname */
-  tbody td:nth-child(6),   /* gender */
-  tbody td:nth-child(7),   /* birthdate */
-  tbody td:nth-child(8),   /* height */
-  tbody td:nth-child(9),   /* weight */
+  /* Ocultar columnas secundarias en móvil */
+  tbody td:nth-child(3),   /* teléfono */
+  tbody td:nth-child(5),   /* apellido */
+  tbody td:nth-child(6),   /* género */
+  tbody td:nth-child(7),   /* fecha de nacimiento */
+  tbody td:nth-child(8),   /* altura */
+  tbody td:nth-child(9),   /* peso */
   tbody td:nth-child(11),  /* newsletter */
-  tbody td:nth-child(12),  /* photo */
-  tbody td:nth-child(15),  /* created */
-  tbody td:nth-child(16) { /* updated */
+  tbody td:nth-child(12),  /* foto */
+  tbody td:nth-child(15),  /* creado */
+  tbody td:nth-child(16) { /* actualizado */
     display: none;
   }
 

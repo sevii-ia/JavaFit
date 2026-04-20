@@ -4,14 +4,14 @@ require_once 'assets/php/connection.php';
 $nivelAcceso = $_SESSION['plan_ejercicios'] ?? 'ninguno';
 
 $ejercicios = [
-    ['slug' => 'abdomen',    'nombre' => 'Abdomen',    'nivel' => 'ninguno'],
-    ['slug' => 'biceps',     'nombre' => 'Bíceps',     'nivel' => 'ninguno'],
-    ['slug' => 'gemelos',    'nombre' => 'Gemelos',    'nivel' => 'ninguno'],
-    ['slug' => 'piernas',    'nombre' => 'Piernas',    'nivel' => 'basico'],
-    ['slug' => 'espalda',    'nombre' => 'Espalda',    'nivel' => 'basico'],
-    ['slug' => 'pectorales', 'nombre' => 'Pectorales', 'nivel' => 'basico'],
-    ['slug' => 'hombros',    'nombre' => 'Hombros',    'nivel' => 'completo'],
-    ['slug' => 'triceps',    'nombre' => 'Tríceps',    'nivel' => 'completo'],
+    ['slug' => 'abdomen',    'nivel' => 'ninguno'],
+    ['slug' => 'biceps',     'nivel' => 'ninguno'],
+    ['slug' => 'gemelos',    'nivel' => 'ninguno'],
+    ['slug' => 'piernas',    'nivel' => 'basico'],
+    ['slug' => 'espalda',    'nivel' => 'basico'],
+    ['slug' => 'pectorales', 'nivel' => 'basico'],
+    ['slug' => 'hombros',    'nivel' => 'completo'],
+    ['slug' => 'triceps',    'nivel' => 'completo'],
 ];
 
 function tieneAcceso(string $nivelEjercicio, string $nivelUsuario): bool {
@@ -63,15 +63,15 @@ function tieneAcceso(string $nivelEjercicio, string $nivelUsuario): bool {
                         <a href="ej-<?= $ej['slug'] ?>.php">
                             <figure>
                                 <img src="assets/img/exercise-item/<?= $ej['slug'] ?>/<?= $ej['slug'] ?>.webp"
-                                    alt="<?= htmlspecialchars($ej['nombre']) ?>">
+                                    alt="<?= t('exercises.cat.' . $ej['slug']) ?>">
                             </figure>
-                            <h3><?= htmlspecialchars($ej['nombre']) ?></h3>
+                            <h3><?= t('exercises.cat.' . $ej['slug']) ?></h3>
                         </a>
                     <?php else: ?>
                         <a href="planes.php" class="ej-lock-link">
                             <figure>
                                 <img src="assets/img/exercise-item/<?= $ej['slug'] ?>/<?= $ej['slug'] ?>.webp"
-                                    alt="<?= htmlspecialchars($ej['nombre']) ?>" class="ej-img-blur">
+                                    alt="<?= t('exercises.cat.' . $ej['slug']) ?>" class="ej-img-blur">
                                 <div class="ej-lock-overlay">
                                     <span class="ej-lock-icon">🔒</span>
                                     <span class="ej-lock-text">
@@ -79,7 +79,7 @@ function tieneAcceso(string $nivelEjercicio, string $nivelUsuario): bool {
                                     </span>
                                 </div>
                             </figure>
-                            <h3><?= htmlspecialchars($ej['nombre']) ?></h3>
+                            <h3><?= t('exercises.cat.' . $ej['slug']) ?></h3>
                         </a>
                     <?php endif; ?>
                 </article>

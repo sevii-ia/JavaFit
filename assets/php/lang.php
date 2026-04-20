@@ -13,7 +13,8 @@ function init_lang(): void {
         $_SESSION['lang'] = $_GET['lang'];
     }
     if (empty($_SESSION['lang'])) {
-        $_SESSION['lang'] = DEFAULT_LANG;
+        $cookieLang = $_COOKIE['lang'] ?? '';
+        $_SESSION['lang'] = in_array($cookieLang, SUPPORTED_LANGS, true) ? $cookieLang : DEFAULT_LANG;
     }
 }
 

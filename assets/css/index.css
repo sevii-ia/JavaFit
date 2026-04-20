@@ -130,12 +130,12 @@ main {
     transition: background-color 0.25s ease;
 }
 
-/* Reversed rows: image on the right */
+/* Filas invertidas: imagen a la derecha */
 .info-section.flex-md-row-reverse {
     flex-direction: row-reverse;
 }
 
-/* Both halves exactly 50% — overrides Bootstrap flex-fill !important */
+/* Ambas mitades al 50% exacto — anula Bootstrap flex-fill !important */
 .info-img-wrap,
 .info-section > section {
     flex: 0 0 50% !important;
@@ -151,7 +151,7 @@ main {
     height: 100%;
 }
 
-/* Absolute fill — bypasses height:100% chain issues entirely */
+/* Relleno absoluto — evita problemas de la cadena height:100% */
 .info-img-wrap img {
     position: absolute;
     inset: 0;
@@ -162,7 +162,7 @@ main {
     display: block;
 }
 
-/* Per-image focal points — adjust % as needed */
+/* Punto focal por imagen — ajustar % según necesidad */
 .info-section:nth-of-type(3) .info-img-wrap img { object-position: 50% 20%; } /* Comunidad  */
 .info-section:nth-of-type(4) .info-img-wrap img { object-position: 50% 30%; } /* Motivación */
 .info-section:nth-of-type(5) .info-img-wrap img { object-position: 50% 15%; } /* Resultados */

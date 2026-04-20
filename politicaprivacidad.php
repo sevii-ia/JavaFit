@@ -124,7 +124,7 @@ require_once 'assets/php/connection.php';
             <h2><?= t('privacy.s12.h') ?></h2>
             <p><?= t('privacy.s12.intro') ?></p>
             <address>
-                <strong><?= t('privacy.s12.email') ?>:</strong> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a><br>
+                <strong><?= t('privacy.s12.email') ?>:</strong> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a>
                 <?= t('privacy.s12.address') ?>
             </address>
         </section>

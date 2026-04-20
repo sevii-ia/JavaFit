@@ -53,22 +53,22 @@ require_once 'assets/php/connection.php';
                     </thead>
                     <tbody>
                         <tr>
-                            <td><code>PHPSESSID</code></td>
-                            <td><?= t('cookies.s2.r1_type') ?></td>
-                            <td><?= t('cookies.s2.r1_purp') ?></td>
-                            <td><?= t('cookies.s2.r1_dur') ?></td>
+                            <td data-label="<?= t('cookies.s2.th_name') ?>"><code>PHPSESSID</code></td>
+                            <td data-label="<?= t('cookies.s2.th_type') ?>"><?= t('cookies.s2.r1_type') ?></td>
+                            <td data-label="<?= t('cookies.s2.th_purp') ?>"><?= t('cookies.s2.r1_purp') ?></td>
+                            <td data-label="<?= t('cookies.s2.th_dur') ?>"><?= t('cookies.s2.r1_dur') ?></td>
                         </tr>
                         <tr>
-                            <td><code>javafit-cookies</code></td>
-                            <td><?= t('cookies.s2.r2_type') ?></td>
-                            <td><?= t('cookies.s2.r2_purp') ?></td>
-                            <td><?= t('cookies.s2.r2_dur') ?></td>
+                            <td data-label="<?= t('cookies.s2.th_name') ?>"><code>javafit-cookies</code></td>
+                            <td data-label="<?= t('cookies.s2.th_type') ?>"><?= t('cookies.s2.r2_type') ?></td>
+                            <td data-label="<?= t('cookies.s2.th_purp') ?>"><?= t('cookies.s2.r2_purp') ?></td>
+                            <td data-label="<?= t('cookies.s2.th_dur') ?>"><?= t('cookies.s2.r2_dur') ?></td>
                         </tr>
                         <tr>
-                            <td><code>javafit-theme</code></td>
-                            <td><?= t('cookies.s2.r3_type') ?></td>
-                            <td><?= t('cookies.s2.r3_purp') ?></td>
-                            <td><?= t('cookies.s2.r3_dur') ?></td>
+                            <td data-label="<?= t('cookies.s2.th_name') ?>"><code>javafit-theme</code></td>
+                            <td data-label="<?= t('cookies.s2.th_type') ?>"><?= t('cookies.s2.r3_type') ?></td>
+                            <td data-label="<?= t('cookies.s2.th_purp') ?>"><?= t('cookies.s2.r3_purp') ?></td>
+                            <td data-label="<?= t('cookies.s2.th_dur') ?>"><?= t('cookies.s2.r3_dur') ?></td>
                         </tr>
                     </tbody>
                 </table>
