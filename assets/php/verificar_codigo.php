@@ -112,7 +112,7 @@ if ($type === 'registro') {
         </tr>
       </table>
     ');
-    sendMail($correo, 'contacto.javafit@gmail.com', 'JavaFit Web',
+    sendMail($correo, $_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME'],
              "¡Bienvenido a JavaFit, {$nombre}!", $welBody);
 
     $returnParam = ($pending['return'] === 'rutina') ? '?return=rutina' : '';
@@ -194,7 +194,7 @@ if ($type === 'email_change') {
         Si no realizaste este cambio, contacta con nosotros de inmediato respondiendo este correo.
       </p>
     ');
-    sendMail($nuevoEmail, 'contacto.javafit@gmail.com', 'JavaFit Web',
+    sendMail($nuevoEmail, $_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME'],
              'Email actualizado — JavaFit', $confBody);
 
     unset($_SESSION['pending_email_change']);

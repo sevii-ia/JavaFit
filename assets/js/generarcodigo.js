@@ -31,19 +31,25 @@ sendCodeButton.addEventListener('click', function() {
     }
 
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+    sendCodeButton.disabled = true;
+    responseP.className = 'response';
+    responseP.textContent = 'Enviando...';
+
     fetch('assets/php/generarcodigo.php', {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-        },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({ correo: email, csrf_token: csrfToken }),
     })
     .then(response => response.text())
     .then(data => {
+        const isSuccess = data.toLowerCase().includes('enviado') || data.toLowerCase().includes('válido');
+        responseP.className = 'response ' + (isSuccess ? 'response-success' : 'response-error');
         responseP.textContent = data;
+        if (!isSuccess) sendCodeButton.disabled = false;
     })
-    .catch(error => {
-        console.error('Error:', error);
+    .catch(() => {
+        responseP.className = 'response response-error';
         responseP.textContent = 'Ocurrió un error al enviar la solicitud.';
+        sendCodeButton.disabled = false;
     });
 });

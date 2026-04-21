@@ -569,7 +569,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const section = sections[currentIndex];
       const itemCls = (link.closest(".routine-item")?.className) || "";
 
-      if (section.classList.contains("routine-age-section")) {
+      if (section.classList.contains("routine-gender-section")) {
+        selections.gender = itemCls.includes("gender-female") ? "female" : "male";
+        updateGenderImages();
+      } else if (section.classList.contains("routine-age-section")) {
         selections.age = classKey(itemCls, {
           "18-29": "age-18-29", "30-39": "age-30-39",
           "40-49": "age-40-49", "50+":   "age-50-plus"
