@@ -43,7 +43,7 @@ if (isset($_GET['success']) && $_GET['success'] === 'password_changed') {
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/login.css?v=4">
+    <link rel="stylesheet" href="assets/css/login.css">
 </head>
 
 <body>
