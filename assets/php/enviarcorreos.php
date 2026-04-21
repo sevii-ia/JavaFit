@@ -115,21 +115,27 @@ function sendMail(
     string $subject,
     string $body,
     bool $isHtml = true
-): bool|string {
+) {
     $mail = new PHPMailer(true);
 
     // Configuración del servidor SMTP
     try {
         $mail->isSMTP();
-        $mail->Host       = $_ENV['MAIL_HOST'];
-        $mail->SMTPAuth   = true;
-        $mail->Username   = $_ENV['MAIL_USER'];
-        $mail->Password   = $_ENV['MAIL_PASSWORD'];
-        $mail->SMTPSecure = (int)$_ENV['MAIL_PORT'] === 465
-            ? PHPMailer::ENCRYPTION_SMTPS
-            : PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port       = (int)$_ENV['MAIL_PORT'];
-        $mail->Timeout    = 10;
+        $mail->Host    = $_ENV['MAIL_HOST'];
+        $mail->Port    = (int)$_ENV['MAIL_PORT'];
+        $mail->Timeout = 10;
+
+        if ($mail->Port === 25) {
+            $mail->SMTPAuth   = false;
+            $mail->SMTPSecure = '';
+        } else {
+            $mail->SMTPAuth   = true;
+            $mail->Username   = $_ENV['MAIL_USER'];
+            $mail->Password   = $_ENV['MAIL_PASSWORD'];
+            $mail->SMTPSecure = $mail->Port === 465
+                ? PHPMailer::ENCRYPTION_SMTPS
+                : PHPMailer::ENCRYPTION_STARTTLS;
+        }
         $mail->CharSet    = 'UTF-8';
 
         $mail->setFrom($_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME']);
