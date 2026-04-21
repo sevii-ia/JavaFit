@@ -75,7 +75,7 @@ $body = emailLayout('
 
 // Enviamos el correo
 $sent = sendMail(
-    'contacto.javafit@gmail.com',
+    $_ENV['MAIL_USER'],
     $email,
     "$firstName $lastName",
     $subject,
