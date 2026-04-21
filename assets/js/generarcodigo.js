@@ -42,9 +42,16 @@ sendCodeButton.addEventListener('click', function() {
     })
     .then(response => response.text())
     .then(data => {
-        const isSuccess = data.toLowerCase().includes('enviado') || data.toLowerCase().includes('válido');
+        const text = data.trim();
+        if (!text) {
+            responseP.className = 'response response-error';
+            responseP.textContent = 'Error del servidor (respuesta vacía).';
+            sendCodeButton.disabled = false;
+            return;
+        }
+        const isSuccess = text.toLowerCase().includes('enviado') || text.toLowerCase().includes('válido');
         responseP.className = 'response ' + (isSuccess ? 'response-success' : 'response-error');
-        responseP.textContent = data;
+        responseP.textContent = text;
         if (!isSuccess) sendCodeButton.disabled = false;
     })
     .catch(() => {
