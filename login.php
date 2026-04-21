@@ -43,48 +43,78 @@ if (isset($_GET['success']) && $_GET['success'] === 'password_changed') {
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/login.css">
+    <link rel="stylesheet" href="assets/css/login.css?v=4">
 </head>
 
 <body>
     <?php include 'header.php'; ?>
 
     <main>
-        <h1><?= t('login.h1') ?></h1>
-        <article>
-            <section>
-                <form action="assets/php/login.php" method="POST">
-                    <?php if ($returnTo): ?>
-                        <input type="hidden" name="return" value="<?= htmlspecialchars($returnTo) ?>">
-                    <?php endif; ?>
-                    <label for="correo"><?= t('login.email') ?></label>
-                    <input type="email" id="correo" name="correo" required>
-                    <label for="password"><?= t('login.password') ?></label>
-                    <input type="password" id="password" name="password" required>
-                    <button type="submit"><?= t('login.btn') ?></button>
-                </form>
-                <?php if ($success === 'pw_changed'): ?>
-                    <p style="color: green;"><?= t('login.pw_changed') ?></p>
-                <?php elseif ($error === 'invalid_credentials'): ?>
-                    <p style="color: red;"><?= t('login.err_credentials') ?></p>
-                    <p><?= t_raw('login.forgot') ?></p>
-                <?php elseif ($error === 'user_deleted'): ?>
-                    <p style="color: red;"><?= t('login.deleted') ?></p>
-                <?php elseif ($error): ?>
-                    <p style="color: red;"><?= t('login.unknown_err') ?></p>
+        <div class="auth-wrap">
+            <h1><?= t('login.h1') ?></h1>
+
+            <form action="assets/php/login.php" method="POST" class="auth-form">
+                <?php if ($returnTo): ?>
+                    <input type="hidden" name="return" value="<?= htmlspecialchars($returnTo) ?>">
                 <?php endif; ?>
+
+                <div class="field">
+                    <input type="email" id="correo" name="correo" placeholder=" " required autocomplete="email">
+                    <label for="correo"><?= t('login.email') ?></label>
+                </div>
+
+                <div class="field">
+                    <input type="password" id="password" name="password" placeholder=" " required autocomplete="current-password">
+                    <label for="password"><?= t('login.password') ?></label>
+                </div>
+
+                <?php if ($success === 'pw_changed'): ?>
+                    <p class="auth-success"><?= t('login.pw_changed') ?></p>
+                <?php elseif ($error === 'invalid_credentials'): ?>
+                    <p class="auth-error"><?= t('login.err_credentials') ?></p>
+                <?php elseif ($error === 'user_deleted'): ?>
+                    <p class="auth-error"><?= t('login.deleted') ?></p>
+                <?php elseif ($error): ?>
+                    <p class="auth-error"><?= t('login.unknown_err') ?></p>
+                <?php endif; ?>
+
+                <button type="submit" class="btn-primary"><?= t('login.btn') ?></button>
+            </form>
+
+            <div class="auth-links">
+                <p><?= t_raw('login.forgot') ?></p>
                 <?php
                 $returnParam = $returnTo ? '?return=' . htmlspecialchars($returnTo) : '';
-                $noAccountKey = 'login.no_account';
-                $noAccountText = str_replace(':return', $returnParam, t_raw($noAccountKey));
+                $noAccountText = str_replace(':return', $returnParam, t_raw('login.no_account'));
                 ?>
                 <p><?= $noAccountText ?></p>
-            </section>
-        </article>
+            </div>
+        </div>
     </main>
 
     <?php include 'footer.php'; ?>
 
+    <script>
+    (function () {
+        // Detect autofill via CSS animation (works even after showpassword.js wraps the input)
+        document.querySelectorAll('.field input').forEach(inp => {
+            inp.addEventListener('animationstart', (e) => {
+                const field = inp.closest('.field');
+                if (!field) return;
+                if (e.animationName === 'autofill-start') field.classList.add('filled');
+                else if (e.animationName === 'autofill-cancel' && !inp.value) field.classList.remove('filled');
+            });
+        });
+        // Also update filled class on manual input
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.field input').forEach(inp => {
+                const update = () => inp.closest('.field')?.classList.toggle('filled', !!inp.value);
+                inp.addEventListener('input', update);
+                update();
+            });
+        });
+    })();
+    </script>
     <script src="assets/js/showpassword.js"></script>
 </body>
 

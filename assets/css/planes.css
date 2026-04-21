@@ -30,6 +30,7 @@ main {
   color: var(--text-faint);
   font-weight: 500;
   line-height: 1.6;
+  min-height: calc(1rem * 1.6 * 2);
   transition: color 0.25s ease;
 }
 
@@ -69,14 +70,14 @@ main {
 .plan-popular {
   position: absolute;
   top: -13px;
-  left: 20px;
+  left: 16px;
   background: #6366f1;
   color: #fff;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  padding: 4px 16px;
+  padding: 4px 12px;
   border-radius: 20px;
   white-space: nowrap;
 }
@@ -124,7 +125,7 @@ main {
 }
 
 .plan-duration {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-disabled);
   text-transform: uppercase;
@@ -141,9 +142,9 @@ main {
 }
 
 .plan-features li {
-  font-size: 0.88rem;
+  font-size: 0.97rem;
   color: var(--text-secondary);
-  padding-left: 22px;
+  padding-left: 24px;
   position: relative;
   line-height: 1.4;
   transition: color 0.25s ease;
@@ -195,14 +196,14 @@ main {
 .plan-active-pill {
   position: absolute;
   top: -13px;
-  right: 20px;
+  right: 16px;
   background: #22c55e;
   color: #fff;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  padding: 4px 14px;
+  padding: 4px 12px;
   border-radius: 20px;
   white-space: nowrap;
 }

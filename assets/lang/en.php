@@ -237,6 +237,8 @@ return [
     'register.gender_male'   => 'Male',
     'register.gender_female' => 'Female',
     'register.gender_other'  => 'Other',
+    'register.next'          => 'Continue',
+    'register.back'          => 'Back',
 
     // ── Change password page ─────────────────────────────────────────
     'changepw.title'      => 'Change Password - JavaFit',
