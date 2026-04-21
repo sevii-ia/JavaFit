@@ -22,45 +22,80 @@ require_once 'assets/php/connection.php';
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/login.css">
-    <link rel="stylesheet" href="assets/css/forgotpassword.css">
+    <link rel="stylesheet" href="assets/css/login.css?v=4">
+    <link rel="stylesheet" href="assets/css/forgotpassword.css?v=2">
 </head>
 
 <body>
     <?php include 'header.php'; ?>
 
     <main>
-        <h1><?= t('forgotpw.h1') ?></h1>
-        <article>
-            <section>
-                <form id="changePasswordForm">
+        <div class="auth-wrap">
+            <h1><?= t('forgotpw.h1') ?></h1>
+
+            <form id="changePasswordForm" class="auth-form">
+                <div class="field">
+                    <input type="email" id="correo" name="correo" placeholder=" " required autocomplete="email">
                     <label for="correo"><?= t('forgotpw.email') ?></label>
-                    <input type="email" id="correo" name="correo" required autocomplete="email">
+                </div>
 
-                    <button type="button" id="sendCodeBtn" class="send-code-btn"><?= t('forgotpw.send_code') ?></button>
+                <button type="button" id="sendCodeBtn" class="btn-send-code">
+                    <?= t('forgotpw.send_code') ?>
+                </button>
 
+                <div class="form-divider"></div>
+
+                <div class="field field--static">
                     <label for="codigo"><?= t('forgotpw.code') ?></label>
-                    <input type="number" id="codigo" name="codigo" placeholder="<?= t('forgotpw.code_hint') ?>" required>
+                    <input type="text" id="codigo" name="codigo" inputmode="numeric"
+                        maxlength="6" pattern="[0-9]{6}" placeholder="000000" class="code-input">
+                </div>
 
+                <div class="field">
+                    <input type="password" id="password" name="password" placeholder=" " required autocomplete="new-password">
                     <label for="password"><?= t('forgotpw.new_pw') ?></label>
-                    <input type="password" id="password" name="password" required>
+                </div>
 
+                <div class="field">
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder=" " required autocomplete="new-password">
                     <label for="confirm-password"><?= t('forgotpw.confirm_pw') ?></label>
-                    <input type="password" id="confirm-password" name="confirm-password" required>
-
-                    <button type="submit"><?= t('forgotpw.btn') ?></button>
-                </form>
+                </div>
 
                 <p class="response"></p>
+
+                <button type="submit" class="btn-primary"><?= t('forgotpw.btn') ?></button>
+            </form>
+
+            <div class="auth-links">
                 <p class="back-link"><?= t_raw('forgotpw.remembered') ?></p>
-            </section>
-        </article>
+            </div>
+        </div>
     </main>
 
     <?php include 'footer.php'; ?>
 
+    <script>
+    (function () {
+        document.querySelectorAll('.field input').forEach(inp => {
+            inp.addEventListener('animationstart', (e) => {
+                const field = inp.closest('.field');
+                if (!field) return;
+                if (e.animationName === 'autofill-start') field.classList.add('filled');
+                else if (e.animationName === 'autofill-cancel' && !inp.value) field.classList.remove('filled');
+            });
+        });
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.field input').forEach(inp => {
+                const update = () => inp.closest('.field')?.classList.toggle('filled', !!inp.value);
+                inp.addEventListener('input', update);
+                update();
+            });
+        });
+    })();
+    </script>
     <script src="assets/js/codigocheck.js"></script>
     <script src="assets/js/forgotpassword.js"></script>
+    <script src="assets/js/showpassword.js"></script>
 </body>
 
 </html>
