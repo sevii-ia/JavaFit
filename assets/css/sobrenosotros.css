@@ -1,145 +1,104 @@
 /* Author: Israel Fernandez */
 
-body {
-  background-color: var(--bg);
-  transition: background-color 0.25s ease;
+main > article.ab-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 25px;        /* ← sin gap entre columnas */
+    width: 100%;
+    align-items: stretch;
+    min-height: 480px;
+    margin-top: 25px;     /* ← esta franja blanca es la que ves entre artículos */
+    margin-bottom: 25px;
 }
 
-main {
-  color: var(--text);
-  transition: color 0.25s ease;
+/* Imagen */
+main > article.ab-block aside.ab-img-col {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
 }
 
-main > article {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 520px;
+main > article.ab-block figure {
+    margin: 0;
+    width: 100%;
+    height: 100%;
 }
 
-main > article + article {
-  border-top: 1px solid var(--border);
-  transition: border-color 0.25s ease;
+main > article.ab-block figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
-main > article aside {
-  overflow: hidden;
+/* Texto */
+main > article.ab-block section.ab-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px 8%;
+    box-sizing: border-box;
+    height: 100%;
+    width: 100%;
 }
 
-main > article figure {
-  margin: 0;
-  width: 100%;
-  height: 100%;
+/* Colores */
+.ab-odd  { background: var(--accent); }
+.ab-even { background: var(--bg); }
+
+/* Texto blanco */
+.ab-text h2, .ab-text p { color: #ffffff; }
+
+/* Tipografía */
+.ab-text h2 {
+    font-family: var(--font);
+    font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
 }
 
-main > article figure img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-  transition: transform 0.6s ease;
+.ab-text p {
+    font-size: 1rem;
+    line-height: 1.7;
 }
 
-main > article:hover figure img {
-  transform: scale(1.04);
-}
+/* Invertir orden en artículo par */
+main > article.ab-block:nth-child(even) section { order: 1; }
+main > article.ab-block:nth-child(even) aside   { order: 2; }
 
-main > article section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 20px;
-  padding: 64px 72px;
-}
+/* Responsive */
+@media (max-width: 991.98px) {
+    main > article.ab-block {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        margin-bottom: 0;
+    }
 
-main > article:nth-child(odd) section {
-  background: var(--accent);
-}
+    main > article.ab-block aside.ab-img-col {
+        height: auto; /* ✅ dejamos que la imagen mande */
+        width: 100%;
+    }
 
-main > article:nth-child(odd) section h2 {
-  color: #fff;
-}
+    main > article.ab-block figure {
+        height: auto;
+    }
 
-main > article:nth-child(odd) section p:first-of-type {
-  color: rgba(255, 255, 255, 0.6);
-}
+    main > article.ab-block figure img {
+        width: 100%;
+        height: auto;        /* ✅ clave */
+        object-fit: contain; /* ✅ muestra imagen completa */
+        max-height: 2000px; 
+    }
 
-main > article:nth-child(odd) section p:not(:first-of-type) {
-  color: rgba(255, 255, 255, 0.85);
-}
+    main > article.ab-block section.ab-text {
+        padding: 40px 20px;
+        height: auto;
+    }
 
-main > article:nth-child(even) aside {
-  order: 2;
-}
-
-main > article:nth-child(even) section {
-  order: 1;
-  background: var(--bg);
-  transition: background-color 0.25s ease;
-}
-
-main > article:nth-child(even) section h2 {
-  color: var(--accent);
-}
-
-main > article:nth-child(even) section p:first-of-type {
-  color: var(--text-disabled);
-  transition: color 0.25s ease;
-}
-
-main > article:nth-child(even) section p:not(:first-of-type) {
-  color: var(--text-secondary);
-  transition: color 0.25s ease;
-}
-
-main > article section h2 {
-  font-family: var(--font);
-  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-main > article section p:first-of-type {
-  font-family: var(--font);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-}
-
-main > article section p:not(:first-of-type) {
-  font-family: var(--font);
-  font-size: 0.88rem;
-  line-height: 1.85;
-}
-
-@media (max-width: 800px) {
-  main > article {
-    grid-template-columns: 1fr;
-    min-height: unset;
-  }
-
-  main > article aside,
-  main > article:nth-child(even) aside {
-    order: 0;
-    aspect-ratio: 16/9;
-  }
-
-  main > article section,
-  main > article:nth-child(even) section {
-    order: 1;
-    padding: 44px 28px;
-  }
-}
-
-@media (max-width: 480px) {
-  main > article aside,
-  main > article:nth-child(even) aside {
-    aspect-ratio: 4/3;
-  }
-
-  main > article section,
-  main > article:nth-child(even) section {
-    padding: 36px 20px;
-  }
+    main > article.ab-block:nth-child(even) aside {
+        order: -1;
+    }
+    body > main > article:nth-child(2){
+      margin-bottom: 25px;
+    }
 }
