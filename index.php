@@ -34,7 +34,9 @@ require_once 'assets/php/connection.php';
             <section class="text-center hero-content ">
                 <h1><?= t('index.hero.title') ?></h1>
                 <p><?= t('index.hero.sub') ?></p>
+                <?php if (empty($_SESSION['user_id'])): ?>
                 <a href="registrar" class="btn hero-btn"><?= t('index.hero.btn') ?></a>
+                <?php endif; ?>
             </section>
         </article>
 
