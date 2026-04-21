@@ -1,17 +1,30 @@
-/* Author: Israel Fernandez */
+/* Author: Israel Fernandez, Vsevolod Zyabkin */
+
+main {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
 
 main > article.ab-block {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 25px;        /* ← sin gap entre columnas */
+    column-gap: 25px;
     width: 100%;
     align-items: stretch;
-    min-height: 480px;
-    margin-top: 25px;     /* ← esta franja blanca es la que ves entre artículos */
+    min-height: 520px;
+    margin-top: 25px;
     margin-bottom: 25px;
 }
 
-/* Imagen */
+main > article.ab-block:first-child { margin-top: 0; }
+main > article.ab-block:last-child  { margin-bottom: 0; }
+
+body > header {
+    border-bottom-color: transparent;
+}
+
 main > article.ab-block aside.ab-img-col {
     margin: 0;
     padding: 0;
@@ -31,42 +44,49 @@ main > article.ab-block figure img {
     display: block;
 }
 
-/* Texto */
 main > article.ab-block section.ab-text {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 50px 8%;
+    padding: 60px 9%;
     box-sizing: border-box;
     height: 100%;
     width: 100%;
 }
 
-/* Colores */
 .ab-odd  { background: var(--accent); }
 .ab-even { background: var(--bg); }
 
-/* Texto blanco */
-.ab-text h2, .ab-text p { color: #ffffff; }
 
-/* Tipografía */
+.ab-odd h2, .ab-odd p   { color: #ffffff; }
+.ab-even h2, .ab-even p { color: var(--text); transition: color 0.25s ease; }
+
 .ab-text h2 {
-    font-family: var(--font);
-    font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2rem, 3vw, 3.2rem);
     font-weight: 800;
-    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
 }
 
 .ab-text p {
-    font-size: 1rem;
-    line-height: 1.7;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.05rem, 1.15vw, 1.15rem);
+    font-weight: 400;
+    line-height: 1.8;
+    max-width: 520px;
 }
 
-/* Invertir orden en artículo par */
+.ab-text p + p {
+    margin-top: 1rem;
+}
+
+.ab-odd p { opacity: 0.92; }
+
 main > article.ab-block:nth-child(even) section { order: 1; }
 main > article.ab-block:nth-child(even) aside   { order: 2; }
 
-/* Responsive */
 @media (max-width: 991.98px) {
     main > article.ab-block {
         grid-template-columns: 1fr;
@@ -75,7 +95,7 @@ main > article.ab-block:nth-child(even) aside   { order: 2; }
     }
 
     main > article.ab-block aside.ab-img-col {
-        height: auto; /* ✅ dejamos que la imagen mande */
+        height: auto;
         width: 100%;
     }
 
@@ -85,20 +105,21 @@ main > article.ab-block:nth-child(even) aside   { order: 2; }
 
     main > article.ab-block figure img {
         width: 100%;
-        height: auto;        /* ✅ clave */
-        object-fit: contain; /* ✅ muestra imagen completa */
-        max-height: 2000px; 
+        height: auto;
+        object-fit: contain;
+        max-height: 2000px;
     }
 
     main > article.ab-block section.ab-text {
-        padding: 40px 20px;
+        padding: 50px 24px;
         height: auto;
     }
 
     main > article.ab-block:nth-child(even) aside {
         order: -1;
     }
-    body > main > article:nth-child(2){
-      margin-bottom: 25px;
+
+    body > main > article:nth-child(2) {
+        margin-bottom: 25px;
     }
 }

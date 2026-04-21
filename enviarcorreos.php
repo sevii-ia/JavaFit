@@ -120,8 +120,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($recipients as $u) {
                 $ok = sendMail(
                     $u['correo'],
-                    'contacto.javafit@gmail.com',
-                    'JavaFit',
+                    $_ENV['MAIL_USER'],
+                    $_ENV['MAIL_FROM_NAME'],
                     $subject,
                     $htmlBody
                 );

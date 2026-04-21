@@ -96,19 +96,17 @@ main > article:not(.routine-result) > h1 {
 .routine-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 24px;
 }
 
 .routine-grid-2 {
   grid-template-columns: repeat(2, 1fr);
-  max-width: 600px;
-  margin: 0 auto;
+  gap: 24px;
 }
 
 .routine-grid-3 {
   grid-template-columns: repeat(3, 1fr);
-  max-width: 900px;
-  margin: 0 auto;
+  gap: 24px;
 }
 
 .routine-item {
@@ -134,7 +132,7 @@ main > article:not(.routine-result) > h1 {
 
 .routine-item figure {
   width: 100%;
-  aspect-ratio: 3/4;
+  height: 480px;
   overflow: hidden;
   margin: 0;
 }
@@ -148,6 +146,14 @@ main > article:not(.routine-result) > h1 {
   transition: transform 0.35s;
   image-rendering: auto;
   filter: contrast(1.05) saturate(1.1);
+}
+
+.routine-age-section .routine-item figure img,
+.routine-gender-section .routine-item figure img,
+.routine-body-type-section .routine-item figure img,
+.routine-goal-section .routine-item figure img {
+  object-fit: contain;
+  object-position: center center;
 }
 
 .routine-item:hover figure img {
@@ -564,16 +570,18 @@ main > article:not(.routine-result) > h1 {
   .routine-grid            { grid-template-columns: repeat(2, 1fr); }
   .routine-grid-3          { grid-template-columns: repeat(2, 1fr); }
   .routine-result-cards    { grid-template-columns: repeat(2, 1fr); }
+  .routine-item figure     { height: 360px; }
 }
 
 @media (max-width: 600px) {
   .routine-progress-bar    { padding: 24px 5% 0; }
   main > article:not(.routine-result) { padding: 30px 5%; }
   .routine-result          { padding: 40px 5%; }
-  .routine-grid            { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .routine-grid-2          { grid-template-columns: 1fr 1fr; }
+  .routine-grid            { grid-template-columns: 1fr; gap: 12px; }
+  .routine-grid-2          { grid-template-columns: 1fr; }
   .routine-grid-3          { grid-template-columns: 1fr; }
   .routine-result-cards    { grid-template-columns: 1fr 1fr; }
   .routine-result-header h2 { font-size: 1.8rem; }
   .routine-days-grid       { grid-template-columns: 1fr; }
+  .routine-item figure     { height: 320px; }
 }
