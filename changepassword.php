@@ -45,7 +45,7 @@ if ($stmt = $conn->prepare($sql)) {
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/changepassword.css">
+    <link rel="stylesheet" href="assets/css/changepassword.css?v=3">
 </head>
 
 <body>

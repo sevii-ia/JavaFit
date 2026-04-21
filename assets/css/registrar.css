@@ -1,127 +1,235 @@
-/* Author: Israel, Manresa */
+/* Author: Israel, Manresa, Vsevolod */
 
+/* ====== Layout ====== */
 main {
-    min-height: 90vh;
+    min-height: calc(100vh - 60px);
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    background-color: var(--bg);
-    font-family: var(--font);
+    justify-content: center;
+    background: var(--bg);
     padding: 60px 20px;
+    font-family: var(--font);
 }
 
-main h1 {
-    font-size: clamp(1.8rem, 5vw, 3.5rem);
+.register-wrap {
+    width: 100%;
+    max-width: 560px;
+}
+
+.register-wrap h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 900;
     color: var(--text);
-    margin-bottom: 40px;
-    text-transform: none;
+    margin-bottom: 36px;
+    text-align: center;
 }
 
-main section {
-    width: 100%;
-    max-width: 800px;
+/* ====== Step indicator ====== */
+.step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 44px;
 }
 
-main form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    align-items: end;
-}
-
-main form label {
-    display: block;
+.step-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 0.85rem;
     font-weight: 700;
-    color: var(--text);
-    margin-bottom: 5px;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: border-color 0.3s, background-color 0.3s, color 0.3s;
 }
 
-main form input,
-main form select {
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid var(--text);
-    padding: 10px 0;
-    font-size: 1rem;
-    color: var(--text);
-    outline: none;
-    width: 100%;
-    font-family: inherit;
+.step-dot.current {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
 }
 
-main form select option {
-    background-color: var(--card-bg);
-    color: var(--text);
+.step-dot.done {
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
-input[type="file"],
-label[for="quiere_newsletter"],
-main form button,
-main p {
+.step-line {
+    flex: 1;
+    height: 2px;
+    background: var(--muted);
+    max-width: 80px;
+    transition: background-color 0.3s;
+    opacity: 0.4;
+}
+
+.step-line.done {
+    background: var(--accent);
+    opacity: 1;
+}
+
+/* ====== Form steps ====== */
+.form-step {
+    display: none;
+}
+
+.form-step.active {
+    display: block;
+    animation: step-in 0.25s ease;
+}
+
+@keyframes step-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== Fields grid ====== */
+.fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
+    margin-bottom: 32px;
+}
+
+.field--full {
     grid-column: span 2;
 }
 
-label[for="quiere_newsletter"] {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 500;
-    margin-top: 10px;
-    cursor: pointer;
+/* ====== Floating label field ====== */
+.field {
+    position: relative;
+    padding-top: 20px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--muted);
+    padding: 8px 0 6px;
+    font-size: 1rem;
+    color: var(--text);
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.field input:focus,
+.field select:focus {
+    border-bottom-color: var(--accent);
+}
+
+.field select option {
+    background: var(--card-bg);
     color: var(--text);
 }
 
-label[for="quiere_newsletter"] input {
-    width: auto;
-    cursor: pointer;
-}
-
-main form button {
-    margin-top: 30px;
-    background-color: var(--text);
-    color: var(--bg);
-    border: none;
-    padding: 15px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-main form button:hover {
-    background-color: var(--accent);
-    color: #ffffff;
-}
-
-main p {
-    text-align: center;
-    margin-top: 25px;
+.field > label {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    font-weight: 500;
     color: var(--muted);
+    pointer-events: none;
+    transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease, font-weight 0.2s ease, letter-spacing 0.2s ease;
 }
 
-main p a {
-    color: var(--accent);
-    text-decoration: none;
+/* Float on focus, value, autofill, or JS-added class */
+.field:focus-within > label,
+.field input:not(:placeholder-shown) + label,
+.field input:-webkit-autofill + label,
+.field input:autofill + label,
+.field.filled > label {
+    top: 0;
+    font-size: 0.7rem;
     font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
-.register-check-required {
+/* Autofill background removal + animation hook for JS detection */
+@keyframes autofill-start  { from {} to {} }
+@keyframes autofill-cancel { from {} to {} }
+
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus {
+    animation-name: autofill-start;
+    animation-duration: 1ms;
+    -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+    -webkit-text-fill-color: var(--text);
+    caret-color: var(--text);
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.field input:not(:-webkit-autofill) {
+    animation-name: autofill-cancel;
+    animation-duration: 1ms;
+}
+
+/* Static label (select, date) — always visible above */
+.field--static {
+    padding-top: 0;
+}
+
+.field--static > label {
+    position: static;
+    display: block;
+    transform: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+/* ====== File upload ====== */
+.field--file {
+    padding-top: 0;
+}
+
+.file-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.field--file input[type="file"] {
+    border: none;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+    cursor: pointer;
+    width: 100%;
+}
+
+/* ====== Checkboxes ====== */
+.checkbox-label {
     grid-column: span 2;
     display: flex;
     align-items: flex-start;
     gap: 10px;
     font-size: 0.82rem;
-    color: var(--text-secondary);
+    color: var(--muted);
     line-height: 1.5;
     cursor: pointer;
 }
 
-.register-check-required input[type="checkbox"] {
-    margin-top: 3px;
+.checkbox-label input[type="checkbox"] {
+    margin-top: 2px;
     flex-shrink: 0;
     width: 16px;
     height: 16px;
@@ -129,58 +237,201 @@ main p a {
     cursor: pointer;
 }
 
-.register-check-required span {
-    flex: 1;
-    min-width: 0;
-}
-
-.register-check-required a {
+.checkbox-label a {
     color: var(--accent);
     text-decoration: underline;
     font-weight: 600;
 }
 
-.register-check-required a:hover {
-    color: var(--accent2);
+.checkbox-label a:hover {
+    opacity: 0.8;
 }
 
-@media (max-width: 768px) {
+/* ====== Step navigation ====== */
+.step-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.btn-primary {
+    flex: 1;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover:not(:disabled) {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 2px solid var(--muted);
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.2s, color 0.2s;
+    min-width: 100px;
+}
+
+.btn-secondary:hover {
+    border-color: var(--text);
+    color: var(--text);
+}
+
+/* ====== Errors ====== */
+.form-error {
+    color: #ef4444;
+    font-size: 0.88rem;
+    margin-top: 14px;
+}
+
+/* ====== Verify panel ====== */
+#verify-panel {
+    animation: step-in 0.25s ease;
+}
+
+.verify-info {
+    color: var(--text);
+    margin-bottom: 28px;
+    line-height: 1.65;
+}
+
+.code-input {
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.35em !important;
+    text-align: center !important;
+    padding-top: 12px !important;
+}
+
+#verify-submit {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.btn-ghost {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--muted);
+    padding: 12px 24px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-ghost:hover {
+    color: var(--text);
+    border-color: var(--text);
+}
+
+/* ====== Has account link ====== */
+.has-account {
+    text-align: center;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.has-account a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.has-account a:hover {
+    text-decoration: underline;
+}
+
+/* ====== Show-password button (injected by showpassword.js) ====== */
+.pw-field-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.pw-field-wrapper input {
+    flex: 1;
+}
+
+.show-pw-btn {
+    position: absolute;
+    right: 0;
+    bottom: 6px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+}
+
+.show-pw-btn:hover {
+    color: var(--accent);
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 600px) {
     main {
         padding: 40px 16px;
+        align-items: flex-start;
     }
 
-    main h1 {
-        margin-bottom: 24px;
-        text-align: center;
+    .register-wrap h1 {
+        font-size: 1.8rem;
+        margin-bottom: 28px;
     }
 
-    main form {
+    .step-indicator {
+        margin-bottom: 32px;
+    }
+
+    .fields-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 28px;
     }
 
-    input[type="file"],
-    label[for="quiere_newsletter"],
-    main form button,
-    main form label,
-    main form input,
-    main form select,
-    main p {
+    .field--full,
+    .checkbox-label {
         grid-column: span 1;
     }
 
-    .register-check-required {
-        grid-column: span 1;
+    .step-nav {
+        flex-direction: column-reverse;
     }
 
-    main form button {
-        margin-top: 10px;
-        padding: 14px;
-    }
-}
-
-@media (max-width: 480px) {
-    main form {
-        gap: 16px;
+    .btn-secondary {
+        min-width: auto;
     }
 }
