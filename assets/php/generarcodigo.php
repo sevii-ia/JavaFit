@@ -245,7 +245,7 @@ $body = codigoEmailHtml(
 );
 $sent    = sendMail($email, $_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME'],
                     'Tu código de verificación — JavaFit', $body);
-$message = $sent ? "Correo enviado correctamente a $email" : "Error al enviar correo";
+$message = ($sent === true) ? "Correo enviado correctamente a $email" : "SMTP Error: " . $sent;
 
 $stmt->close();
 echo htmlspecialchars($message);
