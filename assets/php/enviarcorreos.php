@@ -141,6 +141,7 @@ function sendMail(
         }
         $mail->CharSet = 'UTF-8';
 
+
         $mail->setFrom($_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME']);
         $mail->addAddress($to);
         $mail->addReplyTo($fromEmail, $fromName);
