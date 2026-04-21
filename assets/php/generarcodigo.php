@@ -127,7 +127,7 @@ if ($type === 'registro') {
         'Este código expira en 10 minutos. Si no lo usas a tiempo, vuelve a completar el formulario.',
         'Si no intentaste registrarte en JavaFit, ignora este mensaje.'
     );
-    sendMail($correo, 'contacto.javafit@gmail.com', 'JavaFit Web',
+    sendMail($correo, $_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME'],
              'Confirma tu registro — JavaFit', $body);
 
     echo json_encode(['success' => true, 'email' => $correo]);
@@ -189,7 +189,7 @@ if ($type === 'email_change') {
         'Este código expira en 10 minutos.',
         'Si no solicitaste este cambio, ignora este mensaje. Tu email actual no cambiará.'
     );
-    sendMail($nuevoEmail, 'contacto.javafit@gmail.com', 'JavaFit Web',
+    sendMail($nuevoEmail, $_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME'],
              'Confirma tu nuevo email — JavaFit', $body);
 
     echo json_encode(['success' => true]);
@@ -215,26 +215,37 @@ if ($row && $row['codigo_expiracion'] && time() <= strtotime($row['codigo_expira
     exit();
 }
 
-$code       = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 $expiration = date('Y-m-d H:i:s', time() + 300);
+$code       = null;
 
-$stmt = $conn->prepare('UPDATE usuarios SET codigo = ?, codigo_expiracion = ? WHERE correo = ?');
-$stmt->bind_param('sss', $code, $expiration, $email);
-
-if ($stmt->execute()) {
-    $body = codigoEmailHtml(
-        $code,
-        'Usa el siguiente código para restablecer tu contraseña.',
-        'Este código expira en 5 minutos. Si no lo usas a tiempo, solicita uno nuevo.',
-        'Si no solicitaste este código, alguien podría estar intentando acceder a tu cuenta. No compartas este código con nadie.'
-    );
-    $sent    = sendMail($email, 'contacto.javafit@gmail.com', 'JavaFit Web',
-                        'Tu código de verificación — JavaFit', $body);
-    $message = $sent ? "Correo enviado correctamente a $email" : "Error al enviar correo";
-} else {
-    error_log("Error en la base de datos: {$stmt->error}");
-    $message = "Hubo un error al generar el código. Inténtalo de nuevo más tarde.";
+for ($attempt = 0; $attempt < 10; $attempt++) {
+    $candidate = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+    $stmt = $conn->prepare('UPDATE usuarios SET codigo = ?, codigo_expiracion = ? WHERE correo = ?');
+    $stmt->bind_param('sss', $candidate, $expiration, $email);
+    try {
+        $stmt->execute();
+        $code = $candidate;
+        break;
+    } catch (mysqli_sql_exception $e) {
+        $stmt->close();
+    }
 }
+
+if ($code === null) {
+    $message = "Hubo un error al generar el código. Inténtalo de nuevo más tarde.";
+    echo htmlspecialchars($message);
+    exit();
+}
+
+$body = codigoEmailHtml(
+    $code,
+    'Usa el siguiente código para restablecer tu contraseña.',
+    'Este código expira en 5 minutos. Si no lo usas a tiempo, solicita uno nuevo.',
+    'Si no solicitaste este código, alguien podría estar intentando acceder a tu cuenta. No compartas este código con nadie.'
+);
+$sent    = sendMail($email, $_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME'],
+                    'Tu código de verificación — JavaFit', $body);
+$message = $sent ? "Correo enviado correctamente a $email" : "Error al enviar correo";
 
 $stmt->close();
 echo htmlspecialchars($message);

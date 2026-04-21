@@ -37,7 +37,7 @@ if (isset($_GET['error'])) {
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/registrar.css?v=4">
+    <link rel="stylesheet" href="assets/css/registrar.css">
 </head>
 
 <body>

@@ -121,15 +121,17 @@ function sendMail(
     // Configuración del servidor SMTP
     try {
         $mail->isSMTP();
-        $mail->Host       = 'smtp.gmail.com';
+        $mail->Host       = $_ENV['MAIL_HOST'];
         $mail->SMTPAuth   = true;
-        $mail->Username   = $_ENV['GMAIL_USER'];
-        $mail->Password   = $_ENV['GMAIL_PASSWORD'];
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port       = 587;
+        $mail->Username   = $_ENV['MAIL_USER'];
+        $mail->Password   = $_ENV['MAIL_PASSWORD'];
+        $mail->SMTPSecure = (int)$_ENV['MAIL_PORT'] === 465
+            ? PHPMailer::ENCRYPTION_SMTPS
+            : PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port       = (int)$_ENV['MAIL_PORT'];
         $mail->CharSet    = 'UTF-8';
 
-        $mail->setFrom('contacto.javafit@gmail.com', 'JavaFit Web');
+        $mail->setFrom($_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME']);
         $mail->addAddress($to);
         $mail->addReplyTo($fromEmail, $fromName);
 

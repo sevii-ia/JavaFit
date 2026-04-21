@@ -53,10 +53,11 @@ if (isset($_SESSION['user_id'])) {
         <div class="routine-progress-bar">
             <div class="routine-progress-steps">
                 <?php if (!$autoAge): ?>
-                    <div class="step active" data-step="1"><span>1</span><p><?= t('routine.step_age') ?></p></div>
-                    <div class="step" data-step="2"><span>2</span><p><?= t('routine.step_days') ?></p></div>
-                    <div class="step" data-step="3"><span>3</span><p><?= t('routine.step_body') ?></p></div>
-                    <div class="step" data-step="4"><span>4</span><p><?= t('routine.step_goal') ?></p></div>
+                    <div class="step active" data-step="1"><span>1</span><p><?= t('routine.step_gender') ?></p></div>
+                    <div class="step" data-step="2"><span>2</span><p><?= t('routine.step_age') ?></p></div>
+                    <div class="step" data-step="3"><span>3</span><p><?= t('routine.step_days') ?></p></div>
+                    <div class="step" data-step="4"><span>4</span><p><?= t('routine.step_body') ?></p></div>
+                    <div class="step" data-step="5"><span>5</span><p><?= t('routine.step_goal') ?></p></div>
                 <?php else: ?>
                     <div class="step active" data-step="1"><span>1</span><p><?= t('routine.step_days') ?></p></div>
                     <div class="step" data-step="2"><span>2</span><p><?= t('routine.step_body') ?></p></div>
@@ -67,6 +68,18 @@ if (isset($_SESSION['user_id'])) {
                 <div class="routine-progress-fill"></div>
             </div>
         </div>
+
+        <article class="routine-gender-section" <?= $autoAge || isset($_SESSION['user_id']) ? 'hidden' : '' ?>>
+            <h1><?= t('routine.gender_h1') ?></h1>
+            <div class="routine-grid routine-grid-2">
+                <article class="routine-item routine-gender-male">
+                    <a href="#"><figure><img src="assets/img/rutina/genero/masculino.webp" alt="<?= t('routine.gender_male') ?>"></figure><h3><?= t('routine.gender_male') ?></h3></a>
+                </article>
+                <article class="routine-item routine-gender-female">
+                    <a href="#"><figure><img src="assets/img/rutina/genero/femenino.webp" alt="<?= t('routine.gender_female') ?>"></figure><h3><?= t('routine.gender_female') ?></h3></a>
+                </article>
+            </div>
+        </article>
 
         <article class="routine-age-section" <?= $autoAge ? 'hidden' : '' ?>>
             <h1><?= t('routine.age_h1') ?></h1>
