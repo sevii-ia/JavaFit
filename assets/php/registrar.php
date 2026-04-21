@@ -150,7 +150,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 Si no creaste esta cuenta, puedes ignorar este mensaje.
               </p>
             ');
-            sendMail($correo, 'contacto.javafit@gmail.com', 'JavaFit Web', $subject, $body);
+            sendMail($correo, $_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME'], $subject, $body);
 
             // Redireccionar al login, preservando el destino de retorno si está presente
             $returnTo = isset($_POST['return']) && $_POST['return'] === 'rutina' ? '?return=rutina' : '';

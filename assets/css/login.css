@@ -1,6 +1,5 @@
-/* Author: Israel, Manresa, Vsevolod */
+/* Author: Israel Fernández, Alejandro Manresa, Vsevolod Zyabkin */
 
-/* ====== Layout ====== */
 main {
     min-height: calc(100vh - 60px);
     display: flex;
@@ -24,14 +23,12 @@ main {
     text-align: center;
 }
 
-/* ====== Form ====== */
 .auth-form {
     display: flex;
     flex-direction: column;
     gap: 32px;
 }
 
-/* ====== Floating label field ====== */
 .field {
     position: relative;
     padding-top: 20px;
@@ -80,7 +77,6 @@ main {
     text-transform: uppercase;
 }
 
-/* Autofill background removal + animation hook for JS detection */
 @keyframes autofill-start  { from {} to {} }
 @keyframes autofill-cancel { from {} to {} }
 
@@ -144,7 +140,6 @@ main {
     cursor: not-allowed;
 }
 
-/* ====== Messages ====== */
 .auth-error {
     font-size: 0.88rem;
     color: #ef4444;
@@ -163,7 +158,6 @@ main {
     margin-top: -8px;
 }
 
-/* ====== Links below form ====== */
 .auth-links {
     margin-top: 28px;
     display: flex;
@@ -187,7 +181,6 @@ main {
     text-decoration: underline;
 }
 
-/* ====== Show-password button ====== */
 .pw-field-wrapper {
     position: relative;
     display: flex;
@@ -219,7 +212,6 @@ main {
     color: var(--accent);
 }
 
-/* ====== Responsive ====== */
 @media (max-width: 480px) {
     main {
         padding: 40px 16px;

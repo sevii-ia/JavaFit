@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Si no realizaste este cambio, contacta con nosotros de inmediato respondiendo a este correo.
           </p>
         ');
-        sendMail($email, 'contacto.javafit@gmail.com', 'JavaFit Web', 'Contraseña actualizada — JavaFit', $successBody);
+        sendMail($email, $_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME'], 'Contraseña actualizada — JavaFit', $successBody);
         
         echo $message;
     } else {
@@ -124,7 +124,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Si el problema persiste, contacta con nuestro equipo de soporte.
           </p>
         ');
-        sendMail($email, 'contacto.javafit@gmail.com', 'JavaFit Web', 'Error al cambiar contraseña — JavaFit', $errorBody);
+        sendMail($email, $_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME'], 'Error al cambiar contraseña — JavaFit', $errorBody);
         http_response_code(500);
         error_log('Error al cambiar la contraseña: ' . $updateStmt->error);
 
