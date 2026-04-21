@@ -115,7 +115,7 @@ function sendMail(
     string $subject,
     string $body,
     bool $isHtml = true
-): bool {
+): bool|string {
     $mail = new PHPMailer(true);
 
     // Configuración del servidor SMTP
@@ -129,6 +129,7 @@ function sendMail(
             ? PHPMailer::ENCRYPTION_SMTPS
             : PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = (int)$_ENV['MAIL_PORT'];
+        $mail->Timeout    = 10;
         $mail->CharSet    = 'UTF-8';
 
         $mail->setFrom($_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME']);
@@ -142,7 +143,7 @@ function sendMail(
         return $mail->send();
     } catch (Exception $e) {
         error_log('Mailer error: ' . $mail->ErrorInfo);
-        return false;
+        return $mail->ErrorInfo;
     }
 }
 ?>
