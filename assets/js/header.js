@@ -8,13 +8,18 @@
     if (saved !== null) {
         sessionStorage.removeItem(key);
         window.addEventListener('load', function () {
-            window.scrollTo(0, parseInt(saved, 10));
+            var fraction = parseFloat(saved);
+            var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            window.scrollTo(0, Math.round(fraction * maxScroll));
         });
     }
 
     document.addEventListener('click', function (e) {
         var btn = e.target.closest('.lang-btn');
-        if (btn) sessionStorage.setItem(key, window.scrollY);
+        if (!btn) return;
+        var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        var fraction = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+        sessionStorage.setItem(key, fraction.toString());
     });
 })();
 
