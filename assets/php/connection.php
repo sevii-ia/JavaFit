@@ -1,5 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
+require_once __DIR__ . '/bootstrap.php';
+
 // ini_set para sesiones, obligatorio antes de session_start()
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.cookie_httponly', '1');
@@ -55,8 +57,8 @@ use Dotenv\Dotenv;
 // Autocarga de Composer
 require_once __DIR__ . '/../../vendor/autoload.php';
 
-// Cargar .env
-$dotenv = Dotenv::createImmutable(__DIR__ . '/..');
+// Cargar configuracion de produccion y permitir overrides locales.
+$dotenv = Dotenv::createMutable(__DIR__ . '/..', ['.env.public', '.env.local'], false);
 $dotenv->load();
 
 $servidor   = $_ENV['DB_HOST'];
@@ -69,7 +71,7 @@ $conn = new mysqli($servidor, $usuario, $contrasena, $basedatos);
 
 // Verificar la conexión
 if ($conn->connect_error) {
-    error_log("Connection failed: {$conn->connect_error}");
+    appLog('db', 'Connection failed', ['error' => $conn->connect_error]);
     if (isApiRequest()) {
         http_response_code(503);
         header('Content-Type: application/json');

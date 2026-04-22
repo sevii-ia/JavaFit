@@ -20,11 +20,6 @@ if (empty($_SESSION['bloqueado']) || $_SESSION['bloqueado'] == 0) {
     <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="Vsevolod Zyabkin">
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="<?= t('blocked.title') ?>">
-    <meta property="og:description" content="<?= t('blocked.meta_desc') ?>">
-    <meta property="og:image" content="assets/img/favicon.ico">
-
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/bloqueado.css">
