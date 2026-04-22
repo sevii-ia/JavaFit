@@ -46,6 +46,21 @@ if (!function_exists('appLog')) {
 }
 
 if (!function_exists('configureAppLogging')) {
+    function appIsLocalEnvironment(): bool
+    {
+        $host = strtolower($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? '');
+        if ($host !== '') {
+            $host = preg_replace('/:\d+$/', '', $host);
+        }
+
+        if (in_array($host, ['localhost', '127.0.0.1', '::1'], true)) {
+            return true;
+        }
+
+        $remoteAddr = $_SERVER['REMOTE_ADDR'] ?? '';
+        return in_array($remoteAddr, ['127.0.0.1', '::1'], true);
+    }
+
     function appIsJsonRequest(): bool
     {
         $requestedWith = strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '');
