@@ -8,7 +8,12 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 require_once __DIR__ . '/../../vendor/autoload.php';
 
-$dotenv = Dotenv::createMutable(realpath(__DIR__ . '/../'), ['.env.public', '.env.local'], false);
+$envFiles = ['.env.public'];
+if (appIsLocalEnvironment()) {
+    $envFiles[] = '.env.local';
+}
+
+$dotenv = Dotenv::createMutable(realpath(__DIR__ . '/../'), $envFiles, false);
 $dotenv->load();
 
 function codigoEmailHtml(string $code, string $intro, string $expira, string $aviso): string {

@@ -57,8 +57,13 @@ use Dotenv\Dotenv;
 // Autocarga de Composer
 require_once __DIR__ . '/../../vendor/autoload.php';
 
-// Cargar configuracion de produccion y permitir overrides locales.
-$dotenv = Dotenv::createMutable(__DIR__ . '/..', ['.env.public', '.env.local'], false);
+// En produccion se usa solo .env.public; .env.local solo sobreescribe en local.
+$envFiles = ['.env.public'];
+if (appIsLocalEnvironment()) {
+    $envFiles[] = '.env.local';
+}
+
+$dotenv = Dotenv::createMutable(__DIR__ . '/..', $envFiles, false);
 $dotenv->load();
 
 $servidor   = $_ENV['DB_HOST'];
