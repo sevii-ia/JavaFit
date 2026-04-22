@@ -20,7 +20,7 @@ require_once 'assets/php/connection.php';
     <meta property="og:image" content="assets/img/foto_empresa.avif">
     <meta property="og:locale" content="<?= t('html.lang') === 'en' ? 'en_GB' : 'es_ES' ?>">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/sobrenosotros.css">

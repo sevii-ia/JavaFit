@@ -40,7 +40,7 @@ if (isset($_SESSION['user_id'])) {
 
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/rutina.css">
 </head>
@@ -85,13 +85,13 @@ if (isset($_SESSION['user_id'])) {
             <h1><?= t('routine.age_h1') ?></h1>
             <div class="routine-grid">
                 <article class="routine-item routine-age-18-29">
-                    <a href="#"><figure><img src="assets/img/rutina/edad/18-29.webp" alt="18-29"></figure><h3>18 – 29</h3></a>
+                    <a href="#"><figure><img src="assets/img/rutina/edad/18-29.webp" alt="18-29"></figure><h3>18 - 29</h3></a>
                 </article>
                 <article class="routine-item routine-age-30-39">
-                    <a href="#"><figure><img src="assets/img/rutina/edad/30-39.webp" alt="30-39"></figure><h3>30 – 39</h3></a>
+                    <a href="#"><figure><img src="assets/img/rutina/edad/30-39.webp" alt="30-39"></figure><h3>30 - 39</h3></a>
                 </article>
                 <article class="routine-item routine-age-40-49">
-                    <a href="#"><figure><img src="assets/img/rutina/edad/40-49.webp" alt="40-49"></figure><h3>40 – 49</h3></a>
+                    <a href="#"><figure><img src="assets/img/rutina/edad/40-49.webp" alt="40-49"></figure><h3>40 - 49</h3></a>
                 </article>
                 <article class="routine-item routine-age-50-plus">
                     <a href="#"><figure><img src="assets/img/rutina/edad/50-plus.webp" alt="50+"></figure><h3>50+</h3></a>
