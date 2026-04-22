@@ -49,6 +49,10 @@ function tailFileLines(string $path, int $limit): array
 
     fclose($handle);
 
+    if (trim($buffer) === '') {
+        return [];
+    }
+
     $lines = preg_split("/\r\n|\n|\r/", trim($buffer));
     if (!is_array($lines)) {
         return [];
@@ -65,6 +69,7 @@ function parseLogLine(string $line): array
         'message' => $line,
         'context' => '',
         'raw' => $line,
+        'context_pairs' => [],
     ];
 
     if (preg_match('/^\[(.*?)\]\s+\[(.*?)\]\s+(.*?)(?:\s+\|\s+(.*))?$/', $line, $matches)) {
@@ -72,6 +77,16 @@ function parseLogLine(string $line): array
         $parsed['level'] = strtoupper($matches[2] ?? 'INFO');
         $parsed['message'] = $matches[3] ?? $line;
         $parsed['context'] = $matches[4] ?? '';
+    }
+
+    if ($parsed['context'] !== '') {
+        preg_match_all('/(\w+)=(".*?"|\{.*?\}|\[.*?\]|.*?)(?=\s+\w+=|$)/', $parsed['context'], $pairs, PREG_SET_ORDER);
+        foreach ($pairs as $pair) {
+            $parsed['context_pairs'][] = [
+                'key' => $pair[1],
+                'value' => trim($pair[2], " \t\n\r\0\x0B\""),
+            ];
+        }
     }
 
     return $parsed;
@@ -123,10 +138,25 @@ ksort($counts);
     <?php include 'header.php'; ?>
 
     <main>
-        <h1><?= t('admin.logs_h1') ?></h1>
+        <section class="admin-log-hero">
+            <div>
+                <h1><?= t('admin.logs_h1') ?></h1>
+                <p class="admin-log-subtitle"><?= t('admin.logs_subtitle') ?></p>
+            </div>
+            <div class="admin-log-hero-stats">
+                <div class="admin-log-stat-card">
+                    <span class="admin-log-stat-label"><?= t('admin.logs_results') ?></span>
+                    <strong class="admin-log-stat-value"><?= count($entries) ?></strong>
+                </div>
+                <div class="admin-log-stat-card">
+                    <span class="admin-log-stat-label"><?= t('admin.logs_file') ?></span>
+                    <code class="admin-log-stat-code"><?= htmlspecialchars(basename($logFile)) ?></code>
+                </div>
+            </div>
+        </section>
 
-        <div class="admin-log-toolbar">
-            <form method="GET" class="admin-log-form">
+        <div class="admin-log-toolbar admin-log-toolbar-surface">
+            <form method="GET" class="admin-log-form" role="search">
                 <div class="admin-search-wrap">
                     <svg class="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="11" cy="11" r="8" />
@@ -181,12 +211,27 @@ ksort($counts);
                 <?php foreach ($entries as $entry): ?>
                     <article class="admin-log-card">
                         <div class="admin-log-head">
-                            <span class="admin-log-pill admin-log-pill-<?= strtolower($entry['level']) ?>"><?= htmlspecialchars($entry['level']) ?></span>
-                            <time class="admin-log-time"><?= htmlspecialchars($entry['timestamp'] ?: t('admin.logs_no_time')) ?></time>
+                            <div class="admin-log-head-primary">
+                                <span class="admin-log-pill admin-log-pill-<?= strtolower($entry['level']) ?>"><?= htmlspecialchars($entry['level']) ?></span>
+                                <time class="admin-log-time"><?= htmlspecialchars($entry['timestamp'] ?: t('admin.logs_no_time')) ?></time>
+                            </div>
+                            <?php if ($entry['context_pairs']): ?>
+                                <div class="admin-log-chip-row">
+                                    <?php foreach (array_slice($entry['context_pairs'], 0, 4) as $pair): ?>
+                                        <span class="admin-log-chip">
+                                            <strong><?= htmlspecialchars($pair['key']) ?></strong>
+                                            <span><?= htmlspecialchars(mb_strimwidth($pair['value'], 0, 44, '…')) ?></span>
+                                        </span>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
                         </div>
                         <h2 class="admin-log-message"><?= htmlspecialchars($entry['message']) ?></h2>
                         <?php if ($entry['context'] !== ''): ?>
-                            <pre class="admin-log-context"><?= htmlspecialchars($entry['context']) ?></pre>
+                            <details class="admin-log-details">
+                                <summary class="admin-log-details-summary"><?= t('admin.logs_view_context') ?></summary>
+                                <pre class="admin-log-context"><?= htmlspecialchars($entry['context']) ?></pre>
+                            </details>
                         <?php endif; ?>
                     </article>
                 <?php endforeach; ?>
