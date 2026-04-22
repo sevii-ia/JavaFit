@@ -64,7 +64,7 @@ function getAudienceRecipients(mysqli $conn, string $audience): array {
                 return [];
         }
     } catch (Throwable $e) {
-        error_log('getAudienceRecipients error: ' . $e->getMessage());
+        appLog('mail', 'getAudienceRecipients error', ['error' => $e->getMessage()]);
         return [];
     }
 }
@@ -151,11 +151,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="description" content="<?= t('ec.meta_desc') ?>">
     <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="Vsevolod Zyabkin">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="<?= t('ec.title') ?>">
-    <meta property="og:description" content="<?= t('ec.meta_desc') ?>">
-    <meta property="og:image" content="assets/img/favicon.ico">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">

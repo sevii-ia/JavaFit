@@ -1,0 +1,184 @@
+<?php
+/* Author: Vsevolod Zyabkin */
+
+if (!function_exists('getAppLogContext')) {
+    function getAppLogContext(): array
+    {
+        return [
+            'method' => $_SERVER['REQUEST_METHOD'] ?? 'CLI',
+            'uri' => $_SERVER['REQUEST_URI'] ?? ($_SERVER['PHP_SELF'] ?? 'cli'),
+            'ip' => $_SERVER['REMOTE_ADDR'] ?? 'local',
+        ];
+    }
+}
+
+if (!function_exists('appLog')) {
+    function appLog(string $level, string $message, array $context = []): void
+    {
+        $baseContext = getAppLogContext();
+        $fullContext = array_merge($baseContext, $context);
+
+        $pairs = [];
+        foreach ($fullContext as $key => $value) {
+            if ($value === null || $value === '') {
+                continue;
+            }
+
+            if (is_bool($value)) {
+                $value = $value ? 'true' : 'false';
+            } elseif (is_array($value) || is_object($value)) {
+                $value = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            }
+
+            $pairs[] = $key . '=' . str_replace(["\r", "\n"], [' ', ' '], (string)$value);
+        }
+
+        $line = sprintf(
+            "[%s] [%s] %s%s",
+            date('Y-m-d H:i:s'),
+            strtoupper($level),
+            str_replace(["\r", "\n"], [' ', ' '], $message),
+            $pairs ? ' | ' . implode(' ', $pairs) : ''
+        );
+
+        error_log($line);
+    }
+}
+
+if (!function_exists('configureAppLogging')) {
+    function appIsJsonRequest(): bool
+    {
+        $requestedWith = strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '');
+        if ($requestedWith === 'xmlhttprequest') {
+            return true;
+        }
+
+        $accept = strtolower($_SERVER['HTTP_ACCEPT'] ?? '');
+        if (str_contains($accept, 'application/json')) {
+            return true;
+        }
+
+        $uri = strtolower($_SERVER['REQUEST_URI'] ?? ($_SERVER['PHP_SELF'] ?? ''));
+        return str_contains($uri, '/assets/php/');
+    }
+
+    function appClearOutputBuffers(): void
+    {
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+    }
+
+    function appRenderServerErrorResponse(): void
+    {
+        if (PHP_SAPI === 'cli') {
+            return;
+        }
+
+        appClearOutputBuffers();
+
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+            header('Pragma: no-cache');
+        }
+
+        if (appIsJsonRequest()) {
+            if (!headers_sent()) {
+                header('Content-Type: application/json; charset=UTF-8');
+            }
+
+            echo json_encode([
+                'success' => false,
+                'message' => 'Error interno del servidor.',
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            exit;
+        }
+
+        if (!headers_sent()) {
+            header('Content-Type: text/plain; charset=UTF-8');
+        }
+
+        echo 'Error interno del servidor.';
+        exit;
+    }
+
+    function configureAppLogging(): void
+    {
+        static $configured = false;
+
+        if ($configured) {
+            return;
+        }
+
+        $configured = true;
+
+        $logsDir = realpath(__DIR__ . '/..');
+        if ($logsDir === false) {
+            $logsDir = __DIR__ . '/..';
+        }
+        $logsDir .= DIRECTORY_SEPARATOR . 'logs';
+
+        if (!is_dir($logsDir)) {
+            mkdir($logsDir, 0755, true);
+        }
+
+        $defaultLogFile = $logsDir . DIRECTORY_SEPARATOR . 'app.log';
+        $envLogFile = getenv('APP_LOG_FILE') ?: ($_ENV['APP_LOG_FILE'] ?? '');
+        $logFile = $envLogFile !== '' ? $envLogFile : $defaultLogFile;
+
+        ini_set('log_errors', '1');
+        ini_set('error_log', $logFile);
+
+        if (PHP_SAPI !== 'cli') {
+            ini_set('display_errors', '0');
+            ini_set('display_startup_errors', '0');
+        }
+
+        set_exception_handler(function (Throwable $e): void {
+            appLog('exception', $e->getMessage(), [
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            appRenderServerErrorResponse();
+        });
+
+        set_error_handler(function (int $severity, string $message, string $file, int $line): bool {
+            if (!(error_reporting() & $severity)) {
+                return false;
+            }
+
+            appLog('php', $message, [
+                'severity' => $severity,
+                'file' => $file,
+                'line' => $line,
+            ]);
+
+            return true;
+        });
+
+        register_shutdown_function(function (): void {
+            $error = error_get_last();
+            if ($error === null) {
+                return;
+            }
+
+            $fatalTypes = [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR];
+            if (!in_array($error['type'], $fatalTypes, true)) {
+                return;
+            }
+
+            appLog('fatal', $error['message'], [
+                'severity' => $error['type'],
+                'file' => $error['file'],
+                'line' => $error['line'],
+            ]);
+
+            appRenderServerErrorResponse();
+        });
+    }
+}
+
+configureAppLogging();

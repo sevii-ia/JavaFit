@@ -322,9 +322,15 @@ tbody td:last-child button[value="delete"]:hover {
 .badge-plan      { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
 .badge-sin-plan  { background: rgba(100, 116, 139, 0.10); color: #64748b; border: 1px solid rgba(100,116,139,0.2); font-style: italic; }
 
-main > a[href="enviarcorreos.php"] {
-  display: inline-block;
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 20px;
+}
+
+.admin-action-link {
+  display: inline-block;
   padding: 10px 22px;
   background: #6366f1;
   color: #fff;
@@ -336,9 +342,177 @@ main > a[href="enviarcorreos.php"] {
   transition: background 0.2s, transform 0.15s;
 }
 
-main > a[href="enviarcorreos.php"]:hover {
+.admin-action-link:hover {
   background: #4f46e5;
   transform: translateY(-1px);
+}
+
+.admin-action-link-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-subtle);
+}
+
+.admin-action-link-secondary:hover {
+  background: rgba(99, 102, 241, 0.08);
+  color: #6366f1;
+  border-color: #6366f1;
+}
+
+.admin-log-toolbar {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.admin-log-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.admin-log-form .admin-search-wrap {
+  flex: 1 1 320px;
+}
+
+.admin-log-submit,
+.admin-log-reset {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  text-decoration: none;
+}
+
+.admin-log-submit {
+  background: #6366f1;
+  border: 1px solid #6366f1;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin-log-submit:hover {
+  background: #4f46e5;
+}
+
+.admin-log-reset {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-faint);
+}
+
+.admin-log-reset:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.admin-log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.admin-log-meta code {
+  font-family: Consolas, monospace;
+  color: #818cf8;
+}
+
+.admin-log-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.admin-log-list {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-log-card,
+.admin-log-empty {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.admin-log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.admin-log-time {
+  font-size: 0.78rem;
+  color: var(--text-disabled);
+}
+
+.admin-log-message {
+  margin: 0 0 12px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.admin-log-context {
+  margin: 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.6);
+  color: #dbeafe;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.admin-log-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.admin-log-pill-auth { background: rgba(59, 130, 246, 0.14); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.28); }
+.admin-log-pill-chatbot { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.28); }
+.admin-log-pill-db { background: rgba(234, 179, 8, 0.14); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.28); }
+.admin-log-pill-error,
+.admin-log-pill-fatal { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.28); }
+.admin-log-pill-exception { background: rgba(244, 114, 182, 0.14); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.28); }
+.admin-log-pill-mail { background: rgba(99, 102, 241, 0.14); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.28); }
+.admin-log-pill-php { background: rgba(168, 85, 247, 0.14); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.28); }
+.admin-log-pill-rutina { background: rgba(20, 184, 166, 0.14); color: #99f6e4; border: 1px solid rgba(20, 184, 166, 0.28); }
+.admin-log-pill-info { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.28); }
+
+.admin-log-empty h2 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.admin-log-empty p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.admin-log-footer-actions {
+  margin-top: 18px;
 }
 
 .edit-form {
@@ -639,6 +813,15 @@ main > a[href="enviarcorreos.php"]:hover {
   }
 
   .edit-plan-btn { width: 100%; }
+
+  .admin-log-form {
+    align-items: stretch;
+  }
+
+  .admin-log-submit,
+  .admin-log-reset {
+    text-align: center;
+  }
 }
 
 @media (max-width: 768px) {
@@ -809,5 +992,19 @@ main > a[href="enviarcorreos.php"]:hover {
   .admin-filter-select {
     font-size: 0.78rem;
     padding: 9px 32px 9px 12px;
+  }
+
+  .admin-actions {
+    flex-direction: column;
+  }
+
+  .admin-action-link {
+    width: 100%;
+    text-align: center;
+  }
+
+  .admin-log-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

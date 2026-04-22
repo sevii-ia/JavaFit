@@ -36,11 +36,6 @@ if ($stmt = $conn->prepare($sql)) {
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Vsevolod Zyabkin">
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="<?= t('changepw.title') ?>">
-    <meta property="og:description" content="<?= t('changepw.meta_desc') ?>">
-    <meta property="og:image" content="assets/img/favicon.ico">
-
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">

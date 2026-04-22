@@ -33,7 +33,7 @@ if (isset($_GET['success']) && $_GET['success'] === 'password_changed') {
     <title><?= t('login.title') ?></title>
 
     <meta name="description" content="<?= t('login.meta_desc') ?>">
-    <meta name="robots" content="noindex, follow">
+    <meta name="robots" content="index, follow">
     <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa">
 
     <meta property="og:type" content="website">
@@ -54,6 +54,8 @@ if (isset($_GET['success']) && $_GET['success'] === 'password_changed') {
             <h1><?= t('login.h1') ?></h1>
 
             <form action="assets/php/login.php" method="POST" class="auth-form">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+
                 <?php if ($returnTo): ?>
                     <input type="hidden" name="return" value="<?= htmlspecialchars($returnTo) ?>">
                 <?php endif; ?>

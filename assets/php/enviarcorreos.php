@@ -1,26 +1,20 @@
 <?php
 /* Author: Vsevolod Zyabkin */
-// PHPMailer importes
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
+require_once __DIR__ . '/bootstrap.php';
 
-// Cargar variables de entorno
 use Dotenv\Dotenv;
+use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\PHPMailer;
 
-// Autocarga de Composer
 require_once __DIR__ . '/../../vendor/autoload.php';
 
-// Cargar .env
-$dotenv = Dotenv::createImmutable(
-    realpath(__DIR__ . '/../')
-);
+$dotenv = Dotenv::createMutable(realpath(__DIR__ . '/../'), ['.env.public', '.env.local'], false);
 $dotenv->load();
 
-// Función para generar el HTML del correo con el código de verificación
 function codigoEmailHtml(string $code, string $intro, string $expira, string $aviso): string {
     return emailLayout('
       <h1 style="margin:0 0 8px;font-size:1.5rem;font-weight:800;color:#1e293b;">
-        Código de verificación 🔐
+        Codigo de verificacion
       </h1>
       <p style="margin:0 0 28px;color:#64748b;font-size:0.9rem;">' . $intro . '</p>
 
@@ -30,7 +24,7 @@ function codigoEmailHtml(string $code, string $intro, string $expira, string $av
           <td style="background:#f1f5f9;border:2px dashed #6366f1;border-radius:12px;
                      padding:28px;text-align:center;">
             <p style="margin:0 0 6px;font-size:0.78rem;font-weight:700;color:#94a3b8;
-                       text-transform:uppercase;letter-spacing:1.5px;">Tu código</p>
+                       text-transform:uppercase;letter-spacing:1.5px;">Tu codigo</p>
             <span style="font-size:2.8rem;font-weight:900;letter-spacing:10px;
                          color:#6366f1;font-family:monospace;">' . $code . '</span>
           </td>
@@ -43,7 +37,7 @@ function codigoEmailHtml(string $code, string $intro, string $expira, string $av
         <tr>
           <td>
             <p style="margin:0;font-size:0.85rem;color:#854d0e;">
-              ⏱️ <strong>' . $expira . '</strong>
+              <strong>' . $expira . '</strong>
             </p>
           </td>
         </tr>
@@ -68,8 +62,6 @@ function emailLayout(string $content): string {
         <table width="600" cellpadding="0" cellspacing="0" role="presentation"
                style="max-width:600px;width:100%;background:#ffffff;border-radius:14px;
                       overflow:hidden;box-shadow:0 4px 32px rgba(0,0,0,0.09);">
-
-          <!-- Header -->
           <tr>
             <td style="background:#6366f1;padding:30px 40px;text-align:center;">
               <span style="font-size:1.9rem;font-weight:900;color:#ffffff;
@@ -78,8 +70,6 @@ function emailLayout(string $content): string {
               </span>
             </td>
           </tr>
-
-          <!-- Body -->
           <tr>
             <td style="padding:40px 40px 32px;color:#1e293b;
                        font-family:\'Helvetica Neue\',Arial,sans-serif;font-size:0.95rem;
@@ -87,18 +77,15 @@ function emailLayout(string $content): string {
               ' . $content . '
             </td>
           </tr>
-
-          <!-- Footer -->
           <tr>
             <td style="background:#f8fafc;border-top:1px solid #e2e8f0;
                        padding:20px 40px;text-align:center;">
               <p style="margin:0;font-size:0.78rem;color:#94a3b8;">
-                © ' . date('Y') . ' JavaFit &mdash; Tu plataforma de fitness personalizado.<br>
+                &copy; ' . date('Y') . ' JavaFit &mdash; Tu plataforma de fitness personalizado.<br>
                 Si no solicitaste este correo, puedes ignorarlo de forma segura.
               </p>
             </td>
           </tr>
-
         </table>
       </td>
     </tr>
@@ -107,7 +94,72 @@ function emailLayout(string $content): string {
 </html>';
 }
 
-// ── Función para enviar correos
+function buildMailTransport(string $prefix = 'MAIL_'): ?array {
+    $driver = $_ENV[$prefix . 'DRIVER'] ?? 'smtp';
+    $user = trim($_ENV[$prefix . 'USER'] ?? '');
+    $host = trim($_ENV[$prefix . 'HOST'] ?? '');
+    $password = $_ENV[$prefix . 'PASSWORD'] ?? '';
+    $fromName = trim($_ENV[$prefix . 'FROM_NAME'] ?? ($_ENV['MAIL_FROM_NAME'] ?? 'JavaFit'));
+    $port = (int)($_ENV[$prefix . 'PORT'] ?? 0);
+    $label = trim($_ENV[$prefix . 'LABEL'] ?? '');
+
+    if ($driver !== 'mail' && ($host === '' || $port <= 0 || $user === '')) {
+        return null;
+    }
+
+    return [
+        'label' => $label !== '' ? $label : rtrim($prefix, '_'),
+        'driver' => $driver,
+        'host' => $host,
+        'port' => $port,
+        'user' => $user,
+        'password' => $password,
+        'from_name' => $fromName,
+    ];
+}
+
+function mailTransports(): array {
+    $transports = [];
+
+    $primary = buildMailTransport('MAIL_');
+    if ($primary !== null) {
+        $transports[] = $primary;
+    }
+
+    $fallback = buildMailTransport('MAIL_FALLBACK_');
+    if ($fallback !== null) {
+        $transports[] = $fallback;
+    }
+
+    return $transports;
+}
+
+function configureMailerTransport(PHPMailer $mail, array $transport): void {
+    if ($transport['driver'] === 'mail') {
+        $mail->isMail();
+    } else {
+        $mail->isSMTP();
+        $mail->Host = $transport['host'];
+        $mail->Port = (int)$transport['port'];
+        $mail->Timeout = 10;
+
+        if ($mail->Port === 25) {
+            $mail->SMTPAuth = false;
+            $mail->SMTPSecure = '';
+        } else {
+            $mail->SMTPAuth = true;
+            $mail->Username = $transport['user'];
+            $mail->Password = $transport['password'];
+            $mail->SMTPSecure = $mail->Port === 465
+                ? PHPMailer::ENCRYPTION_SMTPS
+                : PHPMailer::ENCRYPTION_STARTTLS;
+        }
+    }
+
+    $fromAddress = $transport['user'] !== '' ? $transport['user'] : ($_ENV['MAIL_USER'] ?? '');
+    $mail->setFrom($fromAddress, $transport['from_name']);
+}
+
 function sendMail(
     string $to,
     string $fromEmail,
@@ -116,44 +168,53 @@ function sendMail(
     string $body,
     bool $isHtml = true
 ) {
-    $mail = new PHPMailer(true);
-
-    try {
-        $driver = $_ENV['MAIL_DRIVER'] ?? 'smtp';
-        if ($driver === 'mail') {
-            $mail->isMail();
-        } else {
-            $mail->isSMTP();
-            $mail->Host    = $_ENV['MAIL_HOST'];
-            $mail->Port    = (int)$_ENV['MAIL_PORT'];
-            $mail->Timeout = 10;
-            if ($mail->Port === 25) {
-                $mail->SMTPAuth   = false;
-                $mail->SMTPSecure = '';
-            } else {
-                $mail->SMTPAuth   = true;
-                $mail->Username   = $_ENV['MAIL_USER'];
-                $mail->Password   = $_ENV['MAIL_PASSWORD'];
-                $mail->SMTPSecure = $mail->Port === 465
-                    ? PHPMailer::ENCRYPTION_SMTPS
-                    : PHPMailer::ENCRYPTION_STARTTLS;
-            }
-        }
-        $mail->CharSet = 'UTF-8';
-
-
-        $mail->setFrom($_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME']);
-        $mail->addAddress($to);
-        $mail->addReplyTo($fromEmail, $fromName);
-
-        $mail->isHTML($isHtml);
-        $mail->Subject = $subject;
-        $mail->Body    = $body;
-
-        return $mail->send();
-    } catch (Exception $e) {
-        error_log('Mailer error: ' . $mail->ErrorInfo);
-        return $mail->ErrorInfo;
+    $transports = mailTransports();
+    if ($transports === []) {
+        appLog('mail', 'No mail transports configured', [
+            'to' => $to,
+            'subject' => $subject,
+        ]);
+        return 'No mail transports configured';
     }
+
+    $lastError = 'Unknown mail error';
+
+    foreach ($transports as $index => $transport) {
+        $mail = new PHPMailer(true);
+
+        try {
+            configureMailerTransport($mail, $transport);
+            $mail->CharSet = 'UTF-8';
+            $mail->addAddress($to);
+            $mail->addReplyTo($fromEmail, $fromName);
+            $mail->isHTML($isHtml);
+            $mail->Subject = $subject;
+            $mail->Body = $body;
+
+            if ($mail->send()) {
+                if ($index > 0) {
+                    appLog('mail', 'Fallback transport succeeded', [
+                        'transport' => $transport['label'],
+                        'to' => $to,
+                        'subject' => $subject,
+                    ]);
+                }
+                return true;
+            }
+        } catch (Exception $e) {
+            $lastError = $mail->ErrorInfo ?: $e->getMessage();
+            appLog('mail', 'Mailer transport failed', [
+                'transport' => $transport['label'],
+                'host' => $transport['host'],
+                'port' => $transport['port'],
+                'error' => $lastError,
+                'exception' => $e->getMessage(),
+                'to' => $to,
+                'subject' => $subject,
+            ]);
+        }
+    }
+
+    return $lastError;
 }
 ?>

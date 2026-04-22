@@ -69,7 +69,7 @@ if ($type === 'registro') {
     );
 
     if (!$stmt->execute()) {
-        error_log("Error al crear usuario: {$stmt->error}");
+        appLog('db', 'Error al crear usuario', ['error' => $stmt->error]);
         http_response_code(500);
         echo json_encode(['error' => 'Error al crear la cuenta. Inténtalo de nuevo.']);
         exit();

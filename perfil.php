@@ -71,7 +71,7 @@ try {
         $stmt->close();
     }
 } catch (Throwable $e) {
-    error_log('Error al cargar rutina: ' . $e->getMessage());
+    appLog('rutina', 'Error al cargar rutina', ['error' => $e->getMessage()]);
 }
 ?>
 <!DOCTYPE html>
