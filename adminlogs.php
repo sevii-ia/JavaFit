@@ -92,6 +92,45 @@ function parseLogLine(string $line): array
     return $parsed;
 }
 
+function getLogDisplayTimezone(): DateTimeZone
+{
+    $timezone = getenv('APP_TIMEZONE') ?: ($_ENV['APP_TIMEZONE'] ?? 'Europe/Madrid');
+
+    try {
+        return new DateTimeZone($timezone);
+    } catch (Throwable $e) {
+        return new DateTimeZone('Europe/Madrid');
+    }
+}
+
+function formatLogTimestamp(string $timestamp): array
+{
+    if ($timestamp === '') {
+        return [
+            'display' => '',
+            'raw' => '',
+            'iso' => '',
+        ];
+    }
+
+    try {
+        $utcTime = new DateTimeImmutable($timestamp, new DateTimeZone('UTC'));
+        $localTime = $utcTime->setTimezone(getLogDisplayTimezone());
+
+        return [
+            'display' => $localTime->format('Y-m-d H:i:s'),
+            'raw' => $utcTime->format('Y-m-d H:i:s') . ' UTC',
+            'iso' => $localTime->format(DateTimeInterface::ATOM),
+        ];
+    } catch (Throwable $e) {
+        return [
+            'display' => $timestamp,
+            'raw' => $timestamp,
+            'iso' => '',
+        ];
+    }
+}
+
 $logFile = $_ENV['APP_LOG_FILE'] ?? (__DIR__ . '/assets/logs/app.log');
 $limit = (int)($_GET['limit'] ?? 200);
 $limit = max(50, min($limit, 500));
@@ -130,7 +169,7 @@ ksort($counts);
     <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="Vsevolod Zyabkin">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/adminpanel.css">
 </head>
@@ -156,7 +195,7 @@ ksort($counts);
         </section>
 
         <div class="admin-log-toolbar admin-log-toolbar-surface">
-            <form method="GET" class="admin-log-form" role="search">
+            <form method="GET" class="admin-log-form js-admin-log-form" role="search">
                 <div class="admin-search-wrap">
                     <svg class="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="11" cy="11" r="8" />
@@ -178,7 +217,7 @@ ksort($counts);
                     <?php endforeach; ?>
                 </select>
 
-                <button type="submit" class="admin-log-submit"><?= t('admin.logs_apply') ?></button>
+                <button type="button" class="admin-log-submit js-admin-log-apply"><?= t('admin.logs_apply') ?></button>
                 <a href="adminlogs.php" class="admin-log-reset"><?= t('admin.clear_filters') ?></a>
             </form>
 
@@ -209,18 +248,21 @@ ksort($counts);
                 </div>
             <?php else: ?>
                 <?php foreach ($entries as $entry): ?>
+                    <?php $formattedTime = formatLogTimestamp($entry['timestamp']); ?>
                     <article class="admin-log-card">
                         <div class="admin-log-head">
                             <div class="admin-log-head-primary">
                                 <span class="admin-log-pill admin-log-pill-<?= strtolower($entry['level']) ?>"><?= htmlspecialchars($entry['level']) ?></span>
-                                <time class="admin-log-time"><?= htmlspecialchars($entry['timestamp'] ?: t('admin.logs_no_time')) ?></time>
+                                <span class="admin-log-time" title="<?= htmlspecialchars($formattedTime['raw']) ?>">
+                                    <?= htmlspecialchars($formattedTime['display'] ?: t('admin.logs_no_time')) ?>
+                                </span>
                             </div>
                             <?php if ($entry['context_pairs']): ?>
                                 <div class="admin-log-chip-row">
                                     <?php foreach (array_slice($entry['context_pairs'], 0, 4) as $pair): ?>
                                         <span class="admin-log-chip">
                                             <strong><?= htmlspecialchars($pair['key']) ?></strong>
-                                            <span><?= htmlspecialchars(mb_strimwidth($pair['value'], 0, 44, '…')) ?></span>
+                                            <span><?= htmlspecialchars(mb_strimwidth($pair['value'], 0, 44, '...')) ?></span>
                                         </span>
                                     <?php endforeach; ?>
                                 </div>
@@ -244,5 +286,31 @@ ksort($counts);
     </main>
 
     <?php include 'footer.php'; ?>
+    <script>
+        (function () {
+            const form = document.querySelector('.js-admin-log-form');
+            const applyBtn = document.querySelector('.js-admin-log-apply');
+            if (!form || !applyBtn) return;
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+            });
+
+            applyBtn.addEventListener('click', function () {
+                const formData = new FormData(form);
+                const params = new URLSearchParams();
+
+                for (const [key, value] of formData.entries()) {
+                    const trimmed = String(value).trim();
+                    if (trimmed !== '') {
+                        params.set(key, trimmed);
+                    }
+                }
+
+                const query = params.toString();
+                window.location.href = query ? ('adminlogs.php?' + query) : 'adminlogs.php';
+            });
+        })();
+    </script>
 </body>
 </html>

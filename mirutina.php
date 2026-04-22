@@ -53,7 +53,7 @@ $cuerpoSlugMap = [
 $metaSlugMap = [
     'Perder peso' => 'weight-loss',
     'Ganar musculo' => 'muscle-gain',
-    'Ganar músculo' => 'muscle-gain',
+    'Ganar musculo' => 'muscle-gain',
     'Definir tu cuerpo' => 'body-definition',
     'Definir cuerpo' => 'body-definition',
 ];
@@ -99,7 +99,7 @@ $hasRoutine = $rutina && $bodyTypeSlug && $goalSlug;
     <meta property="og:description" content="<?= t('myrutine.meta_desc') ?>">
     <meta property="og:image" content="assets/img/rutina/meta/ganar-musculo.webp">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/rutina.css">
 </head>

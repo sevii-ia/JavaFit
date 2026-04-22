@@ -16,9 +16,9 @@ require_once 'assets/php/connection.php';
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= t('legal.title') ?>">
     <meta property="og:description" content="<?= t('legal.meta_desc') ?>">
-    <meta property="og:image" content="assets/img/favicon.ico">
+    <meta property="og:image" content="assets/img/favicon/web-app-manifest-512x512.png">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/politicaprivacidad.css">
 </head>

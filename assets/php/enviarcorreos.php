@@ -105,6 +105,11 @@ function buildMailTransport(string $prefix = 'MAIL_'): ?array {
     $host = trim($_ENV[$prefix . 'HOST'] ?? '');
     $password = $_ENV[$prefix . 'PASSWORD'] ?? '';
     $fromName = trim($_ENV[$prefix . 'FROM_NAME'] ?? ($_ENV['MAIL_FROM_NAME'] ?? 'JavaFit'));
+    $fromAddress = trim(
+        $_ENV[$prefix . 'FROM_ADDRESS']
+        ?? $_ENV[$prefix . 'FROM_EMAIL']
+        ?? ($prefix !== 'MAIL_' ? ($_ENV['MAIL_FROM_ADDRESS'] ?? $_ENV['MAIL_FROM_EMAIL'] ?? '') : '')
+    );
     $port = (int)($_ENV[$prefix . 'PORT'] ?? 0);
     $label = trim($_ENV[$prefix . 'LABEL'] ?? '');
 
@@ -120,6 +125,7 @@ function buildMailTransport(string $prefix = 'MAIL_'): ?array {
         'user' => $user,
         'password' => $password,
         'from_name' => $fromName,
+        'from_address' => $fromAddress,
     ];
 }
 
@@ -161,8 +167,14 @@ function configureMailerTransport(PHPMailer $mail, array $transport): void {
         }
     }
 
-    $fromAddress = $transport['user'] !== '' ? $transport['user'] : ($_ENV['MAIL_USER'] ?? '');
+    $fromAddress = $transport['from_address'] !== ''
+        ? $transport['from_address']
+        : ($transport['user'] !== '' ? $transport['user'] : ($_ENV['MAIL_USER'] ?? ''));
     $mail->setFrom($fromAddress, $transport['from_name']);
+
+    if ($transport['user'] !== '' && strcasecmp($transport['user'], $fromAddress) !== 0) {
+        $mail->Sender = $transport['user'];
+    }
 }
 
 function sendMail(
@@ -221,5 +233,104 @@ function sendMail(
     }
 
     return $lastError;
+}
+
+function sendMailBatch(
+    array $recipients,
+    string $fromEmail,
+    string $fromName,
+    string $subject,
+    string $body,
+    bool $isHtml = true
+): array {
+    $transports = mailTransports();
+    if ($transports === []) {
+        appLog('mail', 'No mail transports configured for batch', [
+            'subject' => $subject,
+            'recipients' => count($recipients),
+        ]);
+
+        return [
+            'sent' => 0,
+            'failed' => count($recipients),
+        ];
+    }
+
+    $mailers = [];
+    foreach ($transports as $index => $transport) {
+        $mail = new PHPMailer(true);
+        configureMailerTransport($mail, $transport);
+        $mail->CharSet = 'UTF-8';
+        $mail->isHTML($isHtml);
+        $mail->Subject = $subject;
+        $mail->Body = $body;
+        $mail->addReplyTo($fromEmail, $fromName);
+
+        if ($transport['driver'] !== 'mail') {
+            $mail->SMTPKeepAlive = true;
+        }
+
+        $mailers[$index] = $mail;
+    }
+
+    $sent = 0;
+    $failed = 0;
+
+    foreach ($recipients as $recipient) {
+        $to = (string)($recipient['correo'] ?? '');
+        $delivered = false;
+
+        foreach ($transports as $index => $transport) {
+            $mail = $mailers[$index];
+
+            try {
+                $mail->clearAddresses();
+                $mail->clearCCs();
+                $mail->clearBCCs();
+                $mail->addAddress($to);
+
+                if ($mail->send()) {
+                    if ($index > 0) {
+                        appLog('mail', 'Fallback transport succeeded', [
+                            'transport' => $transport['label'],
+                            'to' => $to,
+                            'subject' => $subject,
+                        ]);
+                    }
+
+                    $delivered = true;
+                    break;
+                }
+            } catch (Exception $e) {
+                $lastError = $mail->ErrorInfo ?: $e->getMessage();
+                appLog('mail', 'Mailer transport failed', [
+                    'transport' => $transport['label'],
+                    'host' => $transport['host'],
+                    'port' => $transport['port'],
+                    'error' => $lastError,
+                    'exception' => $e->getMessage(),
+                    'to' => $to,
+                    'subject' => $subject,
+                ]);
+            }
+        }
+
+        if ($delivered) {
+            $sent++;
+        } else {
+            $failed++;
+        }
+    }
+
+    foreach ($mailers as $mailer) {
+        if ($mailer->Mailer === 'smtp') {
+            $mailer->smtpClose();
+        }
+    }
+
+    return [
+        'sent' => $sent,
+        'failed' => $failed,
+    ];
 }
 ?>

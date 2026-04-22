@@ -18,7 +18,7 @@ require_once 'assets/php/connection.php';
     <meta property="og:description" content="<?= t('ej.gemelos.meta_desc') ?>">
     <meta property="og:image" content="assets/img/exercise-item/gemelos/elevacion-de-gemelos-de-pie.webp">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/exercise-item.css">
 </head>

@@ -545,7 +545,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <div class="routine-result-notes">
         <div class="result-note">
-          <strong>${ui.ageNote(selections.age)}:</strong>
+          <strong>${ui.ageNote(selections.age)}</strong>
           <span>${age.note}</span>
         </div>
         <div class="result-note">

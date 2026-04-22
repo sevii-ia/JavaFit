@@ -183,6 +183,7 @@ MAIL_USER=contacto@javafit.pp.ua
 MAIL_PASSWORD=tu_password_del_hosting
 MAIL_HOST=mail.javafit.pp.ua
 MAIL_PORT=465
+MAIL_FROM_ADDRESS=contacto@javafit.pp.ua
 MAIL_FROM_NAME="JavaFit Web"
 
 MAIL_FALLBACK_DRIVER=smtp
@@ -191,6 +192,7 @@ MAIL_FALLBACK_USER=contacto.javafit@gmail.com
 MAIL_FALLBACK_PASSWORD=tu_app_password_de_gmail
 MAIL_FALLBACK_HOST=smtp.gmail.com
 MAIL_FALLBACK_PORT=587
+MAIL_FALLBACK_FROM_ADDRESS=contacto@javafit.pp.ua
 MAIL_FALLBACK_FROM_NAME="JavaFit Web"
 ```
 
