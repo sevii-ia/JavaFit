@@ -10,7 +10,7 @@ require_once 'assets/php/connection.php';
     <title><?= t('forgotpw.title') ?></title>
 
     <meta name="description" content="<?= t('forgotpw.meta_desc') ?>">
-    <meta name="robots" content="noindex, follow">
+    <meta name="robots" content="index, follow">
     <meta name="author" content="Vsevolod Zyabkin">
 
     <meta property="og:type" content="website">
