@@ -217,7 +217,6 @@ ksort($counts);
                     <?php endforeach; ?>
                 </select>
 
-                <button type="button" class="admin-log-submit js-admin-log-apply"><?= t('admin.logs_apply') ?></button>
                 <a href="adminlogs.php" class="admin-log-reset"><?= t('admin.clear_filters') ?></a>
             </form>
 
@@ -226,14 +225,6 @@ ksort($counts);
                 <p><strong><?= t('admin.logs_results') ?></strong> <?= count($entries) ?></p>
             </div>
         </div>
-
-        <?php if ($counts): ?>
-            <div class="admin-log-summary">
-                <?php foreach ($counts as $level => $count): ?>
-                    <span class="admin-log-pill admin-log-pill-<?= strtolower($level) ?>"><?= htmlspecialchars($level) ?>: <?= $count ?></span>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
 
         <section class="admin-log-list">
             <?php if (!is_file($logFile)): ?>
@@ -289,14 +280,11 @@ ksort($counts);
     <script>
         (function () {
             const form = document.querySelector('.js-admin-log-form');
-            const applyBtn = document.querySelector('.js-admin-log-apply');
-            if (!form || !applyBtn) return;
+            if (!form) return;
 
-            form.addEventListener('submit', function (event) {
-                event.preventDefault();
-            });
+            const autoSubmitFields = form.querySelectorAll('select[name="level"], select[name="limit"]');
 
-            applyBtn.addEventListener('click', function () {
+            function applyFilters() {
                 const formData = new FormData(form);
                 const params = new URLSearchParams();
 
@@ -309,6 +297,15 @@ ksort($counts);
 
                 const query = params.toString();
                 window.location.href = query ? ('adminlogs.php?' + query) : 'adminlogs.php';
+            }
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                applyFilters();
+            });
+
+            autoSubmitFields.forEach(function (field) {
+                field.addEventListener('change', applyFilters);
             });
         })();
     </script>
