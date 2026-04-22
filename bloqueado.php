@@ -1,7 +1,7 @@
 <?php
 require_once 'assets/php/connection.php';
 
-// Redirigir si el usuario no está bloqueado
+// Redirigir si el usuario no esta bloqueado
 if (empty($_SESSION['bloqueado']) || $_SESSION['bloqueado'] == 0) {
     header('Location: index.php');
     exit();
@@ -20,7 +20,7 @@ if (empty($_SESSION['bloqueado']) || $_SESSION['bloqueado'] == 0) {
     <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="Vsevolod Zyabkin">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/bloqueado.css">
 </head>

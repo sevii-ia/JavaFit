@@ -18,7 +18,7 @@ if (!$adminUser || $adminUser['role'] !== 'admin') {
     exit();
 }
 
-function getAudienceRecipients(mysqli $conn, string $audience): array {
+function getAudienceRecipients(mysqli $conn, string $audience, array $userIds = []): array {
     try {
         switch ($audience) {
             case 'newsletter':
@@ -45,7 +45,7 @@ function getAudienceRecipients(mysqli $conn, string $audience): array {
             case 'basico':
             case 'pro':
             case 'elite':
-                $planMap = ['basico' => 'Básico', 'pro' => 'Pro', 'elite' => 'Élite'];
+                $planMap = ['basico' => 'Basico', 'pro' => 'Pro', 'elite' => 'Elite'];
                 $nombre  = $planMap[$audience];
                 $stmt    = $conn->prepare(
                     "SELECT DISTINCT u.correo, u.nombre FROM usuarios u
@@ -55,6 +55,21 @@ function getAudienceRecipients(mysqli $conn, string $audience): array {
                 );
                 if (!$stmt) return [];
                 $stmt->bind_param('s', $nombre);
+                $stmt->execute();
+                $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+                $stmt->close();
+                return $rows;
+
+            case 'seleccionados':
+                if (empty($userIds)) return [];
+                $placeholders = implode(',', array_fill(0, count($userIds), '?'));
+                $types = str_repeat('i', count($userIds));
+                $stmt = $conn->prepare(
+                    "SELECT correo, nombre FROM usuarios
+                     WHERE id_usuario IN ($placeholders) AND bloqueado = 0"
+                );
+                if (!$stmt) return [];
+                $stmt->bind_param($types, ...$userIds);
                 $stmt->execute();
                 $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                 $stmt->close();
@@ -73,20 +88,48 @@ function audienceCount(mysqli $conn, string $key): int {
     return count(getAudienceRecipients($conn, $key));
 }
 
-$audienceKeys = ['newsletter', 'todos', 'activos', 'basico', 'pro', 'elite'];
+function buildCampaignHtml(string $subject, string $bodyText): string
+{
+    return emailLayout('
+        <h1 style="margin:0 0 20px;font-size:1.4rem;font-weight:800;color:#1e293b;">
+            ' . htmlspecialchars($subject) . '
+        </h1>
+        <div style="color:#334155;font-size:0.95rem;line-height:1.75;white-space:pre-wrap;">'
+            . htmlspecialchars($bodyText)
+        . '</div>
+    ');
+}
+
+function enviarcorreosJsonResponse(array $payload, int $status = 200): void
+{
+    http_response_code($status);
+    header('Content-Type: application/json; charset=UTF-8');
+    echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit();
+}
+
+$audienceKeys = ['newsletter', 'todos', 'activos', 'basico', 'pro', 'elite', 'seleccionados'];
 $audienceLabelKeys = [
-    'newsletter' => 'ec.aud_newsletter',
-    'todos'      => 'ec.aud_todos',
-    'activos'    => 'ec.aud_activos',
-    'basico'     => 'ec.aud_basico',
-    'pro'        => 'ec.aud_pro',
-    'elite'      => 'ec.aud_elite',
+    'newsletter'    => 'ec.aud_newsletter',
+    'todos'         => 'ec.aud_todos',
+    'activos'       => 'ec.aud_activos',
+    'basico'        => 'ec.aud_basico',
+    'pro'           => 'ec.aud_pro',
+    'elite'         => 'ec.aud_elite',
+    'seleccionados' => 'ec.aud_seleccionados',
 ];
 
 $audienceCounts = [];
 foreach ($audienceKeys as $k) {
-    $audienceCounts[$k] = audienceCount($conn, $k);
+    $audienceCounts[$k] = ($k === 'seleccionados') ? 0 : audienceCount($conn, $k);
 }
+
+$allUsers = [];
+$res = $conn->query(
+    "SELECT id_usuario, nombre, apellido, correo FROM usuarios
+     WHERE bloqueado = 0 ORDER BY nombre, apellido"
+);
+if ($res) $allUsers = $res->fetch_all(MYSQLI_ASSOC);
 
 $sendResult = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -101,7 +144,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!in_array($audience, $audienceKeys, true)) {
         $sendResult = ['type' => 'error', 'msg' => t('ec.err_audience')];
     } else {
-        $recipients = getAudienceRecipients($conn, $audience);
+        $userIds = [];
+        if ($audience === 'seleccionados') {
+            $rawIds  = (array)($_POST['user_ids'] ?? []);
+            $userIds = array_values(array_unique(array_filter(
+                array_map('intval', $rawIds),
+                fn($id) => $id > 0
+            )));
+        }
+        $recipients = getAudienceRecipients($conn, $audience, $userIds);
 
         if (empty($recipients)) {
             $sendResult = ['type' => 'error', 'msg' => t('ec.err_no_recip')];
@@ -129,10 +180,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $msg = t('ec.recipients', ['count' => $sent]);
-            if ($failed) $msg .= " · " . t('ec.recipients', ['count' => $failed]) . " failed";
+            if ($failed) $msg .= " В· " . t('ec.recipients', ['count' => $failed]) . " failed";
             $sendResult = [
                 'type'   => $failed === 0 ? 'success' : 'warn',
-                'msg'    => "Enviados: {$sent}" . ($failed ? " · Fallidos: {$failed}" : ''),
+                'msg'    => "Enviados: {$sent}" . ($failed ? " В· Fallidos: {$failed}" : ''),
                 'sent'   => $sent,
                 'failed' => $failed,
             ];
@@ -152,7 +203,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="Vsevolod Zyabkin">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/enviarcorreos.css">
 </head>
@@ -191,6 +242,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <?= t('ec.recipients', ['count' => $audienceCounts[$_POST['audience'] ?? 'newsletter'] ?? 0]) ?>
                     </span>
                 </div>
+
+                <div id="ec-user-picker" class="ec-user-picker"
+                     data-selected-label="<?= t('ec.picker_selected') ?>"
+                     data-empty-label="<?= t('ec.picker_empty') ?>"
+                     hidden>
+                    <input type="text" id="ec-picker-search" class="ec-picker-search"
+                           placeholder="<?= t('ec.picker_search_ph') ?>"
+                           autocomplete="off">
+                    <div id="ec-picker-list" class="ec-picker-list"></div>
+                    <div class="ec-picker-footer">
+                        <label class="ec-picker-all-label">
+                            <input type="checkbox" id="ec-picker-all">
+                            <span><?= t('ec.picker_select_all') ?></span>
+                        </label>
+                        <span id="ec-picker-count" class="ec-picker-count">
+                            0 <?= t('ec.picker_selected') ?>
+                        </span>
+                    </div>
+                </div>
             </div>
 
             <div class="ec-field">
@@ -222,7 +292,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="ec-modal-box">
                 <div class="ec-modal-header">
                     <span><?= t('ec.preview_title') ?></span>
-                    <button type="button" id="ec-preview-close" class="ec-modal-close">✕</button>
+                    <button type="button" id="ec-preview-close" class="ec-modal-close">вњ•</button>
                 </div>
                 <div class="ec-modal-body">
                     <iframe id="ec-preview-frame" title="<?= t('ec.preview_title') ?>"></iframe>
@@ -232,6 +302,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </main>
 
     <?php include 'footer.php'; ?>
+    <script>const EC_USERS = <?= json_encode($allUsers, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
     <script src="assets/js/enviarcorreos.js"></script>
 </body>
 

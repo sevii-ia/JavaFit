@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
 
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/adminpanel.css">
 </head>
@@ -202,7 +202,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
                                 <?php if ($user['plan_nombre']): ?>
                                     <span class="badge badge-plan"><?= htmlspecialchars($user['plan_nombre']) ?></span>
                                     <?php if ($user['plan_fin']): ?>
-                                        <br><small><?= htmlspecialchars($user['plan_inicio']) ?> → <?= htmlspecialchars($user['plan_fin']) ?></small>
+                                        <br><small><?= htmlspecialchars($user['plan_inicio']) ?> -> <?= htmlspecialchars($user['plan_fin']) ?></small>
                                     <?php endif; ?>
                                 <?php else: ?>
                                     <span class="badge badge-sin-plan"><?= t('admin.no_plan') ?></span>
@@ -342,7 +342,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
                         <option value="0" <?= $currentPlanId === 0 ? 'selected' : '' ?>><?= t('admin.ep.no_plan') ?></option>
                         <?php foreach ($planesDisponibles as $p): ?>
                             <option value="<?= (int) $p['id_plan'] ?>" <?= $currentPlanId === (int) $p['id_plan'] ? 'selected' : '' ?>>
-                                <?= htmlspecialchars($p['nombre']) ?> (€<?= number_format((float) $p['precio'], 2) ?>)
+                                <?= htmlspecialchars($p['nombre']) ?> (EUR <?= number_format((float) $p['precio'], 2) ?>)
                             </option>
                         <?php endforeach; ?>
                     </select>

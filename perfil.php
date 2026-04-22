@@ -89,11 +89,11 @@ try {
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= t('profile.title') ?>">
     <meta property="og:description" content="<?= t('profile.meta_desc') ?>">
-    <meta property="og:image" content="assets/img/favicon.ico">
+    <meta property="og:image" content="assets/img/favicon/web-app-manifest-512x512.png">
 
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/perfil.css">
 </head>
@@ -114,14 +114,14 @@ try {
                 <button type="button" hidden><?= t('profile.cancel') ?></button>
             </section>
 
-            <!-- CONTRASEÑA -->
+            <!-- CONTRASENA -->
             <section>
                 <p><?= t('profile.password') ?></p>
-                <output>••••••••</output>
+                <output>********</output>
                 <button type="button" onclick="location.href='changepassword.php'"><?= t('profile.edit') ?></button>
             </section>
 
-            <!-- TELÉFONO -->
+            <!-- TELEFONO -->
             <section>
                 <p><?= t('profile.phone') ?></p>
                 <input type="tel" name="telefono" value="<?php echo htmlspecialchars($userData['telefono'] ?? ''); ?>" readonly>
@@ -208,7 +208,7 @@ try {
                 <button type="button" hidden data-cancel="foto_path"><?= t('profile.cancel') ?></button>
             </section>
 
-            <!-- CERRAR SESIÓN -->
+            <!-- CERRAR SESION -->
             <section>
                 <a href="assets/php/logout.php"><?= t('profile.logout') ?></a>
             </section>
@@ -223,19 +223,19 @@ try {
                     <div class="profile-routine-meta">
                         <div class="profile-routine-tag">
                             <span class="tag-label"><?= t('profile.routine_goal') ?></span>
-                            <span class="tag-value"><?php echo htmlspecialchars($rutina['meta'] ?? '—'); ?></span>
+                            <span class="tag-value"><?php echo htmlspecialchars($rutina['meta'] ?? '-'); ?></span>
                         </div>
                         <div class="profile-routine-tag">
                             <span class="tag-label"><?= t('profile.routine_age') ?></span>
-                            <span class="tag-value"><?php echo htmlspecialchars($rutina['edad'] ?? '—'); ?></span>
+                            <span class="tag-value"><?php echo htmlspecialchars($rutina['edad'] ?? '-'); ?></span>
                         </div>
                         <div class="profile-routine-tag">
                             <span class="tag-label"><?= t('profile.routine_gender') ?></span>
-                            <span class="tag-value"><?php echo htmlspecialchars($rutina['genero'] ?? '—'); ?></span>
+                            <span class="tag-value"><?php echo htmlspecialchars($rutina['genero'] ?? '-'); ?></span>
                         </div>
                         <div class="profile-routine-tag">
                             <span class="tag-label"><?= t('profile.routine_body') ?></span>
-                            <span class="tag-value"><?php echo htmlspecialchars($rutina['tipo_cuerpo'] ?? '—'); ?></span>
+                            <span class="tag-value"><?php echo htmlspecialchars($rutina['tipo_cuerpo'] ?? '-'); ?></span>
                         </div>
                         <?php if (!empty($rutina['num_dias'])): ?>
                             <div class="profile-routine-tag">

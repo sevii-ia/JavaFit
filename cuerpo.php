@@ -18,7 +18,7 @@ require_once 'assets/php/connection.php';
     <meta property="og:description" content="<?= t('body.meta_desc') ?>">
     <meta property="og:image" content="assets/img/cuerpo.avif">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/cuerpo.css">
 </head>
@@ -47,23 +47,23 @@ require_once 'assets/php/connection.php';
                     <area shape="poly" coords="197,209,168,222,168,298,183,343,210,343,226,300,226,223" href="#" title="Abdomen">
                     <area shape="poly" coords="239,219,230,230,230,294,244,285,244,253,250,235" href="#" title="Oblicuo izquierdo">
                     <area shape="poly" coords="155,218,144,232,150,251,150,286,163,294,164,227" href="#" title="Oblicuo derecho">
-                    <area shape="poly" coords="264,195,259,225,286,277,296,240,290,211" href="#" title="Bíceps izquierdo">
-                    <area shape="poly" coords="129,199,103,218,98,253,110,276,127,252,135,219" href="#" title="Bíceps derecho">
+                    <area shape="poly" coords="264,195,259,225,286,277,296,240,290,211" href="#" title="Biceps izquierdo">
+                    <area shape="poly" coords="129,199,103,218,98,253,110,276,127,252,135,219" href="#" title="Biceps derecho">
                     <area shape="poly" coords="304,256,289,281,271,264,291,357,311,321" href="#" title="Antebrazo izquierdo">
                     <area shape="poly" coords="91,254,104,281,123,267,103,358,81,322" href="#" title="Antebrazo derecho">
-                    <area shape="poly" coords="244,331,266,403,263,495,214,503,203,417" href="#" title="Cuádriceps izquierdo">
-                    <area shape="poly" coords="151,331,128,406,131,493,180,501,192,417" href="#" title="Cuádriceps derecho">
+                    <area shape="poly" coords="244,331,266,403,263,495,214,503,203,417" href="#" title="Cuadriceps izquierdo">
+                    <area shape="poly" coords="151,331,128,406,131,493,180,501,192,417" href="#" title="Cuadriceps derecho">
                     <area shape="poly" coords="222,530,218,567,233,602,240,642,263,638,272,555,262,527" href="#" title="Tibial anterior izquierdo">
                     <area shape="poly" coords="134,526,123,558,132,637,154,641,163,597,176,567,172,529" href="#" title="Tibial anterior derecho">
                     <area shape="poly" coords="174,116,197,130,221,116,265,142,198,157,129,143" href="#" title="Trapecio">
                     <area shape="poly" coords="546,90,530,115,483,143,498,149,537,140,552,115,569,140,609,148,620,143,572,115,559,90" href="#" title="Trapecio / Espalda superior">
                     <area shape="poly" coords="478,146,501,163,489,187,457,205,453,189,462,156" href="#" title="Deltoide posterior izquierdo">
                     <area shape="poly" coords="627,144,601,162,616,186,647,205,652,187,644,154" href="#" title="Deltoide posterior derecho">
-                    <area shape="poly" coords="618,191,611,222,624,256,641,268,627,228,648,266,655,248,648,207" href="#" title="Tríceps izquierdo">
-                    <area shape="poly" coords="486,196,456,209,449,247,458,268,475,231,467,268,480,257,495,223" href="#" title="Tríceps derecho">
+                    <area shape="poly" coords="618,191,611,222,624,256,641,268,627,228,648,266,655,248,648,207" href="#" title="Triceps izquierdo">
+                    <area shape="poly" coords="486,196,456,209,449,247,458,268,475,231,467,268,480,257,495,223" href="#" title="Triceps derecho">
                     <area shape="poly" coords="552,130,538,145,496,171,490,197,528,306,551,312,577,306,614,197,608,171,566,145" href="#" title="Dorsal ancho">
-                    <area shape="poly" coords="500,321,526,316,547,347,550,385,506,407,501,396,494,358" href="#" title="Glúteo izquierdo">
-                    <area shape="poly" coords="604,321,579,316,558,347,556,385,597,407,604,396,612,356" href="#" title="Glúteo derecho">
+                    <area shape="poly" coords="500,321,526,316,547,347,550,385,506,407,501,396,494,358" href="#" title="Gluteo izquierdo">
+                    <area shape="poly" coords="604,321,579,316,558,347,556,385,597,407,604,396,612,356" href="#" title="Gluteo derecho">
                     <area shape="poly" coords="549,392,497,412,485,467,490,515,507,486,524,527,537,505,543,444" href="#" title="Isquiotibial izquierdo">
                     <area shape="poly" coords="556,393,563,443,568,503,580,529,597,484,615,519,621,465,608,410" href="#" title="Isquiotibial derecho">
                     <area shape="poly" coords="497,512,508,538,521,520,531,563,507,630,486,594,484,541" href="#" title="Gemelo izquierdo">

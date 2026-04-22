@@ -231,11 +231,16 @@ if (empty($email)) {
     exit();
 }
 
-$stmt = $conn->prepare('SELECT codigo_expiracion FROM usuarios WHERE correo = ?');
+$stmt = $conn->prepare('SELECT codigo_expiracion, bloqueado FROM usuarios WHERE correo = ?');
 $stmt->bind_param('s', $email);
 $stmt->execute();
 $row = $stmt->get_result()->fetch_assoc();
 $stmt->close();
+
+if ($row && !empty($row['bloqueado'])) {
+    echo htmlspecialchars('Correo enviado correctamente a ' . $email);
+    exit();
+}
 
 if ($row && $row['codigo_expiracion'] && time() <= strtotime($row['codigo_expiracion'])) {
     echo htmlspecialchars('Ya existe un código válido. Por favor, revisa tu correo.');
@@ -247,7 +252,7 @@ $code       = null;
 
 for ($attempt = 0; $attempt < 10; $attempt++) {
     $candidate = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-    $stmt = $conn->prepare('UPDATE usuarios SET codigo = ?, codigo_expiracion = ? WHERE correo = ?');
+    $stmt = $conn->prepare('UPDATE usuarios SET codigo = ?, codigo_expiracion = ? WHERE correo = ? AND bloqueado = 0');
     $stmt->bind_param('sss', $candidate, $expiration, $email);
     try {
         $stmt->execute();

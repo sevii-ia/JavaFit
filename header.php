@@ -68,7 +68,7 @@ $activeLang = current_lang();
         <?php endif; ?>
 
         <div class="lang-switcher" aria-label="Language / Idioma">
-            <a href="<?= htmlspecialchars($langEs) ?>" class="lang-btn<?= $activeLang === 'es' ? ' lang-active' : '' ?>" hreflang="es" title="Español">ES</a>
+            <a href="<?= htmlspecialchars($langEs) ?>" class="lang-btn<?= $activeLang === 'es' ? ' lang-active' : '' ?>" hreflang="es" title="Espanol">ES</a>
             <a href="<?= htmlspecialchars($langEn) ?>" class="lang-btn<?= $activeLang === 'en' ? ' lang-active' : '' ?>" hreflang="en" title="English">EN</a>
         </div>
 

@@ -939,11 +939,28 @@ tbody td:last-child button[value="delete"]:hover {
 @media (max-width: 900px) {
   main {
     padding: 28px 16px 60px;
+    display: flex;
+    flex-direction: column;
   }
 
   main > h1 {
     font-size: 1.25rem;
     margin-bottom: 20px;
+    order: 1;
+  }
+
+  .admin-actions {
+    order: 2;
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+
+  .admin-filters {
+    order: 3;
+  }
+
+  .table-wrapper {
+    order: 4;
   }
 
   .edit-form {
