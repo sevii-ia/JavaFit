@@ -126,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ');
         sendMail($email, $_ENV['MAIL_USER'], $_ENV['MAIL_FROM_NAME'], 'Error al cambiar contraseña — JavaFit', $errorBody);
         http_response_code(500);
-        error_log('Error al cambiar la contraseña: ' . $updateStmt->error);
+        appLog('auth', 'Error al cambiar la contraseña', ['error' => $updateStmt->error]);
 
         echo $message;
     }

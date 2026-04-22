@@ -33,6 +33,12 @@ if ($userId !== $sessionUserId && !$isAdmin) {
     exit();
 }
 
+if (isset($_POST['correo']) && !$isAdmin) {
+    http_response_code(400);
+    echo json_encode(['error' => 'El cambio de correo requiere verificaciГіn por cГіdigo.']);
+    exit();
+}
+
 // -------------------- FOTO --------------------
 if (isset($_FILES['foto_path']) && $_FILES['foto_path']['name']) {
     $uploadDir = __DIR__ . '/../../assets/uploads/';
@@ -106,8 +112,9 @@ if (!empty($_POST['new_password'])) {
 
 // -------------------- CAMPOS NORMALES --------------------
 // Usuarios normales no pueden cambiar role o bloqueado — solo admins pueden
-$allowedFields = ['correo', 'telefono', 'nombre', 'apellido', 'genero', 'fecha_nacimiento', 'altura', 'peso', 'quiere_newsletter'];
+$allowedFields = ['telefono', 'nombre', 'apellido', 'genero', 'fecha_nacimiento', 'altura', 'peso', 'quiere_newsletter'];
 if ($isAdmin) {
+    $allowedFields[] = 'correo';
     $allowedFields[] = 'role';
     $allowedFields[] = 'bloqueado';
 }

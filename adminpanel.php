@@ -85,16 +85,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
     <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="Vsevolod Zyabkin">
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="<?= t('admin.title') ?>">
-    <meta property="og:description" content="<?= t('admin.meta_desc') ?>">
-    <meta property="og:image" content="assets/img/favicon.ico">
-
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/adminpanel.css?v=7">
+    <link rel="stylesheet" href="assets/css/adminpanel.css">
 </head>
 
 <body>
@@ -236,7 +231,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
             </table>
         </div>
 
-        <a href="enviarcorreos.php"><?= t('admin.send_emails') ?></a>
+        <div class="admin-actions">
+            <a href="enviarcorreos.php" class="admin-action-link"><?= t('admin.send_emails') ?></a>
+            <a href="adminlogs.php" class="admin-action-link admin-action-link-secondary"><?= t('admin.view_logs') ?></a>
+        </div>
 
         <!-- Edit form -->
         <div id="edit-section"></div>

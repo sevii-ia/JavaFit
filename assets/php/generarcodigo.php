@@ -1,9 +1,34 @@
 <?php
 /* Author: Vsevolod Zyabkin */
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
-require_once 'connection.php';
-require_once 'enviarcorreos.php';
+try {
+    require_once 'connection.php';
+    require_once 'enviarcorreos.php';
+} catch (Throwable $e) {
+    appLog('error', 'generarcodigo bootstrap error', [
+        'error' => $e->getMessage(),
+        'file' => $e->getFile(),
+        'line' => $e->getLine(),
+    ]);
+    http_response_code(500);
+    echo htmlspecialchars('Error interno del servidor.');
+    exit;
+}
+
+try {
+    mainFlow();
+} catch (Throwable $e) {
+    appLog('error', 'generarcodigo flow error', [
+        'error' => $e->getMessage(),
+        'file' => $e->getFile(),
+        'line' => $e->getLine(),
+    ]);
+    http_response_code(500);
+    echo htmlspecialchars('Error interno del servidor.');
+}
+exit;
+
+function mainFlow(): void {
+global $conn;
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo htmlspecialchars('Método de solicitud no permitido.');
@@ -251,3 +276,4 @@ $message = ($sent === true) ? "Correo enviado correctamente a $email" : "SMTP Er
 
 $stmt->close();
 echo htmlspecialchars($message);
+} // end mainFlow

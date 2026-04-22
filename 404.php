@@ -14,11 +14,6 @@ http_response_code(404);
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Vsevolod Zyabkin">
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="<?= t('404.title') ?>">
-    <meta property="og:description" content="<?= t('404.meta_desc') ?>">
-    <meta property="og:image" content="assets/img/favicon.ico">
-
     <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/404.css">

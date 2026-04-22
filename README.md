@@ -79,7 +79,7 @@ Desarrollar una **página web responsive** que permita al usuario:
 
 ### 🔒 Requisitos No Funcionales
 
-* **Seguridad:** contraseñas hasheadas con `password_hash()`, variables sensibles en `.env`, protección contra acceso directo a rutas restringidas.
+* **Seguridad:** contraseñas hasheadas con `password_hash()`, variables sensibles en archivos de entorno, protección contra acceso directo a rutas restringidas.
 * **Escalabilidad:** arquitectura modular PHP, base de datos normalizada (8 tablas relacionales).
 * **Disponibilidad:** uptime mínimo del 99% (hosting compartido en producción).
 * **Compatibilidad:** responsive para móviles, tablets y escritorio.
@@ -97,7 +97,7 @@ Desarrollar una **página web responsive** que permita al usuario:
 | **Pagos**                 | Stripe (stripe-php ^20), webhooks, modo test                                |
 | **Emailing**              | PHPMailer ^7.0 vía Gmail SMTP                                               |
 | **Internacionalización**  | Sistema i18n propio en PHP (ES / EN)                                        |
-| **Gestión de entorno**    | vlucas/phpdotenv ^5.6 (variables en `.env`)                                 |
+| **Gestión de entorno**    | vlucas/phpdotenv ^5.6 (`assets/.env.public` + `assets/.env.local`)          |
 | **Gestor de dependencias**| Composer                                                                    |
 | **Temas UI**              | Sistema dark / light mode (CSS custom properties)                           |
 | **Diseño UI/UX**          | Figma, Canva, Adobe Color                                                   |
@@ -146,8 +146,9 @@ cd JavaFit
 composer install
 
 # 3. Configurar variables de entorno
-cp assets/.env.example assets/.env
-# Editar assets/.env con tus credenciales (DB, Gmail, Groq, Stripe)
+# Produccion usa assets/.env.public
+# Local usa assets/.env.local y puede sobreescribir cualquier valor
+# Editar el archivo correspondiente con tus credenciales (DB, SMTP, Groq, Stripe)
 
 # 4. Importar base de datos
 # Abrir phpMyAdmin y ejecutar assets/javafit.yaml
@@ -161,3 +162,76 @@ mysql -u root -p < assets/javafit.yaml
 > **Nota:** Para pagos con Stripe en local se recomienda usar [Stripe CLI](https://stripe.com/docs/stripe-cli) para reenviar webhooks a `localhost`.
 
 ---
+
+## Operacion y Mantenimiento
+
+### Correo con fallback
+
+JavaFit puede usar dos proveedores SMTP en cascada:
+
+* `MAIL_*` para el transporte principal.
+* `MAIL_FALLBACK_*` para el transporte de respaldo.
+
+Si el proveedor principal falla, el sistema reintenta automaticamente con el secundario y deja trazas en el log unificado.
+
+Ejemplo:
+
+```env
+MAIL_DRIVER=smtp
+MAIL_LABEL=hosting
+MAIL_USER=contacto@javafit.pp.ua
+MAIL_PASSWORD=your_mail_password_here
+MAIL_HOST=mail.javafit.pp.ua
+MAIL_PORT=465
+MAIL_FROM_NAME="JavaFit Web"
+
+MAIL_FALLBACK_DRIVER=smtp
+MAIL_FALLBACK_LABEL=gmail
+MAIL_FALLBACK_USER=contacto.javafit@gmail.com
+MAIL_FALLBACK_PASSWORD=placeholder
+MAIL_FALLBACK_HOST=smtp.gmail.com
+MAIL_FALLBACK_PORT=587
+MAIL_FALLBACK_FROM_NAME="JavaFit Web"
+```
+
+### Logging centralizado
+
+Los errores backend se escriben por defecto en:
+
+```txt
+assets/logs/app.log
+```
+
+El log incluye:
+
+* fecha y hora
+* nivel del evento
+* metodo HTTP
+* URI
+* IP del cliente
+* contexto adicional del error
+
+Tambien existe una pagina interna para administradores:
+
+* `adminlogs.php` para revisar errores desde el panel
+
+Si quieres cambiar la ruta del archivo de log, define:
+
+```env
+APP_LOG_FILE=C:/xampp/htdocs/JavaFit/assets/logs/app.log
+```
+
+### Archivos de entorno
+
+El proyecto ya no depende de `assets/.env`.
+
+Orden de carga actual:
+
+1. `assets/.env.public`
+2. `assets/.env.local`
+
+Esto significa:
+
+* en produccion basta con `assets/.env.public`
+* en local puedes tener `assets/.env.local` para sobreescribir DB, SMTP u otras claves
+* si ambos existen, `assets/.env.local` tiene prioridad
