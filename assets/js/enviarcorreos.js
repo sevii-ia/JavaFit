@@ -1,33 +1,159 @@
 /* Author: Vsevolod Zyabkin */
 
 (function () {
-    // Badge de destinatarios
-    const sel   = document.getElementById('audience');
+    const sel = document.getElementById('audience');
     const badge = document.getElementById('ec-count-badge');
+    const form = document.querySelector('.ec-form');
+    const submitBtn = form?.querySelector('button[type="submit"]');
+    const previewBtn = document.getElementById('ec-preview-btn');
+
+    if (!sel || !badge || !form || !submitBtn) return;
 
     function updateBadge() {
-        const opt   = sel.options[sel.selectedIndex];
-        const count = opt.dataset.count ?? '?';
+        const opt = sel.options[sel.selectedIndex];
+        const count = opt.dataset.count ?? '0';
         badge.textContent = count + ' destinatario' + (count === '1' ? '' : 's');
     }
 
-    sel.addEventListener('change', updateBadge);
-    updateBadge();
+    const picker = document.getElementById('ec-user-picker');
+    const pickerSearch = document.getElementById('ec-picker-search');
+    const pickerList = document.getElementById('ec-picker-list');
+    const pickerAll = document.getElementById('ec-picker-all');
+    const pickerCount = document.getElementById('ec-picker-count');
 
-    // Vista previa
-    const previewBtn   = document.getElementById('ec-preview-btn');
+    const SELECTED_LABEL = picker?.dataset.selectedLabel || 'seleccionados';
+    const EMPTY_LABEL = picker?.dataset.emptyLabel || 'Sin resultados';
+    const users = (typeof EC_USERS !== 'undefined') ? EC_USERS : [];
+    const selected = new Set();
+
+    function esc(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function getFiltered() {
+        const q = pickerSearch.value.trim().toLowerCase();
+        if (!q) return users;
+        return users.filter(u =>
+            (u.nombre + ' ' + u.apellido).toLowerCase().includes(q) ||
+            u.correo.toLowerCase().includes(q)
+        );
+    }
+
+    function syncPickerState(filtered) {
+        const n = selected.size;
+        const checkedInView = filtered.filter(u => selected.has(String(u.id_usuario))).length;
+
+        pickerCount.textContent = n + ' ' + SELECTED_LABEL;
+        badge.textContent = n + ' destinatario' + (n === 1 ? '' : 's');
+        pickerAll.checked = checkedInView > 0 && checkedInView === filtered.length;
+        pickerAll.indeterminate = checkedInView > 0 && checkedInView < filtered.length;
+    }
+
+    function renderPicker() {
+        const filtered = getFiltered();
+
+        if (filtered.length === 0) {
+            pickerList.innerHTML = `<div class="ec-picker-empty">${esc(EMPTY_LABEL)}</div>`;
+            pickerAll.checked = false;
+            pickerAll.indeterminate = false;
+            return;
+        }
+
+        pickerList.innerHTML = filtered.map(u => {
+            const id = String(u.id_usuario);
+            const checked = selected.has(id);
+            const name = esc(u.nombre + ' ' + u.apellido);
+            const email = esc(u.correo);
+            return `<label class="ec-picker-item${checked ? ' is-checked' : ''}" data-id="${id}">
+                <input type="checkbox" value="${id}"${checked ? ' checked' : ''}>
+                <div class="ec-picker-item-info">
+                    <span class="ec-picker-item-name">${name}</span>
+                    <span class="ec-picker-item-email">${email}</span>
+                </div>
+            </label>`;
+        }).join('');
+
+        pickerList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', () => {
+                const id = cb.value;
+                const item = cb.closest('.ec-picker-item');
+                if (cb.checked) {
+                    selected.add(id);
+                    item.classList.add('is-checked');
+                } else {
+                    selected.delete(id);
+                    item.classList.remove('is-checked');
+                }
+                syncPickerState(getFiltered());
+            });
+        });
+
+        syncPickerState(filtered);
+    }
+
+    pickerSearch?.addEventListener('input', renderPicker);
+
+    pickerAll?.addEventListener('change', () => {
+        const filtered = getFiltered();
+        if (pickerAll.checked) {
+            filtered.forEach(u => selected.add(String(u.id_usuario)));
+        } else {
+            filtered.forEach(u => selected.delete(String(u.id_usuario)));
+        }
+        renderPicker();
+    });
+
+    sel.addEventListener('change', () => {
+        if (sel.value === 'seleccionados') {
+            picker.hidden = false;
+            renderPicker();
+            syncPickerState(users);
+        } else {
+            picker.hidden = true;
+            updateBadge();
+        }
+    });
+
+    if (sel.value === 'seleccionados') {
+        picker.hidden = false;
+        renderPicker();
+        syncPickerState(users);
+    } else {
+        updateBadge();
+    }
+
+    function syncSelectedInputs() {
+        form.querySelectorAll('input[name="user_ids[]"]').forEach(el => el.remove());
+        if (sel.value === 'seleccionados') {
+            selected.forEach(id => {
+                const inp = document.createElement('input');
+                inp.type = 'hidden';
+                inp.name = 'user_ids[]';
+                inp.value = id;
+                form.appendChild(inp);
+            });
+        }
+    }
+
     const previewModal = document.getElementById('ec-preview-modal');
     const previewClose = document.getElementById('ec-preview-close');
     const previewFrame = document.getElementById('ec-preview-frame');
 
-    previewBtn.addEventListener('click', () => {
+    previewBtn?.addEventListener('click', () => {
         const subject = document.getElementById('subject').value.trim() || '(sin asunto)';
-        const body    = document.getElementById('body').value.trim()   || '(sin contenido)';
+        const body = document.getElementById('body').value.trim() || '(sin contenido)';
 
-        const escaped = body.replace(/&/g,'&amp;').replace(/</g,'&lt;')
-                            .replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+        const escaped = body
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/\n/g, '<br>');
 
-        const html = `<!DOCTYPE html>
+        previewFrame.srcdoc = `<!DOCTYPE html>
 <html><head><meta charset="UTF-8">
 <style>
   body{margin:0;padding:24px;background:#f1f5f9;font-family:'Helvetica Neue',Arial,sans-serif;}
@@ -45,15 +171,14 @@
   <div class="wrap">
     <div class="hdr">Java<span>Fit</span></div>
     <div class="bdy">
-      <h1>${subject.replace(/</g,'&lt;')}</h1>
+      <h1>${subject.replace(/</g, '&lt;')}</h1>
       <div>${escaped}</div>
     </div>
-    <div class="ftr">© ${new Date().getFullYear()} JavaFit · Tu plataforma de fitness personalizado.</div>
+    <div class="ftr">Copyright ${new Date().getFullYear()} JavaFit - Tu plataforma de fitness personalizado.</div>
   </div>
 </body></html>`;
 
-        previewFrame.srcdoc = html;
-        previewModal.hidden  = false;
+        previewModal.hidden = false;
         document.body.style.overflow = 'hidden';
     });
 
@@ -62,11 +187,113 @@
         document.body.style.overflow = '';
     }
 
-    previewClose.addEventListener('click', closePreview);
-    previewModal.addEventListener('click', (e) => {
-        if (e.target === previewModal) closePreview();
-    });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closePreview();
+    previewClose?.addEventListener('click', closePreview);
+    previewModal?.addEventListener('click', e => { if (e.target === previewModal) closePreview(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePreview(); });
+
+    function ensureMessageBox() {
+        let box = document.querySelector('.ec-msg');
+        if (box) return box;
+
+        box = document.createElement('div');
+        box.className = 'ec-msg';
+        const header = document.querySelector('.ec-header');
+        if (header?.nextSibling) {
+            header.parentNode.insertBefore(box, header.nextSibling);
+        } else {
+            form.parentNode.insertBefore(box, form);
+        }
+        return box;
+    }
+
+    function showMessage(type, text) {
+        const box = ensureMessageBox();
+        box.className = `ec-msg ec-msg--${type}`;
+        box.textContent = text;
+    }
+
+    function setSendingState(isSending, label) {
+        submitBtn.disabled = isSending;
+        if (previewBtn) previewBtn.disabled = isSending;
+        sel.disabled = isSending;
+        if (pickerSearch) pickerSearch.disabled = isSending;
+        if (pickerAll) pickerAll.disabled = isSending;
+        form.querySelectorAll('input, textarea, select').forEach(el => {
+            if (el !== submitBtn && el !== previewBtn) {
+                el.disabled = isSending;
+            }
+        });
+        submitBtn.textContent = label || 'Enviar';
+    }
+
+    async function postForm(data) {
+        const response = await fetch('assets/php/enviarcorreos_batch.php', {
+            method: 'POST',
+            body: data,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+            }
+        });
+
+        const payload = await response.json();
+        if (!response.ok || payload.ok === false) {
+            throw new Error(payload.msg || 'No se pudo completar el envio.');
+        }
+
+        return payload;
+    }
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        syncSelectedInputs();
+
+        const baseData = new FormData(form);
+        baseData.append('batch_action', 'start');
+
+        try {
+            setSendingState(true, 'Enviando...');
+            showMessage('warn', 'Preparando el envio...');
+
+            const start = await postForm(baseData);
+            const total = Number(start.total || 0);
+            const jobId = start.job_id;
+
+            if (!jobId || total <= 0) {
+                throw new Error('No se encontraron destinatarios validos.');
+            }
+
+            let processed = 0;
+            let sent = 0;
+            let failed = 0;
+            let done = false;
+
+            while (!done) {
+                const stepData = new FormData();
+                stepData.append('csrf_token', form.querySelector('[name="csrf_token"]').value);
+                stepData.append('subject', document.getElementById('subject').value);
+                stepData.append('body', document.getElementById('body').value);
+                stepData.append('audience', sel.value);
+                stepData.append('batch_action', 'step');
+                stepData.append('job_id', jobId);
+                stepData.append('batch_size', '10');
+
+                const step = await postForm(stepData);
+                processed = Number(step.processed || processed);
+                sent = Number(step.sent || sent);
+                failed = Number(step.failed || failed);
+                done = Boolean(step.done);
+
+                const progressText = `Enviando... ${processed}/${total} procesados. Exitosos: ${sent}. Fallidos: ${failed}.`;
+                showMessage('warn', progressText);
+            }
+
+            const finalType = failed === 0 ? 'success' : 'warn';
+            showMessage(finalType, `Enviados: ${sent}${failed ? ` - Fallidos: ${failed}` : ''}`);
+        } catch (error) {
+            showMessage('error', error.message || 'No se pudo completar el envio.');
+        } finally {
+            setSendingState(false, 'Enviar');
+        }
     });
 })();

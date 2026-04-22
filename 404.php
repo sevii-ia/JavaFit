@@ -14,7 +14,7 @@ http_response_code(404);
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Vsevolod Zyabkin">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/404.css">
 </head>

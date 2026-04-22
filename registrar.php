@@ -31,11 +31,11 @@ if (isset($_GET['error'])) {
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= t('register.title') ?>">
     <meta property="og:description" content="<?= t('register.meta_desc') ?>">
-    <meta property="og:image" content="assets/img/favicon.ico">
+    <meta property="og:image" content="assets/img/favicon/web-app-manifest-512x512.png">
 
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/registrar.css">
 </head>

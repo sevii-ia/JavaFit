@@ -36,7 +36,7 @@ function tieneAcceso(string $nivelEjercicio, string $nivelUsuario): bool {
     <meta property="og:description" content="<?= t('exercises.meta_desc') ?>">
     <meta property="og:image" content="assets/img/exercise-item/abdomen/abdomen.webp">
 
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <?php include 'assets/php/favicon.php'; ?>
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/ejercicios.css">
 </head>
@@ -73,7 +73,7 @@ function tieneAcceso(string $nivelEjercicio, string $nivelUsuario): bool {
                                 <img src="assets/img/exercise-item/<?= $ej['slug'] ?>/<?= $ej['slug'] ?>.webp"
                                     alt="<?= t('exercises.cat.' . $ej['slug']) ?>" class="ej-img-blur">
                                 <div class="ej-lock-overlay">
-                                    <span class="ej-lock-icon">🔒</span>
+                                    <span class="ej-lock-icon">рџ”’</span>
                                     <span class="ej-lock-text">
                                         <?= $ej['nivel'] === 'basico' ? t('exercises.lock_basic') : t('exercises.lock_pro') ?>
                                     </span>
