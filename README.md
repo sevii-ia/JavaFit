@@ -167,33 +167,19 @@ mysql -u root -p < assets/javafit.yaml
 
 ### Correo con fallback
 
-JavaFit puede usar dos proveedores SMTP en cascada:
-
-* `MAIL_*` para el transporte principal.
-* `MAIL_FALLBACK_*` para el transporte de respaldo.
-
-Si el proveedor principal falla, el sistema reintenta automaticamente con el secundario y deja trazas en el log unificado.
+JavaFit usa un unico proveedor SMTP para todos los correos transaccionales y formularios de contacto.
 
 Ejemplo:
 
 ```env
 MAIL_DRIVER=smtp
-MAIL_LABEL=hosting
-MAIL_USER=contacto@javafit.pp.ua
-MAIL_PASSWORD=tu_password_del_hosting
-MAIL_HOST=mail.javafit.pp.ua
-MAIL_PORT=465
-MAIL_FROM_ADDRESS=contacto@javafit.pp.ua
+MAIL_LABEL=gmail
+MAIL_USER=contacto.javafit@gmail.com
+MAIL_PASSWORD=tu_app_password_de_gmail
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_FROM_ADDRESS=contacto.javafit@gmail.com
 MAIL_FROM_NAME="JavaFit Web"
-
-MAIL_FALLBACK_DRIVER=smtp
-MAIL_FALLBACK_LABEL=gmail
-MAIL_FALLBACK_USER=contacto.javafit@gmail.com
-MAIL_FALLBACK_PASSWORD=tu_app_password_de_gmail
-MAIL_FALLBACK_HOST=smtp.gmail.com
-MAIL_FALLBACK_PORT=587
-MAIL_FALLBACK_FROM_ADDRESS=contacto@javafit.pp.ua
-MAIL_FALLBACK_FROM_NAME="JavaFit Web"
 ```
 
 ### Logging centralizado
