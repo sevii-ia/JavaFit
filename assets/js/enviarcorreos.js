@@ -143,41 +143,75 @@
     const previewClose = document.getElementById('ec-preview-close');
     const previewFrame = document.getElementById('ec-preview-frame');
 
-    previewBtn?.addEventListener('click', () => {
-        const subject = document.getElementById('subject').value.trim() || '(sin asunto)';
-        const body = document.getElementById('body').value.trim() || '(sin contenido)';
+    function getPreviewData() {
+        return {
+            subject: document.getElementById('subject').value.trim() || '(sin asunto)',
+            body: document.getElementById('body').value.trim() || '(sin contenido)'
+        };
+    }
 
-        const escaped = body
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/\n/g, '<br>');
+    function isLightTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'light';
+    }
 
-        previewFrame.srcdoc = `<!DOCTYPE html>
+    function buildPreviewMarkup(subject, body) {
+        const light = isLightTheme();
+        const escapedSubject = esc(subject);
+        const escapedBody = esc(body).replace(/\n/g, '<br>');
+        const palette = light ? {
+            pageBg: '#f1f5f9',
+            cardBg: '#ffffff',
+            bodyText: '#334155',
+            heading: '#1e293b',
+            footerBg: '#f8fafc',
+            footerBorder: '#e2e8f0',
+            footerText: '#94a3b8',
+            shadow: '0 4px 24px rgba(15, 23, 42, 0.10)'
+        } : {
+            pageBg: '#020617',
+            cardBg: '#0f172a',
+            bodyText: '#cbd5e1',
+            heading: '#f8fafc',
+            footerBg: '#020617',
+            footerBorder: '#1e293b',
+            footerText: '#64748b',
+            shadow: '0 12px 40px rgba(0, 0, 0, 0.45)'
+        };
+
+        return `<!DOCTYPE html>
 <html><head><meta charset="UTF-8">
 <style>
-  body{margin:0;padding:24px;background:#f1f5f9;font-family:'Helvetica Neue',Arial,sans-serif;}
-  .wrap{max-width:560px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;
-        box-shadow:0 4px 24px rgba(0,0,0,.1);}
+  body{margin:0;padding:24px;background:${palette.pageBg};font-family:'Helvetica Neue',Arial,sans-serif;}
+  .wrap{max-width:560px;margin:0 auto;background:${palette.cardBg};border-radius:12px;overflow:hidden;
+        box-shadow:${palette.shadow};border:1px solid ${palette.footerBorder};}
   .hdr{background:#6366f1;padding:24px 32px;text-align:center;
        font-size:1.6rem;font-weight:900;color:#fff;letter-spacing:-.5px;}
   .hdr span{color:#c7d2fe;}
-  .bdy{padding:32px;color:#1e293b;font-size:.95rem;line-height:1.75;}
-  .bdy h1{margin:0 0 20px;font-size:1.3rem;color:#1e293b;}
-  .ftr{background:#f8fafc;border-top:1px solid #e2e8f0;padding:18px 32px;
-       text-align:center;font-size:.78rem;color:#94a3b8;}
+  .bdy{padding:32px;color:${palette.bodyText};font-size:.95rem;line-height:1.75;}
+  .bdy h1{margin:0 0 20px;font-size:1.3rem;color:${palette.heading};}
+  .ftr{background:${palette.footerBg};border-top:1px solid ${palette.footerBorder};padding:18px 32px;
+       text-align:center;font-size:.78rem;color:${palette.footerText};}
 </style></head>
 <body>
   <div class="wrap">
     <div class="hdr">Java<span>Fit</span></div>
     <div class="bdy">
-      <h1>${subject.replace(/</g, '&lt;')}</h1>
-      <div>${escaped}</div>
+      <h1>${escapedSubject}</h1>
+      <div>${escapedBody}</div>
     </div>
     <div class="ftr">Copyright ${new Date().getFullYear()} JavaFit - Tu plataforma de fitness personalizado.</div>
   </div>
 </body></html>`;
+    }
 
+    function renderPreview() {
+        if (!previewFrame) return;
+        const preview = getPreviewData();
+        previewFrame.srcdoc = buildPreviewMarkup(preview.subject, preview.body);
+    }
+
+    previewBtn?.addEventListener('click', () => {
+        renderPreview();
         previewModal.hidden = false;
         document.body.style.overflow = 'hidden';
     });
@@ -190,6 +224,15 @@
     previewClose?.addEventListener('click', closePreview);
     previewModal?.addEventListener('click', e => { if (e.target === previewModal) closePreview(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closePreview(); });
+
+    new MutationObserver(() => {
+        if (!previewModal?.hidden) {
+            renderPreview();
+        }
+    }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+    });
 
     function ensureMessageBox() {
         let box = document.querySelector('.ec-msg');

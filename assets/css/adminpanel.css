@@ -325,12 +325,16 @@ tbody td:last-child button[value="delete"]:hover {
 .admin-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
   margin-top: 20px;
 }
 
 .admin-action-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 10px 22px;
   background: #6366f1;
   color: #fff;
@@ -357,6 +361,135 @@ tbody td:last-child button[value="delete"]:hover {
   background: rgba(99, 102, 241, 0.08);
   color: #6366f1;
   border-color: #6366f1;
+}
+
+.admin-maintenance-form {
+  display: inline-flex;
+}
+
+.admin-maintenance-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 294px;
+    gap: 12px;
+    min-height: 44px;
+    width: 294px;
+    min-width: 294px;
+    max-width: 294px;
+    padding: 8px 14px;
+    border-radius: 7px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+}
+
+.admin-maintenance-switch:hover {
+  border-color: #6366f1;
+}
+
+.admin-maintenance-switch-track {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.24);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.admin-maintenance-switch-track.is-on {
+  background: rgba(249, 115, 22, 0.22);
+  border-color: rgba(249, 115, 22, 0.38);
+}
+
+.admin-maintenance-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+
+.admin-maintenance-switch-track.is-on .admin-maintenance-switch-thumb {
+  transform: translateX(20px);
+}
+
+.admin-maintenance-switch-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    line-height: 1.2;
+    min-width: 0;
+  }
+  
+.admin-maintenance-switch-copy strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+.admin-maintenance-state-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: var(--text-disabled);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-maintenance-state-pill.is-on {
+  background: rgba(249, 115, 22, 0.12);
+  border-color: rgba(249, 115, 22, 0.22);
+  color: #fdba74;
+}
+
+.admin-maintenance-form .admin-action-link,
+.admin-maintenance-switch {
+  cursor: pointer;
+}
+
+.admin-action-link-maintenance-on {
+  background: rgba(249, 115, 22, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.32);
+  color: #fdba74;
+}
+
+.admin-action-link-maintenance-on:hover {
+  background: rgba(249, 115, 22, 0.18);
+  border-color: rgba(249, 115, 22, 0.48);
+  color: #ffedd5;
+}
+
+.admin-action-link-maintenance-off {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #6ee7b7;
+}
+
+.admin-action-link-maintenance-off:hover {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.42);
+  color: #ecfdf5;
+}
+
+.admin-maintenance-hint {
+  margin-top: 12px;
+  color: var(--text-disabled);
+  font-size: 0.8rem;
 }
 
 .admin-log-toolbar {
@@ -676,27 +809,73 @@ tbody td:last-child button[value="delete"]:hover {
   margin-top: 18px;
 }
 
-.edit-form {
+.edit-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
   margin-top: 36px;
+}
+
+.edit-form {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 32px;
-  max-width: 600px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.edit-form::before {
-  content: 'Editar Usuario';
-  display: block;
+.ef-heading {
+  grid-column: 1 / -1;
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
   font-size: 1rem;
   font-weight: 800;
   color: var(--text);
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border);
   font-family: 'Montserrat', sans-serif;
   transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.ef-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 18px;
+}
+
+.ef-group--full {
+  grid-column: 1 / -1;
+}
+
+.ef-photo-pair {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.ef-photo-current {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ef-photo-upload {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ef-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding-top: 28px;
 }
 
 .edit-form label {
@@ -706,18 +885,8 @@ tbody td:last-child button[value="delete"]:hover {
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: var(--text-faint);
-  margin-bottom: 6px;
-  margin-top: 18px;
   font-family: 'Montserrat', sans-serif;
   transition: color 0.25s ease;
-}
-
-.edit-form label:first-of-type {
-  margin-top: 0;
-}
-
-.edit-form br {
-  display: none;
 }
 
 .edit-form input[type="email"],
@@ -784,9 +953,8 @@ tbody td:last-child button[value="delete"]:hover {
   cursor: pointer;
 }
 
-.edit-form > button[name="update_user"],
-.edit-form > a > button {
-  margin-top: 24px;
+.ef-actions button[name="update_user"],
+.ef-actions a > button {
   padding: 11px 24px;
   border-radius: 7px;
   font-size: 0.85rem;
@@ -796,29 +964,28 @@ tbody td:last-child button[value="delete"]:hover {
   transition: background 0.2s, transform 0.15s;
 }
 
-.edit-form > button[name="update_user"] {
+.ef-actions button[name="update_user"] {
   background: #6366f1;
   border: 1px solid #6366f1;
   color: #fff;
-  margin-right: 10px;
 }
 
-.edit-form > button[name="update_user"]:hover {
+.ef-actions button[name="update_user"]:hover {
   background: #4f46e5;
   transform: translateY(-1px);
 }
 
-.edit-form > a {
+.ef-actions a {
   text-decoration: none;
 }
 
-.edit-form > a > button {
+.ef-actions a > button {
   background: transparent;
   border: 1px solid var(--border-subtle);
   color: var(--text-faint);
 }
 
-.edit-form > a > button:hover {
+.ef-actions a > button:hover {
   border-color: var(--muted);
   color: var(--muted);
 }
@@ -852,12 +1019,10 @@ tbody td:last-child button[value="delete"]:hover {
 }
 
 .edit-plan-section {
-  margin-top: 24px;
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 28px 32px;
-  max-width: 600px;
   font-family: 'Montserrat', sans-serif;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
@@ -889,10 +1054,18 @@ tbody td:last-child button[value="delete"]:hover {
   transition: color 0.25s ease;
 }
 
+.edit-plan-valid {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--text-faint);
+}
+
 .edit-plan-form {
   display: flex;
+  flex-direction: column;
   gap: 10px;
-  align-items: center;
+  align-items: stretch;
 }
 
 .edit-plan-select {
@@ -918,6 +1091,7 @@ tbody td:last-child button[value="delete"]:hover {
 .edit-plan-select option { background: var(--card-bg); }
 
 .edit-plan-btn {
+  width: 100%;
   padding: 10px 22px;
   background: #6366f1;
   border: 1px solid #6366f1;
@@ -963,7 +1137,12 @@ tbody td:last-child button[value="delete"]:hover {
     order: 4;
   }
 
+  .edit-page-grid {
+    grid-template-columns: 1fr;
+  }
+
   .edit-form {
+    grid-template-columns: 1fr;
     padding: 22px 18px;
   }
 
@@ -985,12 +1164,6 @@ tbody td:last-child button[value="delete"]:hover {
     justify-content: space-between;
   }
 
-  .edit-plan-form {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .edit-plan-btn { width: 100%; }
 
   .admin-log-form {
     align-items: stretch;
@@ -1168,11 +1341,14 @@ tbody td:last-child button[value="delete"]:hover {
     border-radius: 10px;
   }
 
-  .edit-form > button[name="update_user"],
-  .edit-form > a > button {
+  .ef-actions {
+    flex-direction: column;
+  }
+
+  .ef-actions button[name="update_user"],
+  .ef-actions a,
+  .ef-actions a > button {
     width: 100%;
-    margin-right: 0;
-    margin-top: 12px;
     text-align: center;
   }
 
@@ -1186,12 +1362,33 @@ tbody td:last-child button[value="delete"]:hover {
   }
 
   .admin-actions {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
-  .admin-action-link {
+  .admin-action-link:not(.admin-action-link-secondary) {
     width: 100%;
+    flex-basis: 100%;
     text-align: center;
+  }
+
+  .admin-action-link-secondary {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .admin-maintenance-form {
+    display: flex;
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .admin-maintenance-switch {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
   }
 
   .admin-log-head {

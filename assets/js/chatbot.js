@@ -23,6 +23,10 @@
   let isLoading = false;
   let hasUnread = false;
 
+  function isMobileViewport() {
+    return window.matchMedia('(max-width: 480px)').matches;
+  }
+
   renderHistory();
 
   toggle.addEventListener('click', () => {
@@ -33,7 +37,9 @@
       badge.classList.remove('visible');
       hasUnread = false;
       scrollToBottom();
-      input.focus();
+      if (!isMobileViewport()) {
+        input.focus();
+      }
     }
   });
 
