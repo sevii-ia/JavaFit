@@ -1,6 +1,5 @@
 <?php
 /* Author: Vsevolod Zyabkin */
-
 if (!function_exists('getAppLogContext')) {
     function getAppLogContext(): array
     {
@@ -46,6 +45,67 @@ if (!function_exists('appLog')) {
 }
 
 if (!function_exists('configureAppLogging')) {
+    function appMaintenanceFilePath(): string
+    {
+        return __DIR__ . '/../config/maintenance.json';
+    }
+
+    function appReadMaintenanceConfig(): array
+    {
+        $path = appMaintenanceFilePath();
+        if (!is_file($path)) {
+            return [
+                'enabled' => false,
+                'message' => '',
+                'updated_at' => null,
+            ];
+        }
+
+        $raw = file_get_contents($path);
+        $data = json_decode($raw ?: '{}', true);
+        if (!is_array($data)) {
+            $data = [];
+        }
+
+        return [
+            'enabled' => !empty($data['enabled']),
+            'message' => (string)($data['message'] ?? ''),
+            'updated_at' => $data['updated_at'] ?? null,
+        ];
+    }
+
+    function appWriteMaintenanceConfig(bool $enabled, string $message = ''): bool
+    {
+        $path = appMaintenanceFilePath();
+        $dir = dirname($path);
+        if (!is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+
+        $payload = json_encode([
+            'enabled' => $enabled,
+            'message' => trim($message),
+            'updated_at' => gmdate('c'),
+        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        return file_put_contents($path, $payload . PHP_EOL, LOCK_EX) !== false;
+    }
+
+    function appIsMaintenanceEnabled(): bool
+    {
+        return !empty(appReadMaintenanceConfig()['enabled']);
+    }
+
+    function appAllowsMaintenanceBypass(): bool
+    {
+        if (($_SESSION['role'] ?? '') === 'admin') {
+            return true;
+        }
+
+        $script = basename($_SERVER['PHP_SELF'] ?? '');
+        return in_array($script, ['login.php', 'status.php'], true);
+    }
+
     function appIsLocalEnvironment(): bool
     {
         $host = strtolower($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? '');
@@ -57,8 +117,22 @@ if (!function_exists('configureAppLogging')) {
             return true;
         }
 
+        if ($host !== '' && filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+            if (preg_match('/^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/', $host)) {
+                return true;
+            }
+        }
+
         $remoteAddr = $_SERVER['REMOTE_ADDR'] ?? '';
-        return in_array($remoteAddr, ['127.0.0.1', '::1'], true);
+        if (in_array($remoteAddr, ['127.0.0.1', '::1'], true)) {
+            return true;
+        }
+
+        if (filter_var($remoteAddr, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+            return (bool)preg_match('/^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/', $remoteAddr);
+        }
+
+        return false;
     }
 
     function appIsJsonRequest(): bool

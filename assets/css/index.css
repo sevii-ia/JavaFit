@@ -193,7 +193,7 @@ main {
 
     .hero-section {
         background-image: url(../img/index/intro.avif);
-        background-position: 1400px;
+        background-position: 1300px;
         background-size: cover;
         min-height: 900px;
     }

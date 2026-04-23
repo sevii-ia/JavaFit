@@ -3,6 +3,15 @@ ErrorDocument 404 /404.php
 Options -MultiViews
 RewriteEngine On
 
+<IfModule mod_mime.c>
+AddType application/manifest+json .webmanifest
+</IfModule>
+
+# Favicon aliases for mobile browsers and bookmark/save flows
+RewriteRule ^favicon\.ico$ assets/img/favicon/favicon.ico [L]
+RewriteRule ^apple-touch-icon\.png$ assets/img/favicon/apple-touch-icon.png [L]
+RewriteRule ^site\.webmanifest$ assets/img/favicon/site.webmanifest [L]
+
 # Redirigir index.php a la raíz del directorio
 RewriteCond %{THE_REQUEST} \s(/[^\s]*/)index\.php [NC]
 RewriteRule ^index\.php$ %1 [R=301,L]

@@ -1,29 +1,4 @@
-<?php
-require_once 'assets/php/connection.php';
-
-$currentPage = basename($_SERVER['PHP_SELF']);
-$headerFoto = null;
-$headerInicial = '';
-if (!empty($_SESSION['user_id'])) {
-    $userId = $_SESSION['user_id'];
-    $stmt = $conn->prepare("SELECT foto_path, nombre FROM usuarios WHERE id_usuario = ?");
-    $stmt->bind_param('i', $userId);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    if ($result->num_rows === 1) {
-        $headerUser = $result->fetch_assoc();
-        $headerFoto = $headerUser['foto_path'] ?: null;
-        $headerInicial = strtoupper(substr($headerUser['nombre'], 0, 1));
-    }
-    $stmt->close();
-}
-
-// Construir URLs del selector de idioma conservando la ruta actual
-$currentUrl = strtok($_SERVER['REQUEST_URI'], '?');
-$langEs  = $currentUrl . '?lang=es';
-$langEn  = $currentUrl . '?lang=en';
-$activeLang = current_lang();
-?>
+<?php require_once 'assets/php/header_init.php'; ?>
 
 <script>(function(){var t=localStorage.getItem('javafit-theme');if(t==='light'||(!t&&!window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','light');}());</script>
 <script>window.UI_LABELS={showPw:<?= json_encode(t('ui.show_pw')) ?>,hidePw:<?= json_encode(t('ui.hide_pw')) ?>};</script>
@@ -42,7 +17,7 @@ $activeLang = current_lang();
                 'cuerpo.php'        => ['href' => 'cuerpo',          'label' => t('nav.body')],
                 'rutina.php'        => ['href' => 'rutina',          'label' => t('nav.routine')],
             ];
-            if (($_SESSION['role'] ?? '') === 'admin') {
+            if (in_array($_SESSION['role'] ?? '', ['admin', 'manager'], true)) {
                 $navLinks['adminpanel.php'] = ['href' => 'adminpanel', 'label' => t('nav.admin')];
             }
             foreach ($navLinks as $file => $nav):
@@ -101,3 +76,4 @@ $activeLang = current_lang();
 </header>
 
 <script src="assets/js/header.js"></script>
+<script src="assets/js/pwa.js"></script>

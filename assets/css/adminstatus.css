@@ -1,0 +1,352 @@
+/* Author: OpenAI Codex */
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+.status-page {
+  min-height: 100vh;
+  padding: 38px 24px 76px;
+  background:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 24%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 22%),
+    var(--bg);
+}
+
+.status-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.status-hero-copy,
+.status-overall-card,
+.status-summary-card,
+.status-component-card,
+.status-incident-card,
+.status-empty {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.10);
+}
+
+.status-hero-copy {
+  padding: 28px 30px;
+  background:
+    linear-gradient(145deg, rgba(99, 102, 241, 0.14), rgba(15, 23, 42, 0.06) 52%, rgba(99, 102, 241, 0.03)),
+    var(--card-bg);
+}
+
+.status-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  background: rgba(99, 102, 241, 0.12);
+  color: #818cf8;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.status-kicker::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.status-hero h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+
+.status-subtitle {
+  margin: 14px 0 0;
+  max-width: 720px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.status-overall-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status-overall-label,
+.status-summary-card span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.status-overall-value {
+  color: var(--text);
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.status-overall-summary,
+.status-summary-card p,
+.status-component-message,
+.status-incident-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.status-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.status-summary-card {
+  padding: 18px 20px;
+}
+
+.status-summary-card strong {
+  display: block;
+  margin: 10px 0 6px;
+  color: var(--text);
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.status-section {
+  margin-bottom: 20px;
+}
+
+.status-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.status-section-head h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.status-cache-age {
+  font-size: 0.78rem;
+  color: var(--text-muted, #94a3b8);
+  white-space: nowrap;
+}
+
+.status-link-inline {
+  color: #818cf8;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.status-link-inline:hover {
+  color: #a5b4fc;
+}
+
+.status-components-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.status-component-card {
+  padding: 18px;
+}
+
+.status-component-head,
+.status-incident-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.status-component-head h3,
+.status-incident-card h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.status-component-meta,
+.status-incident-head time {
+  margin-top: 10px;
+  color: var(--text-disabled);
+  font-size: 0.76rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-badge-operational { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.20); color: #6ee7b7; }
+.status-badge-degraded { background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.20); color: #facc15; }
+.status-badge-partial { background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.20); color: #fdba74; }
+.status-badge-major { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.20); color: #fca5a5; }
+.status-badge-unknown { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.20); color: #cbd5e1; }
+
+.status-timeline {
+  display: grid;
+  gap: 14px;
+}
+
+.status-incident-card {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.status-incident-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  margin-top: 6px;
+}
+
+.status-incident-dot-degraded { background: #facc15; box-shadow: 0 0 0 6px rgba(234, 179, 8, 0.12); }
+.status-incident-dot-partial { background: #fb923c; box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.12); }
+.status-incident-dot-major { background: #f87171; box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.12); }
+
+.status-footer-actions {
+  margin-top: 22px;
+}
+
+.status-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.status-action-link-secondary {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+}
+
+.status-action-link-secondary:hover {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: #6366f1;
+  color: #818cf8;
+}
+
+.status-empty {
+  padding: 24px;
+  text-align: center;
+}
+
+.status-empty p {
+  color: var(--text);
+}
+
+html[data-theme="light"] .status-hero-copy,
+html[data-theme="light"] .status-overall-card,
+html[data-theme="light"] .status-summary-card,
+html[data-theme="light"] .status-component-card,
+html[data-theme="light"] .status-incident-card,
+html[data-theme="light"] .status-empty {
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .status-hero-copy {
+  background:
+    linear-gradient(145deg, rgba(99, 102, 241, 0.10), rgba(255, 255, 255, 0.9) 52%, rgba(99, 102, 241, 0.03)),
+    var(--card-bg);
+}
+
+@media (max-width: 1100px) {
+  .status-hero,
+  .status-summary-grid,
+  .status-components-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .status-components-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .status-page {
+    padding: 26px 14px 60px;
+  }
+
+  .status-hero,
+  .status-summary-grid,
+  .status-components-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-hero-copy,
+  .status-overall-card,
+  .status-summary-card,
+  .status-component-card,
+  .status-incident-card,
+  .status-empty {
+    border-radius: 20px;
+  }
+
+  .status-hero-copy {
+    padding: 20px 18px;
+  }
+
+  .status-overall-card,
+  .status-summary-card,
+  .status-component-card,
+  .status-incident-card {
+    padding: 16px;
+  }
+}

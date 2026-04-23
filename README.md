@@ -165,7 +165,7 @@ mysql -u root -p < assets/javafit.yaml
 
 ## Operacion y Mantenimiento
 
-### Correo con fallback
+### Correo SMTP
 
 JavaFit usa un unico proveedor SMTP para todos los correos transaccionales y formularios de contacto.
 
