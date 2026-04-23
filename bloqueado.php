@@ -1,12 +1,4 @@
-<?php
-require_once 'assets/php/connection.php';
-
-// Redirigir si el usuario no esta bloqueado
-if (empty($_SESSION['bloqueado']) || $_SESSION['bloqueado'] == 0) {
-    header('Location: index.php');
-    exit();
-}
-?>
+<?php require_once 'assets/php/bloqueado_init.php'; ?>
 
 <!DOCTYPE html>
 <html lang="<?= t('html.lang') ?>">
