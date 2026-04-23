@@ -1,5 +1,7 @@
 <?php
-require_once 'assets/php/connection.php';
+if (!defined('JAVAFIT_FOOTER_LIGHT')) {
+    require_once 'assets/php/connection.php';
+}
 ?>
 
 <link rel="stylesheet" href="assets/css/footer.css">

@@ -13,6 +13,30 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/lang.php';
 init_lang();
 
+if (appIsMaintenanceEnabled() && !appAllowsMaintenanceBypass()) {
+    if (
+        (isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false) ||
+        (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest')
+    ) {
+        http_response_code(503);
+        header('Retry-After: 3600');
+        header('Content-Type: application/json; charset=UTF-8');
+        echo json_encode([
+            'error' => 'Servicio temporalmente en mantenimiento.',
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        exit();
+    }
+
+    $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/');
+    $basePath = rtrim(dirname($scriptName), '/');
+    $maintenanceUrl = ($basePath !== '' ? $basePath : '') . '/maintenance.php';
+
+    http_response_code(503);
+    header('Retry-After: 3600');
+    header('Location: ' . $maintenanceUrl, true, 302);
+    exit();
+}
+
 // Detectar si la petición es una llamada AJAX/API (no navegador)
 function isApiRequest(): bool {
     return (
