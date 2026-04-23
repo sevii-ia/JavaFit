@@ -1,3 +1,4 @@
 .vscode
 .claude
 assets/logs/**
+!assets/logs/.gitkeep
