@@ -190,35 +190,62 @@ function statusFormatTime(?DateTimeImmutable $time): string
     return $time ? $time->format('d M, H:i') : t('admin.logs_no_time');
 }
 
+function statusShortenText(string $text, int $width): string
+{
+    if ($width <= 0) {
+        return '';
+    }
+
+    if (function_exists('mb_strimwidth')) {
+        return mb_strimwidth($text, 0, $width, '...');
+    }
+
+    return strlen($text) > $width ? substr($text, 0, max(0, $width - 3)) . '...' : $text;
+}
+
 function statusSeverityRank(string $status): int
 {
-    return match ($status) {
-        'major'   => 3,
-        'partial' => 2,
-        'degraded' => 1,
-        default   => 0,
-    };
+    switch ($status) {
+        case 'major':
+            return 3;
+        case 'partial':
+            return 2;
+        case 'degraded':
+            return 1;
+        default:
+            return 0;
+    }
 }
 
 function statusLabel(string $status): string
 {
-    return match ($status) {
-        'major'       => t('admin.status_major'),
-        'partial'     => t('admin.status_partial'),
-        'degraded'    => t('admin.status_degraded'),
-        'operational' => t('admin.status_operational'),
-        default       => t('admin.status_unknown'),
-    };
+    switch ($status) {
+        case 'major':
+            return t('admin.status_major');
+        case 'partial':
+            return t('admin.status_partial');
+        case 'degraded':
+            return t('admin.status_degraded');
+        case 'operational':
+            return t('admin.status_operational');
+        default:
+            return t('admin.status_unknown');
+    }
 }
 
 function statusSummaryText(string $status): string
 {
-    return match ($status) {
-        'major'                => t('admin.status_summary_bad'),
-        'partial', 'degraded'  => t('admin.status_summary_warn'),
-        'operational'          => t('admin.status_summary_ok'),
-        default                => t('admin.status_unknown'),
-    };
+    switch ($status) {
+        case 'major':
+            return t('admin.status_summary_bad');
+        case 'partial':
+        case 'degraded':
+            return t('admin.status_summary_warn');
+        case 'operational':
+            return t('admin.status_summary_ok');
+        default:
+            return t('admin.status_unknown');
+    }
 }
 
 function statusForEntries(array $entries): string
@@ -242,29 +269,35 @@ function statusMatchesComponent(array $entry, string $component): bool
     $raw   = strtolower(($entry['raw'] ?? '') . ' ' . ($entry['context'] ?? ''));
     $level = strtoupper($entry['level'] ?? 'INFO');
 
-    return match ($component) {
-        'site' => in_array($level, ['AUTH', 'PHP', 'ERROR', 'EXCEPTION', 'FATAL'], true)
+    switch ($component) {
+        case 'site':
+            return in_array($level, ['AUTH', 'PHP', 'ERROR', 'EXCEPTION', 'FATAL'], true)
             || str_contains($raw, 'uri=/javafit/')
             || str_contains($raw, 'login')
-            || str_contains($raw, 'session'),
-        'db' => in_array($level, ['DB', 'EXCEPTION', 'FATAL'], true)
+            || str_contains($raw, 'session');
+        case 'db':
+            return in_array($level, ['DB', 'EXCEPTION', 'FATAL'], true)
             || str_contains($raw, 'mysqli')
             || str_contains($raw, 'database')
             || str_contains($raw, 'connection failed')
-            || str_contains($raw, 'access denied'),
-        'mail' => $level === 'MAIL'
+            || str_contains($raw, 'access denied');
+        case 'mail':
+            return $level === 'MAIL'
             || str_contains($raw, 'smtp')
             || str_contains($raw, 'phpmailer')
-            || str_contains($raw, 'mail'),
-        'chat' => $level === 'CHATBOT'
+            || str_contains($raw, 'mail');
+        case 'chat':
+            return $level === 'CHATBOT'
             || str_contains($raw, 'chatbot')
-            || str_contains($raw, 'groq'),
-        'payments' => str_contains($raw, 'stripe')
+            || str_contains($raw, 'groq');
+        case 'payments':
+            return str_contains($raw, 'stripe')
             || str_contains($raw, 'payment')
             || str_contains($raw, 'suscrip')
-            || str_contains($raw, 'checkout'),
-        default => false,
-    };
+            || str_contains($raw, 'checkout');
+        default:
+            return false;
+    }
 }
 
 function statusCurlRequest(string $url, array $options = []): array
@@ -411,12 +444,17 @@ function statusDirectCheckChatbot(): array
     $data      = json_decode($response['body'], true);
     $indicator = $data['status']['indicator'] ?? 'unknown';
 
-    return match ($indicator) {
-        'none'         => ['status' => 'operational', 'message' => 'Groq operacional.'],
-        'minor'        => ['status' => 'degraded',    'message' => 'Groq: incidencia menor.'],
-        'major', 'critical' => ['status' => 'major',  'message' => 'Groq: incidencia mayor.'],
-        default        => ['status' => 'unknown',     'message' => 'Groq: estado desconocido.'],
-    };
+    switch ($indicator) {
+        case 'none':
+            return ['status' => 'operational', 'message' => 'Groq operacional.'];
+        case 'minor':
+            return ['status' => 'degraded', 'message' => 'Groq: incidencia menor.'];
+        case 'major':
+        case 'critical':
+            return ['status' => 'major', 'message' => 'Groq: incidencia mayor.'];
+        default:
+            return ['status' => 'unknown', 'message' => 'Groq: estado desconocido.'];
+    }
 }
 
 function statusDirectCheckPayments(): array
@@ -492,17 +530,35 @@ function statusComponentFromDirectAndLogs(string $key, string $label, array $rec
 {
     $matches = array_values(array_filter(
         $recentSevere,
-        static fn(array $entry): bool => statusMatchesComponent($entry, $key)
+        static function (array $entry) use ($key): bool {
+            return statusMatchesComponent($entry, $key);
+        }
     ));
 
-    $direct = $directChecks[$key] ?? match ($key) {
-        'site'     => statusDirectCheckSite(),
-        'db'       => statusDirectCheckDatabase(),
-        'mail'     => statusDirectCheckMail(),
-        'chat'     => statusDirectCheckChatbot(),
-        'payments' => statusDirectCheckPayments(),
-        default    => ['status' => 'unknown', 'message' => 'Componente desconocido.'],
-    };
+    if (isset($directChecks[$key])) {
+        $direct = $directChecks[$key];
+    } else {
+        switch ($key) {
+            case 'site':
+                $direct = statusDirectCheckSite();
+                break;
+            case 'db':
+                $direct = statusDirectCheckDatabase();
+                break;
+            case 'mail':
+                $direct = statusDirectCheckMail();
+                break;
+            case 'chat':
+                $direct = statusDirectCheckChatbot();
+                break;
+            case 'payments':
+                $direct = statusDirectCheckPayments();
+                break;
+            default:
+                $direct = ['status' => 'unknown', 'message' => 'Componente desconocido.'];
+                break;
+        }
+    }
 
     $status   = $direct['status'];
     $message  = $direct['message'];
@@ -587,7 +643,9 @@ foreach ($components as $key => $label) {
 
 $affectedComponents = array_values(array_filter(
     $componentStates,
-    static fn(array $component): bool => statusSeverityRank($component['status']) > 0
+    static function (array $component): bool {
+        return statusSeverityRank($component['status']) > 0;
+    }
 ));
 
 $overallStatus = 'operational';

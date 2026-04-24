@@ -143,37 +143,71 @@
         <!-- RUTINA GUARDADA -->
         <div class="profile-routine">
             <h2><?= t('profile.routine_h2') ?></h2>
-            <?php if ($rutina): ?>
-                <div class="profile-routine-card">
-                    <div class="profile-routine-meta">
-                        <div class="profile-routine-tag">
-                            <span class="tag-label"><?= t('profile.routine_goal') ?></span>
-                            <span class="tag-value"><?php echo htmlspecialchars($rutina['meta'] ?? '-'); ?></span>
-                        </div>
-                        <div class="profile-routine-tag">
-                            <span class="tag-label"><?= t('profile.routine_age') ?></span>
-                            <span class="tag-value"><?php echo htmlspecialchars($rutina['edad'] ?? '-'); ?></span>
-                        </div>
-                        <div class="profile-routine-tag">
-                            <span class="tag-label"><?= t('profile.routine_gender') ?></span>
-                            <span class="tag-value"><?php echo htmlspecialchars($rutina['genero'] ?? '-'); ?></span>
-                        </div>
-                        <div class="profile-routine-tag">
-                            <span class="tag-label"><?= t('profile.routine_body') ?></span>
-                            <span class="tag-value"><?php echo htmlspecialchars($rutina['tipo_cuerpo'] ?? '-'); ?></span>
-                        </div>
-                        <?php if (!empty($rutina['num_dias'])): ?>
-                            <div class="profile-routine-tag">
-                                <span class="tag-label"><?= t('profile.routine_days') ?></span>
-                                <span class="tag-value"><?php echo (int) $rutina['num_dias']; ?></span>
+            <?php if (isset($_GET['routine_deleted'])): ?>
+                <div class="profile-routine-notice">
+                    <?= $_GET['routine_deleted'] === '1' ? t('profile.routine_deleted') : t('profile.routine_delete_error') ?>
+                </div>
+            <?php endif; ?>
+            <?php if ($routineLimit !== null): ?>
+                <div class="profile-routine-limit<?= $routineLimitReached ? ' is-reached' : '' ?>">
+                    <?= t('profile.routine_limit_used', ['count' => $routineCount, 'limit' => (int)$routineLimit]) ?>
+                    <?php if ($routineLimitReached): ?>
+                        <strong><?= t('profile.routine_limit_reached') ?></strong>
+                    <?php endif; ?>
+                </div>
+            <?php elseif (!empty($_SESSION['plan_nombre'])): ?>
+                <div class="profile-routine-limit">
+                    <?= t('profile.routine_limit_unlimited') ?>
+                </div>
+            <?php endif; ?>
+            <?php if ($rutinas): ?>
+                <div class="profile-routine-list">
+                    <?php foreach ($rutinas as $index => $rutinaItem): ?>
+                        <div class="profile-routine-card">
+                            <div class="profile-routine-title-row">
+                                <h3><?= t('profile.routine_item_title', ['number' => $index + 1]) ?></h3>
+                                <?php if ($index === 0): ?>
+                                    <span><?= t('profile.routine_latest') ?></span>
+                                <?php endif; ?>
                             </div>
-                        <?php endif; ?>
-                    </div>
-                    <p class="profile-routine-date"><?= t('profile.routine_updated', ['date' => htmlspecialchars(date('d/m/Y H:i', strtotime($rutina['actualizado_en'])))]) ?></p>
-                    <div class="profile-routine-actions">
-                        <a href="mirutina.php" class="profile-routine-btn"><?= t('profile.routine_view') ?></a>
-                        <a href="rutina.php" class="profile-routine-btn profile-routine-btn--secondary"><?= t('profile.routine_regen') ?></a>
-                    </div>
+                            <div class="profile-routine-meta">
+                                <div class="profile-routine-tag">
+                                    <span class="tag-label"><?= t('profile.routine_goal') ?></span>
+                                    <span class="tag-value"><?php echo htmlspecialchars($rutinaItem['meta'] ?? '-'); ?></span>
+                                </div>
+                                <div class="profile-routine-tag">
+                                    <span class="tag-label"><?= t('profile.routine_age') ?></span>
+                                    <span class="tag-value"><?php echo htmlspecialchars($rutinaItem['edad'] ?? '-'); ?></span>
+                                </div>
+                                <div class="profile-routine-tag">
+                                    <span class="tag-label"><?= t('profile.routine_gender') ?></span>
+                                    <span class="tag-value"><?php echo htmlspecialchars($rutinaItem['genero'] ?? '-'); ?></span>
+                                </div>
+                                <div class="profile-routine-tag">
+                                    <span class="tag-label"><?= t('profile.routine_body') ?></span>
+                                    <span class="tag-value"><?php echo htmlspecialchars($rutinaItem['tipo_cuerpo'] ?? '-'); ?></span>
+                                </div>
+                                <?php if (!empty($rutinaItem['num_dias'])): ?>
+                                    <div class="profile-routine-tag">
+                                        <span class="tag-label"><?= t('profile.routine_days') ?></span>
+                                        <span class="tag-value"><?php echo (int) $rutinaItem['num_dias']; ?></span>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                            <p class="profile-routine-date"><?= t('profile.routine_updated', ['date' => htmlspecialchars(date('d/m/Y H:i', strtotime($rutinaItem['actualizado_en'])))]) ?></p>
+                            <div class="profile-routine-actions">
+                                <a href="mirutina.php?id=<?= (int)$rutinaItem['id_rutina'] ?>" class="profile-routine-btn"><?= t('profile.routine_view') ?></a>
+                                <?php if ($index === 0): ?>
+                                    <a href="rutina.php" class="profile-routine-btn profile-routine-btn--secondary"><?= t('profile.routine_regen') ?></a>
+                                <?php endif; ?>
+                                <form method="post" action="assets/php/eliminar_rutina.php" class="profile-routine-delete-form" onsubmit="return confirm('<?= t('profile.routine_delete_confirm') ?>');">
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+                                    <input type="hidden" name="id_rutina" value="<?= (int)$rutinaItem['id_rutina'] ?>">
+                                    <button type="submit" class="profile-routine-delete-btn"><?= t('profile.routine_delete') ?></button>
+                                </form>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
             <?php else: ?>
                 <div class="profile-routine-empty">

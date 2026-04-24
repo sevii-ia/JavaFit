@@ -122,12 +122,14 @@ JavaFit/
 ├── assets/
 │   ├── css/                   # Estilos por página + theme.css
 │   ├── js/                    # Scripts por funcionalidad
+│   ├── min/                   # CSS/JS minificados para producción
 │   ├── php/                   # Lógica backend (connection, chatbot, stripe, etc.)
 │   ├── lang/                  # Traducciones ES / EN
 │   ├── bootstrap/             # Bootstrap 5.3 local
 │   └── img / uploads/         # Imágenes y avatares de usuario
 ├── assets/javafit.yaml        # Schema SQL + datos de seed
 ├── composer.json              # Dependencias PHP
+├── tools/minify_assets.php    # Genera assets/min/css y assets/min/js
 └── .htaccess                  # Reglas Apache (redirecciones, seguridad)
 ```
 
@@ -223,3 +225,58 @@ Esto significa:
 * en produccion basta con `assets/.env.public`
 * en local puedes tener `assets/.env.local` para sobreescribir DB, SMTP u otras claves
 * si ambos existen, `assets/.env.local` tiene prioridad
+
+---
+
+## Optimizacion para produccion
+
+### PHP
+
+Los archivos PHP no se minifican. PHP se ejecuta en el servidor y el usuario no recibe el codigo fuente, asi que minificarlo aporta poco y complica el mantenimiento.
+
+Para produccion se recomienda:
+
+```bash
+composer install --no-dev --optimize-autoloader
+```
+
+Si las dependencias ya estan instaladas y solo quieres regenerar el autoload optimizado:
+
+```bash
+composer run prod-autoload
+```
+
+Esto ejecuta `composer dump-autoload -o` y hace que Composer encuentre las clases de `vendor/` mas rapido.
+
+Tambien conviene tener OPcache activado en el hosting si esta disponible.
+
+### CSS y JS
+
+Los archivos editables se mantienen aqui:
+
+```txt
+assets/css/
+assets/js/
+```
+
+Los archivos minificados para produccion se generan aqui:
+
+```txt
+assets/min/css/
+assets/min/js/
+```
+
+Para regenerarlos despues de cambiar CSS o JS:
+
+```bash
+php tools/minify_assets.php
+```
+
+El archivo `.htaccess` esta configurado para que en produccion Apache sirva automaticamente los archivos de `assets/min/` cuando existan. En `localhost` se siguen usando los archivos normales para facilitar el desarrollo.
+
+Flujo recomendado antes de subir a produccion:
+
+```bash
+composer run prod-autoload
+php tools/minify_assets.php
+```

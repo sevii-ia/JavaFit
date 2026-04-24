@@ -109,7 +109,7 @@
                                 </div>
                                 <h3><?= htmlspecialchars($entry['message']) ?></h3>
                                 <?php if ($entry['context'] !== ''): ?>
-                                    <p><?= htmlspecialchars(mb_strimwidth($entry['context'], 0, 180, '...')) ?></p>
+                                    <p><?= htmlspecialchars(statusShortenText($entry['context'], 180)) ?></p>
                                 <?php endif; ?>
                             </div>
                         </article>
