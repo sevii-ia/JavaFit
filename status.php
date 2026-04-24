@@ -21,16 +21,16 @@
 
     <main class="status-page">
         <section class="status-hero status-hero-<?= htmlspecialchars($overallStatus) ?>">
-            <div class="status-hero-copy">
+            <section class="status-hero-copy">
                 <span class="status-kicker">JavaFit Status</span>
                 <h1><?= t('admin.status_h1') ?></h1>
                 <p class="status-subtitle"><?= t('admin.status_subtitle') ?></p>
-            </div>
-            <div class="status-overall-card">
+            </section>
+            <article class="status-overall-card">
                 <span class="status-overall-label"><?= t('admin.status_overall') ?></span>
                 <strong class="status-overall-value"><?= statusLabel($overallStatus) ?></strong>
                 <p class="status-overall-summary"><?= statusSummaryText($overallStatus) ?></p>
-            </div>
+            </article>
         </section>
 
         <section class="status-summary-grid">
@@ -52,7 +52,7 @@
         </section>
 
         <section class="status-section">
-            <div class="status-section-head">
+            <section class="status-section-head">
                 <h2><?= t('admin.status_components') ?></h2>
                 <span class="status-cache-age">
                     <?php if ($cacheFromAge !== null): ?>
@@ -62,14 +62,14 @@
                         <?= t('admin.status_checked') ?> now
                     <?php endif; ?>
                 </span>
-            </div>
-            <div class="status-components-grid">
+            </section>
+            <section class="status-components-grid">
                 <?php foreach ($componentStates as $component): ?>
                     <article class="status-component-card status-component-<?= htmlspecialchars($component['status']) ?>">
-                        <div class="status-component-head">
+                        <section class="status-component-head">
                             <h3><?= htmlspecialchars($component['label']) ?></h3>
                             <span class="status-badge status-badge-<?= htmlspecialchars($component['status']) ?>"><?= statusLabel($component['status']) ?></span>
-                        </div>
+                        </section>
                         <?php if ($component['last_message']): ?>
                             <p class="status-component-message"><?= htmlspecialchars($component['last_message']) ?></p>
                             <p class="status-component-meta"><?= htmlspecialchars($component['last_time'] ?? '') ?></p>
@@ -78,53 +78,53 @@
                         <?php endif; ?>
                     </article>
                 <?php endforeach; ?>
-            </div>
+            </section>
         </section>
 
         <section class="status-section">
-            <div class="status-section-head">
+            <section class="status-section-head">
                 <h2><?= t('admin.status_incidents') ?></h2>
                 <?php if ($isAdminViewer): ?>
                     <a href="adminlogs.php" class="status-link-inline"><?= t('admin.view_logs') ?></a>
                 <?php endif; ?>
-            </div>
+            </section>
 
             <?php if (!$recentIncidents): ?>
-                <div class="status-empty">
+                <section class="status-empty">
                     <p><?= t('admin.status_empty') ?></p>
-                </div>
+                </section>
             <?php else: ?>
-                <div class="status-timeline">
+                <section class="status-timeline">
                     <?php foreach ($recentIncidents as $entry): ?>
                         <?php
                         $incidentTime = statusEntryTime($entry);
                         $incidentStatus = statusForEntries([$entry]);
                         ?>
                         <article class="status-incident-card">
-                            <div class="status-incident-dot status-incident-dot-<?= htmlspecialchars($incidentStatus) ?>"></div>
-                            <div class="status-incident-body">
-                                <div class="status-incident-head">
+                            <span class="status-incident-dot status-incident-dot-<?= htmlspecialchars($incidentStatus) ?>"></span>
+                            <section class="status-incident-body">
+                                <section class="status-incident-head">
                                     <span class="status-badge status-badge-<?= htmlspecialchars($incidentStatus) ?>"><?= statusLabel($incidentStatus) ?></span>
                                     <time><?= htmlspecialchars(statusFormatTime($incidentTime)) ?></time>
-                                </div>
+                                </section>
                                 <h3><?= htmlspecialchars($entry['message']) ?></h3>
                                 <?php if ($entry['context'] !== ''): ?>
                                     <p><?= htmlspecialchars(statusShortenText($entry['context'], 180)) ?></p>
                                 <?php endif; ?>
-                            </div>
+                            </section>
                         </article>
                     <?php endforeach; ?>
-                </div>
+                </section>
             <?php endif; ?>
         </section>
 
-        <div class="status-footer-actions">
+        <section class="status-footer-actions">
             <?php if ($isAdminViewer): ?>
                 <a href="adminpanel.php" class="status-action-link status-action-link-secondary"><?= t('admin.status_back') ?></a>
             <?php else: ?>
                 <a href="./" class="status-action-link status-action-link-secondary"><?= t('nav.home') ?></a>
             <?php endif; ?>
-        </div>
+        </section>
     </main>
     <?php define('JAVAFIT_FOOTER_LIGHT', true); ?>
     <?php include 'footer.php'; ?>

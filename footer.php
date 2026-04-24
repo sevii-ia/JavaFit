@@ -60,7 +60,7 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
   </article>
 </footer>
 
-<div class="chat-widget">
+<aside class="chat-widget">
 
   <button class="chat-toggle" aria-label="<?= t('chat.open') ?>">
     <svg class="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -74,19 +74,19 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
     <span class="chat-badge"></span>
   </button>
 
-  <div class="chat-box" role="dialog" aria-label="<?= t('chat.dialog') ?>">
+  <section class="chat-box" role="dialog" aria-label="<?= t('chat.dialog') ?>">
 
-    <header>
-      <div class="chat-avatar">
+    <div class="chat-head">
+      <figure class="chat-avatar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round">
           <path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 12c-6 0-9 2.5-9 4v1h18v-1c0-1.5-3-4-9-4z" />
         </svg>
-      </div>
-      <div class="chat-info">
-        <div class="chat-name">FitBot</div>
-        <div class="chat-status"><?= t('chat.online') ?></div>
-      </div>
+      </figure>
+      <section class="chat-info">
+        <p class="chat-name">FitBot</p>
+        <p class="chat-status"><?= t('chat.online') ?></p>
+      </section>
       <button class="chat-clear" title="<?= t('chat.clear') ?>" aria-label="<?= t('chat.clear') ?>">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round">
@@ -96,17 +96,17 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
           <path d="M9 6V4h6v2" />
         </svg>
       </button>
-    </header>
+    </div>
 
-    <div class="chat-messages">
-      <div class="chat-empty">
+    <section class="chat-messages">
+      <figure class="chat-empty">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
           stroke-linejoin="round">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </svg>
         <p><?= t_raw('chat.greeting') ?></p>
-      </div>
-    </div>
+      </figure>
+    </section>
 
     <form autocomplete="off">
       <input type="text" class="chat-input" placeholder="<?= t('chat.placeholder') ?>" maxlength="500"
@@ -120,19 +120,19 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
       </button>
     </form>
 
-  </div>
-</div>
+  </section>
+</aside>
 
 <script src="assets/js/chatbot.js"></script>
 
-<div id="cookie-banner" role="region" aria-label="Cookie consent">
+<section id="cookie-banner" aria-label="Cookie consent">
   <p>
     <?= t('cookie.text') ?>
     <a href="politicaprivacidad"><?= t('cookie.policy') ?></a>.
   </p>
-  <div class="cookie-actions">
+  <menu class="cookie-actions">
     <button class="cookie-decline"><?= t('cookie.decline') ?></button>
     <button class="cookie-accept"><?= t('cookie.accept') ?></button>
-  </div>
-</div>
+  </menu>
+</section>
 <script src="assets/js/cookie-banner.js"></script>

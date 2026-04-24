@@ -27,10 +27,10 @@ http_response_code(404);
             <h2><?= t('404.subheading') ?></h2>
             <p><?= t('404.body') ?></p>
 
-            <div class="error-actions">
+            <section class="error-actions">
                 <a href="index.php"><?= t('404.btn_home') ?></a>
                 <a href="rutina.php"><?= t('404.btn_routines') ?></a>
-            </div>
+            </section>
         </section>
     </main>
 

@@ -1,13 +1,13 @@
 /* Author: Israel Fernandez, Alejandro Manresa, Vsevolod Zyabkin */
 
-header * {
+body > header * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'Montserrat', sans-serif;
 }
 
-header {
+body > header {
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -209,7 +209,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 .nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 @media (max-width: 768px) {
-    header {
+    body > header {
         padding: 0 20px;
         position: sticky;
     }
@@ -316,7 +316,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 }
 
 @media (max-width: 400px) {
-    header {
+    body > header {
         padding: 0 14px;
     }
 }
