@@ -30,46 +30,46 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
 
     <main>
-        <div class="auth-wrap">
+        <section class="auth-wrap">
             <h1><?= t('forgotpw.h1') ?></h1>
 
             <form id="changePasswordForm" class="auth-form">
-                <div class="field">
+                <p class="field">
                     <input type="email" id="correo" name="correo" placeholder=" " required autocomplete="email">
                     <label for="correo"><?= t('forgotpw.email') ?></label>
-                </div>
+                </p>
 
                 <button type="button" id="sendCodeBtn" class="btn-send-code">
                     <?= t('forgotpw.send_code') ?>
                 </button>
 
-                <div class="form-divider"></div>
+                <hr class="form-divider">
 
-                <div class="field field--static">
+                <p class="field field--static">
                     <label for="codigo"><?= t('forgotpw.code') ?></label>
                     <input type="text" id="codigo" name="codigo" inputmode="numeric"
                         maxlength="6" pattern="[0-9]{6}" placeholder="000000" class="code-input">
-                </div>
+                </p>
 
-                <div class="field">
+                <p class="field">
                     <input type="password" id="password" name="password" placeholder=" " required autocomplete="new-password">
                     <label for="password"><?= t('forgotpw.new_pw') ?></label>
-                </div>
+                </p>
 
-                <div class="field">
+                <p class="field">
                     <input type="password" id="confirm-password" name="confirm-password" placeholder=" " required autocomplete="new-password">
                     <label for="confirm-password"><?= t('forgotpw.confirm_pw') ?></label>
-                </div>
+                </p>
 
                 <p class="response"></p>
 
                 <button type="submit" class="btn-primary"><?= t('forgotpw.btn') ?></button>
             </form>
 
-            <div class="auth-links">
+            <section class="auth-links">
                 <p class="back-link"><?= t_raw('forgotpw.remembered') ?></p>
-            </div>
-        </div>
+            </section>
+        </section>
     </main>
 
     <?php include 'footer.php'; ?>

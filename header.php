@@ -28,7 +28,7 @@
             <?php endforeach; ?>
         </ul>
 
-        <div class="nav-end">
+        <menu class="nav-end">
         <?php if (!empty($_SESSION['user_name'])): ?>
             <a class="nav-user" href="perfil">
                 <?= htmlspecialchars($_SESSION['user_name']) ?>
@@ -42,10 +42,10 @@
             <a class="nav-login" href="login"><?= t('nav.login') ?></a>
         <?php endif; ?>
 
-        <div class="lang-switcher" aria-label="Language / Idioma">
+        <span class="lang-switcher" aria-label="Language / Idioma">
             <a href="<?= htmlspecialchars($langEs) ?>" class="lang-btn<?= $activeLang === 'es' ? ' lang-active' : '' ?>" hreflang="es" title="Espanol">ES</a>
             <a href="<?= htmlspecialchars($langEn) ?>" class="lang-btn<?= $activeLang === 'en' ? ' lang-active' : '' ?>" hreflang="en" title="English">EN</a>
-        </div>
+        </span>
 
         <button class="theme-toggle" aria-label="<?= t('nav.theme_light') ?>" data-label="<?= t('nav.theme_label') ?>">
             <!-- Moon icon (shown in dark mode) -->
@@ -65,7 +65,7 @@
                 <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
             </svg>
         </button>
-        </div>
+        </menu>
     </nav>
 
     <button class="nav-toggle" aria-label="<?= t('nav.open_menu') ?>" aria-expanded="false">

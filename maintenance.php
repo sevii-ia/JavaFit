@@ -20,10 +20,10 @@
                 <?= $message !== '' ? htmlspecialchars($message) : t('maint.body') ?>
             </p>
             <p class="maintenance-note"><?= t('maint.note') ?></p>
-            <div class="maintenance-actions">
+            <menu class="maintenance-actions">
                 <a href="login.php" class="maintenance-link"><?= t('maint.admin_login') ?></a>
                 <a href="./" class="maintenance-link maintenance-link-secondary"><?= t('maint.retry') ?></a>
-            </div>
+            </menu>
         </section>
     </main>
 </body>

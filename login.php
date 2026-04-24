@@ -25,7 +25,7 @@
     <?php include 'header.php'; ?>
 
     <main>
-        <div class="auth-wrap">
+        <section class="auth-wrap">
             <h1><?= t('login.h1') ?></h1>
 
             <form action="assets/php/login.php" method="POST" class="auth-form">
@@ -35,15 +35,15 @@
                     <input type="hidden" name="return" value="<?= htmlspecialchars($returnTo) ?>">
                 <?php endif; ?>
 
-                <div class="field">
+                <p class="field">
                     <input type="email" id="correo" name="correo" placeholder=" " required autocomplete="email">
                     <label for="correo"><?= t('login.email') ?></label>
-                </div>
+                </p>
 
-                <div class="field">
+                <p class="field">
                     <input type="password" id="password" name="password" placeholder=" " required autocomplete="current-password">
                     <label for="password"><?= t('login.password') ?></label>
-                </div>
+                </p>
 
                 <?php if ($success === 'pw_changed'): ?>
                     <p class="auth-success"><?= t('login.pw_changed') ?></p>
@@ -58,15 +58,15 @@
                 <button type="submit" class="btn-primary"><?= t('login.btn') ?></button>
             </form>
 
-            <div class="auth-links">
+            <section class="auth-links">
                 <p><?= t_raw('login.forgot') ?></p>
                 <?php
                 $returnParam = $returnTo ? '?return=' . htmlspecialchars($returnTo) : '';
                 $noAccountText = str_replace(':return', $returnParam, t_raw('login.no_account'));
                 ?>
                 <p><?= $noAccountText ?></p>
-            </div>
-        </div>
+            </section>
+        </section>
     </main>
 
     <?php include 'footer.php'; ?>

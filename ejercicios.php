@@ -25,16 +25,16 @@
     <?php include 'header.php'; ?>
 
     <main>
-        <div class="ej-header">
+        <section class="ej-header">
             <h1><?= t('exercises.h1') ?></h1>
             <?php if ($nivelAcceso === 'ninguno'): ?>
                 <p class="ej-access-note"><?= t_raw('exercises.free_note') ?></p>
             <?php elseif ($nivelAcceso === 'basico'): ?>
                 <p class="ej-access-note"><?= t_raw('exercises.basic_note') ?></p>
             <?php endif; ?>
-        </div>
+        </section>
 
-        <div class="ej-grid">
+        <section class="ej-grid">
             <?php foreach ($ejercicios as $ej):
                 $acceso = tieneAcceso($ej['nivel'], $nivelAcceso);
                 ?>
@@ -52,19 +52,19 @@
                             <figure>
                                 <img src="assets/img/exercise-item/<?= $ej['slug'] ?>/<?= $ej['slug'] ?>.webp"
                                     alt="<?= t('exercises.cat.' . $ej['slug']) ?>" class="ej-img-blur">
-                                <div class="ej-lock-overlay">
+                                <p class="ej-lock-overlay">
                                     <span class="ej-lock-icon" aria-hidden="true"><span></span></span>
                                     <span class="ej-lock-text">
                                         <?= $ej['nivel'] === 'basico' ? t('exercises.lock_basic') : t('exercises.lock_pro') ?>
                                     </span>
-                                </div>
+                                </p>
                             </figure>
                             <h3><?= t('exercises.cat.' . $ej['slug']) ?></h3>
                         </a>
                     <?php endif; ?>
                 </article>
             <?php endforeach; ?>
-        </div>
+        </section>
     </main>
 
     <?php include 'footer.php'; ?>

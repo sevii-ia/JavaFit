@@ -25,18 +25,18 @@
     <?php include 'header.php'; ?>
 
     <main>
-        <div class="plans-header">
+        <section class="plans-header">
             <h1><?= t('plans.h1') ?></h1>
             <p><?= t('plans.subtitle') ?></p>
 
             <?php if ($success): ?>
-                <div class="plans-notice plans-notice--ok">
+                <p class="plans-notice plans-notice--ok">
                     <?= t('plans.notice_ok', ['name' => htmlspecialchars($currentPlanNom ?? '')]) ?>
-                </div>
+                </p>
             <?php elseif ($error): ?>
-                <div class="plans-notice plans-notice--err">
+                <p class="plans-notice plans-notice--err">
                     <?= t('plans.notice_err') ?>
-                </div>
+                </p>
             <?php endif; ?>
 
             <?php if ($currentPlanNom): ?>
@@ -49,9 +49,9 @@
                 </form>
                 </p>
             <?php endif; ?>
-        </div>
+        </section>
 
-        <div class="plans-grid">
+        <section class="plans-grid">
             <?php foreach ($planes as $plan):
                 $meta    = $planMeta[(int)$plan['id_plan']] ?? ['badge' => $plan['nombre'], 'featured' => false, 'popular' => false, 'features' => []];
                 $isActive= $currentPlanId !== null && (int)$plan['id_plan'] === $currentPlanId;
@@ -59,21 +59,21 @@
                 ?>
                 <article class="plan-card <?= $meta['featured'] ? 'plan-featured' : '' ?> <?= $isActive ? 'plan-active' : '' ?>">
                     <?php if ($meta['popular']): ?>
-                        <div class="plan-popular"><?= t('plans.popular') ?></div>
+                        <p class="plan-popular"><?= t('plans.popular') ?></p>
                     <?php endif; ?>
 
                     <?php if ($isActive): ?>
-                        <div class="plan-active-pill"><?= t('plans.current_pill') ?></div>
+                        <p class="plan-active-pill"><?= t('plans.current_pill') ?></p>
                     <?php endif; ?>
 
-                    <div class="plan-top">
+                    <section class="plan-top">
                         <span class="plan-badge"><?= htmlspecialchars($meta['badge']) ?></span>
-                        <div class="plan-price">
+                        <p class="plan-price">
                             <span class="plan-amount">€<?= $precio ?></span>
                             <span class="plan-period"><?= t('plans.per_month') ?></span>
-                        </div>
+                        </p>
                         <p class="plan-duration"><?= t('plans.no_contract') ?></p>
-                    </div>
+                    </section>
 
                     <ul class="plan-features">
                         <?php foreach ($meta['features'] as $feat): ?>
@@ -96,11 +96,11 @@
                     <?php endif; ?>
                 </article>
             <?php endforeach; ?>
-        </div>
+        </section>
 
-        <div class="plans-free-note">
+        <section class="plans-free-note">
             <p><?= t('plans.free_note') ?></p>
-        </div>
+        </section>
     </main>
 
     <?php include 'footer.php'; ?>
