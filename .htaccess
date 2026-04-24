@@ -7,6 +7,12 @@ RewriteEngine On
 AddType application/manifest+json .webmanifest
 </IfModule>
 
+# Serve minified local CSS/JS on production hosts when a .min file exists.
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|::1)(:\d+)?$ [NC]
+RewriteCond %{REQUEST_FILENAME} ^(.+)[/\\]assets[/\\](css|js)[/\\](.+)\.(css|js)$ [NC]
+RewriteCond %1/assets/min/%2/%3.min.%4 -f
+RewriteRule ^assets/(css|js)/(.+)\.(css|js)$ assets/min/$1/$2.min.$3 [L]
+
 # Favicon aliases for mobile browsers and bookmark/save flows
 RewriteRule ^favicon\.ico$ assets/img/favicon/favicon.ico [L]
 RewriteRule ^apple-touch-icon\.png$ assets/img/favicon/apple-touch-icon.png [L]

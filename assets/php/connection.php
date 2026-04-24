@@ -145,7 +145,7 @@ if (isset($_SESSION['user_id'])) {
             FROM suscripciones s
             JOIN planes p ON p.id_plan = s.id_plan
             WHERE s.id_usuario = ? AND s.estado = 'activo'
-            ORDER BY s.creado_en DESC LIMIT 1");
+            ORDER BY s.creado_en DESC, s.id_suscripcion DESC LIMIT 1");
         $ps->bind_param('i', $_SESSION['user_id']);
         $ps->execute();
         $plan = $ps->get_result()->fetch_assoc();
@@ -153,7 +153,7 @@ if (isset($_SESSION['user_id'])) {
 
         $_SESSION['id_plan']          = $plan ? (int)$plan['id_plan'] : null;
         $_SESSION['plan_nombre']      = $plan ? $plan['nombre'] : null;
-        $_SESSION['plan_max_rutinas'] = $plan ? $plan['max_rutinas'] : null;
+        $_SESSION['plan_max_rutinas'] = ($plan && $plan['max_rutinas'] !== null) ? (int)$plan['max_rutinas'] : null;
         $_SESSION['plan_ejercicios']  = $plan ? $plan['acceso_ejercicios'] : 'ninguno';
         $_SESSION['plan_fecha_fin']   = $plan ? $plan['fecha_fin'] : null;
     } else {
