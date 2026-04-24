@@ -27,17 +27,17 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
 
     <main>
-        <div class="cuerpo-header">
+        <section class="cuerpo-header">
             <h1><?= t('body.h1') ?></h1>
             <p><?= t('body.subtitle') ?></p>
-        </div>
+        </section>
 
-        <div class="cuerpo-layout">
-            <div class="cuerpo-map-wrap">
-                <div class="image-map-wrapper">
+        <section class="cuerpo-layout">
+            <section class="cuerpo-map-wrap">
+                <figure class="image-map-wrapper">
                     <img src="assets/img/cuerpo.avif" alt="<?= t('body.img_alt') ?>" usemap="#cuerpo">
                     <canvas></canvas>
-                </div>
+                </figure>
 
                 <map name="cuerpo">
                     <area shape="poly" coords="117,151,145,156,123,196,104,209,100,175" href="#" title="Hombro derecho">
@@ -71,30 +71,30 @@ require_once 'assets/php/connection.php';
                     <area shape="poly" coords="448,252,458,272,478,263,460,346,445,363,434,302" href="#" title="Antebrazo posterior izquierdo">
                     <area shape="poly" coords="621,261,644,350,660,361,669,293,660,255,646,271" href="#" title="Antebrazo posterior derecho">
                 </map>
-            </div>
+            </section>
 
             <aside class="cuerpo-info">
-                <div class="cuerpo-info-idle">
+                <section class="cuerpo-info-idle">
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
                         <path d="M12 8v4M12 16h.01"/>
                     </svg>
                     <p><?= t('body.hover_hint') ?></p>
-                </div>
-                <div class="cuerpo-info-active" hidden>
+                </section>
+                <section class="cuerpo-info-active" hidden>
                     <span class="cuerpo-muscle-label"><?= t('body.muscle_label') ?></span>
                     <strong class="cuerpo-muscle-name"></strong>
-                </div>
-                <div class="cuerpo-toggle">
+                </section>
+                <p class="cuerpo-toggle">
                     <label class="cuerpo-toggle-label">
                         <input class="outline-toggle" type="checkbox" checked>
                         <span><?= t('body.show_outline') ?></span>
                     </label>
-                </div>
+                </p>
             </aside>
-        </div>
+        </section>
 
-        <div class="cuerpo-tooltip" hidden></div>
+        <span class="cuerpo-tooltip" hidden></span>
     </main>
 
     <script src="assets/js/cuerpo.js"></script>

@@ -48,16 +48,16 @@ function adminFormatDate(?string $value): string
     <main>
         <h1><?= t('admin.h1') ?></h1>
 
-        <div class="admin-filters">
-            <div class="admin-search-wrap">
+        <section class="admin-filters">
+            <p class="admin-search-wrap">
                 <svg class="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8" />
                     <path d="M21 21l-4.35-4.35" />
                 </svg>
                 <input type="search" placeholder="<?= t('admin.search_ph') ?>" class="admin-search-input js-search" autocomplete="off">
-            </div>
+            </p>
 
-            <div class="admin-filter-group">
+            <section class="admin-filter-group">
                 <select class="admin-filter-select js-filter-role">
                     <option value=""><?= t('admin.filter_roles') ?></option>
                     <option value="user"><?= t('admin.role_user') ?></option>
@@ -87,17 +87,17 @@ function adminFormatDate(?string $value): string
                     <option value="1"><?= t('admin.filter_nl_yes') ?></option>
                     <option value="0"><?= t('admin.filter_nl_no') ?></option>
                 </select>
-            </div>
+            </section>
 
-            <div class="admin-filter-meta">
+            <p class="admin-filter-meta">
                 <span class="admin-count js-count"></span>
                 <button type="button" class="admin-clear-btn js-clear-filters" hidden>
                     <?= t('admin.clear_filters') ?>
                 </button>
-            </div>
-        </div>
+            </p>
+        </section>
 
-        <div class="table-wrapper">
+        <section class="table-wrapper">
             <table class="js-admin-table">
                 <thead>
                     <tr>
@@ -179,9 +179,9 @@ function adminFormatDate(?string $value): string
                     <?php endforeach; ?>
                 </tbody>
             </table>
-        </div>
+        </section>
 
-        <div class="admin-actions">
+        <menu class="admin-actions">
             <a href="enviarcorreos.php" class="admin-action-link"><?= t('admin.send_emails') ?></a>
             <a href="status.php" class="admin-action-link admin-action-link-secondary"><?= t('admin.view_status') ?></a>
             <?php if ($isAdmin): ?>
@@ -199,10 +199,10 @@ function adminFormatDate(?string $value): string
                     </button>
                 </form>
             <?php endif; ?>
-        </div>
+        </menu>
 
         <!-- Edit form -->
-        <div id="edit-section"></div>
+        <section id="edit-section"></section>
         <?php if (isset($_GET['edit_user'])): ?>
             <?php
             $userId = intval($_GET['edit_user']);
@@ -233,97 +233,97 @@ function adminFormatDate(?string $value): string
             $stmtSub->close();
             $currentPlanId = $activeSub ? (int) $activeSub['id_plan'] : 0;
             ?>
-            <div class="edit-page-grid">
+            <section class="edit-page-grid">
                 <form class="edit-form js-edit-user-form" method="POST" enctype="multipart/form-data">
                     <h2 class="ef-heading"><?= t('admin.ef.title') ?></h2>
                     <input type="hidden" name="user_id" value="<?= $user['id_usuario'] ?>">
 
-                    <div class="ef-group">
+                    <p class="ef-group">
                         <label><?= t('admin.ef.email') ?></label>
                         <input type="email" class="js-correo" name="correo" value="<?= htmlspecialchars($user['correo']) ?>" required>
-                    </div>
-                    <div class="ef-group">
+                    </p>
+                    <p class="ef-group">
                         <label><?= t('admin.ef.phone') ?></label>
                         <input type="text" class="js-telefono" name="telefono" value="<?= htmlspecialchars($user['telefono']) ?>">
-                    </div>
+                    </p>
 
-                    <div class="ef-group">
+                    <p class="ef-group">
                         <label><?= t('admin.ef.name') ?></label>
                         <input type="text" class="js-nombre" name="nombre" value="<?= htmlspecialchars($user['nombre']) ?>" required>
-                    </div>
-                    <div class="ef-group">
+                    </p>
+                    <p class="ef-group">
                         <label><?= t('admin.ef.lastname') ?></label>
                         <input type="text" class="js-apellido" name="apellido" value="<?= htmlspecialchars($user['apellido']) ?>" required>
-                    </div>
+                    </p>
 
-                    <div class="ef-group">
+                    <p class="ef-group">
                         <label><?= t('admin.ef.gender') ?></label>
                         <select class="js-genero" name="genero" required>
                             <option value="Masculino" <?= $user['genero'] === 'Masculino' ? 'selected' : '' ?>><?= t('admin.gender_male') ?></option>
                             <option value="Femenino" <?= $user['genero'] === 'Femenino' ? 'selected' : '' ?>><?= t('admin.gender_female') ?></option>
                             <option value="Otro" <?= $user['genero'] === 'Otro' ? 'selected' : '' ?>><?= t('admin.gender_other') ?></option>
                         </select>
-                    </div>
-                    <div class="ef-group">
+                    </p>
+                    <p class="ef-group">
                         <label><?= t('admin.ef.birthdate') ?></label>
                         <input type="date" class="js-fecha-nacimiento" name="fecha_nacimiento" value="<?= htmlspecialchars($user['fecha_nacimiento']) ?>" required>
-                    </div>
+                    </p>
 
-                    <div class="ef-group">
+                    <p class="ef-group">
                         <label><?= t('admin.ef.height') ?></label>
                         <input type="number" class="js-altura" name="altura" step="0.01" value="<?= htmlspecialchars($user['altura']) ?>" required>
-                    </div>
-                    <div class="ef-group">
+                    </p>
+                    <p class="ef-group">
                         <label><?= t('admin.ef.weight') ?></label>
                         <input type="number" class="js-peso" name="peso" step="0.01" value="<?= htmlspecialchars($user['peso']) ?>" required>
-                    </div>
+                    </p>
 
                     <?php if ($isAdmin): ?>
-                    <div class="ef-group">
+                    <p class="ef-group">
                         <label><?= t('admin.ef.role') ?></label>
                         <select class="js-role" name="role" required>
                             <option value="user" <?= $user['role'] === 'user' ? 'selected' : '' ?>><?= t('admin.role_user') ?></option>
                             <option value="manager" <?= $user['role'] === 'manager' ? 'selected' : '' ?>><?= t('admin.role_manager') ?></option>
                             <option value="admin" <?= $user['role'] === 'admin' ? 'selected' : '' ?>><?= t('admin.role_admin') ?></option>
                         </select>
-                    </div>
-                    <div class="ef-group">
+                    </p>
+                    <p class="ef-group">
                         <label><?= t('admin.ef.newsletter') ?></label>
                         <input type="checkbox" class="js-quiere-newsletter" name="quiere_newsletter" <?= $user['quiere_newsletter'] ? 'checked' : '' ?>>
-                    </div>
+                    </p>
                     <?php else: ?>
                     <input type="hidden" name="role" value="<?= htmlspecialchars($user['role']) ?>">
-                    <div class="ef-group ef-group--full">
+                    <p class="ef-group ef-group--full">
                         <label><?= t('admin.ef.newsletter') ?></label>
                         <input type="checkbox" class="js-quiere-newsletter" name="quiere_newsletter" <?= $user['quiere_newsletter'] ? 'checked' : '' ?>>
-                    </div>
+                    </p>
                     <?php endif; ?>
 
-                    <div class="ef-group ef-group--full">
-                        <div class="ef-photo-pair">
-                            <div class="ef-photo-current">
+                    <section class="ef-group ef-group--full">
+                        <section class="ef-photo-pair">
+                            <figure class="ef-photo-current">
                                 <label><?= t('admin.ef.photo_cur') ?></label>
                                 <img class="js-current-photo edit-user-photo" src="<?= htmlspecialchars($user['foto_path'] ?: 'assets/uploads/default.png') ?>" alt="<?= t('admin.th_photo') ?>">
-                            </div>
-                            <div class="ef-photo-upload">
+                            </figure>
+                            <section class="ef-photo-upload">
                                 <label><?= t('admin.ef.photo_new') ?></label>
                                 <input type="file" class="js-foto-path" name="foto_path" accept="image/jpeg,image/png,image/gif,image/webp">
-                            </div>
-                        </div>
-                    </div>
+                            </section>
+                        </section>
+                    </section>
 
-                    <div class="ef-group ef-group--full">
+                    <p class="ef-group ef-group--full">
                         <label><?= t('admin.ef.new_pw') ?></label>
                         <input type="password" class="js-new-password" name="new_password" placeholder="<?= t('admin.ef.pw_hint') ?>">
-                    </div>
+                    </p>
 
-                    <div class="ef-group ef-group--full ef-actions">
+                    <menu class="ef-group ef-group--full ef-actions">
                         <button type="submit" name="update_user"><?= t('admin.ef.update') ?></button>
                         <a href="adminpanel.php"><button type="button"><?= t('admin.ef.cancel') ?></button></a>
-                    </div>
+                    </menu>
                 </form>
 
-                <div class="edit-plan-section">
+                <aside class="edit-plan-section">
                     <h3><?= t('admin.ep.h3') ?></h3>
                     <?php if ($activeSub): ?>
                         <p class="edit-plan-current">
@@ -350,8 +350,8 @@ function adminFormatDate(?string $value): string
                         </select>
                         <button type="submit" class="edit-plan-btn"><?= t('admin.ep.change') ?></button>
                     </form>
-                </div>
-            </div>
+                </aside>
+            </section>
 
             <script src="assets/js/adminpanel-edituser.js"></script>
 

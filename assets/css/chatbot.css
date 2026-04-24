@@ -82,7 +82,7 @@
   pointer-events: auto;
 }
 
-.chat-box header {
+.chat-head {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -339,7 +339,7 @@
     border-radius: 14px;
   }
 
-  .chat-box header {
+  .chat-head {
     padding: 12px 14px;
   }
 
@@ -379,7 +379,7 @@ html[data-theme="light"] .chat-box {
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
 }
 
-html[data-theme="light"] .chat-box header {
+html[data-theme="light"] .chat-head {
   background: #f8fafc;
   border-bottom-color: #e2e8f0;
 }

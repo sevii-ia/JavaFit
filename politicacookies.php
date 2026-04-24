@@ -41,7 +41,7 @@ require_once 'assets/php/connection.php';
         <section>
             <h2><?= t('cookies.s2.h') ?></h2>
             <p><?= t('cookies.s2.p') ?></p>
-            <div class="cookie-table-wrap">
+            <section class="cookie-table-wrap">
                 <table class="cookie-table">
                     <thead>
                         <tr>
@@ -72,7 +72,7 @@ require_once 'assets/php/connection.php';
                         </tr>
                     </tbody>
                 </table>
-            </div>
+            </section>
         </section>
 
         <section>

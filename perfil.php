@@ -141,61 +141,61 @@
         </article>
 
         <!-- RUTINA GUARDADA -->
-        <div class="profile-routine">
+        <section class="profile-routine">
             <h2><?= t('profile.routine_h2') ?></h2>
             <?php if (isset($_GET['routine_deleted'])): ?>
-                <div class="profile-routine-notice">
+                <p class="profile-routine-notice">
                     <?= $_GET['routine_deleted'] === '1' ? t('profile.routine_deleted') : t('profile.routine_delete_error') ?>
-                </div>
+                </p>
             <?php endif; ?>
             <?php if ($routineLimit !== null): ?>
-                <div class="profile-routine-limit<?= $routineLimitReached ? ' is-reached' : '' ?>">
+                <p class="profile-routine-limit<?= $routineLimitReached ? ' is-reached' : '' ?>">
                     <?= t('profile.routine_limit_used', ['count' => $routineCount, 'limit' => (int)$routineLimit]) ?>
                     <?php if ($routineLimitReached): ?>
                         <strong><?= t('profile.routine_limit_reached') ?></strong>
                     <?php endif; ?>
-                </div>
+                </p>
             <?php elseif (!empty($_SESSION['plan_nombre'])): ?>
-                <div class="profile-routine-limit">
+                <p class="profile-routine-limit">
                     <?= t('profile.routine_limit_unlimited') ?>
-                </div>
+                </p>
             <?php endif; ?>
             <?php if ($rutinas): ?>
-                <div class="profile-routine-list">
+                <section class="profile-routine-list">
                     <?php foreach ($rutinas as $index => $rutinaItem): ?>
-                        <div class="profile-routine-card">
-                            <div class="profile-routine-title-row">
+                        <article class="profile-routine-card">
+                            <section class="profile-routine-title-row">
                                 <h3><?= t('profile.routine_item_title', ['number' => $index + 1]) ?></h3>
                                 <?php if ($index === 0): ?>
                                     <span><?= t('profile.routine_latest') ?></span>
                                 <?php endif; ?>
-                            </div>
-                            <div class="profile-routine-meta">
-                                <div class="profile-routine-tag">
+                            </section>
+                            <section class="profile-routine-meta">
+                                <p class="profile-routine-tag">
                                     <span class="tag-label"><?= t('profile.routine_goal') ?></span>
                                     <span class="tag-value"><?php echo htmlspecialchars($rutinaItem['meta'] ?? '-'); ?></span>
-                                </div>
-                                <div class="profile-routine-tag">
+                                </p>
+                                <p class="profile-routine-tag">
                                     <span class="tag-label"><?= t('profile.routine_age') ?></span>
                                     <span class="tag-value"><?php echo htmlspecialchars($rutinaItem['edad'] ?? '-'); ?></span>
-                                </div>
-                                <div class="profile-routine-tag">
+                                </p>
+                                <p class="profile-routine-tag">
                                     <span class="tag-label"><?= t('profile.routine_gender') ?></span>
                                     <span class="tag-value"><?php echo htmlspecialchars($rutinaItem['genero'] ?? '-'); ?></span>
-                                </div>
-                                <div class="profile-routine-tag">
+                                </p>
+                                <p class="profile-routine-tag">
                                     <span class="tag-label"><?= t('profile.routine_body') ?></span>
                                     <span class="tag-value"><?php echo htmlspecialchars($rutinaItem['tipo_cuerpo'] ?? '-'); ?></span>
-                                </div>
+                                </p>
                                 <?php if (!empty($rutinaItem['num_dias'])): ?>
-                                    <div class="profile-routine-tag">
+                                    <p class="profile-routine-tag">
                                         <span class="tag-label"><?= t('profile.routine_days') ?></span>
                                         <span class="tag-value"><?php echo (int) $rutinaItem['num_dias']; ?></span>
-                                    </div>
+                                    </p>
                                 <?php endif; ?>
-                            </div>
+                            </section>
                             <p class="profile-routine-date"><?= t('profile.routine_updated', ['date' => htmlspecialchars(date('d/m/Y H:i', strtotime($rutinaItem['actualizado_en'])))]) ?></p>
-                            <div class="profile-routine-actions">
+                            <menu class="profile-routine-actions">
                                 <a href="mirutina.php?id=<?= (int)$rutinaItem['id_rutina'] ?>" class="profile-routine-btn"><?= t('profile.routine_view') ?></a>
                                 <?php if ($index === 0): ?>
                                     <a href="rutina.php" class="profile-routine-btn profile-routine-btn--secondary"><?= t('profile.routine_regen') ?></a>
@@ -205,17 +205,17 @@
                                     <input type="hidden" name="id_rutina" value="<?= (int)$rutinaItem['id_rutina'] ?>">
                                     <button type="submit" class="profile-routine-delete-btn"><?= t('profile.routine_delete') ?></button>
                                 </form>
-                            </div>
-                        </div>
+                            </menu>
+                        </article>
                     <?php endforeach; ?>
-                </div>
+                </section>
             <?php else: ?>
-                <div class="profile-routine-empty">
+                <section class="profile-routine-empty">
                     <p><?= t('profile.routine_empty') ?></p>
                     <a href="rutina.php" class="profile-routine-btn"><?= t('profile.routine_create') ?></a>
-                </div>
+                </section>
             <?php endif; ?>
-        </div>
+        </section>
 
     </main>
 
