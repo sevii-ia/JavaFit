@@ -42,6 +42,34 @@ if ($stmt = $conn->prepare($sql)) {
 }
 
 $rutina = null;
+$rutinas = [];
+$routineCount = 0;
+$routineLimit = null;
+$routineLimitReached = false;
+$activePlan = null;
+
+$stmt = $conn->prepare("
+    SELECT p.id_plan, p.nombre, p.max_rutinas, p.acceso_ejercicios, s.fecha_fin
+    FROM suscripciones s
+    JOIN planes p ON p.id_plan = s.id_plan
+    WHERE s.id_usuario = ? AND s.estado = 'activo'
+    ORDER BY s.creado_en DESC, s.id_suscripcion DESC
+    LIMIT 1
+");
+if ($stmt) {
+    $stmt->bind_param('i', $userId);
+    $stmt->execute();
+    $activePlan = $stmt->get_result()->fetch_assoc() ?: null;
+    $stmt->close();
+
+    $_SESSION['id_plan'] = $activePlan ? (int)$activePlan['id_plan'] : null;
+    $_SESSION['plan_nombre'] = $activePlan ? $activePlan['nombre'] : null;
+    $_SESSION['plan_max_rutinas'] = ($activePlan && $activePlan['max_rutinas'] !== null) ? (int)$activePlan['max_rutinas'] : null;
+    $_SESSION['plan_ejercicios'] = $activePlan ? $activePlan['acceso_ejercicios'] : 'ninguno';
+    $_SESSION['plan_fecha_fin'] = $activePlan ? $activePlan['fecha_fin'] : null;
+
+    $routineLimit = ($activePlan && $activePlan['max_rutinas'] !== null) ? (int)$activePlan['max_rutinas'] : null;
+}
 try {
     $col = $conn->query("SHOW COLUMNS FROM rutinas LIKE 'edad'");
     if ($col && $col->num_rows === 0) {
@@ -60,15 +88,17 @@ try {
         JOIN usuarios u ON u.id_usuario = r.id_usuario
         WHERE r.id_usuario = ?
         ORDER BY r.actualizado_en DESC
-        LIMIT 1
     ");
     if ($stmt) {
         $stmt->bind_param('i', $userId);
         $stmt->execute();
         $result = $stmt->get_result();
-        if ($result->num_rows === 1) {
-            $rutina = $result->fetch_assoc();
+        while ($row = $result->fetch_assoc()) {
+            $rutinas[] = $row;
         }
+        $rutina = $rutinas[0] ?? null;
+        $routineCount = count($rutinas);
+        $routineLimitReached = $routineLimit !== null && $routineCount >= (int)$routineLimit;
         $stmt->close();
     }
 } catch (Throwable $e) {

@@ -9,6 +9,7 @@ if (!isset($_SESSION['user_id'])) {
 
 $userId = (int) $_SESSION['user_id'];
 $rutina = null;
+$routineId = isset($_GET['id']) ? max(0, (int)$_GET['id']) : 0;
 
 try {
     $col = $conn->query("SHOW COLUMNS FROM rutinas LIKE 'edad'");
@@ -29,11 +30,12 @@ try {
         LEFT JOIN objetivos o ON o.id_objetivo = ro.id_objetivo
         JOIN usuarios u ON u.id_usuario = r.id_usuario
         WHERE r.id_usuario = ?
+          AND (? = 0 OR r.id_rutina = ?)
         ORDER BY r.actualizado_en DESC
         LIMIT 1
     ");
     if ($stmt) {
-        $stmt->bind_param('i', $userId);
+        $stmt->bind_param('iii', $userId, $routineId, $routineId);
         $stmt->execute();
         $result = $stmt->get_result();
         if ($result->num_rows === 1) {

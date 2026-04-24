@@ -59,14 +59,16 @@ try {
     }
 
     // Actualizar sesión con el nuevo plan
-    $stmt = $conn->prepare("SELECT nombre FROM planes WHERE id_plan = ?");
+    $stmt = $conn->prepare("SELECT nombre, max_rutinas, acceso_ejercicios FROM planes WHERE id_plan = ?");
     $stmt->bind_param('i', $idPlan);
     $stmt->execute();
     $plan = $stmt->get_result()->fetch_assoc();
     $stmt->close();
 
-    $_SESSION['id_plan']     = $idPlan;
-    $_SESSION['plan_nombre'] = $plan['nombre'] ?? '';
+    $_SESSION['id_plan']          = $idPlan;
+    $_SESSION['plan_nombre']      = $plan['nombre'] ?? '';
+    $_SESSION['plan_max_rutinas'] = (isset($plan['max_rutinas']) && $plan['max_rutinas'] !== null) ? (int)$plan['max_rutinas'] : null;
+    $_SESSION['plan_ejercicios']  = $plan['acceso_ejercicios'] ?? 'ninguno';
 
 } catch (\Exception $e) {
     header('Location: ../../planes.php?error=1');
