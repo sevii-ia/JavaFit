@@ -159,7 +159,7 @@
         const escapedSubject = esc(subject);
         const escapedBody = esc(body).replace(/\n/g, '<br>');
         const palette = light ? {
-            pageBg: '#f1f5f9',
+            pageBg: '#f8fafc',
             cardBg: '#ffffff',
             bodyText: '#334155',
             heading: '#1e293b',
@@ -181,6 +181,7 @@
         return `<!DOCTYPE html>
 <html><head><meta charset="UTF-8">
 <style>
+  html{background:${palette.pageBg};}
   body{margin:0;padding:24px;background:${palette.pageBg};font-family:'Helvetica Neue',Arial,sans-serif;}
   .wrap{max-width:560px;margin:0 auto;background:${palette.cardBg};border-radius:12px;overflow:hidden;
         box-shadow:${palette.shadow};border:1px solid ${palette.footerBorder};}

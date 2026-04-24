@@ -27,16 +27,16 @@
     <?php include 'header.php'; ?>
 
     <main>
-        <div class="register-wrap">
+        <section class="register-wrap">
             <h1><?= t('register.h1') ?></h1>
 
-            <div class="step-indicator" aria-hidden="true">
-                <div class="step-dot current" data-step="0"><span>1</span></div>
-                <div class="step-line"></div>
-                <div class="step-dot" data-step="1"><span>2</span></div>
-                <div class="step-line"></div>
-                <div class="step-dot" data-step="2"><span>3</span></div>
-            </div>
+            <section class="step-indicator" aria-hidden="true">
+                <span class="step-dot current" data-step="0"><span>1</span></span>
+                <span class="step-line"></span>
+                <span class="step-dot" data-step="1"><span>2</span></span>
+                <span class="step-line"></span>
+                <span class="step-dot" data-step="2"><span>3</span></span>
+            </section>
 
             <form id="register-form" enctype="multipart/form-data">
                 <?php if ($returnTo): ?>
@@ -44,68 +44,68 @@
                 <?php endif; ?>
 
                 <!-- Step 1: Basic info -->
-                <div class="form-step active" data-step="0">
-                    <div class="fields-grid">
-                        <div class="field">
+                <section class="form-step active" data-step="0">
+                    <section class="fields-grid">
+                        <p class="field">
                             <input type="text" id="nombre" name="nombre" placeholder=" " required autocomplete="given-name">
                             <label for="nombre"><?= t('register.name') ?></label>
-                        </div>
-                        <div class="field">
+                        </p>
+                        <p class="field">
                             <input type="text" id="apellido" name="apellido" placeholder=" " required autocomplete="family-name">
                             <label for="apellido"><?= t('register.lastname') ?></label>
-                        </div>
-                        <div class="field">
+                        </p>
+                        <p class="field">
                             <input type="email" id="correo" name="correo" placeholder=" " required autocomplete="email">
                             <label for="correo"><?= t('register.email') ?></label>
-                        </div>
-                        <div class="field">
+                        </p>
+                        <p class="field">
                             <input type="tel" id="telefono" name="telefono" placeholder=" " required autocomplete="tel">
                             <label for="telefono"><?= t('register.phone') ?></label>
-                        </div>
-                    </div>
-                </div>
+                        </p>
+                    </section>
+                </section>
 
                 <!-- Step 2: Profile -->
-                <div class="form-step" data-step="1">
-                    <div class="fields-grid">
-                        <div class="field field--static">
+                <section class="form-step" data-step="1">
+                    <section class="fields-grid">
+                        <p class="field field--static">
                             <label for="genero"><?= t('register.gender') ?></label>
                             <select id="genero" name="genero" required>
                                 <option value="Masculino"><?= t('register.gender_male') ?></option>
                                 <option value="Femenino"><?= t('register.gender_female') ?></option>
                                 <option value="Otro"><?= t('register.gender_other') ?></option>
                             </select>
-                        </div>
-                        <div class="field field--static">
+                        </p>
+                        <p class="field field--static">
                             <label for="fecha-nacimiento"><?= t('register.birthdate') ?></label>
                             <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required>
-                        </div>
-                        <div class="field">
+                        </p>
+                        <p class="field">
                             <input type="number" id="altura" name="altura" step="0.1" min="1" max="300" placeholder=" " required>
                             <label for="altura"><?= t('register.height') ?></label>
-                        </div>
-                        <div class="field">
+                        </p>
+                        <p class="field">
                             <input type="number" id="peso" name="peso" step="0.1" min="1" max="500" placeholder=" " required>
                             <label for="peso"><?= t('register.weight') ?></label>
-                        </div>
-                    </div>
-                </div>
+                        </p>
+                    </section>
+                </section>
 
                 <!-- Step 3: Security & legal -->
-                <div class="form-step" data-step="2">
-                    <div class="fields-grid">
-                        <div class="field field--full">
+                <section class="form-step" data-step="2">
+                    <section class="fields-grid">
+                        <p class="field field--full">
                             <input type="password" id="password" name="password" placeholder=" " required autocomplete="new-password">
                             <label for="password"><?= t('register.password') ?></label>
-                        </div>
-                        <div class="field field--full">
+                        </p>
+                        <p class="field field--full">
                             <input type="password" id="confirm-password" name="confirm-password" placeholder=" " required autocomplete="new-password">
                             <label for="confirm-password"><?= t('register.confirm_pw') ?></label>
-                        </div>
-                        <div class="field field--full field--file">
+                        </p>
+                        <p class="field field--full field--file">
                             <span class="file-label"><?= t('register.photo') ?></span>
                             <input type="file" id="foto_path" name="foto_path" accept="image/*">
-                        </div>
+                        </p>
                         <label class="checkbox-label">
                             <input type="checkbox" id="quiere_newsletter" name="quiere_newsletter">
                             <span><?= t('register.newsletter') ?></span>
@@ -118,37 +118,37 @@
                             <input type="checkbox" name="accept_terms" required>
                             <span><?= t_raw('register.terms_check') ?></span>
                         </label>
-                    </div>
-                </div>
+                    </section>
+                </section>
 
                 <p id="register-error" class="form-error" style="display:none;"></p>
 
-                <div class="step-nav">
+                <section class="step-nav">
                     <button type="button" id="step-back-btn" class="btn-secondary" hidden><?= t('register.back') ?></button>
                     <button type="button" id="step-next-btn" class="btn-primary"><?= t('register.next') ?></button>
                     <button type="submit" id="register-submit" class="btn-primary" hidden><?= t('register.btn') ?></button>
-                </div>
+                </section>
             </form>
 
-            <div id="verify-panel" hidden>
+            <section id="verify-panel" hidden>
                 <p id="verify-info" class="verify-info"></p>
-                <div class="field field--static">
+                <p class="field field--static">
                     <label for="codigo-registro"><?= t('register.verify_code') ?></label>
                     <input type="text" id="codigo-registro" maxlength="6" inputmode="numeric"
                         pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code"
                         class="code-input">
-                </div>
+                </p>
                 <p id="verify-error" class="form-error" style="display:none;"></p>
                 <button type="button" id="verify-submit" class="btn-primary"><?= t('register.verify_btn') ?></button>
                 <button type="button" id="verify-back" class="btn-ghost"><?= t('register.verify_back') ?></button>
-            </div>
+            </section>
 
             <?php
             $returnParam = $returnTo ? '?return=' . htmlspecialchars($returnTo) : '';
             $hasAccountText = str_replace(':return', $returnParam, t_raw('register.has_account'));
             ?>
             <p class="has-account"><?= $hasAccountText ?></p>
-        </div>
+        </section>
     </main>
 
     <?php include 'footer.php'; ?>

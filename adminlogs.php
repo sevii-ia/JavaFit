@@ -20,32 +20,32 @@
 
     <main>
         <section class="admin-log-hero">
-            <div class="admin-log-hero-copy">
+            <section class="admin-log-hero-copy">
                 <span class="admin-log-kicker">JavaFit Monitor</span>
                 <h1><?= t('admin.logs_h1') ?></h1>
                 <p class="admin-log-subtitle"><?= t('admin.logs_subtitle') ?></p>
-                <div class="admin-log-hero-stats">
-                    <div class="admin-log-stat-card">
+                <section class="admin-log-hero-stats">
+                    <article class="admin-log-stat-card">
                         <span class="admin-log-stat-label"><?= t('admin.logs_results') ?></span>
                         <strong class="admin-log-stat-value"><?= count($entries) ?></strong>
-                    </div>
-                    <div class="admin-log-stat-card">
+                    </article>
+                    <article class="admin-log-stat-card">
                         <span class="admin-log-stat-label"><?= t('admin.logs_file') ?></span>
                         <code class="admin-log-stat-code"><?= htmlspecialchars(basename($logFile)) ?></code>
-                    </div>
-                </div>
-            </div>
+                    </article>
+                </section>
+            </section>
         </section>
 
-        <div class="admin-log-toolbar admin-log-toolbar-surface">
+        <section class="admin-log-toolbar admin-log-toolbar-surface">
             <form method="GET" class="admin-log-form js-admin-log-form" role="search">
-                <div class="admin-search-wrap">
+                <p class="admin-search-wrap">
                     <svg class="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="11" cy="11" r="8" />
                         <path d="M21 21l-4.35-4.35" />
                     </svg>
                     <input type="search" name="q" value="<?= htmlspecialchars($search) ?>" placeholder="<?= t('admin.logs_search_ph') ?>" class="admin-search-input" autocomplete="off">
-                </div>
+                </p>
 
                 <select name="level" class="admin-filter-select">
                     <option value=""><?= t('admin.logs_all_levels') ?></option>
@@ -63,45 +63,45 @@
                 <a href="adminlogs.php" class="admin-log-reset"><?= t('admin.clear_filters') ?></a>
             </form>
 
-            <div class="admin-log-meta">
+            <section class="admin-log-meta">
                 <p><strong><?= t('admin.logs_file') ?></strong> <code><?= htmlspecialchars($logFile) ?></code></p>
                 <p><strong><?= t('admin.logs_results') ?></strong> <?= count($entries) ?></p>
-            </div>
-        </div>
+            </section>
+        </section>
 
         <section class="admin-log-list">
             <?php if (!is_file($logFile)): ?>
-                <div class="admin-log-empty">
+                <section class="admin-log-empty">
                     <h2><?= t('admin.logs_empty_title') ?></h2>
                     <p><?= t('admin.logs_empty_missing') ?></p>
-                </div>
+                </section>
             <?php elseif (!$entries): ?>
-                <div class="admin-log-empty">
+                <section class="admin-log-empty">
                     <h2><?= t('admin.logs_empty_title') ?></h2>
                     <p><?= t('admin.logs_empty_filtered') ?></p>
-                </div>
+                </section>
             <?php else: ?>
                 <?php foreach ($entries as $entry): ?>
                     <?php $formattedTime = formatLogTimestamp($entry['timestamp']); ?>
                     <article class="admin-log-card admin-log-card-<?= strtolower($entry['level']) ?>">
-                        <div class="admin-log-head">
-                            <div class="admin-log-head-primary">
+                        <section class="admin-log-head">
+                            <section class="admin-log-head-primary">
                                 <span class="admin-log-pill admin-log-pill-<?= strtolower($entry['level']) ?>"><?= htmlspecialchars($entry['level']) ?></span>
                                 <span class="admin-log-time" title="<?= htmlspecialchars($formattedTime['raw']) ?>">
                                     <?= htmlspecialchars($formattedTime['compact'] ?: t('admin.logs_no_time')) ?>
                                 </span>
-                            </div>
+                            </section>
                             <?php if ($entry['context_pairs']): ?>
-                                <div class="admin-log-chip-row">
+                                <section class="admin-log-chip-row">
                                     <?php foreach (array_slice($entry['context_pairs'], 0, 4) as $pair): ?>
                                         <span class="admin-log-chip">
                                             <strong><?= htmlspecialchars($pair['key']) ?></strong>
                                             <span><?= htmlspecialchars(mb_strimwidth($pair['value'], 0, 44, '...')) ?></span>
                                         </span>
                                     <?php endforeach; ?>
-                                </div>
+                                </section>
                             <?php endif; ?>
-                        </div>
+                        </section>
                         <h2 class="admin-log-message"><?= htmlspecialchars($entry['message']) ?></h2>
                         <?php if ($entry['context'] !== ''): ?>
                             <details class="admin-log-details">
@@ -114,9 +114,9 @@
             <?php endif; ?>
         </section>
 
-        <div class="admin-log-footer-actions">
+        <section class="admin-log-footer-actions">
             <a href="adminpanel.php" class="admin-action-link admin-action-link-secondary"><?= t('admin.logs_back') ?></a>
-        </div>
+        </section>
     </main>
 
     <?php include 'footer.php'; ?>

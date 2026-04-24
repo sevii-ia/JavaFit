@@ -21,19 +21,19 @@
     <?php include 'header.php'; ?>
 
     <main>
-        <div class="blocked-card">
-            <div class="blocked-icon">
+        <article class="blocked-card">
+            <figure class="blocked-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                     aria-hidden="true">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                 </svg>
-            </div>
+            </figure>
             <h1><?= t('blocked.heading') ?></h1>
             <p><?= t('blocked.body') ?></p>
             <a href="assets/php/logout.php"><?= t('blocked.logout') ?></a>
-        </div>
+        </article>
     </main>
 
     <?php include 'footer.php'; ?>
