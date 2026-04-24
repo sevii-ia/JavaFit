@@ -115,7 +115,47 @@ main {
 }
 
 .ej-lock-icon {
-  font-size: 1.8rem;
+  position: relative;
+  width: 34px;
+  height: 32px;
+  display: inline-block;
+}
+
+.ej-lock-icon::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 1px;
+  width: 18px;
+  height: 17px;
+  border: 4px solid #cbd5e1;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.ej-lock-icon::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  bottom: 0;
+  width: 28px;
+  height: 20px;
+  background: linear-gradient(180deg, #fde68a 0%, #fbbf24 55%, #d97706 100%);
+  border: 1px solid rgba(146, 64, 14, 0.45);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 5px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ej-lock-icon span {
+  position: absolute;
+  left: 15px;
+  bottom: 5px;
+  z-index: 1;
+  width: 4px;
+  height: 8px;
+  background: #7c2d12;
+  border-radius: 3px;
 }
 
 .ej-lock-text {

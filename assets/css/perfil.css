@@ -317,6 +317,62 @@ main > article > section > a:hover {
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
+.profile-routine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-routine-notice,
+.profile-routine-limit {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.profile-routine-limit.is-reached {
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+}
+
+.profile-routine-limit strong {
+  display: block;
+  color: #f87171;
+  margin-top: 4px;
+}
+
+.profile-routine-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.profile-routine-title-row h3 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.profile-routine-title-row span {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.14);
+  color: #818cf8;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
 .profile-routine-meta {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -392,6 +448,29 @@ main > article > section > a:hover {
   color: #fff;
 }
 
+.profile-routine-delete-form {
+  margin: 0;
+}
+
+.profile-routine-delete-btn {
+  min-height: 39px;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #f87171;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.profile-routine-delete-btn:hover {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: #f87171;
+}
+
 .profile-routine-empty {
   text-align: center;
   display: flex;
@@ -414,5 +493,10 @@ main > article > section > a:hover {
   .profile-routine-card,
   .profile-routine-empty {
     padding: 18px;
+  }
+
+  .profile-routine-title-row {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

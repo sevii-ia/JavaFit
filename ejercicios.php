@@ -1,5 +1,4 @@
 <?php require_once 'assets/php/ejercicios_init.php'; ?>
-?>
 <!DOCTYPE html>
 <html lang="<?= t('html.lang') ?>">
 
@@ -54,7 +53,7 @@
                                 <img src="assets/img/exercise-item/<?= $ej['slug'] ?>/<?= $ej['slug'] ?>.webp"
                                     alt="<?= t('exercises.cat.' . $ej['slug']) ?>" class="ej-img-blur">
                                 <div class="ej-lock-overlay">
-                                    <span class="ej-lock-icon">рџ”’</span>
+                                    <span class="ej-lock-icon" aria-hidden="true"><span></span></span>
                                     <span class="ej-lock-text">
                                         <?= $ej['nivel'] === 'basico' ? t('exercises.lock_basic') : t('exercises.lock_pro') ?>
                                     </span>
