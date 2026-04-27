@@ -19,6 +19,7 @@ require_once 'assets/php/connection.php';
     <meta property="og:image" content="assets/img/favicon/web-app-manifest-512x512.png">
 
     <?php include 'assets/php/favicon.php'; ?>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/politicaprivacidad.css">
     <link rel="stylesheet" href="assets/css/politicacookies.css">
@@ -27,28 +28,39 @@ require_once 'assets/php/connection.php';
 <body>
     <?php include 'header.php'; ?>
 
-    <main>
-        <section>
-            <h1><?= t('cookies.h1') ?></h1>
-            <p><strong><?= t('cookies.updated') ?></strong></p>
+    <main class="cookie-page-main container py-5">
+        <section class="mb-5">
+            <div class="d-flex flex-column gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="cookie-heading-accent d-inline-block"></span>
+                    <h1 class="h2 fw-bold text-white mb-0"><?= t('cookies.h1') ?></h1>
+                </div>
+                <p class="text-secondary small mb-0"><strong><?= t('cookies.updated') ?></strong></p>
+            </div>
         </section>
 
-        <section>
-            <h2><?= t('cookies.s1.h') ?></h2>
-            <p><?= t('cookies.s1.p') ?></p>
+        <section class="mb-5">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <span class="section-accent-line d-inline-block"></span>
+                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s1.h') ?></h2>
+            </div>
+            <p class="text-secondary mb-0"><?= t('cookies.s1.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cookies.s2.h') ?></h2>
-            <p><?= t('cookies.s2.p') ?></p>
-            <section class="cookie-table-wrap">
-                <table class="cookie-table">
+        <section class="mb-5">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <span class="section-accent-line d-inline-block"></span>
+                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s2.h') ?></h2>
+            </div>
+            <p class="text-secondary mb-4"><?= t('cookies.s2.p') ?></p>
+            <div class="cookie-table-wrap">
+                <table class="cookie-table mb-0">
                     <thead>
                         <tr>
-                            <th><?= t('cookies.s2.th_name') ?></th>
-                            <th><?= t('cookies.s2.th_type') ?></th>
-                            <th><?= t('cookies.s2.th_purp') ?></th>
-                            <th><?= t('cookies.s2.th_dur') ?></th>
+                            <th scope="col"><?= t('cookies.s2.th_name') ?></th>
+                            <th scope="col"><?= t('cookies.s2.th_type') ?></th>
+                            <th scope="col"><?= t('cookies.s2.th_purp') ?></th>
+                            <th scope="col"><?= t('cookies.s2.th_dur') ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -72,23 +84,32 @@ require_once 'assets/php/connection.php';
                         </tr>
                     </tbody>
                 </table>
-            </section>
+            </div>
         </section>
 
-        <section>
-            <h2><?= t('cookies.s3.h') ?></h2>
-            <p><?= t('cookies.s3.p') ?></p>
+        <section class="mb-5">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <span class="section-accent-line d-inline-block"></span>
+                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s3.h') ?></h2>
+            </div>
+            <p class="text-secondary mb-0"><?= t('cookies.s3.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cookies.s4.h') ?></h2>
-            <p><?= t('cookies.s4.p') ?></p>
+        <section class="mb-5">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <span class="section-accent-line d-inline-block"></span>
+                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s4.h') ?></h2>
+            </div>
+            <p class="text-secondary mb-0"><?= t('cookies.s4.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cookies.s5.h') ?></h2>
-            <p><?= t('cookies.s5.p') ?></p>
-            <ul>
+        <section class="mb-5">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <span class="section-accent-line d-inline-block"></span>
+                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s5.h') ?></h2>
+            </div>
+            <p class="text-secondary mb-3"><?= t('cookies.s5.p') ?></p>
+            <ul class="cookie-list mb-0">
                 <li><?= t_raw('cookies.s5.li1') ?></li>
                 <li><?= t_raw('cookies.s5.li2') ?></li>
                 <li><?= t_raw('cookies.s5.li3') ?></li>
@@ -96,14 +117,20 @@ require_once 'assets/php/connection.php';
             </ul>
         </section>
 
-        <section>
-            <h2><?= t('cookies.s6.h') ?></h2>
-            <p><?= t('cookies.s6.p') ?></p>
+        <section class="mb-5">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <span class="section-accent-line d-inline-block"></span>
+                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s6.h') ?></h2>
+            </div>
+            <p class="text-secondary mb-0"><?= t('cookies.s6.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cookies.s7.h') ?></h2>
-            <p><?= t('cookies.s7.p') ?> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a>.</p>
+        <section class="mb-5">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <span class="section-accent-line d-inline-block"></span>
+                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s7.h') ?></h2>
+            </div>
+            <p class="text-secondary mb-0"><?= t('cookies.s7.p') ?> <a href="mailto:contacto.javafit@gmail.com" class="text-decoration-none text-accent">contacto.javafit@gmail.com</a>.</p>
         </section>
     </main>
 

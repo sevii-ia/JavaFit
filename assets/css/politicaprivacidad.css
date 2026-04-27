@@ -1,73 +1,29 @@
 /* Author: Vsevolod Zyabkin */
 
-*, *::before, *::after { box-sizing: border-box; }
-
 body {
   background-color: var(--bg);
 }
 
-main {
-  background-color: var(--bg);
+.policy-main {
   max-width: 820px;
   margin: 0 auto;
   padding: 56px 32px 80px;
   font-family: var(--font);
 }
 
-main > section:first-child {
-  margin-bottom: 48px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border);
+.policy-divider {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
 }
 
-main > section:first-child h1 {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--text);
-  line-height: 1.2;
-  margin-bottom: 12px;
-  letter-spacing: -0.3px;
-}
-
-main > section:first-child p {
-  font-size: 0.85rem;
-  color: var(--text-disabled);
-}
-
-main > section {
-  margin-bottom: 36px;
-}
-
-main > section:last-child {
-  margin-bottom: 0;
-}
-
-main h2 {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--text-secondary);
+.policy-heading {
+  font-size: 1.25rem;
+  font-weight: 900;
   margin-bottom: 12px;
   padding-left: 12px;
   border-left: 3px solid var(--accent);
 }
 
-main h3 {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--muted);
-  margin: 20px 0 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-main p {
-  font-size: 0.92rem;
-  color: var(--muted);
-  line-height: 1.75;
-  margin-bottom: 10px;
-}
-
-main ul {
+.policy-list {
   list-style: none;
   padding: 0;
   margin: 8px 0 0;
@@ -76,7 +32,7 @@ main ul {
   gap: 8px;
 }
 
-main ul li {
+.policy-list li {
   font-size: 0.92rem;
   color: var(--muted);
   line-height: 1.65;
@@ -84,7 +40,7 @@ main ul li {
   position: relative;
 }
 
-main ul li::before {
+.policy-list li::before {
   content: '›';
   position: absolute;
   left: 0;
@@ -93,11 +49,11 @@ main ul li::before {
   font-size: 1rem;
 }
 
-main ul li strong {
-  color: var(--text-secondary);
+.policy-list strong {
+  color: var(--text);
 }
 
-main address {
+.policy-contact {
   font-style: normal;
   background: var(--card-bg);
   border: 1px solid var(--border);
@@ -110,7 +66,7 @@ main address {
   margin-top: 10px;
 }
 
-main address strong {
+.policy-contact strong {
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -119,38 +75,38 @@ main address strong {
   margin-right: 6px;
 }
 
-main address a {
-  color: var(--accent);
+.policy-contact a,
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.policy-contact a {
   text-decoration: none;
   font-size: 0.92rem;
   transition: color 0.2s;
 }
 
-main address a:hover {
-  color: var(--accent2);
+.policy-contact a:hover {
+  color: var(--accent2) !important;
   text-decoration: underline;
 }
 
+.policy-main section:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 640px) {
-  main {
+  .policy-main {
     padding: 36px 18px 60px;
   }
 
-  main > section:first-child h1 {
-    font-size: 1.5rem;
-  }
-
-  main h2 {
+  .policy-heading {
     font-size: 1rem;
   }
 }
 
 @media (max-width: 400px) {
-  main {
+  .policy-main {
     padding: 28px 14px 48px;
-  }
-
-  main > section:first-child h1 {
-    font-size: 1.3rem;
   }
 }
