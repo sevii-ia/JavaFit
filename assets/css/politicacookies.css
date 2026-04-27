@@ -1,42 +1,102 @@
 /* Author: Vsevolod Zyabkin */
 
+body {
+  background-color: #020617;
+}
+
+.cookie-page-main {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.cookie-heading-accent,
+.section-accent-line {
+  width: 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: #7592FF;
+}
+
+.cookie-heading-accent {
+  min-height: 36px;
+}
+
+.section-accent-line {
+  min-height: 28px;
+}
+
+.cookie-page-main p,
+.cookie-page-main .text-secondary,
+.cookie-page-main li {
+  color: #E0E0E0 !important;
+}
+
+.cookie-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.cookie-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: #E0E0E0;
+  line-height: 1.8;
+}
+
+.cookie-list li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #7592FF;
+  font-weight: 700;
+}
+
 .cookie-table-wrap {
-  margin: 16px 0 0;
-  border-radius: 10px;
-  border: 1px solid var(--border);
   width: 100%;
   overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1C1A30;
 }
 
 .cookie-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
-  font-family: var(--font);
+  border-spacing: 0;
+  font-size: 0.9rem;
+  background: transparent;
 }
 
-.cookie-table thead tr {
-  background: var(--card-bg);
+.cookie-table thead {
+  background: transparent;
+}
+
+.cookie-table th,
+.cookie-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .cookie-table th {
   text-align: left;
-  padding: 12px 16px;
-  color: var(--muted);
+  color: #FFFFFF;
   font-weight: 700;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border-bottom: 1px solid var(--border);
   white-space: nowrap;
+  background: transparent;
 }
 
 .cookie-table td {
-  padding: 12px 16px;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border);
-  line-height: 1.5;
+  color: #E0E0E0;
   vertical-align: top;
+}
+
+.cookie-table tbody tr {
+  background: transparent;
 }
 
 .cookie-table tbody tr:last-child td {
@@ -44,23 +104,22 @@
 }
 
 .cookie-table tbody tr:hover td {
-  background: var(--card-bg);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .cookie-table code {
   font-family: 'Courier New', monospace;
   font-size: 0.82rem;
-  color: var(--accent);
-  background: var(--card-border);
-  padding: 2px 6px;
-  border-radius: 4px;
+  color: #7592FF;
+  background: rgba(117, 146, 255, 0.16);
+  padding: 3px 7px;
+  border-radius: 6px;
   white-space: nowrap;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .cookie-table-wrap {
-    border: none;
-    border-radius: 0;
+    border-radius: 14px;
   }
 
   .cookie-table thead {
@@ -76,9 +135,9 @@
   }
 
   .cookie-table tbody tr {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    margin-bottom: 14px;
     overflow: hidden;
   }
 
@@ -87,11 +146,11 @@
   }
 
   .cookie-table td {
-    border-bottom: 1px solid var(--border);
-    padding: 10px 14px;
     display: flex;
     gap: 10px;
-    align-items: baseline;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .cookie-table td:last-child {
@@ -103,9 +162,9 @@
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-disabled);
-    min-width: 80px;
+    letter-spacing: 0.4px;
+    color: rgba(255, 255, 255, 0.55);
+    min-width: 90px;
     flex-shrink: 0;
   }
 
