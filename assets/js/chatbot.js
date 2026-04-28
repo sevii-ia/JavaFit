@@ -126,7 +126,6 @@
     }
 
     setLoading(false);
-    scrollToBottom();
   });
 
   input.addEventListener('keydown', (e) => {
@@ -137,7 +136,7 @@
   });
 
   // Funciones auxiliares
-  function appendMessage(role, content) {
+  function appendMessage(role, content, scroll = true) {
     const now  = new Date();
     const time = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
@@ -155,7 +154,14 @@
     wrap.appendChild(bubble);
     wrap.appendChild(ts);
     messages.appendChild(wrap);
-    scrollToBottom();
+
+    if (scroll) {
+      if (role === 'bot') {
+        messages.scrollTop = wrap.offsetTop - messages.offsetTop;
+      } else {
+        scrollToBottom();
+      }
+    }
     return wrap;
   }
 
@@ -177,7 +183,8 @@
     messages.innerHTML = '';
     if (history.length === 0) { showEmpty(true); return; }
     showEmpty(false);
-    history.forEach(m => appendMessage(m.role, m.content));
+    history.forEach(m => appendMessage(m.role, m.content, false));
+    scrollToBottom();
   }
 
   // Guarda solo una versión truncada del mensaje para el historial, pero muestra el completo en el chat
