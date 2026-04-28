@@ -1,0 +1,45 @@
+User-agent: *
+Allow: /
+
+# Private account and admin pages
+Disallow: /adminpanel
+Disallow: /adminpanel.php
+Disallow: /adminlogs
+Disallow: /adminlogs.php
+Disallow: /perfil
+Disallow: /perfil.php
+Disallow: /mirutina
+Disallow: /mirutina.php
+
+# Authentication, recovery and transactional pages
+Disallow: /login
+Disallow: /login.php
+Disallow: /registrar
+Disallow: /registrar.php
+Disallow: /forgotpassword
+Disallow: /forgotpassword.php
+Disallow: /changepassword
+Disallow: /changepassword.php
+Disallow: /enviarcorreos
+Disallow: /enviarcorreos.php
+
+# Technical and non-indexable pages
+Disallow: /404
+Disallow: /404.php
+Disallow: /bloqueado
+Disallow: /bloqueado.php
+Disallow: /maintenance
+Disallow: /maintenance.php
+Disallow: /status
+Disallow: /status.php
+
+# Internal code, dependencies, generated reports and private data
+Disallow: /assets/php/
+Disallow: /assets/config/
+Disallow: /assets/logs/
+Disallow: /assets/uploads/
+Disallow: /graphify-out/
+Disallow: /tools/
+Disallow: /vendor/
+
+Sitemap: https://javafit.com/sitemap.xml
