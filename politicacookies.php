@@ -29,31 +29,31 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
 
     <main class="cookie-page-main container py-5">
-        <section class="mb-5">
-            <div class="d-flex flex-column gap-2">
-                <div class="d-flex align-items-center gap-3">
+        <section class="mb-5 pb-4 border-bottom cookie-divider">
+            <section class="d-flex flex-column gap-2">
+                <section class="d-flex align-items-center gap-3">
                     <span class="cookie-heading-accent d-inline-block"></span>
-                    <h1 class="h2 fw-bold text-white mb-0"><?= t('cookies.h1') ?></h1>
-                </div>
+                    <h1 class="h2 fw-bold  mb-0"><?= t('cookies.h1') ?></h1>
+                </section>
                 <p class="text-secondary small mb-0"><strong><?= t('cookies.updated') ?></strong></p>
-            </div>
+            </section>
         </section>
 
         <section class="mb-5">
-            <div class="d-flex align-items-start gap-3 mb-3">
+            <section class="d-flex align-items-start gap-3 mb-3">
                 <span class="section-accent-line d-inline-block"></span>
-                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s1.h') ?></h2>
-            </div>
+                <h2 class="h5 fw-semibold  mb-0"><?= t('cookies.s1.h') ?></h2>
+            </section>
             <p class="text-secondary mb-0"><?= t('cookies.s1.p') ?></p>
         </section>
 
         <section class="mb-5">
-            <div class="d-flex align-items-start gap-3 mb-3">
+            <section class="d-flex align-items-start gap-3 mb-3">
                 <span class="section-accent-line d-inline-block"></span>
-                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s2.h') ?></h2>
-            </div>
+                <h2 class="h5 fw-semibold  mb-0"><?= t('cookies.s2.h') ?></h2>
+            </section>
             <p class="text-secondary mb-4"><?= t('cookies.s2.p') ?></p>
-            <div class="cookie-table-wrap">
+            <section class="cookie-table-wrap">
                 <table class="cookie-table mb-0">
                     <thead>
                         <tr>
@@ -84,30 +84,30 @@ require_once 'assets/php/connection.php';
                         </tr>
                     </tbody>
                 </table>
-            </div>
+            </section>
         </section>
 
         <section class="mb-5">
-            <div class="d-flex align-items-start gap-3 mb-3">
+            <section class="d-flex align-items-start gap-3 mb-3">
                 <span class="section-accent-line d-inline-block"></span>
-                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s3.h') ?></h2>
-            </div>
+                <h2 class="h5 fw-semibold  mb-0"><?= t('cookies.s3.h') ?></h2>
+            </section>
             <p class="text-secondary mb-0"><?= t('cookies.s3.p') ?></p>
         </section>
 
         <section class="mb-5">
-            <div class="d-flex align-items-start gap-3 mb-3">
+            <section class="d-flex align-items-start gap-3 mb-3">
                 <span class="section-accent-line d-inline-block"></span>
-                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s4.h') ?></h2>
-            </div>
+                <h2 class="h5 fw-semibold mb-0"><?= t('cookies.s4.h') ?></h2>
+            </section>
             <p class="text-secondary mb-0"><?= t('cookies.s4.p') ?></p>
         </section>
 
         <section class="mb-5">
-            <div class="d-flex align-items-start gap-3 mb-3">
+            <section class="d-flex align-items-start gap-3 mb-3">
                 <span class="section-accent-line d-inline-block"></span>
-                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s5.h') ?></h2>
-            </div>
+                <h2 class="h5 fw-semibold  mb-0"><?= t('cookies.s5.h') ?></h2>
+            </section>
             <p class="text-secondary mb-3"><?= t('cookies.s5.p') ?></p>
             <ul class="cookie-list mb-0">
                 <li><?= t_raw('cookies.s5.li1') ?></li>
@@ -118,18 +118,18 @@ require_once 'assets/php/connection.php';
         </section>
 
         <section class="mb-5">
-            <div class="d-flex align-items-start gap-3 mb-3">
+            <section class="d-flex align-items-start gap-3 mb-3">
                 <span class="section-accent-line d-inline-block"></span>
-                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s6.h') ?></h2>
-            </div>
+                <h2 class="h5 fw-semibold mb-0"><?= t('cookies.s6.h') ?></h2>
+            </section>
             <p class="text-secondary mb-0"><?= t('cookies.s6.p') ?></p>
         </section>
 
         <section class="mb-5">
-            <div class="d-flex align-items-start gap-3 mb-3">
+            <section class="d-flex align-items-start gap-3 mb-3">
                 <span class="section-accent-line d-inline-block"></span>
-                <h2 class="h5 fw-semibold text-white mb-0"><?= t('cookies.s7.h') ?></h2>
-            </div>
+                <h2 class="h5 fw-semibold  mb-0"><?= t('cookies.s7.h') ?></h2>
+            </section>
             <p class="text-secondary mb-0"><?= t('cookies.s7.p') ?> <a href="mailto:contacto.javafit@gmail.com" class="text-decoration-none text-accent">contacto.javafit@gmail.com</a>.</p>
         </section>
     </main>
