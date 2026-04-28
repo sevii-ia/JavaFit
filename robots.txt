@@ -42,4 +42,4 @@ Disallow: /graphify-out/
 Disallow: /tools/
 Disallow: /vendor/
 
-Sitemap: https://javafit.com/sitemap.xml
+Sitemap: https://javafit.pp.ua/sitemap.xml
