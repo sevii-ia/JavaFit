@@ -130,7 +130,8 @@ require_once 'assets/php/connection.php';
                 <span class="section-accent-line d-inline-block"></span>
                 <h2 class="h5 fw-semibold  mb-0"><?= t('cookies.s7.h') ?></h2>
             </section>
-            <p class="text-secondary mb-0"><?= t('cookies.s7.p') ?> <a href="mailto:contacto.javafit@gmail.com" class="text-decoration-none text-accent">contacto.javafit@gmail.com</a>.</p>
+            <p class="text-secondary mb-0"><?= t('cookies.s7.p') ?> <a href="mailto:contacto.javafit@gmail.com"
+                    class="text-decoration-none text-accent">contacto.javafit@gmail.com</a>.</p>
         </section>
     </main>
 

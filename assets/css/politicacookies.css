@@ -1,4 +1,4 @@
-/* Author: Vsevolod Zyabkin */
+/* Author: Vsevolod Zyabkin, Israel Fernandez */
 
 body {
   background-color: var(--bg);
@@ -7,10 +7,12 @@ body {
 .cookie-divider {
   border-bottom: 1px solid var(--border) !important;
 }
+
 .cookie-page-main {
   max-width: 860px;
   margin: 0 auto;
 }
+
 .cookie-page-main h1,
 .cookie-page-main h2 {
   color: var(--text);
