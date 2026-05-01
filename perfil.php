@@ -126,7 +126,12 @@
             <!-- FOTO -->
             <section>
                 <p><?= t('profile.photo') ?></p>
-                <img src="<?php echo htmlspecialchars($userData['foto_path'] ?? 'assets/uploads/default.png'); ?>" data-output="foto_path">
+                <?php if ($userData['foto_path'] ?? null): ?>
+                    <img src="<?= htmlspecialchars($userData['foto_path']) ?>" data-output="foto_path">
+                <?php else: ?>
+                    <img src="" data-output="foto_path" hidden>
+                    <span class="profile-avatar-letter js-avatar-fallback" aria-hidden="true"><?= mb_strtoupper(mb_substr($userData['nombre'] ?? $userData['correo'] ?? '?', 0, 1)) ?></span>
+                <?php endif; ?>
                 <button type="button" data-edit="foto_path"><?= t('profile.edit') ?></button>
                 <input type="file" name="foto_path" hidden>
                 <button type="button" hidden data-save="foto_path"><?= t('profile.save') ?></button>
