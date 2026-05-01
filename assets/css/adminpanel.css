@@ -272,6 +272,12 @@ tbody td:last-child button {
   margin-right: 4px;
 }
 
+tbody td:last-child button[value="block"],
+tbody td:last-child button[value="unblock"] {
+  min-width: 92px;
+  text-align: center;
+}
+
 tbody td:last-child button[value="block"] {
   background: rgba(234, 179, 8, 0.12);
   border-color: rgba(234, 179, 8, 0.4);
@@ -1018,6 +1024,27 @@ tbody td:last-child button[value="delete"]:hover {
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
+.admin-avatar-letter {
+  align-items: center;
+  justify-content: center;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1;
+  user-select: none;
+  border: none;
+}
+
+.admin-user-photo.admin-avatar-letter,
+.edit-user-photo.admin-avatar-letter {
+  display: flex;
+}
+
+.edit-user-photo.admin-avatar-letter {
+  font-size: 1.75rem;
+}
+
 .edit-plan-section {
   background: var(--card-bg);
   border: 1px solid var(--border);
@@ -1249,7 +1276,9 @@ tbody td:last-child button[value="delete"]:hover {
   }
 
   .admin-card-avatar {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 32px;
     height: 32px;
     min-width: 32px;

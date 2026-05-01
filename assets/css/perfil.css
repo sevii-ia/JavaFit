@@ -107,6 +107,8 @@ main > article > section > select[disabled] {
   cursor: default;
   -webkit-appearance: none;
   appearance: none;
+  color: var(--text);
+  opacity: 1;
 }
 
 main > article > section > select:not([disabled]) {
@@ -149,6 +151,22 @@ main > article > section > img {
   border: 2px solid var(--border);
   background: var(--border);
   transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.profile-avatar-letter {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  user-select: none;
 }
 
 main > article > section > button:not([hidden]) {
@@ -283,7 +301,8 @@ main > article > section > a:hover {
     text-align: center;
   }
 
-  main > article > section > img {
+  main > article > section > img,
+  .profile-avatar-letter {
     width: 38px;
     height: 38px;
   }
@@ -377,7 +396,7 @@ main > article > section > a:hover {
 
 .profile-routine-meta {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   gap: 12px;
   margin-bottom: 20px;
 }
@@ -501,4 +520,27 @@ main > article > section > a:hover {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+@media (min-width: 1100px) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 780px);
+    grid-template-areas:
+      "title    title"
+      "profile  routines";
+    column-gap: 40px;
+    row-gap: 32px;
+    align-items: start;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  main > h1 { grid-area: title; margin-bottom: 0; }
+  main > article { grid-area: profile; max-width: none; margin: 0; min-width: 0; }
+  .profile-routine { grid-area: routines; max-width: none; margin: 0; min-width: 0; }
+  .profile-routine > h2 { display: none; }
+  main > article > section > p { flex: 0 0 165px; }
 }
