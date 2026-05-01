@@ -73,13 +73,13 @@ nav ul li a.active {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background-color: #ea580c;
+    background: rgba(99, 102, 241, 0.15);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 0.9rem;
     font-weight: 700;
-    color: white;
+    color: #818cf8;
     text-transform: uppercase;
     flex-shrink: 0;
 }
