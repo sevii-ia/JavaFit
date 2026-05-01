@@ -128,7 +128,11 @@ function adminFormatDate(?string $value): string
                             data-blocked="<?= $user['bloqueado'] ? '1' : '0' ?>"
                             data-newsletter="<?= $user['quiere_newsletter'] ? '1' : '0' ?>">
                             <td>
-                                <img src="<?= htmlspecialchars($user['foto_path'] ?: 'assets/uploads/default.png') ?>" class="admin-card-avatar" alt="">
+                                <?php if ($user['foto_path']): ?>
+                                    <img src="<?= htmlspecialchars($user['foto_path']) ?>" class="admin-card-avatar" alt="">
+                                <?php else: ?>
+                                    <span class="admin-card-avatar admin-avatar-letter" aria-hidden="true"><?= mb_strtoupper(mb_substr($user['nombre'] ?: $user['correo'], 0, 1)) ?></span>
+                                <?php endif; ?>
                                 <?= htmlspecialchars($user['id_usuario']) ?>
                             </td>
                             <td data-label="<?= t('admin.th_email') ?>"><span class="admin-email"><?= htmlspecialchars($user['correo']) ?></span></td>
@@ -145,7 +149,7 @@ function adminFormatDate(?string $value): string
                                 <?php if ($user['foto_path']): ?>
                                     <img src="<?= htmlspecialchars($user['foto_path']) ?>" alt="<?= t('admin.th_photo') ?>" class="admin-user-photo">
                                 <?php else: ?>
-                                    <img src="assets/uploads/default.png" alt="<?= t('admin.no_photo') ?>" class="admin-user-photo">
+                                    <span class="admin-user-photo admin-avatar-letter" aria-hidden="true"><?= mb_strtoupper(mb_substr($user['nombre'] ?: $user['correo'], 0, 1)) ?></span>
                                 <?php endif; ?>
                             </td>
                             <td data-label="<?= t('admin.th_plan') ?>">
@@ -303,7 +307,11 @@ function adminFormatDate(?string $value): string
                         <section class="ef-photo-pair">
                             <figure class="ef-photo-current">
                                 <label><?= t('admin.ef.photo_cur') ?></label>
-                                <img class="js-current-photo edit-user-photo" src="<?= htmlspecialchars($user['foto_path'] ?: 'assets/uploads/default.png') ?>" alt="<?= t('admin.th_photo') ?>">
+                                <?php if ($user['foto_path']): ?>
+                                    <img class="js-current-photo edit-user-photo" src="<?= htmlspecialchars($user['foto_path']) ?>" alt="<?= t('admin.th_photo') ?>">
+                                <?php else: ?>
+                                    <span class="js-current-photo edit-user-photo admin-avatar-letter" aria-hidden="true"><?= mb_strtoupper(mb_substr($user['nombre'] ?: $user['correo'], 0, 1)) ?></span>
+                                <?php endif; ?>
                             </figure>
                             <section class="ef-photo-upload">
                                 <label><?= t('admin.ef.photo_new') ?></label>

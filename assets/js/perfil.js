@@ -264,6 +264,8 @@ if (fotoInput && fotoEditBtn && fotoSaveBtn && fotoCancelBtn && fotoImg) {
         const data = await updateField('foto_path', fotoInput.files[0], true);
         if (data) {
             fotoImg.src    = data.path + '?' + Date.now();
+            fotoImg.hidden = false;
+            document.querySelector('.js-avatar-fallback')?.remove();
             fotoInput.value = '';
             fotoInput.hidden   = true;
             fotoSaveBtn.hidden   = true;
