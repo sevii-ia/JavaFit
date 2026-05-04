@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoria del Proyecto — JavaFit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'EB Garamond', 'Times New Roman', serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #111;
+    background: #fff;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 25mm 20mm 20mm 25mm;
+  }
+
+  /* Cover page */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 297mm;
+    padding: 30mm 20mm;
+    text-align: center;
+  }
+
+  .cover-top h1 {
+    font-size: 22pt;
+    font-weight: bold;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    margin-bottom: 60mm;
+  }
+
+  .cover-logo {
+    font-size: 60pt;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 60mm;
+    font-style: italic;
+  }
+
+  .cover-info {
+    text-align: left;
+    font-size: 10pt;
+    line-height: 1.8;
+  }
+
+  .cover-info strong { font-weight: bold; }
+
+  /* Page number */
+  .page-number {
+    text-align: center;
+    font-size: 10pt;
+    margin-top: 10mm;
+    color: #555;
+  }
+
+  /* Headings */
+  h1.section { font-size: 18pt; margin: 8mm 0 4mm 0; font-variant: small-caps; }
+  h2.section { font-size: 14pt; margin: 6mm 0 3mm 0; }
+  h3.section { font-size: 12pt; margin: 4mm 0 2mm 0; font-style: italic; }
+  h4.section { font-size: 11pt; margin: 3mm 0 1mm 0; font-weight: bold; }
+
+  p { margin-bottom: 3mm; text-align: justify; }
+
+  ul, ol { margin: 2mm 0 3mm 6mm; }
+  li { margin-bottom: 1.5mm; }
+  li::marker { font-weight: bold; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0;
+    font-size: 10.5pt;
+  }
+  th {
+    background: #f0f0f0;
+    border: 1px solid #bbb;
+    padding: 3mm 4mm;
+    text-align: left;
+    font-weight: bold;
+  }
+  td {
+    border: 1px solid #ccc;
+    padding: 2.5mm 4mm;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* Index */
+  .toc { margin: 4mm 0; }
+  .toc-item { display: flex; margin-bottom: 1.5mm; }
+  .toc-item .toc-num { min-width: 8mm; font-weight: bold; }
+  .toc-item .toc-sub { min-width: 12mm; padding-left: 6mm; font-size: 10.5pt; }
+  .toc-item.sub { padding-left: 8mm; font-size: 10.5pt; }
+
+  /* Separators */
+  hr.section-break {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 6mm 0;
+  }
+
+  /* Code / env blocks */
+  code {
+    font-family: 'Courier New', monospace;
+    font-size: 9pt;
+    background: #f5f5f5;
+    padding: 0.5mm 1.5mm;
+    border-radius: 2px;
+    border: 1px solid #ddd;
+  }
+
+  /* === Image grids === */
+  .img-figure { margin: 3mm 0 4mm 0; text-align: center; }
+  .img-figure img { max-width: 100%; border: 1px solid #ddd; border-radius: 2px; box-shadow: 0 1px 4px rgba(0,0,0,.1); display: block; margin: 0 auto; }
+  .img-caption { font-size: 8.5pt; color: #555; font-style: italic; margin-top: 1.5mm; }
+  .img-row { display: flex; gap: 3mm; margin: 3mm 0 4mm 0; align-items: flex-start; }
+  .img-row .img-figure { flex: 1; min-width: 0; margin: 0; }
+
+  /* === Gantt chart === */
+  .gantt-wrap { margin: 5mm 0 3mm 0; font-size: 9pt; }
+  .gantt-timeline { display: flex; margin-left: 48mm; margin-bottom: 1mm; border-bottom: 1px solid #ccc; padding-bottom: 1mm; }
+  .gantt-month-label { flex: 1; text-align: center; font-size: 7.5pt; color: #666; }
+  .gantt-row { display: flex; align-items: center; margin-bottom: 2.5mm; }
+  .gantt-phase-label { width: 48mm; font-size: 8.5pt; flex-shrink: 0; padding-right: 2mm; line-height: 1.3; }
+  .gantt-track { flex: 1; background: #f0f0f0; height: 5.5mm; border-radius: 2px; position: relative; overflow: hidden; }
+  .gantt-bar { position: absolute; top: 0; height: 100%; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 7pt; color: #fff; font-weight: bold; white-space: nowrap; }
+  .gantt-grid-lines { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; pointer-events: none; }
+  .gantt-grid-cell { flex: 1; border-right: 1px solid #e0e0e0; }
+
+  /* === TOC sub-sub === */
+  .toc-item.subsub { padding-left: 14mm; font-size: 10pt; }
+  .toc-item.subsub .toc-sub { min-width: 8mm; color: #888; }
+
+  /* Page layout for print — must be top-level, not inside @media */
+  @page {
+    size: A4;
+    margin: 20mm 20mm 22mm 25mm;
+    @bottom-center {
+      content: counter(page);
+      font-size: 10pt;
+      color: #555;
+    }
+  }
+  @page :first {
+    @bottom-center { content: none; }
+  }
+
+  /* Print rules */
+  @media print {
+    body { margin: 0; background: white; }
+
+    /* Content pages: transparent flow containers */
+    .page {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      min-height: 0 !important;
+      height: auto !important;
+      position: static;
+      page-break-after: auto;
+      break-after: auto;
+      box-sizing: border-box;
+    }
+
+    /* Cover fills exactly one page, forced break after */
+    .cover {
+      width: auto;
+      margin: 0;
+      padding: 10mm 0;
+      height: 255mm;
+      min-height: 0 !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: static;
+      page-break-after: always;
+      break-after: page;
+      box-sizing: border-box;
+    }
+
+    /* Major chapter headings: always start on new page */
+    h1.section {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* Prevent headings from being orphaned at bottom */
+    h2.section, h3.section, h4.section {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Prevent bad text breaks */
+    p { orphans: 3; widows: 3; }
+    li { page-break-inside: avoid; break-inside: avoid; }
+    table { page-break-inside: avoid; break-inside: avoid; }
+    tr { page-break-inside: avoid; break-inside: avoid; }
+    .img-figure { page-break-inside: avoid; break-inside: avoid; }
+    .img-row { page-break-inside: avoid; break-inside: avoid; }
+    .gantt-wrap { page-break-inside: avoid; break-inside: avoid; }
+
+    /* Hide inline page-number divs and ::after counters */
+    .page-number { display: none; }
+    .cover::after, .page::after { content: none; display: none; }
+
+    /* Image constraints */
+    img { max-width: 100%; }
+    .img-figure img { max-height: 90mm; width: auto; }
+    .img-row .img-figure img { max-height: 70mm; width: auto; }
+
+    .no-break { page-break-inside: avoid; break-inside: avoid; }
+    code { background: none; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PORTADA ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    <h1>MEMORIA DEL PROYECTO DE FIN DE CICLO</h1>
+  </div>
+
+  <div class="cover-logo">JavaFit</div>
+
+  <div class="cover-info">
+    <p><strong>Título del Proyecto:</strong> JavaFit — Plataforma Web de Entrenamiento Personalizado con IA, Pagos y Panel de Administración</p>
+    <p><strong>Centro Educativo:</strong> Ciclo Formativo en Desarrollo de Aplicaciones Web (DAW)</p>
+    <p><strong>Especialidad:</strong> Desarrollo en Sistemas Web</p>
+    <p><strong>Equipo:</strong> Sebastián (Team Lead), Israel, Alejandro, Héctor, Vsevolod</p>
+    <p><strong>Fecha de Realización:</strong> Octubre 2025 — Mayo 2026</p>
+  </div>
+</div>
+<div class="page-number">1</div>
+
+<!-- ==================== ÍNDICE ==================== -->
+<div class="page">
+  <h1 class="section">ÍNDICE</h1>
+  <hr class="section-break">
+
+  <div class="toc">
+    <div class="toc-item"><span class="toc-num">1.</span><span>Resumen</span></div>
+    <div class="toc-item sub"><span class="toc-sub">○</span><span>Resumen en Español</span></div>
+    <div class="toc-item sub"><span class="toc-sub">○</span><span>Abstract in English</span></div>
+
+    <div class="toc-item"><span class="toc-num">2.</span><span>Justificación del Proyecto</span></div>
+
+    <div class="toc-item"><span class="toc-num">3.</span><span>Objetivos</span></div>
+    <div class="toc-item sub"><span class="toc-sub">○</span><span>3.1 Objetivo General</span></div>
+    <div class="toc-item sub"><span class="toc-sub">○</span><span>3.2 Objetivos Específicos</span></div>
+    <div class="toc-item sub"><span class="toc-sub">○</span><span>3.3 Requisitos Funcionales y No Funcionales</span></div>
+
+    <div class="toc-item"><span class="toc-num">4.</span><span>Desarrollo del Proyecto</span></div>
+    <div class="toc-item sub"><span class="toc-sub">○</span><span>4.1 Revisión Bibliográfica</span></div>
+    <div class="toc-item sub"><span class="toc-sub">○</span><span>4.2 Materiales y Métodos</span></div>
+    <div class="toc-item subsub"><span class="toc-sub">·</span><span>4.2.4 Wireframes — Diseño Inicial</span></div>
+    <div class="toc-item subsub"><span class="toc-sub">·</span><span>4.2.5 Planificación Temporal — Diagrama de Gantt</span></div>
+    <div class="toc-item sub"><span class="toc-sub">○</span><span>4.3 Resultados y Análisis</span></div>
+    <div class="toc-item subsub"><span class="toc-sub">·</span><span>4.3.4 MockUps — Prototipo Visual Final</span></div>
+    <div class="toc-item sub"><span class="toc-sub">○</span><span>4.4 Conclusiones</span></div>
+    <div class="toc-item sub"><span class="toc-sub">○</span><span>4.5 Líneas de Investigación Futuras</span></div>
+
+    <div class="toc-item"><span class="toc-num">5.</span><span>Bibliografía y Referencias</span></div>
+  </div>
+</div>
+<div class="page-number">2</div>
+
+<!-- ==================== 1. RESUMEN ==================== -->
+<div class="page">
+  <h1 class="section">1. RESUMEN</h1>
+  <hr class="section-break">
+
+  <h2 class="section">Resumen en Español</h2>
+
+  <p>
+    <strong>JavaFit</strong> es una plataforma web de entrenamiento físico personalizado, diseñada para generar planes de ejercicio adaptados al perfil físico y los objetivos de cada usuario. La arquitectura está construida sobre un backend en <strong>PHP 8.x</strong> con servidor <strong>Apache</strong>, una base de datos relacional <strong>MariaDB</strong>, y un frontend multiplataforma basado en <strong>HTML5, CSS3, JavaScript vanilla</strong> y <strong>Bootstrap 5.3</strong>.
+  </p>
+
+  <p>
+    JavaFit integra un asistente de inteligencia artificial (<strong>FitBot</strong>) impulsado por <strong>Groq API</strong> con el modelo <code>llama-3.3-70b-versatile</code>, que personaliza sus respuestas en función del perfil del usuario autenticado. El sistema de pagos se gestiona mediante <strong>Stripe Checkout</strong> con tres niveles de suscripción. La plataforma incluye un flujo de generación de rutinas en 5 pasos, un catálogo de ejercicios dividido por grupo muscular, autenticación segura con verificación por email y panel de administración completo.
+  </p>
+
+  <p>
+    Adicionalmente, el proyecto incorpora internacionalización ES/EN con sistema i18n propio, modo oscuro/claro, PWA básica, modo de mantenimiento controlado, logging centralizado, minificación de assets para producción y despliegue en hosting compartido.
+  </p>
+
+  <h2 class="section">Abstract in English</h2>
+
+  <p>
+    <strong>JavaFit</strong> is a personalized fitness training web platform designed to generate workout plans tailored to each user's physical profile and goals. The architecture is built on a <strong>PHP 8.x</strong> backend with an <strong>Apache</strong> server, a relational <strong>MariaDB</strong> database, and a multiplatform frontend based on <strong>HTML5, CSS3, vanilla JavaScript</strong>, and <strong>Bootstrap 5.3</strong>.
+  </p>
+
+  <p>
+    JavaFit integrates an AI assistant (<strong>FitBot</strong>) powered by the <strong>Groq API</strong> using the <code>llama-3.3-70b-versatile</code> model, which personalizes responses based on the authenticated user's profile. The payment system is managed through <strong>Stripe Checkout</strong> with three subscription tiers. The platform includes a 5-step workout generation flow, an exercise catalog organized by muscle group, secure authentication with email verification, and a full administration panel.
+  </p>
+
+  <p>
+    Additionally, the project incorporates ES/EN internationalization with a custom i18n system, dark/light mode, basic PWA support, managed maintenance mode, centralized logging, asset minification for production, and deployment on shared hosting.
+  </p>
+</div>
+<div class="page-number">3</div>
+
+<!-- ==================== 2. JUSTIFICACIÓN ==================== -->
+<div class="page">
+  <h1 class="section">2. JUSTIFICACIÓN DEL PROYECTO</h1>
+  <hr class="section-break">
+
+  <p>
+    El acceso a planes de entrenamiento personalizados ha sido históricamente exclusivo de quienes pueden permitirse contratar un entrenador personal. Las plataformas digitales existentes, como MyFitnessPal o Freeletics, ofrecen soluciones parciales pero con modelos de negocio basados en suscripciones premium elevadas, interfaces complejas o contenido genérico no adaptado al perfil físico real del usuario.
+  </p>
+
+  <p>
+    JavaFit nace con la finalidad de democratizar el acceso a rutinas de entrenamiento efectivas para personas sin experiencia previa o sin orientación profesional. La plataforma genera planes personalizados en función de datos reales del usuario — edad, género, tipo de cuerpo, nivel de actividad y objetivo —, eliminando la curva de aprendizaje asociada a planificar el entrenamiento desde cero.
+  </p>
+
+  <p>
+    Desde el punto de vista tecnológico, el proyecto representa una oportunidad de integrar tecnologías modernas de Inteligencia Artificial, pagos en línea y comunicación asíncrona dentro de una arquitectura web clásica PHP, demostrando que es posible construir productos competitivos sin depender de frameworks o runtimes especializados.
+  </p>
+
+  <p>
+    La elección de PHP como lenguaje principal responde al contexto educativo del ciclo DAW, que forma al alumnado en este ecosistema. Al mismo tiempo, la integración de APIs externas como Groq y Stripe expone al equipo a flujos de trabajo reales de producción, incluyendo gestión de secretos, webhooks y manejo de errores en entornos distribuidos.
+  </p>
+</div>
+<div class="page-number">4</div>
+
+<!-- ==================== 3. OBJETIVOS ==================== -->
+<div class="page">
+  <h1 class="section">3. OBJETIVOS</h1>
+  <hr class="section-break">
+
+  <h2 class="section">3.1 Objetivo General</h2>
+
+  <p>
+    Desarrollar JavaFit, una plataforma web de entrenamiento personalizado que combine generación de rutinas mediante cuestionario guiado, asistente de IA conversacional, sistema de suscripciones con Stripe y panel de administración completo, siguiendo buenas prácticas de seguridad, modularidad y experiencia de usuario.
+  </p>
+
+  <h2 class="section">3.2 Objetivos Específicos</h2>
+
+  <h4 class="section">Implementar sistema de autenticación seguro</h4>
+  <p>
+    Se desarrollará un flujo completo de registro, verificación por email, inicio de sesión, recuperación y cambio de contraseña. Las contraseñas se almacenarán con <code>password_hash()</code> (bcrypt). La gestión de sesiones se realizará mediante PHP sessions nativas. El acceso por email incluirá códigos numéricos de 6 dígitos con UNIQUE constraint en base de datos y loop de reintentos en la generación. Se incorporará protección CSRF en el formulario de login y throttling de intentos fallidos mediante fichero JSON.
+  </p>
+
+  <h4 class="section">Desarrollar el generador de rutinas personalizado</h4>
+  <p>
+    Se implementará un asistente paso a paso (wizard) que guíe al usuario en la selección de su perfil físico y objetivos. El flujo presentará 5 pasos para usuarios no autenticados (sexo, edad, días de entrenamiento, tipo de cuerpo y meta) y 3 pasos para usuarios autenticados (cuyos datos de sexo y edad se recuperan del perfil). El resultado se persistirá en 4 tablas relacionadas (<code>rutinas</code>, <code>rutina_objetivos</code>, <code>rutina_dias</code>, <code>rutina_grupos_musculares</code>). Para usuarios no autenticados, el plan se protegerá mediante paywall con blur y el resultado se recuperará tras el login desde localStorage.
+  </p>
+
+  <h4 class="section">Integrar asistente de IA (FitBot)</h4>
+  <p>
+    Se integrará la API de Groq utilizando el modelo <code>llama-3.3-70b-versatile</code> como chatbot de fitness embebido en la interfaz. El sistema construirá un contexto personalizado a partir del perfil del usuario autenticado (nombre, género, edad, IMC calculado, plan activo y rutinas guardadas), de modo que las respuestas sean específicas y pertinentes. Se implementará truncado de historial para mantener el payload bajo 15 KB, y se gestionarán errores de conexión, timeouts y respuestas inválidas de la API.
+  </p>
+
+  <h4 class="section">Implementar sistema de pagos con Stripe</h4>
+  <p>
+    La plataforma ofrecerá tres niveles de suscripción — Básico (€5/mes), Pro (€12/mes) y Elite (€20/mes) — procesados mediante Stripe Checkout. Se implementarán webhooks para sincronizar el estado de las suscripciones en tiempo real. Cada plan tendrá restricciones de acceso configurables: número máximo de rutinas guardadas y acceso al catálogo de ejercicios. Los usuarios podrán cancelar su suscripción desde el perfil.
+  </p>
+
+  <h4 class="section">Construir panel de administración</h4>
+  <p>
+    Se desarrollará un panel de administración accesible únicamente para usuarios con rol <code>admin</code> o <code>manager</code>. El panel permitirá listar y buscar usuarios con filtros, editar sus datos, cambiar roles y bloquear o desbloquear cuentas. También incluirá una herramienta de envío de emails en lote, el visor de logs de aplicación (<code>adminlogs.php</code>), control del modo de mantenimiento y visibilidad del estado de los servicios externos.
+  </p>
+
+  <h4 class="section">Configurar internacionalización y UX</h4>
+  <p>
+    La interfaz estará disponible en español e inglés mediante un sistema i18n propio implementado en PHP, con ficheros de traducción en <code>assets/lang/</code>. Se desarrollará un sistema de temas oscuro/claro persistente en localStorage. Se incluirá un banner de cookies con aceptación/rechazo granular y páginas legales completas. El diseño será totalmente responsive (Bootstrap 5.3), y se incorporará una PWA básica con Service Worker que no cachea páginas dinámicas.
+  </p>
+
+  <h4 class="section">Despliegue y optimización para producción</h4>
+  <p>
+    El despliegue se realizará en hosting compartido (no Docker). Se desarrollará una herramienta de minificación de assets (<code>tools/minify_assets.php</code>) que genera versiones comprimidas de CSS y JS en <code>assets/min/</code>. Apache servirá automáticamente los assets minificados en producción mediante reglas <code>.htaccess</code>. La gestión de variables de entorno se realizará mediante dos ficheros diferenciados: <code>assets/.env.public</code> para producción y <code>assets/.env.local</code> para sobreescrituras locales.
+  </p>
+
+  <h2 class="section">3.3 Requisitos Funcionales y No Funcionales</h2>
+
+  <h4 class="section">Funcionales</h4>
+  <ul>
+    <li>Usuarios pueden registrarse con validación de datos físicos y verificación por email.</li>
+    <li>Usuarios pueden iniciar sesión, recuperar y cambiar su contraseña.</li>
+    <li>Usuarios pueden generar y guardar rutinas de entrenamiento personalizadas.</li>
+    <li>Usuarios pueden consultar el catálogo de ejercicios por grupo muscular.</li>
+    <li>Usuarios pueden interactuar con el asistente FitBot en lenguaje natural.</li>
+    <li>Usuarios pueden suscribirse a un plan de pago y cancelarlo desde el perfil.</li>
+    <li>Administradores pueden gestionar usuarios, roles, cuentas, emails y mantenimiento.</li>
+    <li>La interfaz se adapta entre español e inglés y entre tema oscuro y claro.</li>
+  </ul>
+
+  <h4 class="section">No Funcionales</h4>
+  <ul>
+    <li><strong>Seguridad:</strong> contraseñas hasheadas, tokens en variables de entorno, protección CSRF y throttling de login.</li>
+    <li><strong>Escalabilidad:</strong> arquitectura modular con init-files, base de datos normalizada en 7+ tablas relacionales.</li>
+    <li><strong>Disponibilidad:</strong> uptime objetivo ≥99 % en hosting compartido; modo de mantenimiento controlable sin downtime.</li>
+    <li><strong>Rendimiento:</strong> assets minificados, logging centralizado, caché de status (TTL 5 min).</li>
+    <li><strong>Compatibilidad:</strong> responsive para móvil, tablet y escritorio; compatible con navegadores modernos.</li>
+  </ul>
+</div>
+<div class="page-number">5</div>
+
+<!-- ==================== 4. DESARROLLO ==================== -->
+<div class="page">
+  <h1 class="section">4. DESARROLLO DEL PROYECTO</h1>
+  <hr class="section-break">
+
+  <h2 class="section">4.1 Revisión Bibliográfica</h2>
+
+  <h3 class="section">4.1.1 State of the art</h3>
+
+  <h4 class="section">Plataformas de fitness existentes</h4>
+
+  <p>
+    El mercado de aplicaciones de fitness personalizadas está dominado por soluciones como MyFitnessPal, Freeletics y Nike Training Club. MyFitnessPal centra su propuesta en el seguimiento nutricional y calórico, mientras que Freeletics y Nike TC ofrecen rutinas predefinidas con lógica de adaptación limitada. Ninguna de estas plataformas combina la generación dinámica de rutinas a partir del perfil físico completo del usuario con un asistente de IA conversacional integrado en la misma sesión.
+  </p>
+
+  <p>
+    Desde el punto de vista tecnológico, la mayoría de estas soluciones se apoyan en stacks modernos (React/React Native, Node.js, APIs propias de ML) que quedan fuera del alcance razonable de un proyecto de ciclo formativo. JavaFit demuestra que es posible ofrecer una experiencia de usuario comparable utilizando tecnologías web estándar accesibles desde el primer año de formación.
+  </p>
+
+  <h4 class="section">Modelos de lenguaje abiertos para fitness</h4>
+
+  <p>
+    La integración de LLMs en aplicaciones web ha experimentado un crecimiento acelerado desde 2023. Groq ofrece inferencia de alta velocidad sobre modelos open-source como Llama 3, con tiempos de respuesta inferiores a 500 ms para la mayoría de consultas. El modelo <code>llama-3.3-70b-versatile</code> ofrece capacidades comparables a GPT-3.5 para dominios de conocimiento acotados como el fitness, con la ventaja de ser accesible mediante una API gratuita en desarrollo.
+  </p>
+
+  <p>
+    La siguiente tabla compara JavaFit con plataformas de fitness existentes:
+  </p>
+
+  <table>
+    <tr>
+      <th>Aspecto</th>
+      <th>MyFitnessPal</th>
+      <th>Freeletics</th>
+      <th>JavaFit</th>
+    </tr>
+    <tr>
+      <td>Backend</td>
+      <td>Propietario (Node/Python)</td>
+      <td>Propietario (Ruby/Go)</td>
+      <td>PHP 8.x + Apache</td>
+    </tr>
+    <tr>
+      <td>BD</td>
+      <td>PostgreSQL + NoSQL</td>
+      <td>PostgreSQL</td>
+      <td>MariaDB (relacional)</td>
+    </tr>
+    <tr>
+      <td>Frontend</td>
+      <td>React Native</td>
+      <td>React / App nativa</td>
+      <td>Bootstrap + Vanilla JS</td>
+    </tr>
+    <tr>
+      <td>IA / Asistente</td>
+      <td>No (seguimiento numérico)</td>
+      <td>Algoritmo interno</td>
+      <td>Groq API (Llama 3.3)</td>
+    </tr>
+    <tr>
+      <td>Pagos</td>
+      <td>Stripe / App Store</td>
+      <td>Stripe / App Store</td>
+      <td>Stripe Checkout</td>
+    </tr>
+    <tr>
+      <td>i18n</td>
+      <td>Sí (múltiple)</td>
+      <td>Sí (múltiple)</td>
+      <td>ES / EN (custom PHP)</td>
+    </tr>
+    <tr>
+      <td>Rutinas personalizadas</td>
+      <td>Parcial (seguimiento)</td>
+      <td>Sí (algoritmo propio)</td>
+      <td>Sí (wizard 5 pasos)</td>
+    </tr>
+    <tr>
+      <td>Despliegue</td>
+      <td>Cloud propietario</td>
+      <td>Cloud propietario</td>
+      <td>Hosting compartido</td>
+    </tr>
+  </table>
+</div>
+<div class="page-number">6</div>
+
+<div class="page">
+  <h2 class="section">4.2 Materiales y Métodos</h2>
+
+  <h3 class="section">4.2.1 Stack Tecnológico Seleccionado</h3>
+
+  <h4 class="section">Backend</h4>
+
+  <table>
+    <tr><th>Componente</th><th>Tecnología</th></tr>
+    <tr><td>Lenguaje</td><td>PHP 8.x</td></tr>
+    <tr><td>Servidor web</td><td>Apache (XAMPP local / hosting compartido en prod)</td></tr>
+    <tr><td>Base de datos</td><td>MariaDB</td></tr>
+    <tr><td>ORM / Acceso a DB</td><td>MySQLi nativo (prepared statements)</td></tr>
+    <tr><td>Gestión de entorno</td><td>vlucas/phpdotenv ^5.6</td></tr>
+    <tr><td>Gestor de dependencias</td><td>Composer</td></tr>
+    <tr><td>Email</td><td>PHPMailer ^7.0</td></tr>
+    <tr><td>Pagos</td><td>Stripe PHP SDK ^20.0</td></tr>
+    <tr><td>IA / Chatbot</td><td>Groq API — llama-3.3-70b-versatile</td></tr>
+  </table>
+
+  <h4 class="section">Frontend</h4>
+
+  <table>
+    <tr><th>Componente</th><th>Tecnología</th></tr>
+    <tr><td>Framework CSS</td><td>Bootstrap 5.3</td></tr>
+    <tr><td>Lenguajes</td><td>HTML5, CSS3, Vanilla JavaScript</td></tr>
+    <tr><td>Temas</td><td>CSS custom properties (dark / light mode)</td></tr>
+    <tr><td>PWA</td><td>Service Worker (sw.js) — no cachea páginas dinámicas</td></tr>
+    <tr><td>Minificación</td><td>tools/minify_assets.php → assets/min/</td></tr>
+    <tr><td>Diseño</td><td>Figma, Canva, Adobe Color</td></tr>
+  </table>
+
+  <h3 class="section">4.2.2 Metodología de Desarrollo</h3>
+
+  <h4 class="section">Fase 1: Diseño y Arquitectura</h4>
+  <p>
+    Esta fase comprende la definición del esquema relacional de la base de datos, el diseño de los flujos de usuario (registro, generación de rutinas, pago), la maquetación de las vistas principales en Figma y la planificación de la estructura de ficheros del proyecto. Se adoptó un patrón de separación de lógica PHP en ficheros <em>init</em> separados del HTML, manteniendo cada root file limpio y enfocado en la presentación.
+  </p>
+
+  <h4 class="section">Fase 2: Implementación Backend</h4>
+  <p>
+    Se construyó el sistema de autenticación completo: registro con verificación por email, login con CSRF y throttling, recuperación y cambio de contraseña. Se desarrolló <code>connection.php</code> como bootstrap central que inicializa la sesión, la conexión a la base de datos y los guards de mantenimiento. Se implementó el motor de generación y persistencia de rutinas, el sistema de email con fallback SMTP y la integración de Stripe con webhooks.
+  </p>
+
+  <h4 class="section">Fase 3: Integración de IA y Pagos</h4>
+  <p>
+    Se integró FitBot, el asistente de fitness basado en Groq API. El chatbot construye dinámicamente un prompt de sistema que incluye los datos físicos del usuario autenticado (nombre, género, edad, altura, peso, IMC calculado y plan activo), permitiendo respuestas contextualizadas. Se implementó la lógica completa de suscripciones Stripe: checkout, webhooks de confirmación de pago y cancelación desde el perfil.
+  </p>
+
+  <h4 class="section">Fase 4: Frontend e Internacionalización</h4>
+  <p>
+    Se desarrollaron todas las vistas con Bootstrap 5.3 y estilos custom por página. Se implementó el sistema i18n propio: función de traducción en <code>assets/php/lang.php</code>, ficheros de cadenas en <code>assets/lang/es.php</code> y <code>assets/lang/en.php</code>, y detección de idioma por sesión con <code>header_init.php</code> que preserva todos los parámetros GET en los enlaces de cambio de idioma. Se añadió el modo oscuro/claro con persistencia en localStorage y transiciones CSS suaves.
+  </p>
+
+  <h4 class="section">Fase 5: Hardening, Optimización y Despliegue</h4>
+  <p>
+    Se centralizó el logging en <code>assets/logs/app.log</code> mediante la función <code>appLog()</code>. Se añadió <code>adminlogs.php</code> para la inspección de logs desde el panel. Se implementó el modo de mantenimiento con bypass para administradores. Se desarrolló la herramienta de minificación de assets. El despliegue en hosting compartido implicó la configuración de dos ficheros de entorno diferenciados y reglas <code>.htaccess</code> para la entrega de assets minificados en producción.
+  </p>
+
+  <h3 class="section">4.2.3 Herramientas de Desarrollo</h3>
+  <ul>
+    <li><strong>VSCode</strong> con extensiones para PHP, Bootstrap, Git</li>
+    <li><strong>XAMPP</strong> para entorno local (Apache + MariaDB + PHP)</li>
+    <li><strong>Git + GitHub</strong> para control de versiones (rama <code>Dev</code> → <code>main</code>)</li>
+    <li><strong>Composer</strong> para gestión de dependencias PHP</li>
+    <li><strong>phpMyAdmin</strong> para inspección y gestión de base de datos</li>
+    <li><strong>Postman</strong> para testing de endpoints PHP y webhooks Stripe</li>
+    <li><strong>Stripe CLI</strong> para reenvío de webhooks a localhost en desarrollo</li>
+    <li><strong>Figma / Canva</strong> para maquetación y diseño visual</li>
+    <li><strong>Groq Playground</strong> para ajuste de prompts del chatbot</li>
+    <li><strong>Hosting compartido</strong> para despliegue en producción</li>
+  </ul>
+</div>
+<div class="page-number">7</div>
+
+<!-- ==================== 4.2.4 WIREFRAMES ==================== -->
+<div class="page">
+  <h2 class="section">4.2.4 Wireframes — Diseño Inicial</h2>
+
+  <p>
+    El proceso de diseño comenzó con la elaboración de wireframes de baja fidelidad para establecer la jerarquía visual, los flujos de navegación y la disposición de los componentes principales de la plataforma. Los wireframes fueron realizados en Figma y cubren las vistas clave en versión escritorio y móvil. En esta fase no se aplicó color ni tipografía definitiva: el objetivo era validar la estructura y la distribución del espacio antes de avanzar al prototipo de alta fidelidad.
+  </p>
+
+  <h4 class="section">Versión Escritorio</h4>
+
+  <div class="img-row">
+    <div class="img-figure">
+      <img src="images/wireframes/image.png" alt="Wireframe home hero desktop">
+      <div class="img-caption">Fig. W1 — Hero section: navegación + área CTA principal</div>
+    </div>
+    <div class="img-figure">
+      <img src="images/wireframes/image2.png" alt="Wireframe sección contenido imagen izquierda">
+      <div class="img-caption">Fig. W2 — Sección contenido (imagen izq. / texto dcha.)</div>
+    </div>
+    <div class="img-figure">
+      <img src="images/wireframes/image3.png" alt="Wireframe sección con navegación inferior">
+      <div class="img-caption">Fig. W3 — Sección alternada con pie de navegación</div>
+    </div>
+  </div>
+
+  <div class="img-row">
+    <div class="img-figure">
+      <img src="images/wireframes/image4.png" alt="Wireframe texto izquierda imagen derecha">
+      <div class="img-caption">Fig. W4 — Sección texto izq. / imagen dcha.</div>
+    </div>
+    <div class="img-figure">
+      <img src="images/wireframes/image5.png" alt="Wireframe imagen izquierda texto derecha">
+      <div class="img-caption">Fig. W5 — Sección imagen izq. / texto dcha. (alternado)</div>
+    </div>
+    <div class="img-figure">
+      <img src="images/wireframes/image6.png" alt="Wireframe formulario contacto registro">
+      <div class="img-caption">Fig. W6 — Vista formulario de registro / contacto</div>
+    </div>
+  </div>
+
+  <h4 class="section">Versión Móvil</h4>
+
+  <div class="img-row" style="justify-content:center; gap:8mm;">
+    <div class="img-figure" style="max-width:52mm;">
+      <img src="images/wireframes/image8.png" alt="Wireframe móvil home v1">
+      <div class="img-caption">Fig. W7 — Home móvil (esquema base)</div>
+    </div>
+    <div class="img-figure" style="max-width:52mm;">
+      <img src="images/wireframes/image9.png" alt="Wireframe móvil sección contenido">
+      <div class="img-caption">Fig. W8 — Sección de contenido en móvil</div>
+    </div>
+    <div class="img-figure" style="max-width:52mm;">
+      <img src="images/wireframes/imagea.png" alt="Wireframe móvil con color corporativo">
+      <div class="img-caption">Fig. W9 — Prototipo móvil con color corporativo</div>
+    </div>
+  </div>
+</div>
+<div class="page-number">8</div>
+
+<!-- ==================== 4.2.5 GANTT ==================== -->
+<div class="page">
+  <h2 class="section">4.2.5 Planificación Temporal — Diagrama de Gantt</h2>
+
+  <p>
+    El proyecto se estructuró en seis fases con una duración total estimada de 35 semanas (octubre 2025 — mayo 2026). Las fases de desarrollo front-end y back-end se ejecutan en paralelo tras la finalización del diseño, lo que permite reducir el tiempo total del proyecto aproximadamente en 8 semanas respecto a una ejecución totalmente secuencial.
+  </p>
+
+  <div class="gantt-wrap">
+    <div class="gantt-timeline">
+      <span class="gantt-month-label">Oct 25</span>
+      <span class="gantt-month-label">Nov 25</span>
+      <span class="gantt-month-label">Dic 25</span>
+      <span class="gantt-month-label">Ene 26</span>
+      <span class="gantt-month-label">Feb 26</span>
+      <span class="gantt-month-label">Mar 26</span>
+      <span class="gantt-month-label">Abr 26</span>
+      <span class="gantt-month-label">May 26</span>
+    </div>
+
+    <div class="gantt-row">
+      <div class="gantt-phase-label">1. Planificación<br><em>(4 semanas)</em></div>
+      <div class="gantt-track">
+        <div class="gantt-grid-lines"><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div></div>
+        <div class="gantt-bar" style="left:0%;width:12.5%;background:#6a5acd;">Plan.</div>
+      </div>
+    </div>
+
+    <div class="gantt-row">
+      <div class="gantt-phase-label">2. Diseño del Sistema<br><em>(6 semanas)</em></div>
+      <div class="gantt-track">
+        <div class="gantt-grid-lines"><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div></div>
+        <div class="gantt-bar" style="left:12.5%;width:18.75%;background:#4a7fc4;">Diseño</div>
+      </div>
+    </div>
+
+    <div class="gantt-row">
+      <div class="gantt-phase-label">3. Desarrollo Front-End<br><em>(8 semanas)</em></div>
+      <div class="gantt-track">
+        <div class="gantt-grid-lines"><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div></div>
+        <div class="gantt-bar" style="left:31.25%;width:25%;background:#3a9f6e;">Front-End</div>
+      </div>
+    </div>
+
+    <div class="gantt-row">
+      <div class="gantt-phase-label">4. Desarrollo Back-End<br><em>(9 semanas)</em></div>
+      <div class="gantt-track">
+        <div class="gantt-grid-lines"><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div></div>
+        <div class="gantt-bar" style="left:31.25%;width:28.125%;background:#c97b3a;">Back-End</div>
+      </div>
+    </div>
+
+    <div class="gantt-row">
+      <div class="gantt-phase-label">5. Pruebas del Sistema<br><em>(4 semanas)</em></div>
+      <div class="gantt-track">
+        <div class="gantt-grid-lines"><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div></div>
+        <div class="gantt-bar" style="left:59.375%;width:12.5%;background:#c94a4a;">Pruebas</div>
+      </div>
+    </div>
+
+    <div class="gantt-row">
+      <div class="gantt-phase-label">6. Despliegue y Entrega<br><em>(4 semanas)</em></div>
+      <div class="gantt-track">
+        <div class="gantt-grid-lines"><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div></div>
+        <div class="gantt-bar" style="left:75%;width:12.5%;background:#3a9fc9;">Despliegue</div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="section">Resumen de Fases y Dependencias</h4>
+
+  <table>
+    <tr>
+      <th>Fase</th>
+      <th>Duración</th>
+      <th>Período</th>
+      <th>Dependencia</th>
+    </tr>
+    <tr>
+      <td>1. Planificación del proyecto</td>
+      <td>4 semanas</td>
+      <td>Octubre 2025</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>2. Diseño del sistema</td>
+      <td>6 semanas</td>
+      <td>Nov — Dic 2025</td>
+      <td>Fase 1</td>
+    </tr>
+    <tr>
+      <td>3. Desarrollo Front-End</td>
+      <td>8 semanas</td>
+      <td>Dic 2025 — Feb 2026</td>
+      <td>Fase 2</td>
+    </tr>
+    <tr>
+      <td>4. Desarrollo Back-End</td>
+      <td>9 semanas</td>
+      <td>Dic 2025 — Feb 2026</td>
+      <td>Fase 2 (paralelo con Fase 3)</td>
+    </tr>
+    <tr>
+      <td>5. Pruebas del sistema</td>
+      <td>4 semanas</td>
+      <td>Mar — Abr 2026</td>
+      <td>Fases 3 y 4 completadas</td>
+    </tr>
+    <tr>
+      <td>6. Despliegue y entrega final</td>
+      <td>4 semanas</td>
+      <td>Abr — May 2026</td>
+      <td>Fase 5</td>
+    </tr>
+  </table>
+
+  <p>
+    La ejecución en paralelo de las fases 3 y 4 fue posible gracias a la separación clara de responsabilidades en el equipo: los perfiles orientados a diseño e interfaz lideraron el front-end, mientras los perfiles de lógica de servidor y base de datos lideraron el back-end. La integración progresiva de ambas capas se realizó a partir de la semana 17, durante las sesiones de sincronización semanales del equipo.
+  </p>
+</div>
+<div class="page-number">9</div>
+
+<!-- ==================== 4.3 RESULTADOS ==================== -->
+<div class="page">
+  <h2 class="section">4.3 Resultados y Análisis</h2>
+
+  <h3 class="section">4.3.1 Características Implementadas</h3>
+
+  <h4 class="section">Seguridad y Autenticación</h4>
+  <p>
+    El sistema de autenticación cubre el ciclo completo del usuario: registro con validación de datos físicos, verificación de cuenta mediante código de 6 dígitos enviado por email, inicio de sesión con CSRF token y throttling basado en fichero JSON, recuperación de contraseña mediante código temporal y cambio de contraseña autenticado. Las contraseñas se almacenan con <code>password_hash()</code> (bcrypt). El panel de administración permite bloquear cuentas; los usuarios bloqueados son redirigidos a <code>bloqueado.php</code> desde <code>connection.php</code>.
+  </p>
+
+  <h4 class="section">Generación de Rutinas Personalizadas</h4>
+  <p>
+    El wizard de selección de rutina guía al usuario a través de hasta 5 pasos con imágenes visuales dinámicas que se actualizan según las selecciones. Para usuarios autenticados, los datos de sexo y edad se recuperan automáticamente del perfil, reduciendo el flujo a 3 pasos. El resultado generado se persiste en 4 tablas relacionadas, permitiendo su consulta posterior en <code>mirutina.php</code>. Los usuarios no autenticados ven el resultado protegido por un paywall; al autenticarse, el resultado se recupera desde localStorage y se guarda en base de datos si el plan lo permite. La eliminación de la rutina se gestiona desde el perfil mediante <code>eliminar_rutina.php</code>.
+  </p>
+
+  <h4 class="section">Catálogo de Ejercicios</h4>
+  <p>
+    El catálogo cubre 8 grupos musculares: abdomen, bíceps, tríceps, pectorales, espalda, hombros, piernas y gemelos, accesibles también mediante una vista interactiva de cuerpo humano en SVG (<code>cuerpo.php</code>). El acceso al catálogo completo está restringido según el plan de suscripción activo.
+  </p>
+
+  <h4 class="section">Asistente de IA — FitBot</h4>
+  <p>
+    FitBot es el asistente conversacional de JavaFit, integrado como widget flotante en la interfaz. Cada solicitud construye un prompt de sistema que incluye el perfil físico completo del usuario autenticado: nombre, género, edad calculada desde <code>fecha_nacimiento</code>, altura, peso, IMC (con categoría textual: bajo peso / normal / sobrepeso / obesidad), plan activo y rutinas guardadas. El historial de conversación se trunca automáticamente cuando el payload supera 15 KB. El chatbot responde en el idioma del usuario y se limita al dominio de fitness y la plataforma.
+  </p>
+
+  <h4 class="section">Sistema de Suscripciones (Stripe)</h4>
+  <p>
+    Los planes se presentan en <code>planes.php</code> con tres niveles diferenciados. El flujo de pago redirige al usuario a Stripe Checkout y, tras la confirmación, el webhook actualiza el estado de la suscripción en la tabla <code>suscripciones</code>. Las restricciones de acceso se leen en tiempo real desde la suscripción activa del usuario: número máximo de rutinas guardadas y alcance del acceso al catálogo. La cancelación elimina la suscripción activa desde la vista de perfil.
+  </p>
+
+  <h4 class="section">Panel de Administración</h4>
+  <p>
+    El panel (<code>adminpanel.php</code>) muestra una tabla paginada de usuarios con búsqueda por nombre, email o rol. Los administradores pueden editar todos los campos del perfil de usuario incluyendo el rol; los managers ven el rol como campo oculto sin posibilidad de modificarlo. El bloqueo/desbloqueo de cuentas se gestiona con botones de anchura fija para evitar saltos de layout. El panel incluye un módulo de envío de emails en lote a grupos de usuarios y el visor de logs de aplicación.
+  </p>
+
+  <h4 class="section">Sistema de Email</h4>
+  <p>
+    Todos los emails transaccionales se procesan a través de <code>sendMail()</code> en <code>assets/php/enviarcorreos.php</code>. El sistema soporta SMTP primario con fallback automático a un SMTP secundario en caso de fallo. La selección del método de cifrado (STARTTLS o SMTPS) se determina automáticamente según el puerto configurado (587 → STARTTLS, 465 → SMTPS). Los emails incluyen plantillas HTML con diseño consistente y versión de texto plano.
+  </p>
+
+  <h4 class="section">Infraestructura y Operaciones</h4>
+  <p>
+    El logging centralizado escribe todos los eventos relevantes (errores PHP, fallos de autenticación, errores de email, excepciones del chatbot) en <code>assets/logs/app.log</code> con marca temporal, nivel, método HTTP, URI e IP del cliente. La página <code>status.php</code> comprueba la disponibilidad de la base de datos, el propio sitio, Groq y Stripe con un caché de 5 minutos. El modo de mantenimiento se activa/desactiva desde el panel y permite el bypass automático para administradores autenticados, así como el acceso libre a <code>login.php</code> y <code>status.php</code>.
+  </p>
+
+  <h3 class="section">4.3.2 Estructura de la Base de Datos</h3>
+
+  <table>
+    <tr><th>Tabla</th><th>Propósito</th></tr>
+    <tr><td><code>usuarios</code></td><td>Datos de usuario, perfil físico, rol, estado</td></tr>
+    <tr><td><code>planes</code></td><td>Definición de los niveles de suscripción y sus límites</td></tr>
+    <tr><td><code>suscripciones</code></td><td>Relación usuario-plan, estado Stripe, fechas</td></tr>
+    <tr><td><code>rutinas</code></td><td>Rutinas generadas por usuario</td></tr>
+    <tr><td><code>rutina_objetivos</code></td><td>Objetivos asociados a cada rutina</td></tr>
+    <tr><td><code>rutina_dias</code></td><td>Días de entrenamiento planificados</td></tr>
+    <tr><td><code>rutina_grupos_musculares</code></td><td>Grupos musculares por día de rutina</td></tr>
+  </table>
+
+  <h3 class="section">4.3.3 Análisis de Implementación</h3>
+
+  <h4 class="section">Decisiones Arquitectónicas</h4>
+  <ol>
+    <li>
+      <strong>Patrón init-files</strong> — Cada fichero root PHP contiene únicamente el include del init correspondiente (<code>require_once 'assets/php/&lt;name&gt;_init.php'</code>). El init concentra toda la lógica PHP. Esto facilita el testing, la reutilización y mantiene el HTML limpio.
+    </li>
+    <li>
+      <strong>Dos ficheros de entorno</strong> (<code>.env.public</code> + <code>.env.local</code>) — El entorno local puede sobreescribir cualquier valor del entorno de producción sin modificar el fichero de producción, eliminando el riesgo de commits accidentales con credenciales reales.
+    </li>
+    <li>
+      <strong>MySQLi nativo vs ORM</strong> — Se descartó el uso de un ORM completo (Eloquent, Doctrine) en favor de prepared statements nativos de MySQLi, reduciendo la curva de aprendizaje y el overhead de dependencias en un proyecto de ciclo formativo.
+    </li>
+    <li>
+      <strong>Groq sobre OpenAI</strong> — Groq ofrece latencia de inferencia notablemente menor (~10× más rápido en tokens/s) y acceso gratuito en desarrollo, haciendo viable la integración del chatbot en tiempo real sin coste prohibitivo.
+    </li>
+  </ol>
+
+  <h4 class="section">Desafíos Resueltos</h4>
+  <ol>
+    <li>
+      <strong>Problema:</strong> Colisiones de código de verificación en alta concurrencia.<br>
+      <strong>Solución:</strong> UNIQUE constraint en columna <code>codigo</code> + loop de reintentos hasta 10 intentos con códigos regenerados.
+    </li>
+    <li>
+      <strong>Problema:</strong> Contexto del chatbot demasiado largo para la API.<br>
+      <strong>Solución:</strong> Truncado automático del historial mientras el payload supere 15 KB, eliminando los mensajes más antiguos primero.
+    </li>
+    <li>
+      <strong>Problema:</strong> SMTP primario no disponible en producción.<br>
+      <strong>Solución:</strong> sendMail() implementa fallback automático a SMTP secundario en caso de fallo del primario.
+    </li>
+    <li>
+      <strong>Problema:</strong> Service Worker cacheaba páginas PHP dinámicas, causando sesiones desactualizadas.<br>
+      <strong>Solución:</strong> Estrategia "network-only" para todas las rutas <code>.php</code> y rutas de administración; solo se cachean assets estáticos.
+    </li>
+    <li>
+      <strong>Problema:</strong> Diferencia de entornos local/producción en SMTP (puerto/cifrado).<br>
+      <strong>Solución:</strong> Detección automática del método de cifrado por puerto (<code>ENCRYPTION_STARTTLS</code> para 587, <code>ENCRYPTION_SMTPS</code> para 465) sin configuración adicional.
+    </li>
+  </ol>
+</div>
+<div class="page-number">10</div>
+
+<!-- ==================== 4.3.4 MOCKUPS ==================== -->
+<div class="page">
+  <h3 class="section">4.3.4 MockUps — Prototipo Visual Final</h3>
+
+  <p>
+    A continuación se presentan los mockups de alta fidelidad elaborados en Figma y Canva, que representan el diseño visual definitivo de JavaFit antes de su implementación. Los mockups materializan la identidad de marca de la plataforma: paleta oscura con acentos en morado corporativo, tipografía en negrita para los elementos de llamada a la acción, y fotografías de alta calidad como recurso visual principal.
+  </p>
+
+  <h4 class="section">Página de Inicio — Versión Escritorio (PC)</h4>
+
+  <div class="img-row">
+    <div class="img-figure">
+      <img src="images/mockups/image.png" alt="MockUp home hero escritorio">
+      <div class="img-caption">Fig. M1 — Hero section: «Ponte fuerte con un solo click JavaFit»</div>
+    </div>
+    <div class="img-figure">
+      <img src="images/mockups/image14.png" alt="MockUp sección Sobre JavaFit">
+      <div class="img-caption">Fig. M2 — Sección «Sobre JavaFit» (imagen + texto descriptivo)</div>
+    </div>
+  </div>
+
+  <div class="img-row">
+    <div class="img-figure">
+      <img src="images/mockups/imagee.png" alt="MockUp sección Comunidad">
+      <div class="img-caption">Fig. M3 — Sección «Comunidad» con fotografía de grupo</div>
+    </div>
+    <div class="img-figure">
+      <img src="images/mockups/imagef.png" alt="MockUp sección Motivación">
+      <div class="img-caption">Fig. M4 — Sección «Motivación» (atleta + mensaje inspiracional)</div>
+    </div>
+    <div class="img-figure">
+      <img src="images/mockups/image10.png" alt="MockUp sección Resultados">
+      <div class="img-caption">Fig. M5 — Sección «Resultados» (imagen izquierda / texto derecha)</div>
+    </div>
+  </div>
+
+</div>
+<div class="page-number">11</div>
+
+<div class="page">
+  <h4 class="section">Páginas Internas y Versiones Responsive</h4>
+
+  <div class="img-row">
+    <div class="img-figure">
+      <img src="images/mockups/image11.png" alt="MockUp Acerca de JavaFit con foto del equipo">
+      <div class="img-caption">Fig. M6 — «Acerca de JavaFit» — foto del equipo de desarrollo</div>
+    </div>
+    <div class="img-figure">
+      <img src="images/mockups/image12.png" alt="MockUp perfil entrenador fundador">
+      <div class="img-caption">Fig. M7 — Perfil del entrenador / fundador de la plataforma</div>
+    </div>
+  </div>
+
+  <div class="img-row">
+    <div class="img-figure">
+      <img src="images/mockups/image8.png" alt="MockUp página planes de pago">
+      <div class="img-caption">Fig. M8 — Página «Planes» (Silver / Gold / Platinum Membership)</div>
+    </div>
+    <div class="img-figure">
+      <img src="images/mockups/image13.png" alt="MockUp wizard generación de rutina">
+      <div class="img-caption">Fig. M9 — Wizard «Crea tu cuerpo deseado» — selector de grupo de edad</div>
+    </div>
+  </div>
+</div>
+<div class="page-number">12</div>
+
+<div class="page">
+  <h4 class="section">Versión Móvil</h4>
+
+  <p>
+    Los mockups móviles demuestran la completa adaptación responsive de JavaFit: el menú de navegación se convierte en hamburguesa, el hero ocupa la pantalla completa con texto superpuesto y los botones CTA se amplían para facilitar la interacción táctil.
+  </p>
+
+  <div class="img-row" style="justify-content:center; gap:8mm;">
+    <div class="img-figure" style="max-width:54mm;">
+      <img src="images/mockups/image1b.png" alt="MockUp móvil home hero">
+      <div class="img-caption">Fig. M10 — Home móvil — hero section</div>
+    </div>
+    <div class="img-figure" style="max-width:54mm;">
+      <img src="images/mockups/image1c.png" alt="MockUp móvil sección interior">
+      <div class="img-caption">Fig. M11 — Sección interior (móvil)</div>
+    </div>
+    <div class="img-figure" style="max-width:54mm;">
+      <img src="images/mockups/image1d.png" alt="MockUp móvil contenido adicional">
+      <div class="img-caption">Fig. M12 — Contenido adicional (móvil)</div>
+    </div>
+  </div>
+
+  <h4 class="section">Versión Tablet</h4>
+
+  <p>
+    La versión tablet adapta el layout de escritorio a viewports de 768–1024 px: tipografía y márgenes reescalados, imágenes ajustadas en proporción y la misma jerarquía de contenidos.
+  </p>
+
+  <div class="img-row" style="justify-content:center; gap:6mm;">
+    <div class="img-figure" style="max-width:82mm;">
+      <img src="images/mockups/image15.png" alt="MockUp tablet home hero">
+      <div class="img-caption">Fig. M13 — Home versión tablet — hero section</div>
+    </div>
+    <div class="img-figure" style="max-width:82mm;">
+      <img src="images/mockups/image16.png" alt="MockUp tablet sección interior">
+      <div class="img-caption">Fig. M14 — Sección interior en tablet</div>
+    </div>
+  </div>
+
+  <h4 class="section">Comparativa: Wireframe → MockUp Final</h4>
+
+  <table>
+    <tr>
+      <th>Vista</th>
+      <th>Elemento</th>
+      <th>Wireframe</th>
+      <th>MockUp Final</th>
+    </tr>
+    <tr>
+      <td>Home hero</td>
+      <td>Fondo</td>
+      <td>Gris placeholder</td>
+      <td>Foto push-up oscura con overlay morado</td>
+    </tr>
+    <tr>
+      <td>Home hero</td>
+      <td>CTA</td>
+      <td>Rectángulo genérico</td>
+      <td>Botón morado «Regístrate» con sombra</td>
+    </tr>
+    <tr>
+      <td>Secciones</td>
+      <td>Imágenes</td>
+      <td>Icono de imagen gris</td>
+      <td>Fotografías premium de atletas en acción</td>
+    </tr>
+    <tr>
+      <td>Navegación</td>
+      <td>Menú</td>
+      <td>Barras de texto negras</td>
+      <td>Fuente blanca sobre header oscuro semi-transparente</td>
+    </tr>
+    <tr>
+      <td>Planes</td>
+      <td>Cards de precio</td>
+      <td>No incluido</td>
+      <td>Tarjetas Silver / Gold / Platinum con precios y features</td>
+    </tr>
+    <tr>
+      <td>Rutina</td>
+      <td>Wizard de selección</td>
+      <td>No incluido</td>
+      <td>Selección visual por grupo de edad con ilustraciones generadas por IA</td>
+    </tr>
+  </table>
+</div>
+<div class="page-number">13</div>
+
+<!-- ==================== 4.4 CONCLUSIONES ==================== -->
+<div class="page">
+  <h2 class="section">4.4 Conclusiones</h2>
+
+  <h3 class="section">4.4.1 Conclusiones Técnicas</h3>
+
+  <ol>
+    <li>
+      <strong>Viabilidad del stack PHP clásico en proyectos modernos:</strong> El desarrollo ha demostrado que PHP 8.x + Apache + MariaDB sigue siendo una combinación viable y suficiente para implementar funcionalidades de nivel producción: autenticación segura, IA conversacional, pagos en línea y PWA. La percepción de que PHP es "anticuado" no se sostiene cuando se aplican las prácticas correctas de modularidad, seguridad y separación de responsabilidades.
+    </li>
+    <li>
+      <strong>LLMs accesibles como diferenciador de producto:</strong> La integración de Groq con Llama 3.3 añade un valor diferencial real al producto con un coste de implementación bajo. El diseño del prompt con contexto de usuario personalizado demuestra que la calidad de la experiencia de IA depende más del prompt engineering que del tamaño del modelo.
+    </li>
+    <li>
+      <strong>Separación de entornos como práctica esencial:</strong> El patrón de dos ficheros de entorno (<code>.env.public</code> / <code>.env.local</code>) ha demostrado su valor al eliminar conflictos entre configuraciones locales y de producción a lo largo de todo el ciclo de desarrollo del equipo.
+    </li>
+    <li>
+      <strong>Modularidad via init-files:</strong> La extracción de la lógica PHP a ficheros init independientes ha facilitado la colaboración en equipo al reducir los conflictos de merge y mejorar la legibilidad de cada fichero root.
+    </li>
+  </ol>
+
+  <h3 class="section">4.4.2 Logros Alcanzados</h3>
+  <ul>
+    <li>Sistema de autenticación completo con verificación por email, CSRF y throttling</li>
+    <li>Generador de rutinas personalizadas en 5 pasos con persistencia en base de datos</li>
+    <li>Asistente FitBot con contexto de usuario en tiempo real (Groq / Llama 3.3)</li>
+    <li>Sistema de suscripciones Stripe con tres planes y webhooks de sincronización</li>
+    <li>Panel de administración completo con gestión de usuarios, roles y logs</li>
+    <li>Internacionalización ES/EN con sistema i18n propio y preservación de parámetros</li>
+    <li>Modo oscuro/claro con persistencia, PWA básica y banner de cookies</li>
+    <li>Logging centralizado y página de estado de servicios con caché</li>
+    <li>Modo de mantenimiento con bypass de administrador</li>
+    <li>Pipeline de minificación de assets y despliegue en hosting compartido</li>
+  </ul>
+
+  <h2 class="section">4.5 Líneas de Investigación Futuras</h2>
+
+  <h4 class="section">Migración a Framework Moderno</h4>
+  <p>
+    Una mejora natural sería migrar el backend a un framework PHP establecido como Laravel o Symfony, que aportaría un ORM completo (Eloquent), sistema de rutas declarativo, migraciones de base de datos versionadas y una arquitectura MVC más robusta. Esta migración permitiría escalar el equipo con mayor facilidad al seguir convenciones ampliamente conocidas en la industria.
+  </p>
+
+  <h4 class="section">App Nativa Móvil</h4>
+  <p>
+    La plataforma actual es responsive pero no cuenta con app nativa para iOS/Android. Una evolución natural sería desarrollar una aplicación móvil con React Native o Flutter que aproveche la API de JavaFit como backend, añadiendo notificaciones push para recordatorios de entrenamiento y seguimiento de progreso.
+  </p>
+
+  <h4 class="section">Generación de Rutinas con IA</h4>
+  <p>
+    El flujo actual de generación de rutinas utiliza un wizard de selección con opciones predefinidas. Una versión avanzada podría delegar la generación completa del plan al modelo de IA, que a partir del perfil físico del usuario crearía una rutina detallada con ejercicios específicos, series, repeticiones y progresión semanal.
+  </p>
+
+  <h3 class="section">4.5.1 Mejoras en funcionalidades de usuario</h3>
+
+  <h4 class="section">Seguimiento de Progreso</h4>
+  <ul>
+    <li>Registro de pesos levantados y repeticiones por sesión</li>
+    <li>Gráficas de progreso a lo largo del tiempo</li>
+    <li>Historial comparativo de múltiples rutinas</li>
+  </ul>
+
+  <h4 class="section">Comunidad y Social</h4>
+  <ul>
+    <li>Perfiles públicos con rutinas compartidas</li>
+    <li>Sistema de logros y gamificación</li>
+    <li>Foro de preguntas entre usuarios</li>
+  </ul>
+
+  <h4 class="section">Nutrición</h4>
+  <ul>
+    <li>Calculadora calórica integrada con el perfil físico</li>
+    <li>Planes de alimentación generados por IA según el objetivo del usuario</li>
+  </ul>
+
+  <h3 class="section">4.5.2 Mejoras de rendimiento</h3>
+
+  <h4 class="section">Caché de aplicación</h4>
+  <ul>
+    <li>Redis o Memcached para cachear sesiones y respuestas frecuentes</li>
+    <li>CDN para entrega de assets estáticos e imágenes de ejercicios</li>
+  </ul>
+
+  <h4 class="section">Base de datos</h4>
+  <ul>
+    <li>Migración a PostgreSQL para mayor robustez en queries complejas</li>
+    <li>Separación de logs en base de datos dedicada (vs fichero plano)</li>
+  </ul>
+
+  <h3 class="section">4.5.3 Mejoras en seguridad</h3>
+  <ul>
+    <li>Autenticación de dos factores (2FA) mediante TOTP</li>
+    <li>OAuth2 / login social (Google, GitHub)</li>
+    <li>Auditoría completa de acciones de administración en base de datos</li>
+    <li>Rate limiting en todos los endpoints de API (no solo login)</li>
+  </ul>
+
+  <h3 class="section">4.5.4 Mejoras de IA</h3>
+  <ul>
+    <li>Historial de conversación persistido en base de datos (actualmente solo en sesión)</li>
+    <li>Análisis de sentimiento para detectar desmotivación del usuario y ofrecer apoyo proactivo</li>
+    <li>Fine-tuning del modelo sobre datos de fitness en español para mejorar la precisión</li>
+  </ul>
+</div>
+<div class="page-number">14</div>
+
+<!-- ==================== 5. BIBLIOGRAFÍA ==================== -->
+<div class="page">
+  <h1 class="section">5. BIBLIOGRAFÍA Y REFERENCIAS</h1>
+  <hr class="section-break">
+
+  <h2 class="section">5.1 Referencias Citadas</h2>
+  <ul>
+    <li>Groq — Inferencia de alta velocidad para LLMs: <code>https://groq.com</code></li>
+    <li>Meta AI — Llama 3 (modelo base del chatbot): <code>https://llama.meta.com</code></li>
+    <li>Stripe — Documentación de Checkout y Webhooks: <code>https://stripe.com/docs</code></li>
+    <li>PHPMailer — Librería de email PHP: <code>https://github.com/PHPMailer/PHPMailer</code></li>
+    <li>Bootstrap 5.3 — Framework CSS responsive: <code>https://getbootstrap.com/docs/5.3</code></li>
+  </ul>
+
+  <h2 class="section">5.2 Bibliografía Complementaria</h2>
+  <ul>
+    <li>PHP Manual oficial: <code>https://www.php.net/manual/es/</code></li>
+    <li>MariaDB Knowledge Base: <code>https://mariadb.com/kb/en/</code></li>
+    <li>vlucas/phpdotenv: <code>https://github.com/vlucas/phpdotenv</code></li>
+    <li>stripe/stripe-php: <code>https://github.com/stripe/stripe-php</code></li>
+    <li>MDN Web Docs — Service Workers: <code>https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API</code></li>
+    <li>OWASP PHP Security Cheat Sheet: <code>https://cheatsheetseries.owasp.org/cheatsheets/PHP_Configuration_Cheat_Sheet.html</code></li>
+  </ul>
+
+  <h2 class="section">5.3 Herramientas y Software</h2>
+  <ul>
+    <li>XAMPP: <code>https://www.apachefriends.org/</code></li>
+    <li>Composer: <code>https://getcomposer.org/</code></li>
+    <li>Postman: <code>https://www.postman.com/</code></li>
+    <li>Stripe CLI: <code>https://stripe.com/docs/stripe-cli</code></li>
+    <li>Figma: <code>https://figma.com/</code></li>
+    <li>GitHub: <code>https://github.com/</code></li>
+  </ul>
+
+  <h2 class="section">5.4 Documentación del Proyecto</h2>
+  <ul>
+    <li>README.md — Guía de instalación y estructura del proyecto</li>
+    <li>assets/javafit.yaml — Schema SQL completo con datos de seed</li>
+    <li>assets/.env.public — Variables de entorno para producción (no versionado)</li>
+    <li>tools/minify_assets.php — Herramienta de optimización de assets</li>
+    <li>.htaccess — Configuración Apache: redirects, seguridad y entrega de assets</li>
+  </ul>
+</div>
+<div class="page-number">15</div>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  // Auto-assign IDs to numbered section headings
+  document.querySelectorAll('.section').forEach(function (h) {
+    var txt = h.textContent.trim();
+    var m = txt.match(/^(\d+[\.\d]*)/);
+    if (m) {
+      h.id = 'sec-' + m[1].replace(/\./g, '-').replace(/-$/, '');
+    } else if (txt.startsWith('Resumen en')) {
+      h.id = 'sec-1-es';
+    } else if (txt.startsWith('Abstract')) {
+      h.id = 'sec-1-en';
+    }
+  });
+
+  // Link TOC items to their corresponding section
+  document.querySelectorAll('.toc-item span:last-child, .toc-item.subsub span:last-child').forEach(function (span) {
+    var txt = span.textContent.trim();
+    var id = null;
+    var m = txt.match(/^(\d+[\.\d]*)/);
+    if (m) {
+      id = 'sec-' + m[1].replace(/\./g, '-').replace(/-$/, '');
+    } else if (txt.startsWith('Resumen en')) {
+      id = 'sec-1-es';
+    } else if (txt.startsWith('Abstract')) {
+      id = 'sec-1-en';
+    }
+    if (id && document.getElementById(id)) {
+      span.innerHTML = '<a href="#' + id + '" style="text-decoration:none;color:inherit;">' + txt + '</a>';
+    }
+  });
+});
+</script>
+</body>
+</html>

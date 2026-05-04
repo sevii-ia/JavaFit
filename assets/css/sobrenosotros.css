@@ -7,7 +7,7 @@ main {
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-main > article.ab-block {
+main>article.ab-block {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 25px;
@@ -18,33 +18,38 @@ main > article.ab-block {
     margin-bottom: 25px;
 }
 
-main > article.ab-block:first-child { margin-top: 0; }
-main > article.ab-block:last-child  { margin-bottom: 0; }
+main>article.ab-block:first-child {
+    margin-top: 0;
+}
 
-body > header {
+main>article.ab-block:last-child {
+    margin-bottom: 0;
+}
+
+body>header {
     border-bottom-color: transparent;
 }
 
-main > article.ab-block aside.ab-img-col {
+main>article.ab-block aside.ab-img-col {
     margin: 0;
     padding: 0;
     overflow: hidden;
 }
 
-main > article.ab-block figure {
+main>article.ab-block figure {
     margin: 0;
     width: 100%;
     height: 100%;
 }
 
-main > article.ab-block figure img {
+main>article.ab-block figure img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
 
-main > article.ab-block section.ab-text {
+main>article.ab-block section.ab-text {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -54,12 +59,25 @@ main > article.ab-block section.ab-text {
     width: 100%;
 }
 
-.ab-odd  { background: var(--accent); }
-.ab-even { background: var(--bg); }
+.ab-odd {
+    background: var(--accent);
+}
+
+.ab-even {
+    background: var(--bg);
+}
 
 
-.ab-odd h2, .ab-odd p   { color: #ffffff; }
-.ab-even h2, .ab-even p { color: var(--text); transition: color 0.25s ease; }
+.ab-odd h2,
+.ab-odd p {
+    color: #ffffff;
+}
+
+.ab-even h2,
+.ab-even p {
+    color: var(--text);
+    transition: color 0.25s ease;
+}
 
 .ab-text h2 {
     font-family: 'Montserrat', sans-serif;
@@ -78,48 +96,55 @@ main > article.ab-block section.ab-text {
     max-width: 520px;
 }
 
-.ab-text p + p {
+.ab-text p+p {
     margin-top: 1rem;
 }
 
-.ab-odd p { opacity: 0.92; }
+.ab-odd p {
+    opacity: 0.92;
+}
 
-main > article.ab-block:nth-child(even) section { order: 1; }
-main > article.ab-block:nth-child(even) aside   { order: 2; }
+main>article.ab-block:nth-child(even) section {
+    order: 1;
+}
+
+main>article.ab-block:nth-child(even) aside {
+    order: 2;
+}
 
 @media (max-width: 991.98px) {
-    main > article.ab-block {
+    main>article.ab-block {
         grid-template-columns: 1fr;
         min-height: auto;
         margin-bottom: 0;
     }
 
-    main > article.ab-block aside.ab-img-col {
+    main>article.ab-block aside.ab-img-col {
         height: auto;
         width: 100%;
     }
 
-    main > article.ab-block figure {
+    main>article.ab-block figure {
         height: auto;
     }
 
-    main > article.ab-block figure img {
+    main>article.ab-block figure img {
         width: 100%;
         height: auto;
         object-fit: contain;
         max-height: 2000px;
     }
 
-    main > article.ab-block section.ab-text {
+    main>article.ab-block section.ab-text {
         padding: 50px 24px;
         height: auto;
     }
 
-    main > article.ab-block:nth-child(even) aside {
+    main>article.ab-block:nth-child(even) aside {
         order: -1;
     }
 
-    body > main > article:nth-child(2) {
+    body>main>article:nth-child(2) {
         margin-bottom: 25px;
     }
 }

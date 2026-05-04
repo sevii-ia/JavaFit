@@ -1,13 +1,12 @@
-/* Author: Vsevolod Zyabkin */
-
+/* Author: Vsevolod Zyabkin, Alejandro Manresa */
 root {
-  --bg:      #020617;
+  --bg: #020617;
   --card-bg: #0f172a;
-  --border:  #1e293b;
-  --text:    #f1f5f9;
-  --muted:   #94a3b8;
-  --accent:  #6366f1;
-  --font:    'Montserrat', sans-serif;
+  --border: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #6366f1;
+  --font: 'Montserrat', sans-serif;
 }
 
 body {
@@ -17,6 +16,10 @@ body {
 main {
   background-color: var(--bg);
   color: var(--text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ej-main {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px;
@@ -28,12 +31,9 @@ main {
 
 .ej-back {
   grid-column: 1 / -1;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  margin-top: 20px;
   width: fit-content;
+  margin-top: 20px;
+  padding: 8px 18px;
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -41,7 +41,6 @@ main {
   font-family: var(--font);
   font-size: 0.85rem;
   font-weight: 600;
-  text-decoration: none;
   transition: color 0.2s, border-color 0.2s;
 }
 
@@ -50,100 +49,80 @@ main {
   border-color: var(--accent);
 }
 
-main > h1 {
+.ej-main>h1 {
   grid-column: 1 / -1;
   font-family: var(--font);
   font-size: 2.2rem;
   font-weight: 800;
-  text-align: center;
   padding: 10px 0 16px;
   color: var(--text);
 }
 
-main > article {
+.ej-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
   transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
-main > article:hover {
+.ej-card:hover {
   transform: translateY(-5px);
   border-color: var(--accent);
   box-shadow: 0 12px 32px rgba(99, 102, 241, 0.18);
 }
 
-main > article > section {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+.ej-figure {
+  aspect-ratio: 4 / 3;
 }
 
-main > article figure {
-  width: 100%;
-  aspect-ratio: 4/3;
-  overflow: hidden;
-  margin: 0;
-}
-
-main > article figure img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.ej-img {
   transition: transform 0.35s;
 }
 
-main > article:hover figure img {
+.ej-card:hover .ej-img {
   transform: scale(1.06);
 }
 
-main > article h2 {
+.ej-h2 {
   font-family: var(--font);
   font-size: 1rem;
-  font-weight: 700;
   color: var(--text);
   padding: 16px 18px 8px;
-  line-height: 1.3;
 }
 
-main > article p {
+.ej-p {
   font-family: var(--font);
   font-size: 0.85rem;
   color: var(--muted);
   padding: 0 18px 18px;
   line-height: 1.55;
-  flex: 1;
 }
 
 @media (max-width: 900px) {
-  main {
+  .ej-main {
     gap: 16px;
     padding: 0 16px 60px;
   }
 
-  main > h1 {
+  .ej-main>h1 {
     font-size: 1.8rem;
     padding-top: 36px;
   }
 }
 
 @media (max-width: 480px) {
-  main {
+  .ej-main {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
     padding: 0 12px 60px;
   }
 
-  main > article h2 {
+  .ej-h2 {
     font-size: 0.85rem;
     padding: 12px 12px 6px;
   }
 
-  main > article p {
+  .ej-p {
     font-size: 0.78rem;
     padding: 0 12px 12px;
   }

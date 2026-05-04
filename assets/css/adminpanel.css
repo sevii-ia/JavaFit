@@ -1,6 +1,10 @@
 /* Author: Vsevolod Zyabkin */
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   background-color: var(--bg);
@@ -15,7 +19,7 @@ main {
   transition: background-color 0.25s ease;
 }
 
-main > h1 {
+main>h1 {
   font-size: 1.5rem;
   font-weight: 800;
   color: var(--text);
@@ -63,9 +67,17 @@ main > h1 {
   transition: border-color 0.2s, background-color 0.25s ease, color 0.25s ease;
 }
 
-.admin-search-input::placeholder { color: var(--text-disabled); }
-.admin-search-input:focus { border-color: #6366f1; }
-.admin-search-input::-webkit-search-cancel-button { display: none; }
+.admin-search-input::placeholder {
+  color: var(--text-disabled);
+}
+
+.admin-search-input:focus {
+  border-color: #6366f1;
+}
+
+.admin-search-input::-webkit-search-cancel-button {
+  display: none;
+}
 
 .admin-filter-group {
   display: flex;
@@ -93,8 +105,14 @@ main > h1 {
 }
 
 .admin-filter-select:focus,
-.admin-filter-select:not([value=""]) { border-color: #6366f1; color: var(--text); }
-.admin-filter-select option { background: var(--card-bg); }
+.admin-filter-select:not([value=""]) {
+  border-color: #6366f1;
+  color: var(--text);
+}
+
+.admin-filter-select option {
+  background: var(--card-bg);
+}
 
 .admin-filter-meta {
   display: flex;
@@ -319,14 +337,48 @@ tbody td:last-child button[value="delete"]:hover {
   white-space: nowrap;
 }
 
-.badge-admin   { background: rgba(239, 68, 68, 0.15);  color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
-.badge-manager { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
-.badge-user    { background: rgba(100, 116, 139, 0.15);color: #94a3b8; border: 1px solid rgba(100,116,139,0.3); }
+.badge-admin {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
 
-.badge-bloqueado { background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
-.badge-activo    { background: rgba(34, 197, 94, 0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
-.badge-plan      { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
-.badge-sin-plan  { background: rgba(100, 116, 139, 0.10); color: #64748b; border: 1px solid rgba(100,116,139,0.2); font-style: italic; }
+.badge-manager {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.badge-user {
+  background: rgba(100, 116, 139, 0.15);
+  color: #94a3b8;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+}
+
+.badge-bloqueado {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge-activo {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge-plan {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.badge-sin-plan {
+  background: rgba(100, 116, 139, 0.10);
+  color: #64748b;
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  font-style: italic;
+}
 
 .admin-actions {
   display: flex;
@@ -374,20 +426,20 @@ tbody td:last-child button[value="delete"]:hover {
 }
 
 .admin-maintenance-switch {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex: 0 0 294px;
-    gap: 12px;
-    min-height: 44px;
-    width: 294px;
-    min-width: 294px;
-    max-width: 294px;
-    padding: 8px 14px;
-    border-radius: 7px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-subtle);
-    color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 294px;
+  gap: 12px;
+  min-height: 44px;
+  width: 294px;
+  min-width: 294px;
+  max-width: 294px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
   font-family: 'Montserrat', sans-serif;
   cursor: pointer;
 }
@@ -427,21 +479,21 @@ tbody td:last-child button[value="delete"]:hover {
 }
 
 .admin-maintenance-switch-copy {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    flex: 1 1 auto;
-    line-height: 1.2;
-    min-width: 0;
-  }
-  
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  line-height: 1.2;
+  min-width: 0;
+}
+
 .admin-maintenance-switch-copy strong {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 700;
-    white-space: nowrap;
-    width: 100%;
-  }
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  width: 100%;
+}
 
 .admin-maintenance-state-pill {
   display: inline-flex;
@@ -788,16 +840,60 @@ tbody td:last-child button[value="delete"]:hover {
   text-transform: uppercase;
 }
 
-.admin-log-pill-auth { background: rgba(59, 130, 246, 0.14); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.28); }
-.admin-log-pill-chatbot { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.28); }
-.admin-log-pill-db { background: rgba(234, 179, 8, 0.14); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.28); }
+.admin-log-pill-auth {
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+
+.admin-log-pill-chatbot {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.admin-log-pill-db {
+  background: rgba(234, 179, 8, 0.14);
+  color: #facc15;
+  border: 1px solid rgba(234, 179, 8, 0.28);
+}
+
 .admin-log-pill-error,
-.admin-log-pill-fatal { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.28); }
-.admin-log-pill-exception { background: rgba(244, 114, 182, 0.14); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.28); }
-.admin-log-pill-mail { background: rgba(99, 102, 241, 0.14); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.28); }
-.admin-log-pill-php { background: rgba(168, 85, 247, 0.14); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.28); }
-.admin-log-pill-rutina { background: rgba(20, 184, 166, 0.14); color: #99f6e4; border: 1px solid rgba(20, 184, 166, 0.28); }
-.admin-log-pill-info { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.28); }
+.admin-log-pill-fatal {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+.admin-log-pill-exception {
+  background: rgba(244, 114, 182, 0.14);
+  color: #f9a8d4;
+  border: 1px solid rgba(244, 114, 182, 0.28);
+}
+
+.admin-log-pill-mail {
+  background: rgba(99, 102, 241, 0.14);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.28);
+}
+
+.admin-log-pill-php {
+  background: rgba(168, 85, 247, 0.14);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.28);
+}
+
+.admin-log-pill-rutina {
+  background: rgba(20, 184, 166, 0.14);
+  color: #99f6e4;
+  border: 1px solid rgba(20, 184, 166, 0.28);
+}
+
+.admin-log-pill-info {
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
 
 .admin-log-empty h2 {
   margin: 0 0 10px;
@@ -960,7 +1056,7 @@ tbody td:last-child button[value="delete"]:hover {
 }
 
 .ef-actions button[name="update_user"],
-.ef-actions a > button {
+.ef-actions a>button {
   padding: 11px 24px;
   border-radius: 7px;
   font-size: 0.85rem;
@@ -985,13 +1081,13 @@ tbody td:last-child button[value="delete"]:hover {
   text-decoration: none;
 }
 
-.ef-actions a > button {
+.ef-actions a>button {
   background: transparent;
   border: 1px solid var(--border-subtle);
   color: var(--text-faint);
 }
 
-.ef-actions a > button:hover {
+.ef-actions a>button:hover {
   border-color: var(--muted);
   color: var(--muted);
 }
@@ -1114,8 +1210,13 @@ tbody td:last-child button[value="delete"]:hover {
   transition: border-color 0.2s, background-color 0.25s ease, color 0.25s ease;
 }
 
-.edit-plan-select:focus { border-color: #6366f1; }
-.edit-plan-select option { background: var(--card-bg); }
+.edit-plan-select:focus {
+  border-color: #6366f1;
+}
+
+.edit-plan-select option {
+  background: var(--card-bg);
+}
 
 .edit-plan-btn {
   width: 100%;
@@ -1144,7 +1245,7 @@ tbody td:last-child button[value="delete"]:hover {
     flex-direction: column;
   }
 
-  main > h1 {
+  main>h1 {
     font-size: 1.25rem;
     margin-bottom: 20px;
     order: 1;
@@ -1178,13 +1279,17 @@ tbody td:last-child button[value="delete"]:hover {
     align-items: stretch;
   }
 
-  .admin-search-wrap { flex: 1 1 100%; }
+  .admin-search-wrap {
+    flex: 1 1 100%;
+  }
 
   .admin-filter-group {
     flex-direction: column;
   }
 
-  .admin-filter-select { width: 100%; }
+  .admin-filter-select {
+    width: 100%;
+  }
 
   .admin-filter-meta {
     margin-left: 0;
@@ -1220,7 +1325,7 @@ tbody td:last-child button[value="delete"]:hover {
     padding: 20px 12px 60px;
   }
 
-  main > h1 {
+  main>h1 {
     font-size: 1.1rem;
   }
 
@@ -1352,16 +1457,26 @@ tbody td:last-child button[value="delete"]:hover {
   }
 
   /* Ocultar columnas secundarias en móvil */
-  tbody td:nth-child(3),   /* teléfono */
-  tbody td:nth-child(5),   /* apellido */
-  tbody td:nth-child(6),   /* género */
-  tbody td:nth-child(7),   /* fecha de nacimiento */
-  tbody td:nth-child(8),   /* altura */
-  tbody td:nth-child(9),   /* peso */
-  tbody td:nth-child(11),  /* newsletter */
-  tbody td:nth-child(12),  /* foto */
-  tbody td:nth-child(15),  /* creado */
-  tbody td:nth-child(16) { /* actualizado */
+  tbody td:nth-child(3),
+  /* teléfono */
+  tbody td:nth-child(5),
+  /* apellido */
+  tbody td:nth-child(6),
+  /* género */
+  tbody td:nth-child(7),
+  /* fecha de nacimiento */
+  tbody td:nth-child(8),
+  /* altura */
+  tbody td:nth-child(9),
+  /* peso */
+  tbody td:nth-child(11),
+  /* newsletter */
+  tbody td:nth-child(12),
+  /* foto */
+  tbody td:nth-child(15),
+  /* creado */
+  tbody td:nth-child(16) {
+    /* actualizado */
     display: none;
   }
 
@@ -1376,7 +1491,7 @@ tbody td:last-child button[value="delete"]:hover {
 
   .ef-actions button[name="update_user"],
   .ef-actions a,
-  .ef-actions a > button {
+  .ef-actions a>button {
     width: 100%;
     text-align: center;
   }

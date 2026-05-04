@@ -52,7 +52,7 @@ main {
     border-bottom-color: var(--accent);
 }
 
-.field > label {
+.field>label {
     position: absolute;
     top: 50%;
     left: 0;
@@ -64,11 +64,11 @@ main {
     transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease, font-weight 0.2s ease;
 }
 
-.field:focus-within > label,
-.field input:not(:placeholder-shown) + label,
-.field input:-webkit-autofill + label,
-.field input:autofill + label,
-.field.filled > label {
+.field:focus-within>label,
+.field input:not(:placeholder-shown)+label,
+.field input:-webkit-autofill+label,
+.field input:autofill+label,
+.field.filled>label {
     top: 0;
     font-size: 0.7rem;
     font-weight: 700;
@@ -77,8 +77,17 @@ main {
     text-transform: uppercase;
 }
 
-@keyframes autofill-start  { from {} to {} }
-@keyframes autofill-cancel { from {} to {} }
+@keyframes autofill-start {
+    from {}
+
+    to {}
+}
+
+@keyframes autofill-cancel {
+    from {}
+
+    to {}
+}
 
 .field input:-webkit-autofill,
 .field input:-webkit-autofill:hover,
@@ -101,7 +110,7 @@ main {
     padding-top: 0;
 }
 
-.field--static > label {
+.field--static>label {
     position: static;
     display: block;
     transform: none;

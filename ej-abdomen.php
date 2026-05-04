@@ -19,6 +19,7 @@ require_once 'assets/php/connection.php';
     <meta property="og:image" content="assets/img/exercise-item/abdomen/plancha.webp">
 
     <?php include 'assets/php/favicon.php'; ?>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/exercise-item.css">
 </head>
@@ -26,79 +27,95 @@ require_once 'assets/php/connection.php';
 <body>
     <?php include 'header.php'; ?>
 
-    <main>
+    <main class="ej-main">
         <a href="ejercicios.php" class="ej-back">&#8592; <?= t('exercises.back') ?></a>
-        <h1><?= t('ej.abdomen.h1') ?></h1>
-        <article>
-            <section>
-                <figure>
-                    <img src="assets/img/exercise-item/abdomen/crunch.webp" alt="<?= t('ej.abdomen.e1.name') ?>">
+        <h1 class="text-center fw-bold"><?= t('ej.abdomen.h1') ?></h1>
+
+        <article class="d-flex flex-column overflow-hidden ej-card">
+            <section class="d-flex flex-column flex-grow-1">
+                <figure class="m-0 w-100 overflow-hidden ej-figure">
+                    <img src="assets/img/exercise-item/abdomen/crunch.webp" alt="<?= t('ej.abdomen.e1.name') ?>"
+                        class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
-                <h2><?= t('ej.abdomen.e1.name') ?></h2>
-                <p><?= t('ej.abdomen.e1.desc') ?></p>
+                <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.abdomen.e1.name') ?></h2>
+                <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.abdomen.e1.desc') ?></p>
             </section>
         </article>
-        <article>
-            <section>
-                <figure>
-                    <img src="assets/img/exercise-item/abdomen/crunch-oblicuo.webp" alt="<?= t('ej.abdomen.e2.name') ?>">
+
+        <article class="d-flex flex-column overflow-hidden ej-card">
+            <section class="d-flex flex-column flex-grow-1">
+                <figure class="m-0 w-100 overflow-hidden ej-figure">
+                    <img src="assets/img/exercise-item/abdomen/crunch-oblicuo.webp" alt="<?= t('ej.abdomen.e2.name') ?>"
+                        class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
-                <h2><?= t('ej.abdomen.e2.name') ?></h2>
-                <p><?= t('ej.abdomen.e2.desc') ?></p>
+                <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.abdomen.e2.name') ?></h2>
+                <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.abdomen.e2.desc') ?></p>
             </section>
         </article>
-        <article>
-            <section>
-                <figure>
-                    <img src="assets/img/exercise-item/abdomen/abdominales-con-brazos-estirados.webp" alt="<?= t('ej.abdomen.e3.name') ?>">
+
+        <article class="d-flex flex-column overflow-hidden ej-card">
+            <section class="d-flex flex-column flex-grow-1">
+                <figure class="m-0 w-100 overflow-hidden ej-figure">
+                    <img src="assets/img/exercise-item/abdomen/abdominales-con-brazos-estirados.webp"
+                        alt="<?= t('ej.abdomen.e3.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
-                <h2><?= t('ej.abdomen.e3.name') ?></h2>
-                <p><?= t('ej.abdomen.e3.desc') ?></p>
+                <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.abdomen.e3.name') ?></h2>
+                <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.abdomen.e3.desc') ?></p>
             </section>
         </article>
-        <article>
-            <section>
-                <figure>
-                    <img src="assets/img/exercise-item/abdomen/abdominales-con-cuerda-en-polea-alta.webp" alt="<?= t('ej.abdomen.e4.name') ?>">
+
+        <article class="d-flex flex-column overflow-hidden ej-card">
+            <section class="d-flex flex-column flex-grow-1">
+                <figure class="m-0 w-100 overflow-hidden ej-figure">
+                    <img src="assets/img/exercise-item/abdomen/abdominales-con-cuerda-en-polea-alta.webp"
+                        alt="<?= t('ej.abdomen.e4.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
-                <h2><?= t('ej.abdomen.e4.name') ?></h2>
-                <p><?= t('ej.abdomen.e4.desc') ?></p>
+                <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.abdomen.e4.name') ?></h2>
+                <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.abdomen.e4.desc') ?></p>
             </section>
         </article>
-        <article>
-            <section>
-                <figure>
-                    <img src="assets/img/exercise-item/abdomen/abdominales-en-maquina.webp" alt="<?= t('ej.abdomen.e5.name') ?>">
+
+        <article class="d-flex flex-column overflow-hidden ej-card">
+            <section class="d-flex flex-column flex-grow-1">
+                <figure class="m-0 w-100 overflow-hidden ej-figure">
+                    <img src="assets/img/exercise-item/abdomen/abdominales-en-maquina.webp"
+                        alt="<?= t('ej.abdomen.e5.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
-                <h2><?= t('ej.abdomen.e5.name') ?></h2>
-                <p><?= t('ej.abdomen.e5.desc') ?></p>
+                <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.abdomen.e5.name') ?></h2>
+                <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.abdomen.e5.desc') ?></p>
             </section>
         </article>
-        <article>
-            <section>
-                <figure>
-                    <img src="assets/img/exercise-item/abdomen/encogimientos-de-rodillas-para-abdominales.webp" alt="<?= t('ej.abdomen.e6.name') ?>">
+
+        <article class="d-flex flex-column overflow-hidden ej-card">
+            <section class="d-flex flex-column flex-grow-1">
+                <figure class="m-0 w-100 overflow-hidden ej-figure">
+                    <img src="assets/img/exercise-item/abdomen/encogimientos-de-rodillas-para-abdominales.webp"
+                        alt="<?= t('ej.abdomen.e6.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
-                <h2><?= t('ej.abdomen.e6.name') ?></h2>
-                <p><?= t('ej.abdomen.e6.desc') ?></p>
+                <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.abdomen.e6.name') ?></h2>
+                <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.abdomen.e6.desc') ?></p>
             </section>
         </article>
-        <article>
-            <section>
-                <figure>
-                    <img src="assets/img/exercise-item/abdomen/elevacion-de-piernas.webp" alt="<?= t('ej.abdomen.e7.name') ?>">
+
+        <article class="d-flex flex-column overflow-hidden ej-card">
+            <section class="d-flex flex-column flex-grow-1">
+                <figure class="m-0 w-100 overflow-hidden ej-figure">
+                    <img src="assets/img/exercise-item/abdomen/elevacion-de-piernas.webp"
+                        alt="<?= t('ej.abdomen.e7.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
-                <h2><?= t('ej.abdomen.e7.name') ?></h2>
-                <p><?= t('ej.abdomen.e7.desc') ?></p>
+                <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.abdomen.e7.name') ?></h2>
+                <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.abdomen.e7.desc') ?></p>
             </section>
         </article>
-        <article>
-            <section>
-                <figure>
-                    <img src="assets/img/exercise-item/abdomen/plancha.webp" alt="<?= t('ej.abdomen.e8.name') ?>">
+
+        <article class="d-flex flex-column overflow-hidden ej-card">
+            <section class="d-flex flex-column flex-grow-1">
+                <figure class="m-0 w-100 overflow-hidden ej-figure">
+                    <img src="assets/img/exercise-item/abdomen/plancha.webp" alt="<?= t('ej.abdomen.e8.name') ?>"
+                        class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
-                <h2><?= t('ej.abdomen.e8.name') ?></h2>
-                <p><?= t('ej.abdomen.e8.desc') ?></p>
+                <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.abdomen.e8.name') ?></h2>
+                <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.abdomen.e8.desc') ?></p>
             </section>
         </article>
     </main>

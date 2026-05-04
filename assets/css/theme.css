@@ -2,49 +2,48 @@
 
 /* === Tema oscuro (por defecto) === */
 :root {
-  --bg:             #020617;
-  --bg-header:      #020617;
-  --card-bg:        #0f172a;
-  --card-border:    #1e293b;
-  --border:         #1e293b;
-  --border-subtle:  #334155;
-  --border-header:  rgba(255, 255, 255, 0.08);
-  --text:           #f1f5f9;
+  --bg: #020617;
+  --bg-header: #020617;
+  --card-bg: #0f172a;
+  --card-border: #1e293b;
+  --border: #1e293b;
+  --border-subtle: #334155;
+  --border-header: rgba(255, 255, 255, 0.08);
+  --text: #f1f5f9;
   --text-secondary: #cbd5e1;
-  --muted:          #94a3b8;
-  --text-faint:     #64748b;
-  --text-disabled:  #475569;
-  --nav-text:       #ffffff;
-  --surface-light:  #ffffff;
-  --text-on-light:  #475569;
-  --accent:         #6366f1;
-  --accent2:        #4f46e5;
-  --font:           'Montserrat', sans-serif;
+  --muted: #94a3b8;
+  --text-faint: #64748b;
+  --text-disabled: #475569;
+  --nav-text: #ffffff;
+  --surface-light: #ffffff;
+  --text-on-light: #475569;
+  --accent: #6366f1;
+  --accent2: #4f46e5;
+  --font: 'Montserrat', sans-serif;
 }
 
 /* === Tema claro === */
 html[data-theme="light"] {
-  --bg:             #f8fafc;
-  --bg-header:      #ffffff;
-  --card-bg:        #ffffff;
-  --card-border:    #e2e8f0;
-  --border:         #e2e8f0;
-  --border-subtle:  #cbd5e1;
-  --border-header:  rgba(0, 0, 0, 0.08);
-  --text:           #0f172a;
+  --bg: #f8fafc;
+  --bg-header: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --border: #e2e8f0;
+  --border-subtle: #cbd5e1;
+  --border-header: rgba(0, 0, 0, 0.08);
+  --text: #0f172a;
   --text-secondary: #334155;
-  --muted:          #64748b;
-  --text-faint:     #64748b;
-  --text-disabled:  #94a3b8;
-  --nav-text:       #1e293b;
-  --surface-light:  #f1f5f9;
-  --text-on-light:  #374151;
-  --accent:         #6366f1;
-  --accent2:        #4f46e5;
-  --font:           'Montserrat', sans-serif;
+  --muted: #64748b;
+  --text-faint: #64748b;
+  --text-disabled: #94a3b8;
+  --nav-text: #1e293b;
+  --surface-light: #f1f5f9;
+  --text-on-light: #374151;
+  --accent: #6366f1;
+  --accent2: #4f46e5;
+  --font: 'Montserrat', sans-serif;
 }
 
-/* === Override de autocompletado === */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -55,7 +54,6 @@ input:-webkit-autofill:active {
   transition: background-color 5000s ease-in-out 0s;
 }
 
-/* === Botón de mostrar contraseña (compartido) === */
 .pw-field-wrapper {
   position: relative;
 }

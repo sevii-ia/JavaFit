@@ -1,4 +1,4 @@
-/* Author: OpenAI Codex */
+/* Author: Vsevolod Zyabkin */
 
 html,
 body {
@@ -224,11 +224,35 @@ body {
   white-space: nowrap;
 }
 
-.status-badge-operational { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.20); color: #6ee7b7; }
-.status-badge-degraded { background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.20); color: #facc15; }
-.status-badge-partial { background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.20); color: #fdba74; }
-.status-badge-major { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.20); color: #fca5a5; }
-.status-badge-unknown { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.20); color: #cbd5e1; }
+.status-badge-operational {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.20);
+  color: #6ee7b7;
+}
+
+.status-badge-degraded {
+  background: rgba(234, 179, 8, 0.12);
+  border: 1px solid rgba(234, 179, 8, 0.20);
+  color: #facc15;
+}
+
+.status-badge-partial {
+  background: rgba(249, 115, 22, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.20);
+  color: #fdba74;
+}
+
+.status-badge-major {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.20);
+  color: #fca5a5;
+}
+
+.status-badge-unknown {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.20);
+  color: #cbd5e1;
+}
 
 .status-timeline {
   display: grid;
@@ -249,9 +273,20 @@ body {
   margin-top: 6px;
 }
 
-.status-incident-dot-degraded { background: #facc15; box-shadow: 0 0 0 6px rgba(234, 179, 8, 0.12); }
-.status-incident-dot-partial { background: #fb923c; box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.12); }
-.status-incident-dot-major { background: #f87171; box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.12); }
+.status-incident-dot-degraded {
+  background: #facc15;
+  box-shadow: 0 0 0 6px rgba(234, 179, 8, 0.12);
+}
+
+.status-incident-dot-partial {
+  background: #fb923c;
+  box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.12);
+}
+
+.status-incident-dot-major {
+  background: #f87171;
+  box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.12);
+}
 
 .status-footer-actions {
   margin-top: 22px;
@@ -308,6 +343,7 @@ html[data-theme="light"] .status-hero-copy {
 }
 
 @media (max-width: 1100px) {
+
   .status-hero,
   .status-summary-grid,
   .status-components-grid {
