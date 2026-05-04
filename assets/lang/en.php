@@ -791,6 +791,7 @@ return [
     'footer.contact.email'   => 'Email',
     'footer.contact.message' => 'Write your message here...',
     'footer.contact.send'    => 'Send',
+    'footer.findus'          => 'Find us',
     'footer.nav.home'        => 'Home',
     'footer.nav.about'       => 'About us',
     'footer.nav.plans'       => 'Plans',
