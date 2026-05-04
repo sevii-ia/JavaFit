@@ -35,7 +35,8 @@ require_once 'assets/php/connection.php';
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/hombros/press-de-hombro-con-mancuernas.webp" alt="<?= t('ej.hombros.e1.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/hombros/press-de-hombro-con-mancuernas.webp"
+                        alt="<?= t('ej.hombros.e1.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.hombros.e1.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.hombros.e1.desc') ?></p>
@@ -46,7 +47,8 @@ require_once 'assets/php/connection.php';
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/hombros/press-de-hombros-en-maquina-smith.webp" alt="<?= t('ej.hombros.e2.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/hombros/press-de-hombros-en-maquina-smith.webp"
+                        alt="<?= t('ej.hombros.e2.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.hombros.e2.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.hombros.e2.desc') ?></p>
@@ -57,7 +59,8 @@ require_once 'assets/php/connection.php';
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/hombros/remo-alto-con-barra.webp" alt="<?= t('ej.hombros.e3.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/hombros/remo-alto-con-barra.webp"
+                        alt="<?= t('ej.hombros.e3.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.hombros.e3.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.hombros.e3.desc') ?></p>
@@ -68,7 +71,8 @@ require_once 'assets/php/connection.php';
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/hombros/elevacion-frontal-con-mancuernas.webp" alt="<?= t('ej.hombros.e4.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/hombros/elevacion-frontal-con-mancuernas.webp"
+                        alt="<?= t('ej.hombros.e4.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.hombros.e4.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.hombros.e4.desc') ?></p>
@@ -79,7 +83,8 @@ require_once 'assets/php/connection.php';
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/hombros/elevacion-lateral-con-mancuernas.webp" alt="<?= t('ej.hombros.e5.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/hombros/elevacion-lateral-con-mancuernas.webp"
+                        alt="<?= t('ej.hombros.e5.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.hombros.e5.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.hombros.e5.desc') ?></p>
@@ -90,7 +95,8 @@ require_once 'assets/php/connection.php';
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/hombros/elevacion-lateral-con-cable-a-una-mano.webp" alt="<?= t('ej.hombros.e6.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/hombros/elevacion-lateral-con-cable-a-una-mano.webp"
+                        alt="<?= t('ej.hombros.e6.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.hombros.e6.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.hombros.e6.desc') ?></p>
@@ -101,7 +107,8 @@ require_once 'assets/php/connection.php';
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/hombros/elevaciones-posteriores-para-hombros-pajaro.webp" alt="<?= t('ej.hombros.e7.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/hombros/elevaciones-posteriores-para-hombros-pajaro.webp"
+                        alt="<?= t('ej.hombros.e7.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.hombros.e7.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.hombros.e7.desc') ?></p>
@@ -112,7 +119,8 @@ require_once 'assets/php/connection.php';
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/hombros/cruces-inversos-en-polea-alta.webp" alt="<?= t('ej.hombros.e8.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/hombros/cruces-inversos-en-polea-alta.webp"
+                        alt="<?= t('ej.hombros.e8.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.hombros.e8.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.hombros.e8.desc') ?></p>

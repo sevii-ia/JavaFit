@@ -137,7 +137,7 @@ main {
 
 /* Ambas mitades al 50% exacto — anula Bootstrap flex-fill !important */
 .info-img-wrap,
-.info-section > section {
+.info-section>section {
     flex: 0 0 50% !important;
 }
 
@@ -163,9 +163,21 @@ main {
 }
 
 /* Punto focal por imagen — ajustar % según necesidad */
-.info-section:nth-of-type(3) .info-img-wrap img { object-position: 50% 20%; } /* Comunidad  */
-.info-section:nth-of-type(4) .info-img-wrap img { object-position: 50% 30%; } /* Motivación */
-.info-section:nth-of-type(5) .info-img-wrap img { object-position: 50% 15%; } /* Resultados */
+.info-section:nth-of-type(3) .info-img-wrap img {
+    object-position: 50% 20%;
+}
+
+/* Comunidad  */
+.info-section:nth-of-type(4) .info-img-wrap img {
+    object-position: 50% 30%;
+}
+
+/* Motivación */
+.info-section:nth-of-type(5) .info-img-wrap img {
+    object-position: 50% 15%;
+}
+
+/* Resultados */
 
 .info-section h2 {
     color: #6366f1;
@@ -222,7 +234,7 @@ main {
         height: 500px;
     }
 
-    .info-section > section {
+    .info-section>section {
         flex: 0 0 auto !important;
         width: 100%;
     }

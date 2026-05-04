@@ -46,8 +46,8 @@ if ($type === 'registro') {
     $correo          = trim($_POST['correo']            ?? '');
     $password        = $_POST['password']               ?? '';
     $confirmPassword = $_POST['confirm-password']       ?? '';
-    $nombre          = trim($_POST['nombre']            ?? '');
-    $apellido        = trim($_POST['apellido']          ?? '');
+    $nombre          = mb_convert_case(trim($_POST['nombre']   ?? ''), MB_CASE_TITLE, 'UTF-8');
+    $apellido        = mb_convert_case(trim($_POST['apellido'] ?? ''), MB_CASE_TITLE, 'UTF-8');
     $telefono        = trim($_POST['telefono']          ?? '');
     $genero          = trim($_POST['genero']            ?? '');
     $fechaNac        = $_POST['fecha-nacimiento']       ?? '';

@@ -1,6 +1,10 @@
-/* Author: Vsevolod Zyabkin, Hector */
+/* Author: Vsevolod Zyabkin, Hector Giner*/
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
 body {
     background: var(--bg);
@@ -172,7 +176,7 @@ main {
     z-index: 9000;
     white-space: nowrap;
     border: 1px solid var(--border-subtle);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     transform: translate(12px, -50%);
 }
 

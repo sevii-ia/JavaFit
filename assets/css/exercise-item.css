@@ -1,12 +1,12 @@
-/* Author: Vsevolod Zyabkin */
+/* Author: Vsevolod Zyabkin, Alejandro Manresa */
 root {
-  --bg:      #020617;
+  --bg: #020617;
   --card-bg: #0f172a;
-  --border:  #1e293b;
-  --text:    #f1f5f9;
-  --muted:   #94a3b8;
-  --accent:  #6366f1;
-  --font:    'Montserrat', sans-serif;
+  --border: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #6366f1;
+  --font: 'Montserrat', sans-serif;
 }
 
 body {
@@ -49,7 +49,7 @@ main {
   border-color: var(--accent);
 }
 
-.ej-main > h1 {
+.ej-main>h1 {
   grid-column: 1 / -1;
   font-family: var(--font);
   font-size: 2.2rem;
@@ -104,7 +104,7 @@ main {
     padding: 0 16px 60px;
   }
 
-  .ej-main > h1 {
+  .ej-main>h1 {
     font-size: 1.8rem;
     padding-top: 36px;
   }

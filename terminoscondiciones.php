@@ -19,8 +19,9 @@ require_once 'assets/php/connection.php';
     <meta property="og:image" content="assets/img/favicon/web-app-manifest-512x512.png">
 
     <?php include 'assets/php/favicon.php'; ?>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/politicaprivacidad.css">
+    <link rel="stylesheet" href="assets/css/politicas.css">
 </head>
 
 <body>

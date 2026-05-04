@@ -39,7 +39,8 @@
             <?php foreach ($ejercicios as $ej):
                 $acceso = tieneAcceso($ej['nivel'], $nivelAcceso);
                 ?>
-                <article class="ej-item rounded-3 overflow-hidden border <?= $acceso ? '' : 'ej-item--locked opacity-75' ?>">
+                <article
+                    class="ej-item rounded-3 overflow-hidden border <?= $acceso ? '' : 'ej-item--locked opacity-75' ?>">
                     <?php if ($acceso): ?>
                         <a href="ej-<?= $ej['slug'] ?>.php" class="d-block text-decoration-none">
                             <figure class="m-0 w-100 overflow-hidden position-relative ej-figure">
@@ -55,7 +56,8 @@
                                 <img src="assets/img/exercise-item/<?= $ej['slug'] ?>/<?= $ej['slug'] ?>.webp"
                                     alt="<?= t('exercises.cat.' . $ej['slug']) ?>"
                                     class="w-100 h-100 object-fit-cover d-block ej-img-blur">
-                                <p class="ej-lock-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2 m-0">
+                                <p
+                                    class="ej-lock-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2 m-0">
                                     <span class="ej-lock-icon" aria-hidden="true"><span></span></span>
                                     <span class="ej-lock-text text-uppercase fw-bold">
                                         <?= $ej['nivel'] === 'basico' ? t('exercises.lock_basic') : t('exercises.lock_pro') ?>

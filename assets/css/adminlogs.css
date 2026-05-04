@@ -1,4 +1,4 @@
-/* Author: OpenAI Codex */
+/* Author: Vsevolod Zyabkin */
 
 main {
   position: relative;
@@ -23,7 +23,7 @@ main::before {
   opacity: 0.9;
 }
 
-main > * {
+main>* {
   position: relative;
   z-index: 1;
 }
