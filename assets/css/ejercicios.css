@@ -1,4 +1,4 @@
-/* Author: Vsevolod Zyabkin */
+/* Author: Vsevolod Zyabkin, Alejandro Manresa*/
 
 main {
   background-color: var(--bg);
@@ -131,11 +131,23 @@ main {
 }
 
 @media (max-width: 900px) {
-  .ej-grid { grid-template-columns: repeat(2, 1fr); }
-  .ej-header h1 { font-size: 1.8rem; }
+  .ej-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ej-header h1 {
+    font-size: 1.8rem;
+  }
 }
 
 @media (max-width: 480px) {
-  .ej-grid { grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px; }
-  .ej-header { padding: 36px 16px 28px; }
+  .ej-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .ej-header {
+    padding: 36px 16px 28px;
+  }
 }

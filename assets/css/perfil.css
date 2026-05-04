@@ -1,6 +1,10 @@
 /* Author: Vsevolod Zyabkin */
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   background-color: var(--bg);
@@ -15,7 +19,7 @@ main {
   transition: background-color 0.25s ease;
 }
 
-main > h1 {
+main>h1 {
   text-align: center;
   font-size: 1.6rem;
   font-weight: 800;
@@ -25,7 +29,7 @@ main > h1 {
   transition: color 0.25s ease;
 }
 
-main > article {
+main>article {
   max-width: 700px;
   margin: 0 auto;
   background: var(--card-bg);
@@ -35,7 +39,7 @@ main > article {
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-main > article > section {
+main>article>section {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -45,15 +49,15 @@ main > article > section {
   height: 64px;
 }
 
-main > article > section:last-child {
+main>article>section:last-child {
   border-bottom: none;
 }
 
-main > article > section:hover {
+main>article>section:hover {
   background: rgba(99, 102, 241, 0.04);
 }
 
-main > article > section > p {
+main>article>section>p {
   flex: 0 0 170px;
   font-size: 0.76rem;
   font-weight: 700;
@@ -64,7 +68,7 @@ main > article > section > p {
   transition: color 0.25s ease;
 }
 
-main > article > section > output {
+main>article>section>output {
   flex: 1;
   font-size: 0.93rem;
   font-weight: 500;
@@ -72,8 +76,8 @@ main > article > section > output {
   transition: color 0.25s ease;
 }
 
-main > article > section > input:not([type="checkbox"]):not([type="file"]),
-main > article > section > select {
+main>article>section>input:not([type="checkbox"]):not([type="file"]),
+main>article>section>select {
   flex: 1;
   min-width: 0;
   font-family: 'Montserrat', sans-serif;
@@ -87,22 +91,22 @@ main > article > section > select {
   transition: color 0.25s ease;
 }
 
-main > article > section > input[readonly]:not([type="checkbox"]):not([type="file"]) {
+main>article>section>input[readonly]:not([type="checkbox"]):not([type="file"]) {
   pointer-events: none;
   cursor: default;
 }
 
-main > article > section > input:not([readonly]):not([type="checkbox"]):not([type="file"]) {
+main>article>section>input:not([readonly]):not([type="checkbox"]):not([type="file"]) {
   border-bottom: 2px solid #6366f1;
   color: var(--text);
   padding-bottom: 2px;
 }
 
-main > article > section > input:not([readonly]):not([type="checkbox"]):not([type="file"])::placeholder {
+main>article>section>input:not([readonly]):not([type="checkbox"]):not([type="file"])::placeholder {
   color: var(--text-disabled);
 }
 
-main > article > section > select[disabled] {
+main>article>section>select[disabled] {
   pointer-events: none;
   cursor: default;
   -webkit-appearance: none;
@@ -111,7 +115,7 @@ main > article > section > select[disabled] {
   opacity: 1;
 }
 
-main > article > section > select:not([disabled]) {
+main>article>section>select:not([disabled]) {
   background: var(--card-bg);
   border: 1px solid #6366f1;
   border-radius: 6px;
@@ -122,11 +126,11 @@ main > article > section > select:not([disabled]) {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-main > article > section > select:not([disabled]) option {
+main>article>section>select:not([disabled]) option {
   background: var(--card-bg);
 }
 
-main > article > section > input[type="checkbox"]:not([hidden]) {
+main>article>section>input[type="checkbox"]:not([hidden]) {
   flex: none;
   width: 20px;
   height: 20px;
@@ -134,7 +138,7 @@ main > article > section > input[type="checkbox"]:not([hidden]) {
   cursor: pointer;
 }
 
-main > article > section > input[type="file"]:not([hidden]) {
+main>article>section>input[type="file"]:not([hidden]) {
   flex: 1;
   font-size: 0.82rem;
   color: var(--muted);
@@ -142,7 +146,7 @@ main > article > section > input[type="file"]:not([hidden]) {
   cursor: pointer;
 }
 
-main > article > section > img {
+main>article>section>img {
   flex: none;
   width: 42px;
   height: 42px;
@@ -169,7 +173,7 @@ main > article > section > img {
   user-select: none;
 }
 
-main > article > section > button:not([hidden]) {
+main>article>section>button:not([hidden]) {
   flex: none;
   width: 90px;
   padding: 7px 0;
@@ -186,51 +190,51 @@ main > article > section > button:not([hidden]) {
   transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 
-main > article > section > button:nth-of-type(1):not([hidden]) {
+main>article>section>button:nth-of-type(1):not([hidden]) {
   margin-left: auto;
 }
 
-main > article > section > button:nth-of-type(1):not([hidden]):hover {
+main>article>section>button:nth-of-type(1):not([hidden]):hover {
   border-color: #6366f1;
   color: #6366f1;
 }
 
-main > article > section:has(input:not([readonly]):not([type="checkbox"]):not([type="file"])) > button:nth-of-type(1),
-main > article > section:has(select:not([disabled])) > button:nth-of-type(1),
-main > article > section:has(input[type="checkbox"]:not([hidden])) > button:nth-of-type(1),
-main > article > section:has(input[type="file"]:not([hidden])) > button:nth-of-type(1) {
+main>article>section:has(input:not([readonly]):not([type="checkbox"]):not([type="file"]))>button:nth-of-type(1),
+main>article>section:has(select:not([disabled]))>button:nth-of-type(1),
+main>article>section:has(input[type="checkbox"]:not([hidden]))>button:nth-of-type(1),
+main>article>section:has(input[type="file"]:not([hidden]))>button:nth-of-type(1) {
   display: none;
 }
 
-main > article > section > button:nth-of-type(2):not([hidden]) {
+main>article>section>button:nth-of-type(2):not([hidden]) {
   background: #6366f1;
   border-color: #6366f1;
   color: #fff;
 }
 
-main > article > section > button:nth-of-type(2):not([hidden]):hover {
+main>article>section>button:nth-of-type(2):not([hidden]):hover {
   background: #4f46e5;
   border-color: #4f46e5;
 }
 
-main > article > section > button:nth-of-type(3):not([hidden]) {
+main>article>section>button:nth-of-type(3):not([hidden]) {
   border-color: var(--text-disabled);
   color: var(--text-faint);
 }
 
-main > article > section > button:nth-of-type(3):not([hidden]):hover {
+main>article>section>button:nth-of-type(3):not([hidden]):hover {
   border-color: var(--muted);
   color: var(--muted);
   background: rgba(100, 116, 139, 0.1);
 }
 
-main > article > section:last-child {
+main>article>section:last-child {
   height: auto;
   justify-content: center;
   padding: 22px 28px;
 }
 
-main > article > section > a {
+main>article>section>a {
   font-family: 'Montserrat', sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
@@ -243,7 +247,7 @@ main > article > section > a {
   transition: background 0.2s, border-color 0.2s;
 }
 
-main > article > section > a:hover {
+main>article>section>a:hover {
   background: rgba(248, 113, 113, 0.1);
   border-color: #f87171;
 }
@@ -253,16 +257,16 @@ main > article > section > a:hover {
     padding: 32px 12px 60px;
   }
 
-  main > h1 {
+  main>h1 {
     font-size: 1.3rem;
     margin-bottom: 24px;
   }
 
-  main > article {
+  main>article {
     border-radius: 12px;
   }
 
-  main > article > section {
+  main>article>section {
     flex-wrap: wrap;
     height: auto;
     padding: 12px 18px;
@@ -270,38 +274,38 @@ main > article > section > a:hover {
     align-items: center;
   }
 
-  main > article > section > p {
+  main>article>section>p {
     flex: 0 0 100%;
     font-size: 0.7rem;
   }
 
-  main > article > section > output,
-  main > article > section > input:not([type="checkbox"]):not([type="file"]),
-  main > article > section > select {
+  main>article>section>output,
+  main>article>section>input:not([type="checkbox"]):not([type="file"]),
+  main>article>section>select {
     flex: 1 1 0;
     min-width: 0;
     max-width: 100%;
     font-size: 0.88rem;
   }
 
-  main > article > section > button:not([hidden]) {
+  main>article>section>button:not([hidden]) {
     width: 80px;
     font-size: 0.72rem;
     padding: 6px 0;
   }
 
-  main > article > section > button:nth-of-type(1):not([hidden]) {
+  main>article>section>button:nth-of-type(1):not([hidden]) {
     margin-left: auto;
   }
 
-  main > article > section > button:nth-of-type(2):not([hidden]),
-  main > article > section > button:nth-of-type(3):not([hidden]) {
+  main>article>section>button:nth-of-type(2):not([hidden]),
+  main>article>section>button:nth-of-type(3):not([hidden]) {
     flex: 1;
     width: auto;
     text-align: center;
   }
 
-  main > article > section > img,
+  main>article>section>img,
   .profile-avatar-letter {
     width: 38px;
     height: 38px;
@@ -309,7 +313,7 @@ main > article > section > a:hover {
 }
 
 @media (max-width: 400px) {
-  main > article > section {
+  main>article>section {
     padding: 12px 14px;
   }
 }
@@ -319,7 +323,7 @@ main > article > section > a:hover {
   margin: 28px auto 0;
 }
 
-.profile-routine > h2 {
+.profile-routine>h2 {
   font-size: 1rem;
   font-weight: 800;
   color: var(--text);
@@ -538,9 +542,30 @@ main > article > section > a:hover {
     padding-right: 48px;
   }
 
-  main > h1 { grid-area: title; margin-bottom: 0; }
-  main > article { grid-area: profile; max-width: none; margin: 0; min-width: 0; }
-  .profile-routine { grid-area: routines; max-width: none; margin: 0; min-width: 0; }
-  .profile-routine > h2 { display: none; }
-  main > article > section > p { flex: 0 0 165px; }
+  main>h1 {
+    grid-area: title;
+    margin-bottom: 0;
+  }
+
+  main>article {
+    grid-area: profile;
+    max-width: none;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .profile-routine {
+    grid-area: routines;
+    max-width: none;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .profile-routine>h2 {
+    display: none;
+  }
+
+  main>article>section>p {
+    flex: 0 0 165px;
+  }
 }

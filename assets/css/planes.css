@@ -246,8 +246,15 @@ main {
   text-align: center;
 }
 
-.plans-notice--ok  { background: #14532d; color: #86efac; }
-.plans-notice--err { background: #450a0a; color: #fca5a5; }
+.plans-notice--ok {
+  background: #14532d;
+  color: #86efac;
+}
+
+.plans-notice--err {
+  background: #450a0a;
+  color: #fca5a5;
+}
 
 .plans-current-badge {
   margin-top: 16px;

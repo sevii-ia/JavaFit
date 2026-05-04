@@ -1,6 +1,10 @@
 /* Author: Vsevolod Zyabkin */
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   background-color: #020617;
@@ -14,13 +18,13 @@ main {
   font-family: 'Montserrat', sans-serif;
 }
 
-main > section:first-child {
+main>section:first-child {
   margin-bottom: 48px;
   padding-bottom: 28px;
   border-bottom: 1px solid #1e293b;
 }
 
-main > section:first-child h1 {
+main>section:first-child h1 {
   font-size: 2rem;
   font-weight: 800;
   color: #f1f5f9;
@@ -29,16 +33,16 @@ main > section:first-child h1 {
   letter-spacing: -0.3px;
 }
 
-main > section:first-child p {
+main>section:first-child p {
   font-size: 0.85rem;
   color: #475569;
 }
 
-main > section {
+main>section {
   margin-bottom: 36px;
 }
 
-main > section:last-child {
+main>section:last-child {
   margin-bottom: 0;
 }
 
@@ -115,7 +119,7 @@ main ul li a:hover {
     padding: 36px 18px 60px;
   }
 
-  main > section:first-child h1 {
+  main>section:first-child h1 {
     font-size: 1.5rem;
   }
 
@@ -129,7 +133,7 @@ main ul li a:hover {
     padding: 28px 14px 48px;
   }
 
-  main > section:first-child h1 {
+  main>section:first-child h1 {
     font-size: 1.3rem;
   }
 }

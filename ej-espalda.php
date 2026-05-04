@@ -31,88 +31,88 @@ require_once 'assets/php/connection.php';
         <a href="ejercicios.php" class="ej-back text-decoration-none">&#8592; <?= t('exercises.back') ?></a>
         <h1 class="text-center fw-bold"><?= t('ej.espalda.h1') ?></h1>
 
-        <!-- Ejercicio 1 -->
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/espalda/jalon-con-agarre-ancho.webp" alt="<?= t('ej.espalda.e1.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/espalda/jalon-con-agarre-ancho.webp"
+                        alt="<?= t('ej.espalda.e1.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.espalda.e1.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.espalda.e1.desc') ?></p>
             </section>
         </article>
 
-        <!-- Ejercicio 2 -->
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/espalda/jalon-al-pecho-con-agarre-cerrado.webp" alt="<?= t('ej.espalda.e2.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/espalda/jalon-al-pecho-con-agarre-cerrado.webp"
+                        alt="<?= t('ej.espalda.e2.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.espalda.e2.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.espalda.e2.desc') ?></p>
             </section>
         </article>
 
-        <!-- Ejercicio 3 -->
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/espalda/jalon-al-pecho-con-agarre-invertido.webp" alt="<?= t('ej.espalda.e3.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/espalda/jalon-al-pecho-con-agarre-invertido.webp"
+                        alt="<?= t('ej.espalda.e3.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.espalda.e3.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.espalda.e3.desc') ?></p>
             </section>
         </article>
 
-        <!-- Ejercicio 4 -->
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/espalda/jalon-en-polea-con-cuerda.webp" alt="<?= t('ej.espalda.e4.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/espalda/jalon-en-polea-con-cuerda.webp"
+                        alt="<?= t('ej.espalda.e4.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.espalda.e4.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.espalda.e4.desc') ?></p>
             </section>
         </article>
 
-        <!-- Ejercicio 5 -->
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/espalda/jalon-tras-nuca.webp" alt="<?= t('ej.espalda.e5.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/espalda/jalon-tras-nuca.webp"
+                        alt="<?= t('ej.espalda.e5.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.espalda.e5.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.espalda.e5.desc') ?></p>
             </section>
         </article>
 
-        <!-- Ejercicio 6 -->
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/espalda/remo-con-barra.webp" alt="<?= t('ej.espalda.e6.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/espalda/remo-con-barra.webp" alt="<?= t('ej.espalda.e6.name') ?>"
+                        class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.espalda.e6.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.espalda.e6.desc') ?></p>
             </section>
         </article>
 
-        <!-- Ejercicio 7 -->
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/espalda/remo-con-mancuerna-a-una-mano.webp" alt="<?= t('ej.espalda.e7.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/espalda/remo-con-mancuerna-a-una-mano.webp"
+                        alt="<?= t('ej.espalda.e7.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.espalda.e7.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.espalda.e7.desc') ?></p>
             </section>
         </article>
 
-        <!-- Ejercicio 8 -->
         <article class="d-flex flex-column overflow-hidden ej-card">
             <section class="d-flex flex-column flex-grow-1">
                 <figure class="m-0 w-100 overflow-hidden ej-figure">
-                    <img src="assets/img/exercise-item/espalda/remo-en-maquina.webp" alt="<?= t('ej.espalda.e8.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
+                    <img src="assets/img/exercise-item/espalda/remo-en-maquina.webp"
+                        alt="<?= t('ej.espalda.e8.name') ?>" class="w-100 h-100 object-fit-cover d-block ej-img">
                 </figure>
                 <h2 class="fw-bold lh-sm ej-h2"><?= t('ej.espalda.e8.name') ?></h2>
                 <p class="mb-0 flex-grow-1 ej-p"><?= t('ej.espalda.e8.desc') ?></p>
