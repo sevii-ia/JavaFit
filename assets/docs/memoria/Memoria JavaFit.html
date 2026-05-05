@@ -131,6 +131,116 @@
   .img-row { display: flex; gap: 3mm; margin: 3mm 0 4mm 0; align-items: flex-start; }
   .img-row .img-figure { flex: 1; min-width: 0; margin: 0; }
 
+  /* Screen-only readability improvements */
+  @media screen {
+    body {
+      background: #dfe3e8;
+      padding: 16px 0 40px;
+    }
+
+    .page,
+    .cover {
+      width: min(210mm, calc(100vw - 32px));
+      background: #fff;
+      box-shadow: 0 10px 28px rgba(0,0,0,.10);
+    }
+
+    .page {
+      min-height: auto;
+      margin-bottom: 16px;
+    }
+
+    .cover {
+      min-height: 297mm;
+      margin: 0 auto 16px;
+    }
+
+    .page-number {
+      margin: 0 0 16px;
+    }
+
+    .img-figure img {
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .img-figure img:hover {
+      transform: scale(1.01);
+      box-shadow: 0 10px 24px rgba(0,0,0,.14);
+    }
+  }
+
+  @media screen and (max-width: 900px) {
+    .img-row {
+      flex-direction: column;
+      gap: 6mm;
+    }
+
+    .img-row .img-figure,
+    .img-row .img-figure[style] {
+      max-width: 100% !important;
+    }
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 13, 20, .92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+    z-index: 9999;
+  }
+
+  .lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox-dialog {
+    position: relative;
+    width: min(1400px, 96vw);
+    max-height: 92vh;
+  }
+
+  .lightbox-img {
+    display: block;
+    width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  }
+
+  .lightbox-caption {
+    color: #f5f7fa;
+    text-align: center;
+    font-size: 10.5pt;
+    margin-top: 10px;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
   /* === Gantt chart === */
   .gantt-wrap { margin: 5mm 0 3mm 0; font-size: 9pt; }
   .gantt-timeline { display: flex; margin-left: 48mm; margin-bottom: 1mm; border-bottom: 1px solid #ccc; padding-bottom: 1mm; }
@@ -213,7 +323,6 @@
     .img-figure { page-break-inside: avoid; break-inside: avoid; }
     .img-row { page-break-inside: avoid; break-inside: avoid; }
     .gantt-wrap { page-break-inside: avoid; break-inside: avoid; }
-
     /* Hide inline page-number divs and ::after counters */
     .page-number { display: none; }
     .cover::after, .page::after { content: none; display: none; }
@@ -222,7 +331,6 @@
     img { max-width: 100%; }
     .img-figure img { max-height: 90mm; width: auto; }
     .img-row .img-figure img { max-height: 70mm; width: auto; }
-
     .no-break { page-break-inside: avoid; break-inside: avoid; }
     code { background: none; border: none; }
   }
@@ -814,6 +922,17 @@
     <tr><td><code>rutina_grupos_musculares</code></td><td>Grupos musculares por día de rutina</td></tr>
   </table>
 
+  <h4 class="section">Diagrama Entidad-Relación</h4>
+
+  <p>
+    Para complementar la descripción tabular del esquema, se incorpora el diagrama entidad-relación del sistema, en el que se representan las entidades principales de JavaFit, sus claves y las relaciones de cardinalidad entre usuarios, suscripciones, planes y rutinas generadas.
+  </p>
+
+  <div class="img-figure no-break">
+    <img src="images/er-diagrama.png" alt="Diagrama entidad-relación de JavaFit">
+    <div class="img-caption">Fig. ER1 — Diagrama entidad-relación de la base de datos de JavaFit</div>
+  </div>
+
   <h3 class="section">4.3.3 Análisis de Implementación</h3>
 
   <h4 class="section">Decisiones Arquitectónicas</h4>
@@ -1162,6 +1281,14 @@
 </div>
 <div class="page-number">15</div>
 
+<div class="lightbox" id="image-lightbox" aria-hidden="true">
+  <div class="lightbox-dialog">
+    <button class="lightbox-close" type="button" aria-label="Cerrar imagen ampliada">&times;</button>
+    <img class="lightbox-img" src="" alt="">
+    <div class="lightbox-caption"></div>
+  </div>
+</div>
+
 <script>
 window.addEventListener('DOMContentLoaded', function () {
   // Auto-assign IDs to numbered section headings
@@ -1191,6 +1318,50 @@ window.addEventListener('DOMContentLoaded', function () {
     }
     if (id && document.getElementById(id)) {
       span.innerHTML = '<a href="#' + id + '" style="text-decoration:none;color:inherit;">' + txt + '</a>';
+    }
+  });
+
+  var lightbox = document.getElementById('image-lightbox');
+  var lightboxImg = lightbox.querySelector('.lightbox-img');
+  var lightboxCaption = lightbox.querySelector('.lightbox-caption');
+  var lightboxClose = lightbox.querySelector('.lightbox-close');
+
+  document.querySelectorAll('.img-figure img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      var caption = '';
+      var figure = img.closest('.img-figure');
+      var captionEl = figure ? figure.querySelector('.img-caption') : null;
+
+      if (captionEl) {
+        caption = captionEl.textContent.trim();
+      }
+
+      lightboxImg.src = img.getAttribute('src');
+      lightboxImg.alt = img.getAttribute('alt') || caption || 'Imagen ampliada';
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImg.src = '';
+    document.body.style.overflow = '';
+  }
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (event) {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && lightbox.classList.contains('is-open')) {
+      closeLightbox();
     }
   });
 });
