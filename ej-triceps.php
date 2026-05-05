@@ -1,5 +1,6 @@
 <?php
-require_once 'assets/php/connection.php';
+require_once 'assets/php/exercise_page_init.php';
+requireExerciseAccess('completo');
 ?>
 <!DOCTYPE html>
 <html lang="<?= t('html.lang') ?>">
