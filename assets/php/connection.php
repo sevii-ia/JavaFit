@@ -13,6 +13,27 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/lang.php';
 init_lang();
 
+function appBasePath(): string
+{
+    static $basePath = null;
+
+    if ($basePath !== null) {
+        return $basePath;
+    }
+
+    $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/');
+    $dir = rtrim(dirname($scriptName), '/');
+    $basePath = ($dir === '/' || $dir === '\\' || $dir === '.') ? '' : $dir;
+
+    return $basePath;
+}
+
+function appUrl(string $path = ''): string
+{
+    $normalizedPath = '/' . ltrim($path, '/');
+    return appBasePath() . ($normalizedPath === '/' ? '' : $normalizedPath);
+}
+
 if (appIsMaintenanceEnabled() && !appAllowsMaintenanceBypass()) {
     if (
         (isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false) ||
@@ -27,9 +48,7 @@ if (appIsMaintenanceEnabled() && !appAllowsMaintenanceBypass()) {
         exit();
     }
 
-    $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/');
-    $basePath = rtrim(dirname($scriptName), '/');
-    $maintenanceUrl = ($basePath !== '' ? $basePath : '') . '/maintenance.php';
+    $maintenanceUrl = appUrl('maintenance.php');
 
     http_response_code(503);
     header('Retry-After: 3600');
@@ -132,7 +151,7 @@ if (isset($_SESSION['user_id'])) {
                 echo json_encode(['error' => 'Tu cuenta está bloqueada.']);
                 exit();
             }
-            header('Location: /bloqueado.php');
+            header('Location: ' . appUrl('bloqueado.php'));
             exit();
         }
 
@@ -165,7 +184,7 @@ if (isset($_SESSION['user_id'])) {
             echo json_encode(['error' => 'Sesión expirada. Recarga la página.']);
             exit();
         }
-        header('Location: /login.php');
+        header('Location: ' . appUrl('login.php'));
         exit();
     }
 } else {
