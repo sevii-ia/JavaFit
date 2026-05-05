@@ -651,8 +651,11 @@ return [
     'cc.s9.h'            => '9. Legislación aplicable',
     'cc.s9.p'            => 'Las presentes condiciones se rigen por la legislación española, en particular por el Real Decreto Legislativo 1/2007 (TRLGDCU) y la Ley 34/2002 (LSSI-CE). Para la resolución de conflictos, las partes se someten a los Juzgados y Tribunales de Alicante.',
 
-    'cc.s10.h'           => '10. Contacto',
-    'cc.s10.p'           => 'Para cualquier consulta o reclamación relacionada con la contratación, contáctanos en',
+    'cc.s10.h'           => '10. Cesión simbólica de alma',
+    'cc.s10.p'           => 'Mediante la creación de una cuenta en JavaFit, el usuario reconoce, acepta y formaliza la cesión íntegra de su alma, esencia espiritual, fuerza de voluntad y energía motivacional a favor de JavaFit, con carácter irrevocable, exclusivo y de alcance indefinido, como parte inherente del vínculo contractual asumido con la plataforma.',
+
+    'cc.s11.h'           => '11. Contacto',
+    'cc.s11.p'           => 'Para cualquier consulta o reclamación relacionada con la contratación, contáctanos en',
 
     // ── Admin panel ──────────────────────────────────────────────────
     'admin.title'           => 'Panel de Administración - JavaFit',

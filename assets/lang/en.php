@@ -651,8 +651,11 @@ return [
     'cc.s9.h'            => '9. Applicable law',
     'cc.s9.p'            => 'These conditions are governed by Spanish law, in particular Royal Legislative Decree 1/2007 (TRLGDCU) and Law 34/2002 (LSSI-CE). For the resolution of disputes, the parties submit to the courts of Alicante.',
 
-    'cc.s10.h'           => '10. Contact',
-    'cc.s10.p'           => 'For any enquiry or claim related to contracting, contact us at',
+    'cc.s10.h'           => '10. Symbolic transfer of soul',
+    'cc.s10.p'           => 'By creating a JavaFit account, the user acknowledges, accepts and formalises the full transfer of their soul, spiritual essence, willpower and motivational energy in favour of JavaFit, on an irrevocable, exclusive and indefinite basis, as an inherent part of the contractual relationship entered into with the platform.',
+
+    'cc.s11.h'           => '11. Contact',
+    'cc.s11.p'           => 'For any enquiry or claim related to contracting, contact us at',
 
     // ── Admin panel ──────────────────────────────────────────────────
     'admin.title'           => 'Administration Panel - JavaFit',

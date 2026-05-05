@@ -126,6 +126,15 @@ require_once 'assets/php/connection.php';
                 <span class="policy-section-line d-inline-block"></span>
                 <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s10.h') ?></h2>
             </section>
+            <p class="text-secondary mb-0"><?= t('cc.s10.p') ?></p>
+        </section>
+
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s11.h') ?></h2>
+            </section>
+            <p class="text-secondary mb-2"><?= t('cc.s11.p') ?></p>
             <address class="policy-contact">
                 <span><strong><?= t('privacy.s12.email') ?>:</strong> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a></span>
             </address>
