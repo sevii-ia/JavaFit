@@ -27,73 +27,108 @@ require_once 'assets/php/connection.php';
 <body>
     <?php include 'header.php'; ?>
 
-    <main>
-        <section>
-            <h1><?= t('cc.h1') ?></h1>
-            <p><strong><?= t('cc.updated') ?></strong></p>
+    <main class="policy-main">
+        <section class="mb-5 pb-4 border-bottom policy-divider">
+            <section class="d-flex align-items-center gap-3 mb-2">
+                <span class="policy-heading-accent d-inline-block"></span>
+                <h1 class="h2 fw-bold mb-0 text-white"><?= t('cc.h1') ?></h1>
+            </section>
+            <p class="text-secondary small mb-0"><strong><?= t('cc.updated') ?></strong></p>
         </section>
 
-        <section>
-            <h2><?= t('cc.s1.h') ?></h2>
-            <p><?= t('cc.s1.p') ?></p>
-            <ul>
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s1.h') ?></h2>
+            </section>
+            <p class="text-secondary mb-2"><?= t('cc.s1.p') ?></p>
+            <ul class="policy-list mb-2">
                 <li><?= t_raw('cc.s1.li1') ?></li>
                 <li><?= t_raw('cc.s1.li2') ?></li>
                 <li><?= t_raw('cc.s1.li3') ?></li>
                 <li><?= t_raw('cc.s1.li4') ?></li>
             </ul>
-            <p><?= t('cc.s1.note') ?></p>
+            <p class="text-secondary mb-0"><?= t('cc.s1.note') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cc.s2.h') ?></h2>
-            <p><?= t('cc.s2.p') ?></p>
-            <ul>
-                <li><?= t('cc.s2.li1') ?></li>
-                <li><?= t('cc.s2.li2') ?></li>
-                <li><?= t('cc.s2.li3') ?></li>
-                <li><?= t('cc.s2.li4') ?></li>
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s2.h') ?></h2>
+            </section>
+            <p class="text-secondary mb-2"><?= t('cc.s2.p') ?></p>
+            <ul class="policy-list mb-0">
+                <li><?= t_raw('cc.s2.li1') ?></li>
+                <li><?= t_raw('cc.s2.li2') ?></li>
+                <li><?= t_raw('cc.s2.li3') ?></li>
+                <li><?= t_raw('cc.s2.li4') ?></li>
             </ul>
         </section>
 
-        <section>
-            <h2><?= t('cc.s3.h') ?></h2>
-            <p><?= t('cc.s3.p') ?></p>
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s3.h') ?></h2>
+            </section>
+            <p class="text-secondary mb-0"><?= t('cc.s3.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cc.s4.h') ?></h2>
-            <p><?= t('cc.s4.p') ?></p>
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s4.h') ?></h2>
+            </section>
+            <p class="text-secondary mb-0"><?= t('cc.s4.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cc.s5.h') ?></h2>
-            <p><?= t('cc.s5.p') ?></p>
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s5.h') ?></h2>
+            </section>
+            <p class="text-secondary mb-0"><?= t('cc.s5.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cc.s6.h') ?></h2>
-            <p><?= t('cc.s6.p') ?></p>
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s6.h') ?></h2>
+            </section>
+            <p class="text-secondary mb-0"><?= t('cc.s6.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cc.s7.h') ?></h2>
-            <p><?= t('cc.s7.p') ?></p>
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s7.h') ?></h2>
+            </section>
+            <p class="text-secondary mb-0"><?= t('cc.s7.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cc.s8.h') ?></h2>
-            <p><?= t('cc.s8.p') ?></p>
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s8.h') ?></h2>
+            </section>
+            <p class="text-secondary mb-0"><?= t('cc.s8.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cc.s9.h') ?></h2>
-            <p><?= t('cc.s9.p') ?></p>
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s9.h') ?></h2>
+            </section>
+            <p class="text-secondary mb-0"><?= t('cc.s9.p') ?></p>
         </section>
 
-        <section>
-            <h2><?= t('cc.s10.h') ?></h2>
-            <p><?= t('cc.s10.p') ?> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a>.</p>
+        <section class="mb-5">
+            <section class="d-flex align-items-center gap-3 mb-3">
+                <span class="policy-section-line d-inline-block"></span>
+                <h2 class="policy-heading fw-bold mb-0"><?= t('cc.s10.h') ?></h2>
+            </section>
+            <address class="policy-contact">
+                <span><strong><?= t('privacy.s12.email') ?>:</strong> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a></span>
+            </address>
         </section>
     </main>
 
