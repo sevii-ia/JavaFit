@@ -21,13 +21,13 @@ function minifyCss(string $css): string
     $css = preg_replace('/\s+/', ' ', $css);
     $css = preg_replace('/\s*([{}:;,>+~])\s*/', '$1', $css);
     $css = preg_replace('/;}/', '}', $css);
-    return trim((string)$css);
+    return trim((string) $css);
 }
 
 function minifyJs(string $js): string
 {
     $js = preg_replace('~/\*[^*]*\*+(?:[^/*][^*]*\*+)*/~', '', $js);
-    $lines = preg_split("/\r\n|\n|\r/", (string)$js);
+    $lines = preg_split("/\r\n|\n|\r/", (string) $js);
     $cleanLines = [];
 
     foreach ($lines as $line) {
@@ -42,7 +42,7 @@ function minifyJs(string $js): string
     $js = implode("\n", $cleanLines);
     $js = preg_replace('/\s+/', ' ', $js);
     $js = preg_replace('/\s*([{}();,:=+\-*\/<>[\]])\s*/', '$1', $js);
-    return trim((string)$js);
+    return trim((string) $js);
 }
 
 function formatBytes(int $bytes): string

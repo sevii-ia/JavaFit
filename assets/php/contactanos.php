@@ -5,24 +5,24 @@ require_once __DIR__ . '/enviarcorreos.php';
 
 // Verificamos que la solicitud sea POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    exit;
+  http_response_code(405);
+  exit;
 }
 
 verifyCsrf();
 
 // Obtener y validar los datos del formulario
 $firstName = trim($_POST['first-name'] ?? '');
-$lastName  = trim($_POST['last-name'] ?? '');
-$email     = trim($_POST['email'] ?? '');
-$message   = trim($_POST['message'] ?? '');
+$lastName = trim($_POST['last-name'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$message = trim($_POST['message'] ?? '');
 
 if (!$firstName || !$lastName || !$email || !$message) {
-    exit('Campos incompletos');
+  exit('Campos incompletos');
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    exit('Email inválido');
+  exit('Email inválido');
 }
 
 // Preparar el contenido del correo
@@ -75,18 +75,18 @@ $body = emailLayout('
 
 // Enviamos el correo
 $sent = sendMail(
-    $_ENV['MAIL_USER'],
-    $email,
-    "$firstName $lastName",
-    $subject,
-    $body,
-    true
+  $_ENV['MAIL_USER'],
+  $email,
+  "$firstName $lastName",
+  $subject,
+  $body,
+  true
 );
 
 if ($sent) {
-    $msg = "Mensaje enviado con éxito";
+  $msg = "Mensaje enviado con éxito";
 } else {
-    $msg = "Error al enviar";
+  $msg = "Error al enviar";
 }
 
 echo $msg;

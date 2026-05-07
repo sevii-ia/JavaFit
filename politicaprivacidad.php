@@ -11,7 +11,7 @@ require_once 'assets/php/connection.php';
 
     <meta name="description" content="<?= t('privacy.meta_desc') ?>">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Vsevolod Zyabkin">
+    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= t('privacy.title') ?>">
@@ -28,7 +28,7 @@ require_once 'assets/php/connection.php';
     <?php include 'header.php'; ?>
 
     <main class="policy-main">
-        <section class="mb-5 pb-4 border-bottom policy-sectionider">
+        <section class="mb-5 pb-4 border-bottom policy-divider">
             <section class="d-flex align-items-center gap-3 mb-2">
                 <span class="policy-heading-accent d-inline-block"></span>
                 <h1 class="h2 fw-bold mb-0"><?= t('privacy.h1') ?></h1>
@@ -165,9 +165,10 @@ require_once 'assets/php/connection.php';
             </section>
             <p class="text-secondary mb-2"><?= t('privacy.s12.intro') ?></p>
             <address class="policy-contact">
-                <strong><?= t('privacy.s12.email') ?>:</strong> <a href="mailto:contacto.javafit@gmail.com"
-                    class="text-decoration-none text-accent">contacto.javafit@gmail.com</a>
-                <?= t('privacy.s12.address') ?>
+                <span>
+                    <strong><?= t('privacy.s12.email') ?>:</strong>
+                    <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a>
+                </span>
             </address>
         </section>
     </main>

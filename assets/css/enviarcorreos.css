@@ -12,6 +12,8 @@ body {
 }
 
 main {
+  position: relative;
+  overflow: hidden;
   background: var(--bg);
   min-height: calc(100vh - 64px);
   padding: 48px 24px 100px;
@@ -20,6 +22,22 @@ main {
   flex-direction: column;
   align-items: center;
   transition: background-color 0.25s ease;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(34, 197, 94, 0.12), transparent 28%),
+    radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.10), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+  pointer-events: none;
+}
+
+main>* {
+  position: relative;
+  z-index: 1;
 }
 
 .ec-header {

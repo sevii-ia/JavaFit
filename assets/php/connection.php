@@ -12,6 +12,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/lang.php';
 init_lang();
+require_once __DIR__ . '/google_auth.php';
 
 function appBasePath(): string
 {
@@ -57,12 +58,13 @@ if (appIsMaintenanceEnabled() && !appAllowsMaintenanceBypass()) {
 }
 
 // Detectar si la petición es una llamada AJAX/API (no navegador)
-function isApiRequest(): bool {
+function isApiRequest(): bool
+{
     return (
         (isset($_SERVER['HTTP_X_REQUESTED_WITH']) &&
-         strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') ||
+            strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') ||
         (isset($_SERVER['HTTP_ACCEPT']) &&
-         strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false) ||
+            strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false) ||
         in_array(basename($_SERVER['PHP_SELF']), ['chatbot.php'])
     );
 }
@@ -84,7 +86,8 @@ if (empty($_SESSION['csrf_token'])) {
 }
 
 // Valida el token CSRF del cuerpo POST o del encabezado X-CSRF-Token.
-function verifyCsrf(): void {
+function verifyCsrf(): void
+{
     $token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     if (!hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
         http_response_code(403);
@@ -109,10 +112,10 @@ if (appIsLocalEnvironment()) {
 $dotenv = Dotenv::createMutable(__DIR__ . '/..', $envFiles, false);
 $dotenv->load();
 
-$servidor   = $_ENV['DB_HOST'];
-$usuario    = $_ENV['DB_USER'];
+$servidor = $_ENV['DB_HOST'];
+$usuario = $_ENV['DB_USER'];
 $contrasena = $_ENV['DB_PASSWORD'];
-$basedatos  = $_ENV['DB_NAME'];
+$basedatos = $_ENV['DB_NAME'];
 
 // Crear la conexión
 $conn = new mysqli($servidor, $usuario, $contrasena, $basedatos);
@@ -135,14 +138,14 @@ if (isset($_SESSION['user_id'])) {
     $stmt->bind_param('i', $_SESSION['user_id']);
     $stmt->execute();
     $result = $stmt->get_result();
-    $user   = $result->fetch_assoc();
+    $user = $result->fetch_assoc();
     $stmt->close();
 
     if ($user) {
         $_SESSION['user_name'] = "{$user['nombre']} {$user['apellido']}";
-        $_SESSION['role']      = $user['role'];
+        $_SESSION['role'] = $user['role'];
         $_SESSION['bloqueado'] = $user['bloqueado'];
-        $_SESSION['genero']    = $user['genero'];
+        $_SESSION['genero'] = $user['genero'];
 
         if ($user['bloqueado'] && basename($_SERVER['PHP_SELF']) !== 'bloqueado.php') {
             if (isApiRequest()) {
@@ -170,11 +173,11 @@ if (isset($_SESSION['user_id'])) {
         $plan = $ps->get_result()->fetch_assoc();
         $ps->close();
 
-        $_SESSION['id_plan']          = $plan ? (int)$plan['id_plan'] : null;
-        $_SESSION['plan_nombre']      = $plan ? $plan['nombre'] : null;
-        $_SESSION['plan_max_rutinas'] = ($plan && $plan['max_rutinas'] !== null) ? (int)$plan['max_rutinas'] : null;
-        $_SESSION['plan_ejercicios']  = $plan ? $plan['acceso_ejercicios'] : 'ninguno';
-        $_SESSION['plan_fecha_fin']   = $plan ? $plan['fecha_fin'] : null;
+        $_SESSION['id_plan'] = $plan ? (int) $plan['id_plan'] : null;
+        $_SESSION['plan_nombre'] = $plan ? $plan['nombre'] : null;
+        $_SESSION['plan_max_rutinas'] = ($plan && $plan['max_rutinas'] !== null) ? (int) $plan['max_rutinas'] : null;
+        $_SESSION['plan_ejercicios'] = $plan ? $plan['acceso_ejercicios'] : 'ninguno';
+        $_SESSION['plan_fecha_fin'] = $plan ? $plan['fecha_fin'] : null;
     } else {
         session_unset();
         session_destroy();
@@ -188,13 +191,13 @@ if (isset($_SESSION['user_id'])) {
         exit();
     }
 } else {
-    $_SESSION['user_name']        = null;
-    $_SESSION['role']             = null;
-    $_SESSION['bloqueado']        = null;
-    $_SESSION['genero']           = null;
-    $_SESSION['id_plan']          = null;
-    $_SESSION['plan_nombre']      = null;
+    $_SESSION['user_name'] = null;
+    $_SESSION['role'] = null;
+    $_SESSION['bloqueado'] = null;
+    $_SESSION['genero'] = null;
+    $_SESSION['id_plan'] = null;
+    $_SESSION['plan_nombre'] = null;
     $_SESSION['plan_max_rutinas'] = null;
-    $_SESSION['plan_ejercicios']  = 'ninguno';
-    $_SESSION['plan_fecha_fin']   = null;
+    $_SESSION['plan_ejercicios'] = 'ninguno';
+    $_SESSION['plan_fecha_fin'] = null;
 }

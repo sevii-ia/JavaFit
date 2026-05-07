@@ -1,6 +1,7 @@
 <?php require_once 'assets/php/adminlogs_init.php'; ?>
 <!DOCTYPE html>
 <html lang="<?= t('html.lang') ?>">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +16,7 @@
     <link rel="stylesheet" href="assets/css/adminpanel.css">
     <link rel="stylesheet" href="assets/css/adminlogs.css">
 </head>
+
 <body>
     <?php include 'header.php'; ?>
 
@@ -40,11 +42,13 @@
         <section class="admin-log-toolbar admin-log-toolbar-surface">
             <form method="GET" class="admin-log-form js-admin-log-form" role="search">
                 <p class="admin-search-wrap">
-                    <svg class="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg class="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
                         <circle cx="11" cy="11" r="8" />
                         <path d="M21 21l-4.35-4.35" />
                     </svg>
-                    <input type="search" name="q" value="<?= htmlspecialchars($search) ?>" placeholder="<?= t('admin.logs_search_ph') ?>" class="admin-search-input" autocomplete="off">
+                    <input type="search" name="q" value="<?= htmlspecialchars($search) ?>"
+                        placeholder="<?= t('admin.logs_search_ph') ?>" class="admin-search-input" autocomplete="off">
                 </p>
 
                 <select name="level" class="admin-filter-select">
@@ -56,7 +60,8 @@
 
                 <select name="limit" class="admin-filter-select">
                     <?php foreach ([100, 200, 300, 500] as $option): ?>
-                        <option value="<?= $option ?>" <?= $limit === $option ? 'selected' : '' ?>><?= t('admin.logs_last') ?> <?= $option ?></option>
+                        <option value="<?= $option ?>" <?= $limit === $option ? 'selected' : '' ?>><?= t('admin.logs_last') ?>
+                            <?= $option ?></option>
                     <?php endforeach; ?>
                 </select>
 
@@ -86,7 +91,8 @@
                     <article class="admin-log-card admin-log-card-<?= strtolower($entry['level']) ?>">
                         <section class="admin-log-head">
                             <section class="admin-log-head-primary">
-                                <span class="admin-log-pill admin-log-pill-<?= strtolower($entry['level']) ?>"><?= htmlspecialchars($entry['level']) ?></span>
+                                <span
+                                    class="admin-log-pill admin-log-pill-<?= strtolower($entry['level']) ?>"><?= htmlspecialchars($entry['level']) ?></span>
                                 <span class="admin-log-time" title="<?= htmlspecialchars($formattedTime['raw']) ?>">
                                     <?= htmlspecialchars($formattedTime['compact'] ?: t('admin.logs_no_time')) ?>
                                 </span>
@@ -115,7 +121,8 @@
         </section>
 
         <section class="admin-log-footer-actions">
-            <a href="adminpanel.php" class="admin-action-link admin-action-link-secondary"><?= t('admin.logs_back') ?></a>
+            <a href="adminpanel.php"
+                class="admin-action-link admin-action-link-secondary"><?= t('admin.logs_back') ?></a>
         </section>
     </main>
 
@@ -153,4 +160,5 @@
         })();
     </script>
 </body>
+
 </html>

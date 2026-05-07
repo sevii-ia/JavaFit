@@ -62,13 +62,13 @@ if ($stmt) {
     $activePlan = $stmt->get_result()->fetch_assoc() ?: null;
     $stmt->close();
 
-    $_SESSION['id_plan'] = $activePlan ? (int)$activePlan['id_plan'] : null;
+    $_SESSION['id_plan'] = $activePlan ? (int) $activePlan['id_plan'] : null;
     $_SESSION['plan_nombre'] = $activePlan ? $activePlan['nombre'] : null;
-    $_SESSION['plan_max_rutinas'] = ($activePlan && $activePlan['max_rutinas'] !== null) ? (int)$activePlan['max_rutinas'] : null;
+    $_SESSION['plan_max_rutinas'] = ($activePlan && $activePlan['max_rutinas'] !== null) ? (int) $activePlan['max_rutinas'] : null;
     $_SESSION['plan_ejercicios'] = $activePlan ? $activePlan['acceso_ejercicios'] : 'ninguno';
     $_SESSION['plan_fecha_fin'] = $activePlan ? $activePlan['fecha_fin'] : null;
 
-    $routineLimit = ($activePlan && $activePlan['max_rutinas'] !== null) ? (int)$activePlan['max_rutinas'] : null;
+    $routineLimit = ($activePlan && $activePlan['max_rutinas'] !== null) ? (int) $activePlan['max_rutinas'] : null;
 }
 try {
     $col = $conn->query("SHOW COLUMNS FROM rutinas LIKE 'edad'");
@@ -98,7 +98,7 @@ try {
         }
         $rutina = $rutinas[0] ?? null;
         $routineCount = count($rutinas);
-        $routineLimitReached = $routineLimit !== null && $routineCount >= (int)$routineLimit;
+        $routineLimitReached = $routineLimit !== null && $routineCount >= (int) $routineLimit;
         $stmt->close();
     }
 } catch (Throwable $e) {

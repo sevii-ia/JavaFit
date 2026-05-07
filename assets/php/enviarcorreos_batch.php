@@ -67,7 +67,8 @@ function ecGetAudienceRecipients(mysqli $conn, string $audience, array $userIds 
                      INNER JOIN planes p ON p.id_plan = s.id_plan
                      WHERE p.nombre = ? AND s.estado = 'activo' AND u.bloqueado = 0"
                 );
-                if (!$stmt) return [];
+                if (!$stmt)
+                    return [];
                 $stmt->bind_param('s', $nombre);
                 $stmt->execute();
                 $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -75,14 +76,16 @@ function ecGetAudienceRecipients(mysqli $conn, string $audience, array $userIds 
                 return $rows;
 
             case 'seleccionados':
-                if (empty($userIds)) return [];
+                if (empty($userIds))
+                    return [];
                 $placeholders = implode(',', array_fill(0, count($userIds), '?'));
                 $types = str_repeat('i', count($userIds));
                 $stmt = $conn->prepare(
                     "SELECT correo, nombre FROM usuarios
                      WHERE id_usuario IN ($placeholders) AND bloqueado = 0"
                 );
-                if (!$stmt) return [];
+                if (!$stmt)
+                    return [];
                 $stmt->bind_param($types, ...$userIds);
                 $stmt->execute();
                 $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -105,7 +108,7 @@ function ecBuildCampaignHtml(string $subject, string $bodyText): string
             ' . htmlspecialchars($subject) . '
         </h1>
         <div style="color:#334155;font-size:0.95rem;line-height:1.75;white-space:pre-wrap;">'
-            . htmlspecialchars($bodyText)
+        . htmlspecialchars($bodyText)
         . '</div>
     ');
 }
@@ -118,7 +121,7 @@ $allowedAudiences = ['newsletter', 'todos', 'activos', 'basico', 'pro', 'elite',
 
 $userIds = [];
 if ($audience === 'seleccionados') {
-    $rawIds = (array)($_POST['user_ids'] ?? []);
+    $rawIds = (array) ($_POST['user_ids'] ?? []);
     $userIds = array_values(array_unique(array_filter(
         array_map('intval', $rawIds),
         fn($id) => $id > 0
@@ -160,7 +163,7 @@ if ($batchAction === 'start') {
 
 if ($batchAction === 'step') {
     $jobId = trim($_POST['job_id'] ?? '');
-    $batchSize = (int)($_POST['batch_size'] ?? 10);
+    $batchSize = (int) ($_POST['batch_size'] ?? 10);
     $batchSize = max(1, min($batchSize, 25));
     $job = $_SESSION['mail_jobs'][$jobId] ?? null;
 
@@ -168,30 +171,30 @@ if ($batchAction === 'step') {
         ecJson(['ok' => false, 'msg' => 'Mail job not found.'], 404);
     }
 
-    $slice = array_slice($job['recipients'], (int)$job['offset'], $batchSize);
+    $slice = array_slice($job['recipients'], (int) $job['offset'], $batchSize);
     if ($slice === []) {
         unset($_SESSION['mail_jobs'][$jobId]);
         ecJson([
             'ok' => true,
             'done' => true,
-            'processed' => (int)$job['offset'],
+            'processed' => (int) $job['offset'],
             'total' => count($job['recipients']),
-            'sent' => (int)$job['sent'],
-            'failed' => (int)$job['failed'],
+            'sent' => (int) $job['sent'],
+            'failed' => (int) $job['failed'],
         ]);
     }
 
     $batchResult = sendMailBatch(
         $slice,
-        (string)$job['fromEmail'],
-        (string)$job['fromName'],
-        (string)$job['subject'],
-        (string)$job['htmlBody']
+        (string) $job['fromEmail'],
+        (string) $job['fromName'],
+        (string) $job['subject'],
+        (string) $job['htmlBody']
     );
 
     $job['offset'] += count($slice);
-    $job['sent'] += (int)$batchResult['sent'];
-    $job['failed'] += (int)$batchResult['failed'];
+    $job['sent'] += (int) $batchResult['sent'];
+    $job['failed'] += (int) $batchResult['failed'];
 
     $total = count($job['recipients']);
     $done = $job['offset'] >= $total;
@@ -205,10 +208,10 @@ if ($batchAction === 'step') {
     ecJson([
         'ok' => true,
         'done' => $done,
-        'processed' => (int)$job['offset'],
+        'processed' => (int) $job['offset'],
         'total' => $total,
-        'sent' => (int)$job['sent'],
-        'failed' => (int)$job['failed'],
+        'sent' => (int) $job['sent'],
+        'failed' => (int) $job['failed'],
     ]);
 }
 
