@@ -16,8 +16,8 @@ http_response_code(404);
     <meta name="author" content="Vsevolod Zyabkin">
 
     <?php include 'assets/php/favicon.php'; ?>
-    <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/404.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/reset.css')) ?>">
+    <link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/404.css')) ?>">
 </head>
 
 <body>
@@ -30,8 +30,8 @@ http_response_code(404);
             <p><?= t('404.body') ?></p>
 
             <section class="error-actions">
-                <a href="index.php"><?= t('404.btn_home') ?></a>
-                <a href="rutina.php"><?= t('404.btn_routines') ?></a>
+                <a href="<?= htmlspecialchars(appUrl()) ?>"><?= t('404.btn_home') ?></a>
+                <a href="<?= htmlspecialchars(appUrl('rutina.php')) ?>"><?= t('404.btn_routines') ?></a>
             </section>
         </section>
     </main>
