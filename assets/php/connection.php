@@ -22,8 +22,30 @@ function appBasePath(): string
         return $basePath;
     }
 
+    $appRoot = realpath(__DIR__ . '/../../');
+    $documentRoot = realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));
+
+    if ($appRoot !== false && $documentRoot !== false) {
+        $normalizedAppRoot = str_replace('\\', '/', $appRoot);
+        $normalizedDocumentRoot = rtrim(str_replace('\\', '/', $documentRoot), '/');
+
+        if (
+            $normalizedAppRoot === $normalizedDocumentRoot ||
+            strpos($normalizedAppRoot, $normalizedDocumentRoot . '/') === 0
+        ) {
+            $relativePath = substr($normalizedAppRoot, strlen($normalizedDocumentRoot));
+            $basePath = $relativePath === false ? '' : rtrim($relativePath, '/');
+
+            return $basePath;
+        }
+    }
+
     $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/');
     $dir = rtrim(dirname($scriptName), '/');
+    if (substr($dir, -11) === '/assets/php') {
+        $dir = substr($dir, 0, -11);
+    }
+
     $basePath = ($dir === '/' || $dir === '\\' || $dir === '.') ? '' : $dir;
 
     return $basePath;

@@ -2,23 +2,23 @@
 
 <script>(function () { var t = localStorage.getItem('javafit-theme'); if (t === 'light' || (!t && !window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-theme', 'light'); }());</script>
 <script>window.UI_LABELS = { showPw: <?= json_encode(t('ui.show_pw')) ?>, hidePw: <?= json_encode(t('ui.hide_pw')) ?> };</script>
-<link rel="stylesheet" href="assets/css/theme.css">
-<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/theme.css')) ?>">
+<link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/header.css')) ?>">
 
 <header>
     <nav>
         <ul>
             <?php
             $navLinks = [
-                'index.php' => ['href' => './', 'label' => t('nav.home')],
-                'sobrenosotros.php' => ['href' => 'sobrenosotros', 'label' => t('nav.about')],
-                'planes.php' => ['href' => 'planes', 'label' => t('nav.plans')],
-                'ejercicios.php' => ['href' => 'ejercicios', 'label' => t('nav.exercises')],
-                'cuerpo.php' => ['href' => 'cuerpo', 'label' => t('nav.body')],
-                'rutina.php' => ['href' => 'rutina', 'label' => t('nav.routine')],
+                'index.php' => ['href' => appUrl(), 'label' => t('nav.home')],
+                'sobrenosotros.php' => ['href' => appUrl('sobrenosotros'), 'label' => t('nav.about')],
+                'planes.php' => ['href' => appUrl('planes'), 'label' => t('nav.plans')],
+                'ejercicios.php' => ['href' => appUrl('ejercicios'), 'label' => t('nav.exercises')],
+                'cuerpo.php' => ['href' => appUrl('cuerpo'), 'label' => t('nav.body')],
+                'rutina.php' => ['href' => appUrl('rutina'), 'label' => t('nav.routine')],
             ];
             if (in_array($_SESSION['role'] ?? '', ['admin', 'manager'], true)) {
-                $navLinks['adminpanel.php'] = ['href' => 'adminpanel', 'label' => t('nav.admin')];
+                $navLinks['adminpanel.php'] = ['href' => appUrl('adminpanel'), 'label' => t('nav.admin')];
             }
             foreach ($navLinks as $file => $nav):
                 $isActive = ($currentPage === $file);
@@ -30,7 +30,7 @@
 
         <menu class="nav-end">
             <?php if (!empty($_SESSION['user_name'])): ?>
-                <a class="nav-user" href="perfil">
+                <a class="nav-user" href="<?= htmlspecialchars(appUrl('perfil')) ?>">
                     <?= htmlspecialchars($_SESSION['user_name']) ?>
                     <?php if ($headerFoto): ?>
                         <img class="nav-photo" src="<?= htmlspecialchars($headerFoto) ?>" alt="Foto de perfil">
@@ -39,7 +39,7 @@
                     <?php endif; ?>
                 </a>
             <?php else: ?>
-                <a class="nav-login" href="login"><?= t('nav.login') ?></a>
+                <a class="nav-login" href="<?= htmlspecialchars(appUrl('login')) ?>"><?= t('nav.login') ?></a>
             <?php endif; ?>
 
             <span class="lang-switcher" aria-label="Language / Idioma">
@@ -84,5 +84,5 @@
     </button>
 </header>
 
-<script src="assets/js/header.js"></script>
-<script src="assets/js/pwa.js"></script>
+<script src="<?= htmlspecialchars(appUrl('assets/js/header.js')) ?>"></script>
+<script src="<?= htmlspecialchars(appUrl('assets/js/pwa.js')) ?>"></script>
