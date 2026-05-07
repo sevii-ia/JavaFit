@@ -15,7 +15,7 @@ $stmt = $conn->prepare("SELECT role FROM usuarios WHERE id_usuario = ?");
 $stmt->bind_param('i', $_SESSION['user_id']);
 $stmt->execute();
 $result = $stmt->get_result();
-$user   = $result->fetch_assoc();
+$user = $result->fetch_assoc();
 $stmt->close();
 
 if (!$user || !in_array($user['role'], ['admin', 'manager'], true)) {
@@ -23,8 +23,8 @@ if (!$user || !in_array($user['role'], ['admin', 'manager'], true)) {
     exit();
 }
 
-$isAdmin            = $user['role'] === 'admin';
-$maintenanceConfig  = appReadMaintenanceConfig();
+$isAdmin = $user['role'] === 'admin';
+$maintenanceConfig = appReadMaintenanceConfig();
 $maintenanceEnabled = !empty($maintenanceConfig['enabled']);
 
 $stmt = $conn->prepare("
@@ -39,7 +39,7 @@ $stmt = $conn->prepare("
 ");
 $stmt->execute();
 $result = $stmt->get_result();
-$users  = $result->fetch_all(MYSQLI_ASSOC);
+$users = $result->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_maintenance'])) {
@@ -76,14 +76,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
         $stmt->close();
     } elseif ($action === 'set_plan') {
         $idPlan = (int) ($_POST['id_plan'] ?? 0);
-        $stmt   = $conn->prepare("UPDATE suscripciones SET estado = 'cancelado' WHERE id_usuario = ? AND estado = 'activo'");
+        $stmt = $conn->prepare("UPDATE suscripciones SET estado = 'cancelado' WHERE id_usuario = ? AND estado = 'activo'");
         $stmt->bind_param('i', $userId);
         $stmt->execute();
         $stmt->close();
         if ($idPlan > 0) {
-            $hoy      = date('Y-m-d');
+            $hoy = date('Y-m-d');
             $fechaFin = date('Y-m-d', strtotime('+30 days'));
-            $stmt     = $conn->prepare("INSERT INTO suscripciones (id_usuario, id_plan, estado, fecha_inicio, fecha_fin) VALUES (?, ?, 'activo', ?, ?)");
+            $stmt = $conn->prepare("INSERT INTO suscripciones (id_usuario, id_plan, estado, fecha_inicio, fecha_fin) VALUES (?, ?, 'activo', ?, ?)");
             $stmt->bind_param('iiss', $userId, $idPlan, $hoy, $fechaFin);
             $stmt->execute();
             $stmt->close();

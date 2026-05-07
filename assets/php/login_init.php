@@ -5,6 +5,7 @@ require_once __DIR__ . '/connection.php';
 $error = '';
 $success = '';
 $returnTo = isset($_GET['return']) && $_GET['return'] === 'rutina' ? 'rutina' : '';
+$googleAuthAvailable = googleAuthAvailable($conn);
 
 if (isset($_GET['error'])) {
     switch ($_GET['error']) {
@@ -15,6 +16,12 @@ if (isset($_GET['error'])) {
             break;
         case 'user_deleted':
             $error = 'user_deleted';
+            break;
+        case 'google_auth':
+            $error = 'google_auth';
+            break;
+        case 'google_unavailable':
+            $error = 'google_unavailable';
             break;
         default:
             $error = 'unknown';

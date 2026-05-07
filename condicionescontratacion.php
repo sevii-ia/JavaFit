@@ -31,7 +31,7 @@ require_once 'assets/php/connection.php';
         <section class="mb-5 pb-4 border-bottom policy-divider">
             <section class="d-flex align-items-center gap-3 mb-2">
                 <span class="policy-heading-accent d-inline-block"></span>
-                <h1 class="h2 fw-bold mb-0 text-white"><?= t('cc.h1') ?></h1>
+                <h1 class="h2 fw-bold mb-0"><?= t('cc.h1') ?></h1>
             </section>
             <p class="text-secondary small mb-0"><strong><?= t('cc.updated') ?></strong></p>
         </section>
@@ -136,7 +136,10 @@ require_once 'assets/php/connection.php';
             </section>
             <p class="text-secondary mb-2"><?= t('cc.s11.p') ?></p>
             <address class="policy-contact">
-                <span><strong><?= t('privacy.s12.email') ?>:</strong> <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a></span>
+                <span>
+                    <strong><?= t('privacy.s12.email') ?>:</strong>
+                    <a href="mailto:contacto.javafit@gmail.com">contacto.javafit@gmail.com</a>
+                </span>
             </address>
         </section>
     </main>

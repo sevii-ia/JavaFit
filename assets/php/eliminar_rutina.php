@@ -14,8 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 verifyCsrf();
 
-$userId = (int)$_SESSION['user_id'];
-$routineId = (int)($_POST['id_rutina'] ?? 0);
+$userId = (int) $_SESSION['user_id'];
+$routineId = (int) ($_POST['id_rutina'] ?? 0);
 
 if ($routineId <= 0) {
     header('Location: ../../perfil.php?routine_deleted=0');

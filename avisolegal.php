@@ -31,7 +31,7 @@ require_once 'assets/php/connection.php';
         <section class="mb-5 pb-4 border-bottom policy-divider">
             <section class="d-flex align-items-center gap-3 mb-2">
                 <span class="policy-heading-accent d-inline-block"></span>
-                <h1 class="h2 fw-bold mb-0 text-white"><?= t('legal.h1') ?></h1>
+                <h1 class="h2 fw-bold mb-0"><?= t('legal.h1') ?></h1>
             </section>
             <p class="text-secondary small mb-0"><strong><?= t('legal.updated') ?></strong></p>
         </section>

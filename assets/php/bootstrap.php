@@ -36,7 +36,7 @@ if (!function_exists('appLog')) {
                 $value = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             }
 
-            $pairs[] = $key . '=' . str_replace(["\r", "\n"], [' ', ' '], (string)$value);
+            $pairs[] = $key . '=' . str_replace(["\r", "\n"], [' ', ' '], (string) $value);
         }
 
         $line = sprintf(
@@ -76,7 +76,7 @@ if (!function_exists('configureAppLogging')) {
 
         return [
             'enabled' => !empty($data['enabled']),
-            'message' => (string)($data['message'] ?? ''),
+            'message' => (string) ($data['message'] ?? ''),
             'updated_at' => $data['updated_at'] ?? null,
         ];
     }
@@ -136,7 +136,7 @@ if (!function_exists('configureAppLogging')) {
         }
 
         if (filter_var($remoteAddr, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
-            return (bool)preg_match('/^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/', $remoteAddr);
+            return (bool) preg_match('/^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/', $remoteAddr);
         }
 
         return false;

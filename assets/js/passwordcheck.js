@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Manejo del envío del formulario
     if (form) {
-        form.addEventListener('submit', async function(e) {
+        form.addEventListener('submit', async function (e) {
             e.preventDefault();
             const formData = new FormData(this);
 

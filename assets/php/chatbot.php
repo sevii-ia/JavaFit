@@ -42,14 +42,14 @@ try {
     }
 
     $rawHistory = $_POST['history'] ?? '[]';
-    $history    = json_decode($rawHistory, true);
+    $history = json_decode($rawHistory, true);
     if (!is_array($history)) {
         $history = [];
     }
 
     $messages = [];
     foreach ($history as $entry) {
-        $role    = ($entry['role'] ?? '') === 'assistant' ? 'assistant' : 'user';
+        $role = ($entry['role'] ?? '') === 'assistant' ? 'assistant' : 'user';
         $content = trim($entry['content'] ?? '');
         if (mb_strlen($content) > 500) {
             $content = mb_substr($content, 0, 500) . '...';
@@ -72,7 +72,7 @@ try {
     $userContext = '';
     if (!empty($_SESSION['user_id'])) {
         try {
-            $uid  = (int)$_SESSION['user_id'];
+            $uid = (int) $_SESSION['user_id'];
             $stmt = $conn->prepare(
                 "SELECT u.nombre, u.genero, u.fecha_nacimiento, u.altura, u.peso,
                         p.nombre AS plan_nombre, p.acceso_ejercicios, p.max_rutinas,
@@ -92,7 +92,7 @@ try {
 
                 if ($profile) {
                     $edad = $profile['fecha_nacimiento']
-                        ? (int)date_diff(date_create($profile['fecha_nacimiento']), date_create('today'))->y
+                        ? (int) date_diff(date_create($profile['fecha_nacimiento']), date_create('today'))->y
                         : null;
 
                     $imc = ($profile['altura'] > 0)
@@ -155,20 +155,20 @@ try {
     }
 
     $systemPrompt = [
-        'role'    => 'system',
+        'role' => 'system',
         'content' => 'Eres FitBot, el asistente virtual de JavaFit, una plataforma de fitness online. '
-                   . 'Ayudas a los usuarios con preguntas sobre ejercicios, rutinas de entrenamiento, '
-                   . 'nutriciГіn deportiva, planes de suscripciГіn y el uso de la plataforma. '
-                   . 'SГ© siempre amable, motivador y conciso (mГЎximo 3 pГЎrrafos por respuesta). '
-                   . 'Si el usuario escribe en otro idioma, responde en ese mismo idioma. '
-                   . 'No respondas preguntas que no estГ©n relacionadas con fitness, salud o la plataforma JavaFit.'
-                   . $userContext,
+            . 'Ayudas a los usuarios con preguntas sobre ejercicios, rutinas de entrenamiento, '
+            . 'nutriciГіn deportiva, planes de suscripciГіn y el uso de la plataforma. '
+            . 'SГ© siempre amable, motivador y conciso (mГЎximo 3 pГЎrrafos por respuesta). '
+            . 'Si el usuario escribe en otro idioma, responde en ese mismo idioma. '
+            . 'No respondas preguntas que no estГ©n relacionadas con fitness, salud o la plataforma JavaFit.'
+            . $userContext,
     ];
 
     $payload = [
-        'model'       => 'llama-3.3-70b-versatile',
-        'messages'    => [$systemPrompt, ...$messages],
-        'max_tokens'  => 512,
+        'model' => 'llama-3.3-70b-versatile',
+        'messages' => [$systemPrompt, ...$messages],
+        'max_tokens' => 512,
         'temperature' => 0.7,
     ];
 
@@ -182,24 +182,24 @@ try {
 
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_POST           => true,
-        CURLOPT_POSTFIELDS     => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
-        CURLOPT_HTTPHEADER     => [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
+        CURLOPT_HTTPHEADER => [
             'Content-Type: application/json',
             'Authorization: Bearer ' . $apiKey,
         ],
-        CURLOPT_TIMEOUT        => 30,
+        CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 10,
         CURLOPT_SSL_VERIFYPEER => true,
         CURLOPT_SSL_VERIFYHOST => 2,
         CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_MAXREDIRS      => 5,
+        CURLOPT_MAXREDIRS => 5,
     ]);
 
     $response = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $curlErr  = curl_error($ch);
-    $errno    = curl_errno($ch);
+    $curlErr = curl_error($ch);
+    $errno = curl_errno($ch);
     curl_close($ch);
 
     if ($errno !== 0) {

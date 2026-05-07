@@ -9,7 +9,7 @@ if (!isset($_SESSION['user_id'])) {
 
 $userId = (int) $_SESSION['user_id'];
 $rutina = null;
-$routineId = isset($_GET['id']) ? max(0, (int)$_GET['id']) : 0;
+$routineId = isset($_GET['id']) ? max(0, (int) $_GET['id']) : 0;
 
 try {
     $col = $conn->query("SHOW COLUMNS FROM rutinas LIKE 'edad'");
@@ -48,32 +48,36 @@ try {
 }
 
 $cuerpoSlugMap = [
-    'Delgado'  => 'slim',
+    'Delgado' => 'slim',
     'Promedio' => 'average',
-    'Grande'   => 'large',
-    'Pesado'   => 'heavy',
+    'Grande' => 'large',
+    'Pesado' => 'heavy',
 ];
 $metaSlugMap = [
-    'Perder peso'       => 'weight-loss',
-    'Ganar musculo'     => 'muscle-gain',
+    'Perder peso' => 'weight-loss',
+    'Ganar musculo' => 'muscle-gain',
     'Definir tu cuerpo' => 'body-definition',
-    'Definir cuerpo'    => 'body-definition',
+    'Definir cuerpo' => 'body-definition',
 ];
 
 $bodyTypeSlug = $cuerpoSlugMap[$rutina['tipo_cuerpo'] ?? ''] ?? '';
-$goalSlug     = $metaSlugMap[$rutina['meta'] ?? ''] ?? '';
-$generoSlug   = ($rutina['genero'] ?? '') === 'Femenino' ? 'female' : 'male';
-$numDias      = (int) ($rutina['num_dias'] ?? 0);
+$goalSlug = $metaSlugMap[$rutina['meta'] ?? ''] ?? '';
+$generoSlug = ($rutina['genero'] ?? '') === 'Femenino' ? 'female' : 'male';
+$numDias = (int) ($rutina['num_dias'] ?? 0);
 if ($numDias < 3 || $numDias > 6)
     $numDias = 3;
 
 $edad = $rutina['edad'] ?? '';
 if (empty($edad) && !empty($rutina['fecha_nacimiento'])) {
     $age = (new DateTime)->diff(new DateTime($rutina['fecha_nacimiento']))->y;
-    if ($age < 30)      $edad = '18-29';
-    elseif ($age < 40)  $edad = '30-39';
-    elseif ($age < 50)  $edad = '40-49';
-    else                $edad = '50+';
+    if ($age < 30)
+        $edad = '18-29';
+    elseif ($age < 40)
+        $edad = '30-39';
+    elseif ($age < 50)
+        $edad = '40-49';
+    else
+        $edad = '50+';
 }
 if (empty($edad))
     $edad = '18-29';

@@ -16,7 +16,8 @@ if (appIsLocalEnvironment()) {
 $dotenv = Dotenv::createMutable(realpath(__DIR__ . '/../'), $envFiles, false);
 $dotenv->load();
 
-function codigoEmailHtml(string $code, string $intro, string $expira, string $aviso): string {
+function codigoEmailHtml(string $code, string $intro, string $expira, string $aviso): string
+{
     return emailLayout('
       <h1 style="margin:0 0 8px;font-size:1.5rem;font-weight:800;color:#1e293b;">
         Codigo de verificacion
@@ -52,7 +53,8 @@ function codigoEmailHtml(string $code, string $intro, string $expira, string $av
     ');
 }
 
-function emailLayout(string $content): string {
+function emailLayout(string $content): string
+{
     return '<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -99,14 +101,15 @@ function emailLayout(string $content): string {
 </html>';
 }
 
-function mailTransport(): ?array {
+function mailTransport(): ?array
+{
     $driver = $_ENV['MAIL_DRIVER'] ?? 'smtp';
     $user = trim($_ENV['MAIL_USER'] ?? '');
     $host = trim($_ENV['MAIL_HOST'] ?? '');
     $password = $_ENV['MAIL_PASSWORD'] ?? '';
     $fromName = trim($_ENV['MAIL_FROM_NAME'] ?? 'JavaFit');
     $fromAddress = trim($_ENV['MAIL_FROM_ADDRESS'] ?? $_ENV['MAIL_FROM_EMAIL'] ?? $user);
-    $port = (int)($_ENV['MAIL_PORT'] ?? 0);
+    $port = (int) ($_ENV['MAIL_PORT'] ?? 0);
     $label = trim($_ENV['MAIL_LABEL'] ?? 'primary');
 
     if ($driver !== 'mail' && ($host === '' || $port <= 0 || $user === '')) {
@@ -125,13 +128,14 @@ function mailTransport(): ?array {
     ];
 }
 
-function configureMailerTransport(PHPMailer $mail, array $transport): void {
+function configureMailerTransport(PHPMailer $mail, array $transport): void
+{
     if ($transport['driver'] === 'mail') {
         $mail->isMail();
     } else {
         $mail->isSMTP();
         $mail->Host = $transport['host'];
-        $mail->Port = (int)$transport['port'];
+        $mail->Port = (int) $transport['port'];
         $mail->Timeout = 10;
 
         if ($mail->Port === 25) {
@@ -258,7 +262,7 @@ function sendMailBatch(
     $failed = 0;
 
     foreach ($recipients as $recipient) {
-        $to = (string)($recipient['correo'] ?? '');
+        $to = (string) ($recipient['correo'] ?? '');
 
         try {
             $mail->clearAddresses();

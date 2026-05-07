@@ -11,8 +11,10 @@ $rootAppleTouch = $basePath . '/apple-touch-icon.png';
 $rootManifest = $basePath . '/site.webmanifest';
 ?>
 <link rel="icon" type="image/png" href="<?= htmlspecialchars($faviconBase) ?>/favicon-96x96.png" sizes="96x96">
-<link rel="icon" type="image/png" href="<?= htmlspecialchars($faviconBase) ?>/web-app-manifest-192x192.png" sizes="192x192">
-<link rel="icon" type="image/png" href="<?= htmlspecialchars($faviconBase) ?>/web-app-manifest-512x512.png" sizes="512x512">
+<link rel="icon" type="image/png" href="<?= htmlspecialchars($faviconBase) ?>/web-app-manifest-192x192.png"
+    sizes="192x192">
+<link rel="icon" type="image/png" href="<?= htmlspecialchars($faviconBase) ?>/web-app-manifest-512x512.png"
+    sizes="512x512">
 <link rel="icon" type="image/png" href="<?= htmlspecialchars($faviconBase) ?>/apple-touch-icon.png" sizes="180x180">
 <link rel="icon" type="image/svg+xml" href="<?= htmlspecialchars($faviconBase) ?>/favicon.svg">
 <link rel="icon" href="<?= htmlspecialchars($rootFavicon) ?>" sizes="any">

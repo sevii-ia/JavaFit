@@ -2,6 +2,7 @@
 
 <!DOCTYPE html>
 <html lang="<?= t('html.lang') ?>">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +16,7 @@
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/adminstatus.css">
 </head>
+
 <body>
     <?php define('JAVAFIT_HEADER_LIGHT', true); ?>
     <?php include 'header.php'; ?>
@@ -68,7 +70,8 @@
                     <article class="status-component-card status-component-<?= htmlspecialchars($component['status']) ?>">
                         <section class="status-component-head">
                             <h3><?= htmlspecialchars($component['label']) ?></h3>
-                            <span class="status-badge status-badge-<?= htmlspecialchars($component['status']) ?>"><?= statusLabel($component['status']) ?></span>
+                            <span
+                                class="status-badge status-badge-<?= htmlspecialchars($component['status']) ?>"><?= statusLabel($component['status']) ?></span>
                         </section>
                         <?php if ($component['last_message']): ?>
                             <p class="status-component-message"><?= htmlspecialchars($component['last_message']) ?></p>
@@ -82,13 +85,6 @@
         </section>
 
         <section class="status-section">
-            <section class="status-section-head">
-                <h2><?= t('admin.status_incidents') ?></h2>
-                <?php if ($isAdminViewer): ?>
-                    <a href="adminlogs.php" class="status-link-inline"><?= t('admin.view_logs') ?></a>
-                <?php endif; ?>
-            </section>
-
             <?php if (!$recentIncidents): ?>
                 <section class="status-empty">
                     <p><?= t('admin.status_empty') ?></p>
@@ -101,10 +97,12 @@
                         $incidentStatus = statusForEntries([$entry]);
                         ?>
                         <article class="status-incident-card">
-                            <span class="status-incident-dot status-incident-dot-<?= htmlspecialchars($incidentStatus) ?>"></span>
+                            <span
+                                class="status-incident-dot status-incident-dot-<?= htmlspecialchars($incidentStatus) ?>"></span>
                             <section class="status-incident-body">
                                 <section class="status-incident-head">
-                                    <span class="status-badge status-badge-<?= htmlspecialchars($incidentStatus) ?>"><?= statusLabel($incidentStatus) ?></span>
+                                    <span
+                                        class="status-badge status-badge-<?= htmlspecialchars($incidentStatus) ?>"><?= statusLabel($incidentStatus) ?></span>
                                     <time><?= htmlspecialchars(statusFormatTime($incidentTime)) ?></time>
                                 </section>
                                 <h3><?= htmlspecialchars($entry['message']) ?></h3>
@@ -120,7 +118,8 @@
 
         <section class="status-footer-actions">
             <?php if ($isAdminViewer): ?>
-                <a href="adminpanel.php" class="status-action-link status-action-link-secondary"><?= t('admin.status_back') ?></a>
+                <a href="adminpanel.php"
+                    class="status-action-link status-action-link-secondary"><?= t('admin.status_back') ?></a>
             <?php else: ?>
                 <a href="./" class="status-action-link status-action-link-secondary"><?= t('nav.home') ?></a>
             <?php endif; ?>
@@ -129,4 +128,5 @@
     <?php define('JAVAFIT_FOOTER_LIGHT', true); ?>
     <?php include 'footer.php'; ?>
 </body>
+
 </html>

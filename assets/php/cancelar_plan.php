@@ -17,7 +17,7 @@ verifyCsrf();
 
 \Stripe\Stripe::setApiKey($_ENV['STRIPE_SECRET_KEY']);
 
-$userId = (int)$_SESSION['user_id'];
+$userId = (int) $_SESSION['user_id'];
 
 // Obtener stripe_subscription_id activo
 $stmt = $conn->prepare("SELECT stripe_subscription_id FROM suscripciones WHERE id_usuario = ? AND estado = 'activo'");

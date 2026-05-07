@@ -5,6 +5,7 @@ http_response_code(404);
 
 <!DOCTYPE html>
 <html lang="<?= t('html.lang') ?>">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,6 +19,7 @@ http_response_code(404);
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/404.css">
 </head>
+
 <body>
     <?php include 'header.php'; ?>
 
@@ -36,4 +38,5 @@ http_response_code(404);
 
     <?php include 'footer.php'; ?>
 </body>
+
 </html>
