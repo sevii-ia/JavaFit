@@ -1,14 +1,9 @@
 <!-- Author: Vsevolod Zyabkin -->
 <?php
-$basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
-if ($basePath === '/' || $basePath === '.') {
-    $basePath = '';
-}
-
-$faviconBase = $basePath . '/assets/img/favicon';
-$rootFavicon = $basePath . '/favicon.ico';
-$rootAppleTouch = $basePath . '/apple-touch-icon.png';
-$rootManifest = $basePath . '/site.webmanifest';
+$faviconBase = appUrl('assets/img/favicon');
+$rootFavicon = appUrl('favicon.ico');
+$rootAppleTouch = appUrl('apple-touch-icon.png');
+$rootManifest = appUrl('site.webmanifest');
 ?>
 <link rel="icon" type="image/png" href="<?= htmlspecialchars($faviconBase) ?>/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/png" href="<?= htmlspecialchars($faviconBase) ?>/web-app-manifest-192x192.png"

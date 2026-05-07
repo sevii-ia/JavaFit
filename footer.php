@@ -4,16 +4,16 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
 }
 ?>
 
-<link rel="stylesheet" href="assets/css/footer.css">
-<link rel="stylesheet" href="assets/css/chatbot.css">
-<link rel="stylesheet" href="assets/css/cookie-banner.css">
+<link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/footer.css')) ?>">
+<link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/chatbot.css')) ?>">
+<link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/cookie-banner.css')) ?>">
 
 <footer>
   <article>
     <section>
       <h2><?= t('footer.contact.title') ?></h2>
       <p><?= t('footer.contact.intro') ?></p>
-      <form action="assets/php/contactanos.php" method="post" class="contactForm">
+      <form action="<?= htmlspecialchars(appUrl('assets/php/contactanos.php')) ?>" method="post" class="contactForm">
         <label for="first-name"><?= t('footer.contact.name') ?></label>
         <input type="text" id="first-name" name="first-name" placeholder="<?= t('footer.contact.name') ?>" required>
         <label for="last-name"><?= t('footer.contact.lastname') ?></label>
@@ -26,7 +26,7 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
       </form>
       <p class="response"></p>
     </section>
-    <script src="assets/js/contactanos.js"></script>
+    <script src="<?= htmlspecialchars(appUrl('assets/js/contactanos.js')) ?>"></script>
   </article>
   <article>
     <section>
@@ -41,16 +41,17 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
   <article>
     <section>
       <ul>
-        <li><a href="./"><?= t('footer.nav.home') ?></a></li>
-        <li><a href="sobrenosotros"><?= t('footer.nav.about') ?></a></li>
-        <li><a href="planes"><?= t('footer.nav.plans') ?></a></li>
-        <li><a href="ejercicios"><?= t('footer.nav.exercises') ?></a></li>
-        <li><a href="rutina"><?= t('footer.nav.routine') ?></a></li>
-        <li><a href="politicaprivacidad"><?= t('footer.nav.privacy') ?></a></li>
-        <li><a href="politicacookies"><?= t('footer.nav.cookies') ?></a></li>
-        <li><a href="terminoscondiciones"><?= t('footer.nav.terms') ?></a></li>
-        <li><a href="condicionescontratacion"><?= t('footer.nav.contracting') ?></a></li>
-        <li><a href="avisolegal"><?= t('footer.nav.legal') ?></a></li>
+        <li><a href="<?= htmlspecialchars(appUrl()) ?>"><?= t('footer.nav.home') ?></a></li>
+        <li><a href="<?= htmlspecialchars(appUrl('sobrenosotros')) ?>"><?= t('footer.nav.about') ?></a></li>
+        <li><a href="<?= htmlspecialchars(appUrl('planes')) ?>"><?= t('footer.nav.plans') ?></a></li>
+        <li><a href="<?= htmlspecialchars(appUrl('ejercicios')) ?>"><?= t('footer.nav.exercises') ?></a></li>
+        <li><a href="<?= htmlspecialchars(appUrl('rutina')) ?>"><?= t('footer.nav.routine') ?></a></li>
+        <li><a href="<?= htmlspecialchars(appUrl('politicaprivacidad')) ?>"><?= t('footer.nav.privacy') ?></a></li>
+        <li><a href="<?= htmlspecialchars(appUrl('politicacookies')) ?>"><?= t('footer.nav.cookies') ?></a></li>
+        <li><a href="<?= htmlspecialchars(appUrl('terminoscondiciones')) ?>"><?= t('footer.nav.terms') ?></a></li>
+        <li><a href="<?= htmlspecialchars(appUrl('condicionescontratacion')) ?>"><?= t('footer.nav.contracting') ?></a>
+        </li>
+        <li><a href="<?= htmlspecialchars(appUrl('avisolegal')) ?>"><?= t('footer.nav.legal') ?></a></li>
       </ul>
     </section>
   </article>
@@ -145,12 +146,12 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
 </aside>
 
 
-<script src="assets/js/chatbot.js"></script>
+<script src="<?= htmlspecialchars(appUrl('assets/js/chatbot.js')) ?>"></script>
 
 <section id="cookie-banner" aria-label="Cookie consent">
   <p>
     <?= t('cookie.text') ?>
-    <a href="politicaprivacidad"><?= t('cookie.policy') ?></a>.
+    <a href="<?= htmlspecialchars(appUrl('politicaprivacidad')) ?>"><?= t('cookie.policy') ?></a>.
   </p>
   <menu class="cookie-actions">
     <button class="cookie-decline"><?= t('cookie.decline') ?></button>
@@ -158,4 +159,4 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
   </menu>
 </section>
 
-<script src="assets/js/cookie-banner.js"></script>
+<script src="<?= htmlspecialchars(appUrl('assets/js/cookie-banner.js')) ?>"></script>
