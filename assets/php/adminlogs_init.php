@@ -30,21 +30,21 @@ function tailFileLines(string $path, int $limit): array
         return [];
     }
 
-    $buffer    = '';
+    $buffer = '';
     $chunkSize = 4096;
     $lineCount = 0;
     fseek($handle, 0, SEEK_END);
     $position = ftell($handle);
 
     while ($position > 0 && $lineCount <= $limit) {
-        $readSize  = min($chunkSize, $position);
+        $readSize = min($chunkSize, $position);
         $position -= $readSize;
         fseek($handle, $position);
         $chunk = fread($handle, $readSize);
         if ($chunk === false) {
             break;
         }
-        $buffer    = $chunk . $buffer;
+        $buffer = $chunk . $buffer;
         $lineCount = substr_count($buffer, "\n");
     }
 
@@ -65,26 +65,26 @@ function tailFileLines(string $path, int $limit): array
 function parseLogLine(string $line): array
 {
     $parsed = [
-        'timestamp'     => '',
-        'level'         => 'INFO',
-        'message'       => $line,
-        'context'       => '',
-        'raw'           => $line,
+        'timestamp' => '',
+        'level' => 'INFO',
+        'message' => $line,
+        'context' => '',
+        'raw' => $line,
         'context_pairs' => [],
     ];
 
     if (preg_match('/^\[(.*?)\]\s+\[(.*?)\]\s+(.*?)(?:\s+\|\s+(.*))?$/', $line, $matches)) {
         $parsed['timestamp'] = $matches[1] ?? '';
-        $parsed['level']     = strtoupper($matches[2] ?? 'INFO');
-        $parsed['message']   = $matches[3] ?? $line;
-        $parsed['context']   = $matches[4] ?? '';
+        $parsed['level'] = strtoupper($matches[2] ?? 'INFO');
+        $parsed['message'] = $matches[3] ?? $line;
+        $parsed['context'] = $matches[4] ?? '';
     }
 
     if ($parsed['context'] !== '') {
         preg_match_all('/(\w+)=(".*?"|\{.*?\}|\[.*?\]|.*?)(?=\s+\w+=|$)/', $parsed['context'], $pairs, PREG_SET_ORDER);
         foreach ($pairs as $pair) {
             $parsed['context_pairs'][] = [
-                'key'   => $pair[1],
+                'key' => $pair[1],
                 'value' => trim($pair[2], " \t\n\r\0\x0B\""),
             ];
         }
@@ -111,28 +111,28 @@ function formatLogTimestamp(string $timestamp): array
     }
 
     try {
-        $utcTime   = new DateTimeImmutable($timestamp, new DateTimeZone('UTC'));
+        $utcTime = new DateTimeImmutable($timestamp, new DateTimeZone('UTC'));
         $localTime = $utcTime->setTimezone(getLogDisplayTimezone());
 
         return [
             'display' => $localTime->format('d M Y, H:i'),
             'compact' => $localTime->format('d M, H:i'),
-            'raw'     => $utcTime->format('Y-m-d H:i:s') . ' UTC',
-            'iso'     => $localTime->format(DateTimeInterface::ATOM),
+            'raw' => $utcTime->format('Y-m-d H:i:s') . ' UTC',
+            'iso' => $localTime->format(DateTimeInterface::ATOM),
         ];
     } catch (Throwable $e) {
         return ['display' => $timestamp, 'compact' => $timestamp, 'raw' => $timestamp, 'iso' => ''];
     }
 }
 
-$logFile     = $_ENV['APP_LOG_FILE'] ?? (__DIR__ . '/../logs/app.log');
-$limit       = (int)($_GET['limit'] ?? 200);
-$limit       = max(50, min($limit, 500));
+$logFile = $_ENV['APP_LOG_FILE'] ?? (__DIR__ . '/../logs/app.log');
+$limit = (int) ($_GET['limit'] ?? 200);
+$limit = max(50, min($limit, 500));
 $levelFilter = strtoupper(trim($_GET['level'] ?? ''));
-$search      = trim($_GET['q'] ?? '');
+$search = trim($_GET['q'] ?? '');
 
 $rawLines = tailFileLines($logFile, $limit);
-$entries  = array_reverse(array_map('parseLogLine', $rawLines));
+$entries = array_reverse(array_map('parseLogLine', $rawLines));
 
 if ($levelFilter !== '') {
     $entries = array_values(array_filter($entries, static function (array $entry) use ($levelFilter): bool {

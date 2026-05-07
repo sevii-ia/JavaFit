@@ -19,7 +19,8 @@ if (!$adminUser || $adminUser['role'] !== 'admin') {
     exit();
 }
 
-function getAudienceRecipients(mysqli $conn, string $audience, array $userIds = []): array {
+function getAudienceRecipients(mysqli $conn, string $audience, array $userIds = []): array
+{
     try {
         switch ($audience) {
             case 'newsletter':
@@ -47,14 +48,15 @@ function getAudienceRecipients(mysqli $conn, string $audience, array $userIds = 
             case 'pro':
             case 'elite':
                 $planMap = ['basico' => 'Basico', 'pro' => 'Pro', 'elite' => 'Elite'];
-                $nombre  = $planMap[$audience];
-                $stmt    = $conn->prepare(
+                $nombre = $planMap[$audience];
+                $stmt = $conn->prepare(
                     "SELECT DISTINCT u.correo, u.nombre FROM usuarios u
                      INNER JOIN suscripciones s ON s.id_usuario = u.id_usuario
                      INNER JOIN planes p ON p.id_plan = s.id_plan
                      WHERE p.nombre = ? AND s.estado = 'activo' AND u.bloqueado = 0"
                 );
-                if (!$stmt) return [];
+                if (!$stmt)
+                    return [];
                 $stmt->bind_param('s', $nombre);
                 $stmt->execute();
                 $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -62,14 +64,16 @@ function getAudienceRecipients(mysqli $conn, string $audience, array $userIds = 
                 return $rows;
 
             case 'seleccionados':
-                if (empty($userIds)) return [];
+                if (empty($userIds))
+                    return [];
                 $placeholders = implode(',', array_fill(0, count($userIds), '?'));
                 $types = str_repeat('i', count($userIds));
-                $stmt  = $conn->prepare(
+                $stmt = $conn->prepare(
                     "SELECT correo, nombre FROM usuarios
                      WHERE id_usuario IN ($placeholders) AND bloqueado = 0"
                 );
-                if (!$stmt) return [];
+                if (!$stmt)
+                    return [];
                 $stmt->bind_param($types, ...$userIds);
                 $stmt->execute();
                 $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -85,7 +89,8 @@ function getAudienceRecipients(mysqli $conn, string $audience, array $userIds = 
     }
 }
 
-function audienceCount(mysqli $conn, string $key): int {
+function audienceCount(mysqli $conn, string $key): int
+{
     return count(getAudienceRecipients($conn, $key));
 }
 
@@ -96,7 +101,7 @@ function buildCampaignHtml(string $subject, string $bodyText): string
             ' . htmlspecialchars($subject) . '
         </h1>
         <div style="color:#334155;font-size:0.95rem;line-height:1.75;white-space:pre-wrap;">'
-            . htmlspecialchars($bodyText)
+        . htmlspecialchars($bodyText)
         . '</div>
     ');
 }
@@ -111,12 +116,12 @@ function enviarcorreosJsonResponse(array $payload, int $status = 200): void
 
 $audienceKeys = ['newsletter', 'todos', 'activos', 'basico', 'pro', 'elite', 'seleccionados'];
 $audienceLabelKeys = [
-    'newsletter'    => 'ec.aud_newsletter',
-    'todos'         => 'ec.aud_todos',
-    'activos'       => 'ec.aud_activos',
-    'basico'        => 'ec.aud_basico',
-    'pro'           => 'ec.aud_pro',
-    'elite'         => 'ec.aud_elite',
+    'newsletter' => 'ec.aud_newsletter',
+    'todos' => 'ec.aud_todos',
+    'activos' => 'ec.aud_activos',
+    'basico' => 'ec.aud_basico',
+    'pro' => 'ec.aud_pro',
+    'elite' => 'ec.aud_elite',
     'seleccionados' => 'ec.aud_seleccionados',
 ];
 
@@ -130,15 +135,16 @@ $res = $conn->query(
     "SELECT id_usuario, nombre, apellido, correo FROM usuarios
      WHERE bloqueado = 0 ORDER BY nombre, apellido"
 );
-if ($res) $allUsers = $res->fetch_all(MYSQLI_ASSOC);
+if ($res)
+    $allUsers = $res->fetch_all(MYSQLI_ASSOC);
 
 $sendResult = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verifyCsrf();
 
-    $subject  = trim($_POST['subject'] ?? '');
-    $bodyText = trim($_POST['body']    ?? '');
-    $audience = $_POST['audience']     ?? 'newsletter';
+    $subject = trim($_POST['subject'] ?? '');
+    $bodyText = trim($_POST['body'] ?? '');
+    $audience = $_POST['audience'] ?? 'newsletter';
 
     if (!$subject || !$bodyText) {
         $sendResult = ['type' => 'error', 'msg' => t('ec.err_required')];
@@ -147,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $userIds = [];
         if ($audience === 'seleccionados') {
-            $rawIds  = (array)($_POST['user_ids'] ?? []);
+            $rawIds = (array) ($_POST['user_ids'] ?? []);
             $userIds = array_values(array_unique(array_filter(
                 array_map('intval', $rawIds),
                 fn($id) => $id > 0
@@ -163,11 +169,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ' . htmlspecialchars($subject) . '
                 </h1>
                 <div style="color:#334155;font-size:0.95rem;line-height:1.75;white-space:pre-wrap;">'
-                    . htmlspecialchars($bodyText)
+                . htmlspecialchars($bodyText)
                 . '</div>
             ');
 
-            $sent   = 0;
+            $sent = 0;
             $failed = 0;
             foreach ($recipients as $u) {
                 $ok = sendMail(
@@ -181,9 +187,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $sendResult = [
-                'type'   => $failed === 0 ? 'success' : 'warn',
-                'msg'    => "Enviados: {$sent}" . ($failed ? " · Fallidos: {$failed}" : ''),
-                'sent'   => $sent,
+                'type' => $failed === 0 ? 'success' : 'warn',
+                'msg' => "Enviados: {$sent}" . ($failed ? " · Fallidos: {$failed}" : ''),
+                'sent' => $sent,
                 'failed' => $failed,
             ];
         }

@@ -1,15 +1,33 @@
-/* Author: Vsevolod Zyabkin */
+/* Author: Vsevolod Zyabkin, Israel Fernandez */
 
 main {
+  position: relative;
+  overflow: hidden;
   background-color: var(--bg);
   color: var(--text);
-  min-height: calc(100vh - 300px);
+  min-height: calc(100vh);
   padding-bottom: 60px;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(34, 197, 94, 0.12), transparent 28%),
+    radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.10), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+  pointer-events: none;
+}
+
+main>* {
+  position: relative;
+  z-index: 1;
+}
+
 .routine-progress-bar {
-  padding: 40px 10% 0;
+  padding: 28px 10% 0;
 }
 
 .routine-progress-steps {
@@ -79,11 +97,11 @@ main {
   transition: width 0.4s ease;
 }
 
-main > article:not(.routine-result) {
-  padding: 50px 10%;
+main>article:not(.routine-result) {
+  padding: 34px 10% 50px;
 }
 
-main > article:not(.routine-result) > h1 {
+main>article:not(.routine-result)>h1 {
   font-family: var(--font);
   font-size: 2rem;
   font-weight: 800;
@@ -162,17 +180,36 @@ main > article:not(.routine-result) > h1 {
 }
 
 @keyframes slideInRight {
-  from { opacity: 0; transform: translateX(40px); }
-  to   { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes slideOutLeft {
-  from { opacity: 1; transform: translateX(0); }
-  to   { opacity: 0; transform: translateX(-40px); }
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
 }
 
-.slide-in  { animation: slideInRight 0.35s ease forwards; }
-.slide-out { animation: slideOutLeft 0.25s ease forwards; }
+.slide-in {
+  animation: slideInRight 0.35s ease forwards;
+}
+
+.slide-out {
+  animation: slideOutLeft 0.25s ease forwards;
+}
 
 .routine-result {
   padding: 60px 10%;
@@ -283,7 +320,7 @@ main > article:not(.routine-result) > h1 {
   transition: color 0.25s ease;
 }
 
-.routine-weekly-plan > h2 {
+.routine-weekly-plan>h2 {
   font-family: var(--font);
   font-size: 1.6rem;
   font-weight: 800;
@@ -563,21 +600,62 @@ main > article:not(.routine-result) > h1 {
 /* ── Responsive ── */
 
 @media (max-width: 900px) {
-  .routine-grid             { grid-template-columns: repeat(2, 1fr); }
-  .routine-grid-3           { grid-template-columns: repeat(2, 1fr); }
-  .routine-result-cards     { grid-template-columns: repeat(2, 1fr); }
-  .routine-item figure      { height: 360px; }
+  .routine-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .routine-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .routine-result-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .routine-item figure {
+    height: 360px;
+  }
 }
 
 @media (max-width: 600px) {
-  .routine-progress-bar                    { padding: 24px 5% 0; }
-  main > article:not(.routine-result)      { padding: 30px 5%; }
-  .routine-result                          { padding: 40px 5%; }
-  .routine-grid                            { grid-template-columns: 1fr; gap: 12px; }
-  .routine-grid-2                          { grid-template-columns: 1fr; }
-  .routine-grid-3                          { grid-template-columns: 1fr; }
-  .routine-result-cards                    { grid-template-columns: 1fr 1fr; }
-  .routine-result-header h2                { font-size: 1.8rem; }
-  .routine-days-grid                       { grid-template-columns: 1fr; }
-  .routine-item figure                     { height: 320px; }
+  .routine-progress-bar {
+    padding: 24px 5% 0;
+  }
+
+  main>article:not(.routine-result) {
+    padding: 30px 5%;
+  }
+
+  .routine-result {
+    padding: 40px 5%;
+  }
+
+  .routine-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .routine-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .routine-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .routine-result-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .routine-result-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .routine-days-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .routine-item figure {
+    height: 320px;
+  }
 }

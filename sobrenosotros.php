@@ -31,34 +31,36 @@ require_once 'assets/php/connection.php';
 
     <main>
 
-    <article class="ab-block">
-        <aside class="ab-img-col">
-            <figure>
-                <img src="assets/img/foto_empresa.avif" alt="<?= t('about.company.img_alt') ?>" loading="eager" decoding="async">
-            </figure>
-        </aside>
-        <section class="ab-text ab-odd">
-            <h2><?= t('about.company.title') ?></h2>
-            <p><?= t('about.company.sub') ?></p>
-            <p><?= t('about.company.body') ?></p>
-        </section>
-    </article>
+        <article class="ab-block">
+            <aside class="ab-img-col">
+                <figure>
+                    <img src="assets/img/foto_empresa.avif" alt="<?= t('about.company.img_alt') ?>" loading="eager"
+                        decoding="async">
+                </figure>
+            </aside>
+            <section class="ab-text ab-odd">
+                <h2><?= t('about.company.title') ?></h2>
+                <p><?= t('about.company.sub') ?></p>
+                <p><?= t('about.company.body') ?></p>
+            </section>
+        </article>
 
-    <article class="ab-block">
-        <section class="ab-text ab-even">
-            <h2><?= t('about.hector.title') ?></h2>
-            <p><?= t('about.hector.sub') ?></p>
-            <p><?= t('about.hector.body1') ?></p>
-            <p><?= t('about.hector.body2') ?></p>
-        </section>
-        <aside class="ab-img-col">
-            <figure>
-                <img src="assets/img/hector.avif" alt="<?= t('about.hector.img_alt') ?>" loading="lazy" decoding="async" style="object-position: top;">
-            </figure>
-        </aside>
-    </article>
+        <article class="ab-block">
+            <section class="ab-text ab-even">
+                <h2><?= t('about.hector.title') ?></h2>
+                <p><?= t('about.hector.sub') ?></p>
+                <p><?= t('about.hector.body1') ?></p>
+                <p><?= t('about.hector.body2') ?></p>
+            </section>
+            <aside class="ab-img-col">
+                <figure>
+                    <img src="assets/img/hector.avif" alt="<?= t('about.hector.img_alt') ?>" loading="lazy"
+                        decoding="async" style="object-position: top;">
+                </figure>
+            </aside>
+        </article>
 
-</main>
+    </main>
 
     <?php include 'footer.php'; ?>
 

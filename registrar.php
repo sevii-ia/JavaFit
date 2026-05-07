@@ -30,6 +30,29 @@
         <section class="register-wrap">
             <h1><?= t('register.h1') ?></h1>
 
+            <?php if ($googleAuthAvailable): ?>
+                <section class="auth-social auth-social--register">
+                    <a href="assets/php/google_start.php?origin=register<?= $returnTo ? '&amp;return=' . htmlspecialchars($returnTo) : '' ?>"
+                        class="btn-google">
+                        <span class="btn-google-mark" aria-hidden="true">G</span>
+                        <span><?= t('auth.google_continue') ?></span>
+                    </a>
+                    <p class="auth-divider"><span><?= t('auth.or') ?></span></p>
+                </section>
+            <?php endif; ?>
+
+            <?php if ($error === 'google_auth'): ?>
+                <p class="form-error form-error--static"><?= t('auth.google_error') ?></p>
+            <?php elseif ($error === 'google_unavailable'): ?>
+                <p class="form-error form-error--static"><?= t('auth.google_unavailable') ?></p>
+            <?php elseif ($error === 'exists'): ?>
+                <p class="form-error form-error--static"><?= t('register.err_exists') ?></p>
+            <?php elseif ($error === 'mismatch'): ?>
+                <p class="form-error form-error--static"><?= t('register.err_mismatch') ?></p>
+            <?php elseif ($error === 'unknown'): ?>
+                <p class="form-error form-error--static"><?= t('register.err_unknown') ?></p>
+            <?php endif; ?>
+
             <section class="step-indicator" aria-hidden="true">
                 <span class="step-dot current" data-step="0"><span>1</span></span>
                 <span class="step-line"></span>
@@ -47,11 +70,13 @@
                 <section class="form-step active" data-step="0">
                     <section class="fields-grid">
                         <p class="field">
-                            <input type="text" id="nombre" name="nombre" placeholder=" " required autocomplete="given-name">
+                            <input type="text" id="nombre" name="nombre" placeholder=" " required
+                                autocomplete="given-name">
                             <label for="nombre"><?= t('register.name') ?></label>
                         </p>
                         <p class="field">
-                            <input type="text" id="apellido" name="apellido" placeholder=" " required autocomplete="family-name">
+                            <input type="text" id="apellido" name="apellido" placeholder=" " required
+                                autocomplete="family-name">
                             <label for="apellido"><?= t('register.lastname') ?></label>
                         </p>
                         <p class="field">
@@ -81,11 +106,13 @@
                             <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required>
                         </p>
                         <p class="field">
-                            <input type="number" id="altura" name="altura" step="0.1" min="1" max="300" placeholder=" " required>
+                            <input type="number" id="altura" name="altura" step="0.1" min="1" max="300" placeholder=" "
+                                required>
                             <label for="altura"><?= t('register.height') ?></label>
                         </p>
                         <p class="field">
-                            <input type="number" id="peso" name="peso" step="0.1" min="1" max="500" placeholder=" " required>
+                            <input type="number" id="peso" name="peso" step="0.1" min="1" max="500" placeholder=" "
+                                required>
                             <label for="peso"><?= t('register.weight') ?></label>
                         </p>
                     </section>
@@ -95,11 +122,13 @@
                 <section class="form-step" data-step="2">
                     <section class="fields-grid">
                         <p class="field field--full">
-                            <input type="password" id="password" name="password" placeholder=" " required autocomplete="new-password">
+                            <input type="password" id="password" name="password" placeholder=" " required
+                                autocomplete="new-password">
                             <label for="password"><?= t('register.password') ?></label>
                         </p>
                         <p class="field field--full">
-                            <input type="password" id="confirm-password" name="confirm-password" placeholder=" " required autocomplete="new-password">
+                            <input type="password" id="confirm-password" name="confirm-password" placeholder=" "
+                                required autocomplete="new-password">
                             <label for="confirm-password"><?= t('register.confirm_pw') ?></label>
                         </p>
                         <p class="field field--full field--file">
@@ -124,9 +153,11 @@
                 <p id="register-error" class="form-error" style="display:none;"></p>
 
                 <section class="step-nav">
-                    <button type="button" id="step-back-btn" class="btn-secondary" hidden><?= t('register.back') ?></button>
+                    <button type="button" id="step-back-btn" class="btn-secondary"
+                        hidden><?= t('register.back') ?></button>
                     <button type="button" id="step-next-btn" class="btn-primary"><?= t('register.next') ?></button>
-                    <button type="submit" id="register-submit" class="btn-primary" hidden><?= t('register.btn') ?></button>
+                    <button type="submit" id="register-submit" class="btn-primary"
+                        hidden><?= t('register.btn') ?></button>
                 </section>
             </form>
 
@@ -134,9 +165,8 @@
                 <p id="verify-info" class="verify-info"></p>
                 <p class="field field--static">
                     <label for="codigo-registro"><?= t('register.verify_code') ?></label>
-                    <input type="text" id="codigo-registro" maxlength="6" inputmode="numeric"
-                        pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code"
-                        class="code-input">
+                    <input type="text" id="codigo-registro" maxlength="6" inputmode="numeric" pattern="[0-9]{6}"
+                        placeholder="000000" autocomplete="one-time-code" class="code-input">
                 </p>
                 <p id="verify-error" class="form-error" style="display:none;"></p>
                 <button type="button" id="verify-submit" class="btn-primary"><?= t('register.verify_btn') ?></button>
@@ -154,62 +184,62 @@
     <?php include 'footer.php'; ?>
 
     <script>
-    (function () {
-        const steps = document.querySelectorAll('.form-step');
-        const dots = document.querySelectorAll('.step-dot');
-        const lines = document.querySelectorAll('.step-line');
-        const nextBtn = document.getElementById('step-next-btn');
-        const backBtn = document.getElementById('step-back-btn');
-        const submitBtn = document.getElementById('register-submit');
-        let current = 0;
+        (function () {
+            const steps = document.querySelectorAll('.form-step');
+            const dots = document.querySelectorAll('.step-dot');
+            const lines = document.querySelectorAll('.step-line');
+            const nextBtn = document.getElementById('step-next-btn');
+            const backBtn = document.getElementById('step-back-btn');
+            const submitBtn = document.getElementById('register-submit');
+            let current = 0;
 
-        function show(n) {
-            steps.forEach((s, i) => s.classList.toggle('active', i === n));
-            dots.forEach((d, i) => {
-                d.classList.toggle('current', i === n);
-                d.classList.toggle('done', i < n);
-            });
-            lines.forEach((l, i) => l.classList.toggle('done', i < n));
-            backBtn.hidden = n === 0;
-            nextBtn.hidden = n === steps.length - 1;
-            submitBtn.hidden = n !== steps.length - 1;
-            current = n;
-        }
-
-        function validateCurrent() {
-            const inputs = steps[current].querySelectorAll('input[required], select[required]');
-            for (const inp of inputs) {
-                if (!inp.checkValidity()) {
-                    inp.reportValidity();
-                    return false;
-                }
+            function show(n) {
+                steps.forEach((s, i) => s.classList.toggle('active', i === n));
+                dots.forEach((d, i) => {
+                    d.classList.toggle('current', i === n);
+                    d.classList.toggle('done', i < n);
+                });
+                lines.forEach((l, i) => l.classList.toggle('done', i < n));
+                backBtn.hidden = n === 0;
+                nextBtn.hidden = n === steps.length - 1;
+                submitBtn.hidden = n !== steps.length - 1;
+                current = n;
             }
-            return true;
-        }
 
-        nextBtn.addEventListener('click', () => {
-            if (validateCurrent()) show(current + 1);
-        });
-        backBtn.addEventListener('click', () => show(current - 1));
+            function validateCurrent() {
+                const inputs = steps[current].querySelectorAll('input[required], select[required]');
+                for (const inp of inputs) {
+                    if (!inp.checkValidity()) {
+                        inp.reportValidity();
+                        return false;
+                    }
+                }
+                return true;
+            }
 
-        // Autofill detection via CSS animation (works even after showpassword.js wraps inputs)
-        document.querySelectorAll('.field input').forEach(inp => {
-            inp.addEventListener('animationstart', (e) => {
-                const field = inp.closest('.field');
-                if (!field) return;
-                if (e.animationName === 'autofill-start') field.classList.add('filled');
-                else if (e.animationName === 'autofill-cancel' && !inp.value) field.classList.remove('filled');
+            nextBtn.addEventListener('click', () => {
+                if (validateCurrent()) show(current + 1);
             });
-        });
-        // Manual input tracking
-        window.addEventListener('load', () => {
-            document.querySelectorAll('.field input:not([type="file"])').forEach(inp => {
-                const update = () => inp.closest('.field')?.classList.toggle('filled', !!inp.value);
-                inp.addEventListener('input', update);
-                update();
+            backBtn.addEventListener('click', () => show(current - 1));
+
+            // Autofill detection via CSS animation (works even after showpassword.js wraps inputs)
+            document.querySelectorAll('.field input').forEach(inp => {
+                inp.addEventListener('animationstart', (e) => {
+                    const field = inp.closest('.field');
+                    if (!field) return;
+                    if (e.animationName === 'autofill-start') field.classList.add('filled');
+                    else if (e.animationName === 'autofill-cancel' && !inp.value) field.classList.remove('filled');
+                });
             });
-        });
-    })();
+            // Manual input tracking
+            window.addEventListener('load', () => {
+                document.querySelectorAll('.field input:not([type="file"])').forEach(inp => {
+                    const update = () => inp.closest('.field')?.classList.toggle('filled', !!inp.value);
+                    inp.addEventListener('input', update);
+                    update();
+                });
+            });
+        })();
     </script>
     <script src="assets/js/registercheck.js"></script>
     <script src="assets/js/passwordcheck.js"></script>

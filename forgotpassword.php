@@ -29,45 +29,54 @@ require_once 'assets/php/connection.php';
 <body>
     <?php include 'header.php'; ?>
 
-    <main>
-        <section class="auth-wrap">
-            <h1><?= t('forgotpw.h1') ?></h1>
+    <main class="forgot-main">
+        <section class="auth-wrap auth-wrap--forgot">
+            <section class="forgot-shell">
+                <section class="forgot-intro">
+                    <h1><?= t('forgotpw.h1') ?></h1>
+                    <p class="forgot-lead"><?= t('forgotpw.meta_desc') ?></p>
+                </section>
 
-            <form id="changePasswordForm" class="auth-form">
-                <p class="field">
-                    <input type="email" id="correo" name="correo" placeholder=" " required autocomplete="email">
-                    <label for="correo"><?= t('forgotpw.email') ?></label>
-                </p>
+                <section class="forgot-card">
+                    <form id="changePasswordForm" class="auth-form">
+                        <p class="field">
+                            <input type="email" id="correo" name="correo" placeholder=" " required autocomplete="email">
+                            <label for="correo"><?= t('forgotpw.email') ?></label>
+                        </p>
 
-                <button type="button" id="sendCodeBtn" class="btn-send-code">
-                    <?= t('forgotpw.send_code') ?>
-                </button>
+                        <button type="button" id="sendCodeBtn" class="btn-send-code">
+                            <?= t('forgotpw.send_code') ?>
+                        </button>
 
-                <hr class="form-divider">
+                        <hr class="form-divider">
 
-                <p class="field field--static">
-                    <label for="codigo"><?= t('forgotpw.code') ?></label>
-                    <input type="text" id="codigo" name="codigo" inputmode="numeric"
-                        maxlength="6" pattern="[0-9]{6}" placeholder="000000" class="code-input">
-                </p>
+                        <p class="field field--static">
+                            <label for="codigo"><?= t('forgotpw.code') ?></label>
+                            <input type="text" id="codigo" name="codigo" inputmode="numeric" maxlength="6"
+                                pattern="[0-9]{6}" placeholder="000000" class="code-input">
+                        </p>
 
-                <p class="field">
-                    <input type="password" id="password" name="password" placeholder=" " required autocomplete="new-password">
-                    <label for="password"><?= t('forgotpw.new_pw') ?></label>
-                </p>
+                        <p class="field">
+                            <input type="password" id="password" name="password" placeholder=" " required
+                                autocomplete="new-password">
+                            <label for="password"><?= t('forgotpw.new_pw') ?></label>
+                        </p>
 
-                <p class="field">
-                    <input type="password" id="confirm-password" name="confirm-password" placeholder=" " required autocomplete="new-password">
-                    <label for="confirm-password"><?= t('forgotpw.confirm_pw') ?></label>
-                </p>
+                        <p class="field">
+                            <input type="password" id="confirm-password" name="confirm-password" placeholder=" "
+                                required autocomplete="new-password">
+                            <label for="confirm-password"><?= t('forgotpw.confirm_pw') ?></label>
+                        </p>
 
-                <p class="response"></p>
+                        <p class="response"></p>
 
-                <button type="submit" class="btn-primary"><?= t('forgotpw.btn') ?></button>
-            </form>
+                        <button type="submit" class="btn-primary"><?= t('forgotpw.btn') ?></button>
+                    </form>
 
-            <section class="auth-links">
-                <p class="back-link"><?= t_raw('forgotpw.remembered') ?></p>
+                    <section class="auth-links">
+                        <p class="back-link"><?= t_raw('forgotpw.remembered') ?></p>
+                    </section>
+                </section>
             </section>
         </section>
     </main>
@@ -75,23 +84,23 @@ require_once 'assets/php/connection.php';
     <?php include 'footer.php'; ?>
 
     <script>
-    (function () {
-        document.querySelectorAll('.field input').forEach(inp => {
-            inp.addEventListener('animationstart', (e) => {
-                const field = inp.closest('.field');
-                if (!field) return;
-                if (e.animationName === 'autofill-start') field.classList.add('filled');
-                else if (e.animationName === 'autofill-cancel' && !inp.value) field.classList.remove('filled');
-            });
-        });
-        window.addEventListener('load', () => {
+        (function () {
             document.querySelectorAll('.field input').forEach(inp => {
-                const update = () => inp.closest('.field')?.classList.toggle('filled', !!inp.value);
-                inp.addEventListener('input', update);
-                update();
+                inp.addEventListener('animationstart', (e) => {
+                    const field = inp.closest('.field');
+                    if (!field) return;
+                    if (e.animationName === 'autofill-start') field.classList.add('filled');
+                    else if (e.animationName === 'autofill-cancel' && !inp.value) field.classList.remove('filled');
+                });
             });
-        });
-    })();
+            window.addEventListener('load', () => {
+                document.querySelectorAll('.field input').forEach(inp => {
+                    const update = () => inp.closest('.field')?.classList.toggle('filled', !!inp.value);
+                    inp.addEventListener('input', update);
+                    update();
+                });
+            });
+        })();
     </script>
     <script src="assets/js/codigocheck.js"></script>
     <script src="assets/js/forgotpassword.js"></script>

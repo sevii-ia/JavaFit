@@ -2,13 +2,14 @@
 /* Author: Vsevolod Zyabkin */
 
 const SUPPORTED_LANGS = ['es', 'en'];
-const DEFAULT_LANG    = 'es';
+const DEFAULT_LANG = 'es';
 
 /**
- * Initialise the active language from GET param or session.
- * Call once, early in connection.php.
+ * Inicializa el idioma activo desde el parametro GET o la sesion.
+ * Llamala una vez, al principio de connection.php.
  */
-function init_lang(): void {
+function init_lang(): void
+{
     if (isset($_GET['lang']) && in_array($_GET['lang'], SUPPORTED_LANGS, true)) {
         $_SESSION['lang'] = $_GET['lang'];
     }
@@ -19,21 +20,22 @@ function init_lang(): void {
 }
 
 /**
- * Translate a key, optionally replacing :placeholder tokens.
+ * Traduce una clave y, opcionalmente, reemplaza tokens :placeholder.
  *
- * Usage:
+ * Uso:
  *   t('nav.home')
  *   t('footer.rights', ['year' => date('Y')])
  *
- * If the key is missing in the active language the key itself is returned,
- * so missing translations are always visible during development.
+ * Si la clave falta en el idioma activo, se devuelve la propia clave,
+ * para que las traducciones ausentes sean visibles durante el desarrollo.
  */
-function t(string $key, array $replace = []): string {
+function t(string $key, array $replace = []): string
+{
     static $translations = null;
 
     if ($translations === null) {
-        $lang     = $_SESSION['lang'] ?? DEFAULT_LANG;
-        $file     = __DIR__ . "/../lang/{$lang}.php";
+        $lang = $_SESSION['lang'] ?? DEFAULT_LANG;
+        $file = __DIR__ . "/../lang/{$lang}.php";
         $fallback = __DIR__ . '/../lang/' . DEFAULT_LANG . '.php';
 
         if (file_exists($file)) {
@@ -48,22 +50,24 @@ function t(string $key, array $replace = []): string {
     $text = $translations[$key] ?? $key;
 
     foreach ($replace as $k => $v) {
-        $text = str_replace(':' . $k, (string)$v, $text);
+        $text = str_replace(':' . $k, (string) $v, $text);
     }
 
     return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
 /**
- * Same as t() but returns raw (unescaped) HTML — use only for trusted strings
- * that intentionally contain HTML tags (e.g. chat greeting with <br>).
+ * Igual que t(), pero devuelve HTML sin escapar.
+ * Usala solo con cadenas de confianza que incluyan etiquetas HTML
+ * de forma intencionada (por ejemplo, el saludo del chat con <br>).
  */
-function t_raw(string $key, array $replace = []): string {
+function t_raw(string $key, array $replace = []): string
+{
     static $translationsRaw = null;
 
     if ($translationsRaw === null) {
-        $lang     = $_SESSION['lang'] ?? DEFAULT_LANG;
-        $file     = __DIR__ . "/../lang/{$lang}.php";
+        $lang = $_SESSION['lang'] ?? DEFAULT_LANG;
+        $file = __DIR__ . "/../lang/{$lang}.php";
         $fallback = __DIR__ . '/../lang/' . DEFAULT_LANG . '.php';
 
         $translationsRaw = file_exists($file)
@@ -74,15 +78,16 @@ function t_raw(string $key, array $replace = []): string {
     $text = $translationsRaw[$key] ?? $key;
 
     foreach ($replace as $k => $v) {
-        $text = str_replace(':' . $k, (string)$v, $text);
+        $text = str_replace(':' . $k, (string) $v, $text);
     }
 
     return $text;
 }
 
 /**
- * Return the current language code (e.g. 'es', 'en').
+ * Devuelve el codigo del idioma actual (por ejemplo, 'es', 'en').
  */
-function current_lang(): string {
+function current_lang(): string
+{
     return $_SESSION['lang'] ?? DEFAULT_LANG;
 }

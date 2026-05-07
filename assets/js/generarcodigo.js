@@ -20,7 +20,7 @@ emailInput.addEventListener('input', () => {
 });
 
 // Agregar evento al botón para enviar el código
-sendCodeButton.addEventListener('click', function() {
+sendCodeButton.addEventListener('click', function () {
     const email = emailInput.value.trim();
     const responseP = document.querySelector('.response');
 
@@ -40,23 +40,23 @@ sendCodeButton.addEventListener('click', function() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({ correo: email, csrf_token: csrfToken }),
     })
-    .then(response => response.text())
-    .then(data => {
-        const text = data.trim();
-        if (!text) {
+        .then(response => response.text())
+        .then(data => {
+            const text = data.trim();
+            if (!text) {
+                responseP.className = 'response response-error';
+                responseP.textContent = 'Error del servidor (respuesta vacía).';
+                sendCodeButton.disabled = false;
+                return;
+            }
+            const isSuccess = text.toLowerCase().includes('enviado') || text.toLowerCase().includes('válido');
+            responseP.className = 'response ' + (isSuccess ? 'response-success' : 'response-error');
+            responseP.textContent = text;
+            if (!isSuccess) sendCodeButton.disabled = false;
+        })
+        .catch(() => {
             responseP.className = 'response response-error';
-            responseP.textContent = 'Error del servidor (respuesta vacía).';
+            responseP.textContent = 'Ocurrió un error al enviar la solicitud.';
             sendCodeButton.disabled = false;
-            return;
-        }
-        const isSuccess = text.toLowerCase().includes('enviado') || text.toLowerCase().includes('válido');
-        responseP.className = 'response ' + (isSuccess ? 'response-success' : 'response-error');
-        responseP.textContent = text;
-        if (!isSuccess) sendCodeButton.disabled = false;
-    })
-    .catch(() => {
-        responseP.className = 'response response-error';
-        responseP.textContent = 'Ocurrió un error al enviar la solicitud.';
-        sendCodeButton.disabled = false;
-    });
+        });
 });

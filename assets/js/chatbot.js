@@ -6,20 +6,20 @@
   const STORAGE_KEY = 'javafit_chat_history';
   const MAX_HISTORY = 200;
 
-  const widget   = document.querySelector('.chat-widget');
-  const toggle   = document.querySelector('.chat-toggle');
+  const widget = document.querySelector('.chat-widget');
+  const toggle = document.querySelector('.chat-toggle');
   const messages = document.querySelector('.chat-messages');
-  const form     = document.querySelector('.chat-box form');
-  const input    = document.querySelector('.chat-input');
-  const sendBtn  = document.querySelector('.chat-send');
+  const form = document.querySelector('.chat-box form');
+  const input = document.querySelector('.chat-input');
+  const sendBtn = document.querySelector('.chat-send');
   const clearBtn = document.querySelector('.chat-clear');
-  const badge    = document.querySelector('.chat-badge');
-  const empty    = document.querySelector('.chat-empty');
+  const badge = document.querySelector('.chat-badge');
+  const empty = document.querySelector('.chat-empty');
 
   if (!widget || !toggle || !form || !input || !sendBtn || !clearBtn || !messages) return;
 
-  let history   = loadHistory();
-  let isOpen    = false;
+  let history = loadHistory();
+  let isOpen = false;
   let isLoading = false;
   let hasUnread = false;
 
@@ -82,7 +82,7 @@
       ));
 
       const csrfToken = document.querySelector('input[name="csrf_token"]')?.value ||
-                        document.querySelector('meta[name="csrf-token"]')?.content;
+        document.querySelector('meta[name="csrf-token"]')?.content;
       if (csrfToken) {
         fd.append('csrf_token', csrfToken);
       }
@@ -137,10 +137,10 @@
 
   // Funciones auxiliares
   function appendMessage(role, content, scroll = true) {
-    const now  = new Date();
+    const now = new Date();
     const time = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
-    const wrap   = document.createElement('div');
+    const wrap = document.createElement('div');
     wrap.className = `chat-msg ${role}`;
 
     const bubble = document.createElement('div');
@@ -166,7 +166,7 @@
   }
 
   function appendTyping() {
-    const wrap   = document.createElement('div');
+    const wrap = document.createElement('div');
     wrap.className = 'chat-msg bot typing';
 
     const bubble = document.createElement('div');
@@ -202,9 +202,9 @@
   }
 
   function setLoading(state) {
-    isLoading        = state;
+    isLoading = state;
     sendBtn.disabled = state;
-    input.disabled   = state;
+    input.disabled = state;
   }
 
   function loadHistory() {
@@ -217,10 +217,10 @@
   // Guarda solo los últimos MAX_HISTORY mensajes para evitar exceder el almacenamiento
   function saveHistory() {
     try {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history));
     } catch {
-        history = history.slice(-20);
-        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history)); } catch {}
+      history = history.slice(-20);
+      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history)); } catch { }
     }
   }
 })();

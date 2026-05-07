@@ -39,16 +39,16 @@ async function updateField(field, value, isFile = false) {
 
 // Gestiona la edición en línea de los campos de texto, número, fecha y select
 document.querySelectorAll('article > section').forEach(section => {
-    const input  = section.querySelector('input:not([type="checkbox"]):not([type="file"])');
+    const input = section.querySelector('input:not([type="checkbox"]):not([type="file"])');
     const select = section.querySelector('select');
-    const field  = input || select;
+    const field = input || select;
     const buttons = section.querySelectorAll('button');
     if (!field || buttons.length < 2) return;
 
-    const editBtn   = buttons[0];
-    const saveBtn   = buttons[1];
+    const editBtn = buttons[0];
+    const saveBtn = buttons[1];
     const cancelBtn = buttons[2];
-    let savedValue  = field.value;
+    let savedValue = field.value;
 
     editBtn.addEventListener('click', () => {
         savedValue = field.value;
@@ -58,7 +58,7 @@ document.querySelectorAll('article > section').forEach(section => {
             field.removeAttribute('readonly');
         }
         field.focus();
-        saveBtn.hidden   = false;
+        saveBtn.hidden = false;
         cancelBtn.hidden = false;
     });
 
@@ -69,7 +69,7 @@ document.querySelectorAll('article > section').forEach(section => {
         } else {
             field.setAttribute('readonly', '');
         }
-        saveBtn.hidden   = true;
+        saveBtn.hidden = true;
         cancelBtn.hidden = true;
     });
 
@@ -85,7 +85,7 @@ document.querySelectorAll('article > section').forEach(section => {
         } else {
             field.setAttribute('readonly', '');
         }
-        saveBtn.hidden   = true;
+        saveBtn.hidden = true;
         cancelBtn.hidden = true;
     });
 });
@@ -101,7 +101,7 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
         fd.append('type', 'email_change');
         fd.append('nuevo_email', nuevoEmail);
         fd.append('csrf_token', csrfToken);
-        const res  = await fetch('assets/php/generarcodigo.php', { method: 'POST', body: fd });
+        const res = await fetch('assets/php/generarcodigo.php', { method: 'POST', body: fd });
         const data = await res.json();
 
         if (!data.success) {
@@ -113,7 +113,7 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
         return;
     }
 
-    saveBtn.hidden   = true;
+    saveBtn.hidden = true;
     cancelBtn.hidden = true;
 
     const row = document.createElement('div');
@@ -137,8 +137,8 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
     `;
     section.appendChild(row);
 
-    const codeInput  = row.querySelector('.email-code-input');
-    const codeError  = row.querySelector('.email-code-error');
+    const codeInput = row.querySelector('.email-code-input');
+    const codeError = row.querySelector('.email-code-error');
     const confirmBtn = row.querySelector('.email-verify-btn');
     const cancelVBtn = row.querySelector('.email-cancel-btn');
 
@@ -154,7 +154,7 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
             fd.append('type', 'email_change');
             fd.append('codigo', codeInput.value.trim());
             fd.append('csrf_token', csrfToken);
-            const res  = await fetch('assets/php/verificar_codigo.php', { method: 'POST', body: fd });
+            const res = await fetch('assets/php/verificar_codigo.php', { method: 'POST', body: fd });
             const data = await res.json();
 
             if (data.success) {
@@ -162,13 +162,13 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
                 field.setAttribute('readonly', '');
                 row.remove();
             } else {
-                codeError.textContent   = data.error || 'Código incorrecto';
+                codeError.textContent = data.error || 'Código incorrecto';
                 codeError.style.display = 'block';
                 if (data.expired) {
                     row.remove();
                     field.value = savedValue;
                     field.setAttribute('readonly', '');
-                    saveBtn.hidden   = true;
+                    saveBtn.hidden = true;
                     cancelBtn.hidden = true;
                 } else {
                     confirmBtn.disabled = false;
@@ -176,7 +176,7 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
                 }
             }
         } catch {
-            codeError.textContent   = 'Error de conexión. Inténtalo de nuevo.';
+            codeError.textContent = 'Error de conexión. Inténtalo de nuevo.';
             codeError.style.display = 'block';
             confirmBtn.disabled = false;
             confirmBtn.textContent = 'Confirmar';
@@ -191,7 +191,7 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
         field.value = savedValue;
         field.setAttribute('readonly', '');
         row.remove();
-        saveBtn.hidden   = true;
+        saveBtn.hidden = true;
         cancelBtn.hidden = true;
     });
 }
@@ -212,49 +212,49 @@ function showEmailError(section, msg) {
 // Gestiona el campo de suscripción al boletín informativo
 const newsletterSection = document.querySelector('[name="quiere_newsletter"]')?.closest('section');
 if (newsletterSection) {
-    const output    = newsletterSection.querySelector('output');
-    const checkbox  = newsletterSection.querySelector('[name="quiere_newsletter"]');
-    const buttons   = newsletterSection.querySelectorAll('button');
-    const editBtn   = buttons[0];
-    const saveBtn   = buttons[1];
+    const output = newsletterSection.querySelector('output');
+    const checkbox = newsletterSection.querySelector('[name="quiere_newsletter"]');
+    const buttons = newsletterSection.querySelectorAll('button');
+    const editBtn = buttons[0];
+    const saveBtn = buttons[1];
     const cancelBtn = buttons[2];
 
     editBtn.addEventListener('click', () => {
-        output.hidden   = true;
+        output.hidden = true;
         checkbox.hidden = false;
-        saveBtn.hidden   = false;
+        saveBtn.hidden = false;
         cancelBtn.hidden = false;
     });
 
     cancelBtn.addEventListener('click', () => {
         checkbox.checked = output.textContent.trim() === 'Sí';
-        output.hidden    = false;
-        checkbox.hidden  = true;
-        saveBtn.hidden   = true;
+        output.hidden = false;
+        checkbox.hidden = true;
+        saveBtn.hidden = true;
         cancelBtn.hidden = true;
     });
 
     saveBtn.addEventListener('click', async () => {
         const data = await updateField('quiere_newsletter', checkbox.checked ? 1 : 0);
         if (data) output.textContent = checkbox.checked ? 'Sí' : 'No';
-        output.hidden    = false;
-        checkbox.hidden  = true;
-        saveBtn.hidden   = true;
+        output.hidden = false;
+        checkbox.hidden = true;
+        saveBtn.hidden = true;
         cancelBtn.hidden = true;
     });
 }
 
 // Gestiona la subida y previsualización de la foto de perfil
-const fotoInput     = document.querySelector('input[name="foto_path"]');
-const fotoEditBtn   = document.querySelector('[data-edit="foto_path"]');
-const fotoSaveBtn   = document.querySelector('[data-save="foto_path"]');
+const fotoInput = document.querySelector('input[name="foto_path"]');
+const fotoEditBtn = document.querySelector('[data-edit="foto_path"]');
+const fotoSaveBtn = document.querySelector('[data-save="foto_path"]');
 const fotoCancelBtn = document.querySelector('[data-cancel="foto_path"]');
-const fotoImg       = document.querySelector('img[data-output="foto_path"]');
+const fotoImg = document.querySelector('img[data-output="foto_path"]');
 
 if (fotoInput && fotoEditBtn && fotoSaveBtn && fotoCancelBtn && fotoImg) {
     fotoEditBtn.addEventListener('click', () => {
-        fotoInput.hidden   = false;
-        fotoSaveBtn.hidden   = false;
+        fotoInput.hidden = false;
+        fotoSaveBtn.hidden = false;
         fotoCancelBtn.hidden = false;
         fotoInput.click();
     });
@@ -263,20 +263,20 @@ if (fotoInput && fotoEditBtn && fotoSaveBtn && fotoCancelBtn && fotoImg) {
         if (!fotoInput.files.length) return;
         const data = await updateField('foto_path', fotoInput.files[0], true);
         if (data) {
-            fotoImg.src    = data.path + '?' + Date.now();
+            fotoImg.src = data.path + '?' + Date.now();
             fotoImg.hidden = false;
             document.querySelector('.js-avatar-fallback')?.remove();
             fotoInput.value = '';
-            fotoInput.hidden   = true;
-            fotoSaveBtn.hidden   = true;
+            fotoInput.hidden = true;
+            fotoSaveBtn.hidden = true;
             fotoCancelBtn.hidden = true;
         }
     });
 
     fotoCancelBtn.addEventListener('click', () => {
         fotoInput.value = '';
-        fotoInput.hidden   = true;
-        fotoSaveBtn.hidden   = true;
+        fotoInput.hidden = true;
+        fotoSaveBtn.hidden = true;
         fotoCancelBtn.hidden = true;
     });
 }
