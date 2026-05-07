@@ -7,6 +7,7 @@ USE javafit;
 CREATE TABLE usuarios (
 	id_usuario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	correo VARCHAR(255) NOT NULL UNIQUE,
+	google_id VARCHAR(255) NULL UNIQUE,
 	password_hash VARCHAR(255) NOT NULL,
 	telefono VARCHAR(30) NOT NULL,
 	nombre VARCHAR(50) NOT NULL,

@@ -45,23 +45,23 @@ function statusLoadEnv(): array
 
 function statusHeaderIdentity(): array
 {
-    $name    = trim((string)($_SESSION['user_name'] ?? ''));
-    $photo   = null;
+    $name = trim((string) ($_SESSION['user_name'] ?? ''));
+    $photo = null;
     $initial = $name !== ''
         ? strtoupper(function_exists('mb_substr') ? mb_substr($name, 0, 1) : substr($name, 0, 1))
         : '';
 
-    $userId = (int)($_SESSION['user_id'] ?? 0);
+    $userId = (int) ($_SESSION['user_id'] ?? 0);
     if ($userId <= 0) {
         return ['name' => $name, 'photo' => $photo, 'initial' => $initial];
     }
 
     try {
-        $env        = statusLoadEnv();
-        $dbHost     = $env['DB_HOST']     ?? '';
-        $dbUser     = $env['DB_USER']     ?? '';
+        $env = statusLoadEnv();
+        $dbHost = $env['DB_HOST'] ?? '';
+        $dbUser = $env['DB_USER'] ?? '';
         $dbPassword = $env['DB_PASSWORD'] ?? '';
-        $dbName     = $env['DB_NAME']     ?? '';
+        $dbName = $env['DB_NAME'] ?? '';
 
         if ($dbHost === '' || $dbUser === '' || $dbName === '') {
             return ['name' => $name, 'photo' => $photo, 'initial' => $initial];
@@ -79,10 +79,10 @@ function statusHeaderIdentity(): array
             $stmt->execute();
             $result = $stmt->get_result();
             if ($result && $result->num_rows === 1) {
-                $user  = $result->fetch_assoc();
-                $photo = !empty($user['foto_path']) ? (string)$user['foto_path'] : null;
+                $user = $result->fetch_assoc();
+                $photo = !empty($user['foto_path']) ? (string) $user['foto_path'] : null;
                 if (!empty($user['nombre'])) {
-                    $initialSource = (string)$user['nombre'];
+                    $initialSource = (string) $user['nombre'];
                     $initial = strtoupper(function_exists('mb_substr')
                         ? mb_substr($initialSource, 0, 1)
                         : substr($initialSource, 0, 1));
@@ -99,10 +99,10 @@ function statusHeaderIdentity(): array
     return ['name' => $name, 'photo' => $photo, 'initial' => $initial];
 }
 
-$currentPage    = basename($_SERVER['PHP_SELF'] ?? 'status.php');
+$currentPage = basename($_SERVER['PHP_SELF'] ?? 'status.php');
 $statusIdentity = statusHeaderIdentity();
-$headerFoto     = $statusIdentity['photo'];
-$headerInicial  = $statusIdentity['initial'];
+$headerFoto = $statusIdentity['photo'];
+$headerInicial = $statusIdentity['initial'];
 
 function statusTailFileLines(string $path, int $limit): array
 {
@@ -115,21 +115,21 @@ function statusTailFileLines(string $path, int $limit): array
         return [];
     }
 
-    $buffer    = '';
+    $buffer = '';
     $chunkSize = 4096;
     $lineCount = 0;
     fseek($handle, 0, SEEK_END);
     $position = ftell($handle);
 
     while ($position > 0 && $lineCount <= $limit) {
-        $readSize  = min($chunkSize, $position);
+        $readSize = min($chunkSize, $position);
         $position -= $readSize;
         fseek($handle, $position);
         $chunk = fread($handle, $readSize);
         if ($chunk === false) {
             break;
         }
-        $buffer    = $chunk . $buffer;
+        $buffer = $chunk . $buffer;
         $lineCount = substr_count($buffer, "\n");
     }
 
@@ -147,17 +147,17 @@ function statusParseLogLine(string $line): array
 {
     $parsed = [
         'timestamp' => '',
-        'level'     => 'INFO',
-        'message'   => $line,
-        'context'   => '',
-        'raw'       => $line,
+        'level' => 'INFO',
+        'message' => $line,
+        'context' => '',
+        'raw' => $line,
     ];
 
     if (preg_match('/^\[(.*?)\]\s+\[(.*?)\]\s+(.*?)(?:\s+\|\s+(.*))?$/', $line, $matches)) {
         $parsed['timestamp'] = $matches[1] ?? '';
-        $parsed['level']     = strtoupper($matches[2] ?? 'INFO');
-        $parsed['message']   = $matches[3] ?? $line;
-        $parsed['context']   = $matches[4] ?? '';
+        $parsed['level'] = strtoupper($matches[2] ?? 'INFO');
+        $parsed['message'] = $matches[3] ?? $line;
+        $parsed['context'] = $matches[4] ?? '';
     }
 
     return $parsed;
@@ -266,35 +266,35 @@ function statusForEntries(array $entries): string
 
 function statusMatchesComponent(array $entry, string $component): bool
 {
-    $raw   = strtolower(($entry['raw'] ?? '') . ' ' . ($entry['context'] ?? ''));
+    $raw = strtolower(($entry['raw'] ?? '') . ' ' . ($entry['context'] ?? ''));
     $level = strtoupper($entry['level'] ?? 'INFO');
 
     switch ($component) {
         case 'site':
             return in_array($level, ['AUTH', 'PHP', 'ERROR', 'EXCEPTION', 'FATAL'], true)
-            || str_contains($raw, 'uri=/javafit/')
-            || str_contains($raw, 'login')
-            || str_contains($raw, 'session');
+                || str_contains($raw, 'uri=/javafit/')
+                || str_contains($raw, 'login')
+                || str_contains($raw, 'session');
         case 'db':
             return in_array($level, ['DB', 'EXCEPTION', 'FATAL'], true)
-            || str_contains($raw, 'mysqli')
-            || str_contains($raw, 'database')
-            || str_contains($raw, 'connection failed')
-            || str_contains($raw, 'access denied');
+                || str_contains($raw, 'mysqli')
+                || str_contains($raw, 'database')
+                || str_contains($raw, 'connection failed')
+                || str_contains($raw, 'access denied');
         case 'mail':
             return $level === 'MAIL'
-            || str_contains($raw, 'smtp')
-            || str_contains($raw, 'phpmailer')
-            || str_contains($raw, 'mail');
+                || str_contains($raw, 'smtp')
+                || str_contains($raw, 'phpmailer')
+                || str_contains($raw, 'mail');
         case 'chat':
             return $level === 'CHATBOT'
-            || str_contains($raw, 'chatbot')
-            || str_contains($raw, 'groq');
+                || str_contains($raw, 'chatbot')
+                || str_contains($raw, 'groq');
         case 'payments':
             return str_contains($raw, 'stripe')
-            || str_contains($raw, 'payment')
-            || str_contains($raw, 'suscrip')
-            || str_contains($raw, 'checkout');
+                || str_contains($raw, 'payment')
+                || str_contains($raw, 'suscrip')
+                || str_contains($raw, 'checkout');
         default:
             return false;
     }
@@ -314,26 +314,26 @@ function statusCurlRequest(string $url, array $options = []): array
     $defaults = [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_MAXREDIRS      => 3,
-        CURLOPT_TIMEOUT        => 6,
+        CURLOPT_MAXREDIRS => 3,
+        CURLOPT_TIMEOUT => 6,
         CURLOPT_CONNECTTIMEOUT => 3,
         CURLOPT_SSL_VERIFYPEER => true,
         CURLOPT_SSL_VERIFYHOST => 2,
-        CURLOPT_HTTPHEADER     => [],
+        CURLOPT_HTTPHEADER => [],
     ];
 
     curl_setopt_array($ch, $options + $defaults);
-    $body     = curl_exec($ch);
-    $error    = curl_error($ch);
-    $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $errno    = curl_errno($ch);
+    $body = curl_exec($ch);
+    $error = curl_error($ch);
+    $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $errno = curl_errno($ch);
     curl_close($ch);
 
     return [
-        'ok'        => $errno === 0 && $httpCode >= 200 && $httpCode < 300,
+        'ok' => $errno === 0 && $httpCode >= 200 && $httpCode < 300,
         'http_code' => $httpCode,
-        'body'      => is_string($body) ? $body : '',
-        'error'     => $errno !== 0 ? $error : '',
+        'body' => is_string($body) ? $body : '',
+        'error' => $errno !== 0 ? $error : '',
     ];
 }
 
@@ -344,9 +344,9 @@ function statusSocketCheck(string $host, int $port): array
     }
 
     $transport = $port === 465 ? 'ssl://' : '';
-    $errno     = 0;
-    $errstr    = '';
-    $socket    = @stream_socket_client(
+    $errno = 0;
+    $errstr = '';
+    $socket = @stream_socket_client(
         $transport . $host . ':' . $port,
         $errno,
         $errstr,
@@ -373,11 +373,11 @@ function statusDirectCheckSite(): array
 
 function statusDirectCheckDatabase(): array
 {
-    $env      = statusLoadEnv();
-    $host     = trim((string)($env['DB_HOST']     ?? ''));
-    $user     = trim((string)($env['DB_USER']     ?? ''));
-    $password = (string)($env['DB_PASSWORD']      ?? '');
-    $database = trim((string)($env['DB_NAME']     ?? ''));
+    $env = statusLoadEnv();
+    $host = trim((string) ($env['DB_HOST'] ?? ''));
+    $user = trim((string) ($env['DB_USER'] ?? ''));
+    $password = (string) ($env['DB_PASSWORD'] ?? '');
+    $database = trim((string) ($env['DB_NAME'] ?? ''));
 
     if ($host === '' || $user === '' || $database === '') {
         return ['status' => 'unknown', 'message' => 'Base de datos no configurada.'];
@@ -401,15 +401,15 @@ function statusDirectCheckDatabase(): array
 
 function statusDirectCheckMail(): array
 {
-    $env    = statusLoadEnv();
-    $driver = trim((string)($env['MAIL_DRIVER'] ?? 'smtp'));
-    $host   = trim((string)($env['MAIL_HOST']   ?? ''));
-    $port   = (int)($env['MAIL_PORT']            ?? 0);
-    $user   = trim((string)($env['MAIL_USER']   ?? ''));
+    $env = statusLoadEnv();
+    $driver = trim((string) ($env['MAIL_DRIVER'] ?? 'smtp'));
+    $host = trim((string) ($env['MAIL_HOST'] ?? ''));
+    $port = (int) ($env['MAIL_PORT'] ?? 0);
+    $user = trim((string) ($env['MAIL_USER'] ?? ''));
 
     if ($driver === 'mail') {
         return [
-            'status'  => function_exists('mail') ? 'operational' : 'unknown',
+            'status' => function_exists('mail') ? 'operational' : 'unknown',
             'message' => function_exists('mail') ? 'Transporte mail() disponible.' : 'mail() no disponible.',
         ];
     }
@@ -428,8 +428,8 @@ function statusDirectCheckMail(): array
 
 function statusDirectCheckChatbot(): array
 {
-    $env    = statusLoadEnv();
-    $apiKey = trim((string)($env['GROQ_API_KEY'] ?? ''));
+    $env = statusLoadEnv();
+    $apiKey = trim((string) ($env['GROQ_API_KEY'] ?? ''));
 
     if ($apiKey === '' || $apiKey === 'your_groq_api_key_here') {
         return ['status' => 'unknown', 'message' => 'Groq no configurado.'];
@@ -441,7 +441,7 @@ function statusDirectCheckChatbot(): array
         return ['status' => 'unknown', 'message' => 'Groq status page inaccesible.'];
     }
 
-    $data      = json_decode($response['body'], true);
+    $data = json_decode($response['body'], true);
     $indicator = $data['status']['indicator'] ?? 'unknown';
 
     switch ($indicator) {
@@ -459,8 +459,8 @@ function statusDirectCheckChatbot(): array
 
 function statusDirectCheckPayments(): array
 {
-    $env       = statusLoadEnv();
-    $secretKey = trim((string)($env['STRIPE_SECRET_KEY'] ?? ''));
+    $env = statusLoadEnv();
+    $secretKey = trim((string) ($env['STRIPE_SECRET_KEY'] ?? ''));
 
     if ($secretKey === '') {
         return ['status' => 'unknown', 'message' => 'Stripe no configurado.'];
@@ -498,14 +498,14 @@ function statusReadCache(): ?array
         return null;
     }
 
-    $raw  = file_get_contents($path);
+    $raw = file_get_contents($path);
     $data = json_decode($raw ?: '{}', true);
 
     if (!is_array($data) || empty($data['checked_at']) || empty($data['checks'])) {
         return null;
     }
 
-    if ((time() - (int)$data['checked_at']) > STATUS_CACHE_TTL) {
+    if ((time() - (int) $data['checked_at']) > STATUS_CACHE_TTL) {
         return null;
     }
 
@@ -515,14 +515,14 @@ function statusReadCache(): ?array
 function statusWriteCache(array $checks): void
 {
     $path = statusCacheFile();
-    $dir  = dirname($path);
+    $dir = dirname($path);
     if (!is_dir($dir)) {
         mkdir($dir, 0755, true);
     }
 
     file_put_contents($path, json_encode([
         'checked_at' => time(),
-        'checks'     => $checks,
+        'checks' => $checks,
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
 }
 
@@ -560,13 +560,13 @@ function statusComponentFromDirectAndLogs(string $key, string $label, array $rec
         }
     }
 
-    $status   = $direct['status'];
-    $message  = $direct['message'];
+    $status = $direct['status'];
+    $message = $direct['message'];
     $lastTime = null;
 
     if ($matches) {
-        $logStatus      = statusForEntries($matches);
-        $lastTime       = statusFormatTime(statusEntryTime($matches[0]));
+        $logStatus = statusForEntries($matches);
+        $lastTime = statusFormatTime(statusEntryTime($matches[0]));
         $lastLogMessage = $matches[0]['message'] ?? '';
 
         if ($status === 'operational') {
@@ -583,18 +583,18 @@ function statusComponentFromDirectAndLogs(string $key, string $label, array $rec
     }
 
     return [
-        'key'          => $key,
-        'label'        => $label,
-        'status'       => $status,
-        'affected'     => count($matches),
-        'last_time'    => $lastTime,
+        'key' => $key,
+        'label' => $label,
+        'status' => $status,
+        'affected' => count($matches),
+        'last_time' => $lastTime,
         'last_message' => $message,
     ];
 }
 
-$logFile  = __DIR__ . '/../logs/app.log';
-$entries  = array_reverse(array_map('statusParseLogLine', statusTailFileLines($logFile, 250)));
-$now      = new DateTimeImmutable('now', statusTimezone());
+$logFile = __DIR__ . '/../logs/app.log';
+$entries = array_reverse(array_map('statusParseLogLine', statusTailFileLines($logFile, 250)));
+$now = new DateTimeImmutable('now', statusTimezone());
 $cutoff24 = $now->sub(new DateInterval('PT24H'));
 $cutoff30m = $now->sub(new DateInterval('PT30M'));
 
@@ -613,24 +613,24 @@ $recentCritical = array_values(array_filter($recentSevere, static function (arra
 }));
 
 $components = [
-    'site'     => t('admin.status_component_site'),
-    'db'       => t('admin.status_component_db'),
-    'mail'     => t('admin.status_component_mail'),
-    'chat'     => t('admin.status_component_chat'),
+    'site' => t('admin.status_component_site'),
+    'db' => t('admin.status_component_db'),
+    'mail' => t('admin.status_component_mail'),
+    'chat' => t('admin.status_component_chat'),
     'payments' => t('admin.status_component_pay'),
 ];
 
-$cacheData    = statusReadCache();
+$cacheData = statusReadCache();
 $cacheFromAge = null;
 if ($cacheData !== null) {
     $directChecks = $cacheData['checks'];
-    $cacheFromAge = time() - (int)$cacheData['checked_at'];
+    $cacheFromAge = time() - (int) $cacheData['checked_at'];
 } else {
     $directChecks = [
-        'site'     => statusDirectCheckSite(),
-        'db'       => statusDirectCheckDatabase(),
-        'mail'     => statusDirectCheckMail(),
-        'chat'     => statusDirectCheckChatbot(),
+        'site' => statusDirectCheckSite(),
+        'db' => statusDirectCheckDatabase(),
+        'mail' => statusDirectCheckMail(),
+        'chat' => statusDirectCheckChatbot(),
         'payments' => statusDirectCheckPayments(),
     ];
     statusWriteCache($directChecks);
@@ -660,4 +660,4 @@ if (!is_file($logFile) && !$componentStates) {
 }
 
 $recentIncidents = array_slice($recentSevere, 0, 6);
-$isAdminViewer   = (($_SESSION['role'] ?? '') === 'admin');
+$isAdminViewer = (($_SESSION['role'] ?? '') === 'admin');

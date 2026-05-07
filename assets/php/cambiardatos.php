@@ -11,7 +11,7 @@ if (!isset($_SESSION['user_id'])) {
 
 verifyCsrf();
 
-$sessionUserId = (int)$_SESSION['user_id'];
+$sessionUserId = (int) $_SESSION['user_id'];
 $isAdmin = ($_SESSION['role'] ?? '') === 'admin';
 
 if (empty($_POST) && str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
@@ -19,7 +19,7 @@ if (empty($_POST) && str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/j
     $_POST = $input ?? [];
 }
 
-$userId = isset($_POST['user_id']) ? (int)$_POST['user_id'] : null;
+$userId = isset($_POST['user_id']) ? (int) $_POST['user_id'] : null;
 if (!$userId) {
     http_response_code(400);
     echo json_encode(['error' => 'Usuario no especificado']);
@@ -42,13 +42,14 @@ if (isset($_POST['correo']) && !$isAdmin) {
 // -------------------- FOTO --------------------
 if (isset($_FILES['foto_path']) && $_FILES['foto_path']['name']) {
     $uploadDir = __DIR__ . '/../../assets/uploads/';
-    if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+    if (!is_dir($uploadDir))
+        mkdir($uploadDir, 0755, true);
 
     // Validar extensión también por seguridad, aunque MIME es más confiable
     $allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-    $allowedExts  = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+    $allowedExts = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 
-    $finfo    = new finfo(FILEINFO_MIME_TYPE);
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
     $mimeType = $finfo->file($_FILES['foto_path']['tmp_name']);
 
     if (!in_array($mimeType, $allowedMimes, true)) {
@@ -79,8 +80,8 @@ if (isset($_FILES['foto_path']) && $_FILES['foto_path']['name']) {
     }
 
     $safeEmail = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $correo);
-    $fileName  = "assets/uploads/{$safeEmail}.{$ext}";
-    $filePath  = __DIR__ . '/../../' . $fileName;
+    $fileName = "assets/uploads/{$safeEmail}.{$ext}";
+    $filePath = __DIR__ . '/../../' . $fileName;
 
     // Esto evita que el usuario pierda su foto actual si hay un error al subir la nueva
     if (move_uploaded_file($_FILES['foto_path']['tmp_name'], $filePath)) {
@@ -121,17 +122,17 @@ if ($isAdmin) {
 
 $fields = [];
 $params = [];
-$types  = '';
+$types = '';
 
 foreach ($allowedFields as $field) {
     if (isset($_POST[$field])) {
         $fields[] = "$field=?";
         $value = $_POST[$field];
         if ($field === 'quiere_newsletter' || $field === 'bloqueado') {
-            $value  = $value ? 1 : 0;
+            $value = $value ? 1 : 0;
             $types .= 'i';
         } elseif ($field === 'altura' || $field === 'peso') {
-            $value  = floatval($value);
+            $value = floatval($value);
             $types .= 'd';
         } else {
             $types .= 's';
@@ -141,10 +142,10 @@ foreach ($allowedFields as $field) {
 }
 
 if (!empty($fields)) {
-    $types   .= 'i';
+    $types .= 'i';
     $params[] = $userId;
 
-    $sql  = "UPDATE usuarios SET " . implode(', ', $fields) . " WHERE id_usuario=?";
+    $sql = "UPDATE usuarios SET " . implode(', ', $fields) . " WHERE id_usuario=?";
     $stmt = $conn->prepare($sql);
     if (!$stmt) {
         http_response_code(500);

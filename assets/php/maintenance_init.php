@@ -15,4 +15,4 @@ if (!appIsMaintenanceEnabled()) {
 }
 
 $maintenance = appReadMaintenanceConfig();
-$message = trim((string)($maintenance['message'] ?? ''));
+$message = trim((string) ($maintenance['message'] ?? ''));

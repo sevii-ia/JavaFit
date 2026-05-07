@@ -4,7 +4,7 @@ require_once 'assets/php/connection.php';
 require_once 'vendor/autoload.php';
 
 $payload = file_get_contents('php://input');
-$sig     = $_SERVER['HTTP_STRIPE_SIGNATURE'] ?? '';
+$sig = $_SERVER['HTTP_STRIPE_SIGNATURE'] ?? '';
 
 try {
     $event = \Stripe\Webhook::constructEvent($payload, $sig, $_ENV['STRIPE_WEBHOOK_SECRET']);
@@ -15,9 +15,9 @@ try {
 
 // Pago exitoso
 if ($event->type === 'checkout.session.completed') {
-    $session     = $event->data->object;
-    $userId      = (int)$session->metadata->user_id;
-    $idPlan      = (int)$session->metadata->id_plan;
+    $session = $event->data->object;
+    $userId = (int) $session->metadata->user_id;
+    $idPlan = (int) $session->metadata->id_plan;
     $stripeSubId = $session->subscription;
 
     // Verificar que no está ya procesado (por si stripe_success.php llegó antes)
@@ -33,7 +33,7 @@ if ($event->type === 'checkout.session.completed') {
         $stmt->execute();
         $stmt->close();
 
-        $hoy      = date('Y-m-d');
+        $hoy = date('Y-m-d');
         $fechaFin = date('Y-m-d', strtotime('+30 days'));
         $stmt = $conn->prepare("INSERT INTO suscripciones (id_usuario, id_plan, estado, fecha_inicio, fecha_fin, stripe_subscription_id) VALUES (?, ?, 'activo', ?, ?, ?)");
         $stmt->bind_param('iisss', $userId, $idPlan, $hoy, $fechaFin, $stripeSubId);
@@ -44,7 +44,7 @@ if ($event->type === 'checkout.session.completed') {
 
 // Suscripción cancelada desde Stripe (o expirada)
 if ($event->type === 'customer.subscription.deleted') {
-    $sub         = $event->data->object;
+    $sub = $event->data->object;
     $stripeSubId = $sub->id;
 
     $stmt = $conn->prepare("UPDATE suscripciones SET estado = 'cancelado' WHERE stripe_subscription_id = ?");

@@ -43,7 +43,7 @@ function withLoginThrottleStore(callable $callback)
 
 function pruneLoginAttempts(array $attempts, int $now, int $window): array
 {
-    return array_values(array_filter($attempts, static fn ($timestamp): bool => ($now - (int)$timestamp) < $window));
+    return array_values(array_filter($attempts, static fn($timestamp): bool => ($now - (int) $timestamp) < $window));
 }
 
 function isLoginRateLimited(string $ip, string $email): bool

@@ -25,12 +25,12 @@ try {
         exit();
     }
 
-    $userId      = (int)$session->metadata->user_id;
-    $idPlan      = (int)$session->metadata->id_plan;
+    $userId = (int) $session->metadata->user_id;
+    $idPlan = (int) $session->metadata->id_plan;
     $stripeSubId = $session->subscription;
 
     // Verificar que el pago pertenece al usuario de la sesión actual
-    if ($userId !== (int)$_SESSION['user_id']) {
+    if ($userId !== (int) $_SESSION['user_id']) {
         header('Location: ../../planes.php?error=1');
         exit();
     }
@@ -50,7 +50,7 @@ try {
         $stmt->close();
 
         // Insertar nueva suscripción
-        $hoy      = date('Y-m-d');
+        $hoy = date('Y-m-d');
         $fechaFin = date('Y-m-d', strtotime('+30 days'));
         $stmt = $conn->prepare("INSERT INTO suscripciones (id_usuario, id_plan, estado, fecha_inicio, fecha_fin, stripe_subscription_id) VALUES (?, ?, 'activo', ?, ?, ?)");
         $stmt->bind_param('iisss', $userId, $idPlan, $hoy, $fechaFin, $stripeSubId);
@@ -65,10 +65,10 @@ try {
     $plan = $stmt->get_result()->fetch_assoc();
     $stmt->close();
 
-    $_SESSION['id_plan']          = $idPlan;
-    $_SESSION['plan_nombre']      = $plan['nombre'] ?? '';
-    $_SESSION['plan_max_rutinas'] = (isset($plan['max_rutinas']) && $plan['max_rutinas'] !== null) ? (int)$plan['max_rutinas'] : null;
-    $_SESSION['plan_ejercicios']  = $plan['acceso_ejercicios'] ?? 'ninguno';
+    $_SESSION['id_plan'] = $idPlan;
+    $_SESSION['plan_nombre'] = $plan['nombre'] ?? '';
+    $_SESSION['plan_max_rutinas'] = (isset($plan['max_rutinas']) && $plan['max_rutinas'] !== null) ? (int) $plan['max_rutinas'] : null;
+    $_SESSION['plan_ejercicios'] = $plan['acceso_ejercicios'] ?? 'ninguno';
 
 } catch (\Exception $e) {
     header('Location: ../../planes.php?error=1');

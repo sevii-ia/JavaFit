@@ -28,12 +28,19 @@
 
     <main>
         <h1><?= t('profile.h1') ?></h1>
+        <?php if (!empty($_SESSION['google_profile_notice']) || isset($_GET['google_onboarding'])): ?>
+            <p class="profile-account-notice">
+                <?= t('profile.google_onboarding') ?>
+            </p>
+            <?php unset($_SESSION['google_profile_notice']); ?>
+        <?php endif; ?>
         <article data-user-id="<?php echo $userId; ?>">
 
             <!-- EMAIL -->
             <section>
                 <p><?= t('profile.email') ?></p>
-                <input type="email" name="correo" value="<?php echo htmlspecialchars($userData['correo'] ?? ''); ?>" readonly>
+                <input type="email" name="correo" value="<?php echo htmlspecialchars($userData['correo'] ?? ''); ?>"
+                    readonly>
                 <button type="button"><?= t('profile.edit') ?></button>
                 <button type="button" hidden><?= t('profile.save') ?></button>
                 <button type="button" hidden><?= t('profile.cancel') ?></button>
@@ -49,7 +56,8 @@
             <!-- TELEFONO -->
             <section>
                 <p><?= t('profile.phone') ?></p>
-                <input type="tel" name="telefono" value="<?php echo htmlspecialchars($userData['telefono'] ?? ''); ?>" readonly>
+                <input type="tel" name="telefono" value="<?php echo htmlspecialchars($userData['telefono'] ?? ''); ?>"
+                    readonly>
                 <button type="button"><?= t('profile.edit') ?></button>
                 <button type="button" hidden><?= t('profile.save') ?></button>
                 <button type="button" hidden><?= t('profile.cancel') ?></button>
@@ -58,7 +66,8 @@
             <!-- NOMBRE -->
             <section>
                 <p><?= t('profile.name') ?></p>
-                <input type="text" name="nombre" value="<?php echo htmlspecialchars($userData['nombre'] ?? ''); ?>" readonly>
+                <input type="text" name="nombre" value="<?php echo htmlspecialchars($userData['nombre'] ?? ''); ?>"
+                    readonly>
                 <button type="button"><?= t('profile.edit') ?></button>
                 <button type="button" hidden><?= t('profile.save') ?></button>
                 <button type="button" hidden><?= t('profile.cancel') ?></button>
@@ -67,7 +76,8 @@
             <!-- APELLIDO -->
             <section>
                 <p><?= t('profile.lastname') ?></p>
-                <input type="text" name="apellido" value="<?php echo htmlspecialchars($userData['apellido'] ?? ''); ?>" readonly>
+                <input type="text" name="apellido" value="<?php echo htmlspecialchars($userData['apellido'] ?? ''); ?>"
+                    readonly>
                 <button type="button"><?= t('profile.edit') ?></button>
                 <button type="button" hidden><?= t('profile.save') ?></button>
                 <button type="button" hidden><?= t('profile.cancel') ?></button>
@@ -77,9 +87,15 @@
             <section>
                 <p><?= t('profile.gender') ?></p>
                 <select name="genero" disabled>
-                    <option value="Masculino" <?php echo ($userData['genero'] === 'Masculino') ? 'selected' : ''; ?>><?= t('profile.gender_male') ?></option>
-                    <option value="Femenino" <?php echo ($userData['genero'] === 'Femenino') ? 'selected' : ''; ?>><?= t('profile.gender_female') ?></option>
-                    <option value="Otro" <?php echo ($userData['genero'] === 'Otro') ? 'selected' : ''; ?>><?= t('profile.gender_other') ?></option>
+                    <option value="Masculino" <?php echo ($userData['genero'] === 'Masculino') ? 'selected' : ''; ?>>
+                        <?= t('profile.gender_male') ?>
+                    </option>
+                    <option value="Femenino" <?php echo ($userData['genero'] === 'Femenino') ? 'selected' : ''; ?>>
+                        <?= t('profile.gender_female') ?>
+                    </option>
+                    <option value="Otro" <?php echo ($userData['genero'] === 'Otro') ? 'selected' : ''; ?>>
+                        <?= t('profile.gender_other') ?>
+                    </option>
                 </select>
                 <button type="button"><?= t('profile.edit') ?></button>
                 <button type="button" hidden><?= t('profile.save') ?></button>
@@ -89,7 +105,8 @@
             <!-- FECHA DE NACIMIENTO -->
             <section>
                 <p><?= t('profile.birthdate') ?></p>
-                <input type="date" name="fecha_nacimiento" value="<?php echo htmlspecialchars($userData['fecha_nacimiento'] ?? ''); ?>" readonly>
+                <input type="date" name="fecha_nacimiento"
+                    value="<?php echo htmlspecialchars($userData['fecha_nacimiento'] ?? ''); ?>" readonly>
                 <button type="button"><?= t('profile.edit') ?></button>
                 <button type="button" hidden><?= t('profile.save') ?></button>
                 <button type="button" hidden><?= t('profile.cancel') ?></button>
@@ -98,7 +115,8 @@
             <!-- ALTURA -->
             <section>
                 <p><?= t('profile.height') ?></p>
-                <input type="number" name="altura" step="0.1" value="<?php echo htmlspecialchars($userData['altura'] ?? ''); ?>" readonly>
+                <input type="number" name="altura" step="0.1"
+                    value="<?php echo htmlspecialchars($userData['altura'] ?? ''); ?>" readonly>
                 <button type="button"><?= t('profile.edit') ?></button>
                 <button type="button" hidden><?= t('profile.save') ?></button>
                 <button type="button" hidden><?= t('profile.cancel') ?></button>
@@ -107,7 +125,8 @@
             <!-- PESO -->
             <section>
                 <p><?= t('profile.weight') ?></p>
-                <input type="number" name="peso" step="0.1" value="<?php echo htmlspecialchars($userData['peso'] ?? ''); ?>" readonly>
+                <input type="number" name="peso" step="0.1"
+                    value="<?php echo htmlspecialchars($userData['peso'] ?? ''); ?>" readonly>
                 <button type="button"><?= t('profile.edit') ?></button>
                 <button type="button" hidden><?= t('profile.save') ?></button>
                 <button type="button" hidden><?= t('profile.cancel') ?></button>
@@ -130,7 +149,8 @@
                     <img src="<?= htmlspecialchars($userData['foto_path']) ?>" data-output="foto_path">
                 <?php else: ?>
                     <img src="" data-output="foto_path" hidden>
-                    <span class="profile-avatar-letter js-avatar-fallback" aria-hidden="true"><?= mb_strtoupper(mb_substr($userData['nombre'] ?? $userData['correo'] ?? '?', 0, 1)) ?></span>
+                    <span class="profile-avatar-letter js-avatar-fallback"
+                        aria-hidden="true"><?= mb_strtoupper(mb_substr($userData['nombre'] ?? $userData['correo'] ?? '?', 0, 1)) ?></span>
                 <?php endif; ?>
                 <button type="button" data-edit="foto_path"><?= t('profile.edit') ?></button>
                 <input type="file" name="foto_path" hidden>
@@ -155,7 +175,7 @@
             <?php endif; ?>
             <?php if ($routineLimit !== null): ?>
                 <p class="profile-routine-limit<?= $routineLimitReached ? ' is-reached' : '' ?>">
-                    <?= t('profile.routine_limit_used', ['count' => $routineCount, 'limit' => (int)$routineLimit]) ?>
+                    <?= t('profile.routine_limit_used', ['count' => $routineCount, 'limit' => (int) $routineLimit]) ?>
                     <?php if ($routineLimitReached): ?>
                         <strong><?= t('profile.routine_limit_reached') ?></strong>
                     <?php endif; ?>
@@ -190,7 +210,8 @@
                                 </p>
                                 <p class="profile-routine-tag">
                                     <span class="tag-label"><?= t('profile.routine_body') ?></span>
-                                    <span class="tag-value"><?php echo htmlspecialchars($rutinaItem['tipo_cuerpo'] ?? '-'); ?></span>
+                                    <span
+                                        class="tag-value"><?php echo htmlspecialchars($rutinaItem['tipo_cuerpo'] ?? '-'); ?></span>
                                 </p>
                                 <?php if (!empty($rutinaItem['num_dias'])): ?>
                                     <p class="profile-routine-tag">
@@ -199,16 +220,23 @@
                                     </p>
                                 <?php endif; ?>
                             </section>
-                            <p class="profile-routine-date"><?= t('profile.routine_updated', ['date' => htmlspecialchars(date('d/m/Y H:i', strtotime($rutinaItem['actualizado_en'])))]) ?></p>
+                            <p class="profile-routine-date">
+                                <?= t('profile.routine_updated', ['date' => htmlspecialchars(date('d/m/Y H:i', strtotime($rutinaItem['actualizado_en'])))]) ?>
+                            </p>
                             <menu class="profile-routine-actions">
-                                <a href="mirutina.php?id=<?= (int)$rutinaItem['id_rutina'] ?>" class="profile-routine-btn"><?= t('profile.routine_view') ?></a>
+                                <a href="mirutina.php?id=<?= (int) $rutinaItem['id_rutina'] ?>"
+                                    class="profile-routine-btn"><?= t('profile.routine_view') ?></a>
                                 <?php if ($index === 0): ?>
-                                    <a href="rutina.php" class="profile-routine-btn profile-routine-btn--secondary"><?= t('profile.routine_regen') ?></a>
+                                    <a href="rutina.php"
+                                        class="profile-routine-btn profile-routine-btn--secondary"><?= t('profile.routine_regen') ?></a>
                                 <?php endif; ?>
-                                <form method="post" action="assets/php/eliminar_rutina.php" class="profile-routine-delete-form" onsubmit="return confirm('<?= t('profile.routine_delete_confirm') ?>');">
-                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
-                                    <input type="hidden" name="id_rutina" value="<?= (int)$rutinaItem['id_rutina'] ?>">
-                                    <button type="submit" class="profile-routine-delete-btn"><?= t('profile.routine_delete') ?></button>
+                                <form method="post" action="assets/php/eliminar_rutina.php" class="profile-routine-delete-form"
+                                    onsubmit="return confirm('<?= t('profile.routine_delete_confirm') ?>');">
+                                    <input type="hidden" name="csrf_token"
+                                        value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+                                    <input type="hidden" name="id_rutina" value="<?= (int) $rutinaItem['id_rutina'] ?>">
+                                    <button type="submit"
+                                        class="profile-routine-delete-btn"><?= t('profile.routine_delete') ?></button>
                                 </form>
                             </menu>
                         </article>

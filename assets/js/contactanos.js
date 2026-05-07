@@ -1,6 +1,6 @@
 /* Author: Vsevolod Zyabkin */
 
-document.querySelector('.contactForm').addEventListener('submit', function(e){
+document.querySelector('.contactForm').addEventListener('submit', function (e) {
     e.preventDefault();
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
     let formData = new FormData(this);
@@ -11,9 +11,9 @@ document.querySelector('.contactForm').addEventListener('submit', function(e){
         method: 'POST',
         body: formData
     })
-    .then(res => res.text())
-    .then(data => {
-        const responseEl = document.querySelector('.response');
-        if (responseEl) responseEl.innerText = data;
-    });
+        .then(res => res.text())
+        .then(data => {
+            const responseEl = document.querySelector('.response');
+            if (responseEl) responseEl.innerText = data;
+        });
 });

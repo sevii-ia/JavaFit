@@ -53,11 +53,12 @@
 
         <section class="plans-grid">
             <?php foreach ($planes as $plan):
-                $meta    = $planMeta[(int)$plan['id_plan']] ?? ['badge' => $plan['nombre'], 'featured' => false, 'popular' => false, 'features' => []];
-                $isActive= $currentPlanId !== null && (int)$plan['id_plan'] === $currentPlanId;
-                $precio  = number_format((float)$plan['precio'], 0, ',', '.');
+                $meta = $planMeta[(int) $plan['id_plan']] ?? ['badge' => $plan['nombre'], 'featured' => false, 'popular' => false, 'features' => []];
+                $isActive = $currentPlanId !== null && (int) $plan['id_plan'] === $currentPlanId;
+                $precio = number_format((float) $plan['precio'], 0, ',', '.');
                 ?>
-                <article class="plan-card <?= $meta['featured'] ? 'plan-featured' : '' ?> <?= $isActive ? 'plan-active' : '' ?>">
+                <article
+                    class="plan-card <?= $meta['featured'] ? 'plan-featured' : '' ?> <?= $isActive ? 'plan-active' : '' ?>">
                     <?php if ($meta['popular']): ?>
                         <p class="plan-popular"><?= t('plans.popular') ?></p>
                     <?php endif; ?>
@@ -85,8 +86,9 @@
                         <button class="plan-btn plan-btn--active" disabled><?= t('plans.btn_active') ?></button>
                     <?php elseif ($isLoggedIn): ?>
                         <form method="POST" action="assets/php/suscribirse.php">
-                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
-                            <input type="hidden" name="id_plan" value="<?= (int)$plan['id_plan'] ?>">
+                            <input type="hidden" name="csrf_token"
+                                value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+                            <input type="hidden" name="id_plan" value="<?= (int) $plan['id_plan'] ?>">
                             <button type="submit" class="plan-btn">
                                 <?= $currentPlanNom ? t('plans.btn_switch', ['name' => htmlspecialchars($meta['badge'])]) : t('plans.btn_select') ?>
                             </button>

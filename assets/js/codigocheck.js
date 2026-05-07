@@ -2,7 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const emailInput = document.querySelector('[name="correo"]');
-    const codeInput  = document.querySelector('[name="codigo"]');
+    const codeInput = document.querySelector('[name="codigo"]');
 
     if (!emailInput || !codeInput) return;
 
@@ -27,15 +27,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: new URLSearchParams({ type: 'password_reset', correo, codigo, csrf_token: csrfToken })
             })
-            .then(res => res.json())
-            .then(data => {
-                codeInput.setCustomValidity(data.success ? '' : (data.error || 'Código incorrecto.'));
-                codeInput.reportValidity();
-            })
-            .catch(() => {
-                codeInput.setCustomValidity('Error al validar el código.');
-                codeInput.reportValidity();
-            });
+                .then(res => res.json())
+                .then(data => {
+                    codeInput.setCustomValidity(data.success ? '' : (data.error || 'Código incorrecto.'));
+                    codeInput.reportValidity();
+                })
+                .catch(() => {
+                    codeInput.setCustomValidity('Error al validar el código.');
+                    codeInput.reportValidity();
+                });
         }, 400);
     });
 });

@@ -22,7 +22,6 @@
     var swUrl = basePath + 'sw.js?v=' + encodeURIComponent(SW_VERSION);
 
     navigator.serviceWorker.register(swUrl, { scope: basePath }).catch(function () {
-      // Silent fail: PWA support should never break the site UI.
     });
   });
 })();
