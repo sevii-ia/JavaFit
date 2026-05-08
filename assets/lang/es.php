@@ -819,7 +819,6 @@ return [
     '404.subheading' => 'Página no encontrada',
     '404.body' => 'La página que intentas visitar no existe o ha sido movida.',
     '404.btn_home' => 'Volver al inicio',
-    '404.btn_routines' => 'Ir a Rutinas',
 
     // ── Página de bloqueo ────────────────────────────────────────────
     'blocked.title' => 'Cuenta Bloqueada - JavaFit',
