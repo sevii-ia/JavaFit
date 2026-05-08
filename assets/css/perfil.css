@@ -327,18 +327,18 @@ main>article>section>a:hover {
   }
 
   main>article>section>button:not([hidden]) {
-    width: 100%;
+    width: 88px;
     font-size: 0.72rem;
     padding: 8px 12px;
   }
 
   main>article>section>button:nth-of-type(1):not([hidden]) {
-    margin-left: 0;
+    margin-left: auto;
   }
 
   main>article>section>button:nth-of-type(2):not([hidden]),
   main>article>section>button:nth-of-type(3):not([hidden]) {
-    flex: 1 1 calc(50% - 5px);
+    flex: 0 0 calc(50% - 5px);
     width: calc(50% - 5px);
     text-align: center;
   }
