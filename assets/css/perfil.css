@@ -314,16 +314,16 @@ main>article>section>a:hover {
   main>article>section>output,
   main>article>section>input:not([type="checkbox"]):not([type="file"]),
   main>article>section>select {
-    flex: 1 1 100%;
+    flex: 1 1 calc(100% - 98px);
     min-width: 0;
-    width: 100%;
-    max-width: 100%;
+    width: auto;
+    max-width: calc(100% - 98px);
     font-size: 0.88rem;
   }
 
   main>article>section>input[type="date"] {
-    flex-basis: 100%;
-    width: 100%;
+    flex-basis: calc(100% - 98px);
+    width: auto;
   }
 
   main>article>section>button:not([hidden]) {
