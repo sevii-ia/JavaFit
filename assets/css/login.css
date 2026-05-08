@@ -391,7 +391,7 @@ main {
     }
 
     .auth-wrap--login h1 {
-        text-align: left;
+        text-align: center;
         max-width: none;
         white-space: nowrap;
     }
@@ -406,6 +406,6 @@ main {
     }
 
     .login-lead {
-        text-align: left;
+        text-align: center;
     }
 }
