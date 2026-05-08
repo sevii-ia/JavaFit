@@ -2,8 +2,8 @@
 
 .chat-widget {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  right: calc(28px + env(safe-area-inset-right, 0px));
   z-index: 9999;
   font-family: 'Montserrat', sans-serif;
   line-height: 1.5;
@@ -396,8 +396,8 @@
 
 @media (max-width: 480px) {
   .chat-widget {
-    bottom: 14px;
-    right: 14px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
   }
 
   .chat-toggle {
@@ -411,10 +411,10 @@
   }
 
   .chat-box {
-    width: min(320px, calc(100vw - 28px));
+    width: min(320px, calc(100vw - 24px - env(safe-area-inset-right, 0px)));
     right: 0;
     bottom: 56px;
-    max-height: min(62vh, 480px);
+    max-height: min(58vh, 460px);
     border-radius: 14px;
   }
 

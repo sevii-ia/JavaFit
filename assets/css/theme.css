@@ -5,7 +5,6 @@
   --bg: #020617;
   --bg-header: #020617;
   --card-bg: #0f172a;
-  --card-border: #1e293b;
   --border: #1e293b;
   --border-subtle: #334155;
   --border-header: rgba(255, 255, 255, 0.08);
@@ -27,7 +26,6 @@ html[data-theme="light"] {
   --bg: #f8fafc;
   --bg-header: #ffffff;
   --card-bg: #ffffff;
-  --card-border: #e2e8f0;
   --border: #e2e8f0;
   --border-subtle: #cbd5e1;
   --border-header: rgba(0, 0, 0, 0.08);
