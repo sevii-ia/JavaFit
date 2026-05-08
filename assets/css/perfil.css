@@ -303,7 +303,7 @@ main>article>section>a:hover {
     height: auto;
     padding: 12px 18px;
     gap: 6px 10px;
-    align-items: center;
+    align-items: flex-start;
   }
 
   main>article>section>p {
@@ -314,8 +314,9 @@ main>article>section>a:hover {
   main>article>section>output,
   main>article>section>input:not([type="checkbox"]):not([type="file"]),
   main>article>section>select {
-    flex: 1 1 0;
+    flex: 1 1 100%;
     min-width: 0;
+    width: 100%;
     max-width: 100%;
     font-size: 0.88rem;
   }
@@ -326,19 +327,19 @@ main>article>section>a:hover {
   }
 
   main>article>section>button:not([hidden]) {
-    width: 80px;
+    width: 100%;
     font-size: 0.72rem;
-    padding: 6px 0;
+    padding: 8px 12px;
   }
 
   main>article>section>button:nth-of-type(1):not([hidden]) {
-    margin-left: auto;
+    margin-left: 0;
   }
 
   main>article>section>button:nth-of-type(2):not([hidden]),
   main>article>section>button:nth-of-type(3):not([hidden]) {
-    flex: 1;
-    width: auto;
+    flex: 1 1 calc(50% - 5px);
+    width: calc(50% - 5px);
     text-align: center;
   }
 
@@ -346,6 +347,24 @@ main>article>section>a:hover {
   .profile-avatar-letter {
     width: 38px;
     height: 38px;
+  }
+
+  main>article>section>input[type="checkbox"]:not([hidden]) {
+    margin-top: 4px;
+  }
+
+  .profile-routine-actions {
+    flex-direction: column;
+  }
+
+  .profile-routine-btn,
+  .profile-routine-delete-form,
+  .profile-routine-delete-btn {
+    width: 100%;
+  }
+
+  .profile-routine-delete-btn {
+    min-height: 42px;
   }
 }
 

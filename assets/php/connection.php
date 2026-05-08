@@ -53,8 +53,14 @@ function appBasePath(): string
 
 function appUrl(string $path = ''): string
 {
-    $normalizedPath = '/' . ltrim($path, '/');
-    return appBasePath() . ($normalizedPath === '/' ? '' : $normalizedPath);
+    $basePath = appBasePath();
+    $trimmedPath = ltrim($path, '/');
+
+    if ($trimmedPath === '') {
+        return $basePath !== '' ? $basePath : '/';
+    }
+
+    return ($basePath !== '' ? $basePath : '') . '/' . $trimmedPath;
 }
 
 if (appIsMaintenanceEnabled() && !appAllowsMaintenanceBypass()) {

@@ -81,28 +81,17 @@
     transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
-.error-actions a:first-child {
+.error-actions a {
     background: var(--accent);
     color: #fff;
     border: 1px solid var(--accent);
 }
 
-.error-actions a:first-child:hover {
+.error-actions a:hover {
     background: var(--accent2);
     border-color: var(--accent2);
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
-}
-
-.error-actions a:last-child {
-    background: transparent;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-}
-
-.error-actions a:last-child:hover {
-    background: rgba(99, 102, 241, 0.1);
-    transform: translateY(-2px);
 }
 
 @keyframes slideInUp {
