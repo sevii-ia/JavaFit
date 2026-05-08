@@ -31,7 +31,6 @@ http_response_code(404);
 
             <section class="error-actions">
                 <a href="<?= htmlspecialchars(appUrl()) ?>"><?= t('404.btn_home') ?></a>
-                <a href="<?= htmlspecialchars(appUrl('rutina.php')) ?>"><?= t('404.btn_routines') ?></a>
             </section>
         </section>
     </main>
