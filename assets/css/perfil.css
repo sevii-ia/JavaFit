@@ -320,6 +320,11 @@ main>article>section>a:hover {
     font-size: 0.88rem;
   }
 
+  main>article>section>input[type="date"] {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
   main>article>section>button:not([hidden]) {
     width: 80px;
     font-size: 0.72rem;
