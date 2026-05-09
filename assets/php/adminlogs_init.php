@@ -20,6 +20,23 @@ if (!$adminUser || $adminUser['role'] !== 'admin') {
     exit();
 }
 
+$logFile = $_ENV['APP_LOG_FILE'] ?? (__DIR__ . '/../logs/app.log');
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['clear_logs'])) {
+    verifyCsrf();
+
+    $cleared = false;
+    if (!is_file($logFile)) {
+        $cleared = touch($logFile);
+    } else {
+        $cleared = file_put_contents($logFile, '', LOCK_EX) !== false;
+    }
+
+    $redirectStatus = $cleared ? 'cleared' : 'error';
+    header('Location: adminlogs.php?status=' . $redirectStatus);
+    exit();
+}
+
 function tailFileLines(string $path, int $limit): array
 {
     if (!is_file($path) || $limit <= 0) {
@@ -126,11 +143,11 @@ function formatLogTimestamp(string $timestamp): array
     }
 }
 
-$logFile = $_ENV['APP_LOG_FILE'] ?? (__DIR__ . '/../logs/app.log');
 $limit = (int) ($_GET['limit'] ?? 200);
 $limit = max(50, min($limit, 500));
 $levelFilter = strtoupper(trim($_GET['level'] ?? ''));
 $search = trim($_GET['q'] ?? '');
+$status = trim($_GET['status'] ?? '');
 
 $rawLines = tailFileLines($logFile, $limit);
 $entries = array_reverse(array_map('parseLogLine', $rawLines));

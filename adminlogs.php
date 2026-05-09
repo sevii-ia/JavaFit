@@ -68,11 +68,28 @@
                 <a href="adminlogs.php" class="admin-log-reset"><?= t('admin.clear_filters') ?></a>
             </form>
 
+            <form method="POST" class="admin-log-clear-form"
+                onsubmit="return confirm('<?= t('admin.logs_clear_confirm') ?>');">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+                <input type="hidden" name="clear_logs" value="1">
+                <button type="submit" class="admin-log-clear-btn"><?= t('admin.logs_clear_btn') ?></button>
+            </form>
+
             <section class="admin-log-meta">
                 <p><strong><?= t('admin.logs_file') ?></strong> <code><?= htmlspecialchars($logFile) ?></code></p>
                 <p><strong><?= t('admin.logs_results') ?></strong> <?= count($entries) ?></p>
             </section>
         </section>
+
+        <?php if ($status === 'cleared'): ?>
+            <section class="admin-log-notice admin-log-notice-success">
+                <?= t('admin.logs_clear_success') ?>
+            </section>
+        <?php elseif ($status === 'error'): ?>
+            <section class="admin-log-notice admin-log-notice-error">
+                <?= t('admin.logs_clear_error') ?>
+            </section>
+        <?php endif; ?>
 
         <section class="admin-log-list">
             <?php if (!is_file($logFile)): ?>
