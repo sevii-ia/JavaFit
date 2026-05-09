@@ -4,6 +4,10 @@ document.querySelector('.js-edit-user-form')?.addEventListener('submit', async f
     e.preventDefault();
     const formData = new FormData(this);
     formData.set('csrf_token', document.querySelector('meta[name="csrf-token"]')?.content ?? '');
+    const newsletter = this.querySelector('.js-quiere-newsletter');
+    if (newsletter) {
+        formData.set('quiere_newsletter', newsletter.checked ? '1' : '0');
+    }
 
     // Determinar qué campo se está actualizando
     const fotoFile = formData.get('foto_path');
@@ -25,5 +29,6 @@ document.querySelector('.js-edit-user-form')?.addEventListener('submit', async f
         location.href = 'adminpanel.php';
     } else {
         console.error(data.error || 'Error desconocido');
+        window.alert(data.error || 'No se pudieron guardar los cambios.');
     }
 });
