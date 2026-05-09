@@ -177,6 +177,29 @@ main>* {
   border-radius: 4px;
 }
 
+.admin-log-clear-form {
+  margin-top: 12px;
+}
+
+.admin-log-clear-btn {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border: 1px solid #ef44445c;
+  border-radius: 4px;
+  background: transparent;
+  color: #fca5a5;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-log-clear-btn:hover {
+  background: #ef444414;
+  border-color: #ef44449c;
+}
+
 .admin-log-meta {
   padding-top: 2px;
   color: var(--muted);
@@ -185,6 +208,26 @@ main>* {
 
 .admin-log-meta p {
   margin: 0;
+}
+
+.admin-log-notice {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.admin-log-notice-success {
+  border-color: #22c55e52;
+  color: #86efac;
+}
+
+.admin-log-notice-error {
+  border-color: #ef444452;
+  color: #fca5a5;
 }
 
 .admin-log-list {
@@ -372,6 +415,25 @@ html[data-theme="light"] .admin-log-chip {
 html[data-theme="light"] .admin-log-context {
   background: #eef2ff;
   color: #1e293b;
+}
+
+html[data-theme="light"] .admin-log-clear-btn {
+  color: #b91c1c;
+  border-color: #ef44445c;
+}
+
+html[data-theme="light"] .admin-log-clear-btn:hover {
+  background: #fef2f2;
+}
+
+html[data-theme="light"] .admin-log-notice-success {
+  color: #166534;
+  background: #f0fdf4;
+}
+
+html[data-theme="light"] .admin-log-notice-error {
+  color: #991b1b;
+  background: #fef2f2;
 }
 
 @media (max-width: 980px) {
