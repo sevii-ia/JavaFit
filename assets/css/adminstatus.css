@@ -22,9 +22,9 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 18% 22%, rgba(34, 197, 94, 0.12), transparent 28%),
-    radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.10), transparent 24%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+    radial-gradient(circle at 18% 22%, #22c55e1f, transparent 28%),
+    radial-gradient(circle at 82% 18%, #3b82f61a, transparent 24%),
+    linear-gradient(180deg, #ffffff05, transparent 45%);
   pointer-events: none;
 }
 
@@ -238,32 +238,32 @@ body {
 }
 
 .status-badge-operational {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.20);
+  background: #10b9811f;
+  border: 1px solid #10b98133;
   color: #6ee7b7;
 }
 
 .status-badge-degraded {
-  background: rgba(234, 179, 8, 0.12);
-  border: 1px solid rgba(234, 179, 8, 0.20);
+  background: #eab3081f;
+  border: 1px solid #eab30833;
   color: #facc15;
 }
 
 .status-badge-partial {
-  background: rgba(249, 115, 22, 0.12);
-  border: 1px solid rgba(249, 115, 22, 0.20);
+  background: #f973161f;
+  border: 1px solid #f9731633;
   color: #fdba74;
 }
 
 .status-badge-major {
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.20);
+  background: #ef44441f;
+  border: 1px solid #ef444433;
   color: #fca5a5;
 }
 
 .status-badge-unknown {
-  background: rgba(148, 163, 184, 0.12);
-  border: 1px solid rgba(148, 163, 184, 0.20);
+  background: #94a3b81f;
+  border: 1px solid #94a3b833;
   color: #cbd5e1;
 }
 
@@ -326,7 +326,7 @@ body {
 }
 
 .status-action-link-secondary:hover {
-  background: rgba(99, 102, 241, 0.08);
+  background: #6366f114;
   border-color: #6366f1;
   color: #818cf8;
 }

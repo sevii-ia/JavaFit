@@ -3,6 +3,11 @@
 require_once __DIR__ . '/connection.php';
 $conn = appDbConnection();
 
+if (isset($_SESSION['user_id'])) {
+    header('Location: perfil.php');
+    exit();
+}
+
 $error = '';
 $success = '';
 $returnTo = isset($_GET['return']) && $_GET['return'] === 'rutina' ? 'rutina' : '';

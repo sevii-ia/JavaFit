@@ -30,6 +30,12 @@ require_once 'assets/php/connection.php';
         <section class="cuerpo-header">
             <h1><?= t('body.h1') ?></h1>
             <p><?= t('body.subtitle') ?></p>
+            <p class="cuerpo-toggle cuerpo-toggle--header">
+                <label class="cuerpo-toggle-label">
+                    <input class="outline-toggle" type="checkbox" checked>
+                    <span><?= t('body.show_outline') ?></span>
+                </label>
+            </p>
         </section>
 
         <section class="cuerpo-layout">
@@ -122,26 +128,6 @@ require_once 'assets/php/connection.php';
                         shape="poly">
                 </map>
             </section>
-
-            <aside class="cuerpo-info">
-                <section class="cuerpo-info-idle">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.5">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
-                        <path d="M12 8v4M12 16h.01" />
-                    </svg>
-                    <p><?= t('body.hover_hint') ?></p>
-                </section>
-                <section class="cuerpo-info-active" hidden>
-                    <span class="cuerpo-muscle-label"><?= t('body.muscle_label') ?></span>
-                    <strong class="cuerpo-muscle-name"></strong>
-                </section>
-                <p class="cuerpo-toggle">
-                    <label class="cuerpo-toggle-label">
-                        <input class="outline-toggle" type="checkbox" checked>
-                        <span><?= t('body.show_outline') ?></span>
-                    </label>
-                </p>
-            </aside>
         </section>
 
         <span class="cuerpo-tooltip" hidden></span>

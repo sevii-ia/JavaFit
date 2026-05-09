@@ -30,6 +30,7 @@
             <?= htmlspecialchars($sendResult['msg']) ?>
         </p>
         <?php endif; ?>
+        <p class="ec-msg" id="ec-message-box" hidden></p>
 
         <form method="POST" class="ec-form">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
@@ -70,6 +71,7 @@
                     </section>
                 </aside>
             </section>
+            <section id="ec-selected-inputs" hidden></section>
 
             <section class="ec-field">
                 <label for="subject"><?= t('ec.subject_label') ?></label>
@@ -107,6 +109,21 @@
                 </section>
             </article>
         </section>
+        <template id="ec-picker-empty-template">
+            <div class="ec-picker-empty"></div>
+        </template>
+        <template id="ec-picker-item-template">
+            <label class="ec-picker-item">
+                <input type="checkbox">
+                <span class="ec-picker-item-info">
+                    <span class="ec-picker-item-name"></span>
+                    <span class="ec-picker-item-email"></span>
+                </span>
+            </label>
+        </template>
+        <template id="ec-selected-input-template">
+            <input type="hidden" name="user_ids[]">
+        </template>
     </main>
 
     <?php include 'footer.php'; ?>

@@ -52,7 +52,7 @@ return [
     'about.company.body' => 'At JavaFit we are four young people passionate about fitness and physical wellbeing. Through our experience and dedication, we help you reach your best self with personalised routines adapted to your goals and lifestyle. We believe that with consistency, discipline and the right plan, any physical goal is achievable. Your transformation starts today.',
     'about.company.img_alt' => 'Photo of the JavaFit team',
     'about.hector.title' => 'About Hector Giner',
-    'about.hector.sub' => 'Certified fitness trainer and founder',
+    'about.hector.sub' => 'Certified fitness trainer',
     'about.hector.body1' => 'Meet our head trainer — a true architect of physical and mental transformation. With years of experience and prestigious certifications, he will not only guide you through routines, but will design a personalised path based on science and results. His holistic approach ensures that every session brings you closer to your goals, covering everything from correct technique to nutrition and the champion mindset you need to succeed.',
     'about.hector.body2' => 'The Promise of Transformation. More than an instructor, he is your partner on the journey to your best self. He understands that consistency is key, which is why his motivation goes beyond the gym. He will provide you with the tools, confidence, and accountability you need to break through barriers. Get ready to not only transform your body, but to awaken an inner strength you never knew you had. With his guidance, your potential will become reality.',
     'about.hector.img_alt' => 'Photo of Hector Giner',
@@ -268,6 +268,7 @@ return [
     'changepw.new_pw' => 'New Password',
     'changepw.confirm_pw' => 'Confirm Password',
     'changepw.btn' => 'Change Password',
+    'changepw.remembered' => 'Want to go back to your profile? <a href="perfil.php">Back to profile</a>',
 
     // ── Página de recuperación de contraseña ─────────────────────────
     'forgotpw.title' => 'Recover Password - JavaFit',
