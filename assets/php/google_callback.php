@@ -1,6 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 require_once __DIR__ . '/connection.php';
+$conn = appDbConnection();
 
 $pendingOrigin = ($_SESSION['google_oauth_state']['origin'] ?? '') === 'register' ? 'register' : 'login';
 $pendingReturn = ($_SESSION['google_oauth_state']['return'] ?? '') === 'rutina' ? 'rutina' : '';

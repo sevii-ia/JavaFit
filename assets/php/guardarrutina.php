@@ -1,6 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 require 'connection.php';
+$conn = appDbConnection();
 
 header('Content-Type: application/json');
 
@@ -82,51 +83,98 @@ $gruposMap = [
 
 $idTipoCuerpo = $cuerpoMap[$tipoCuerpo];
 $idObjetivo = $metaMap[$meta];
+$hasEdadColumn = appRutinasHasEdadColumn($conn);
+$conn->begin_transaction();
 
-$col = $conn->query("SHOW COLUMNS FROM rutinas LIKE 'edad'");
-if ($col && $col->num_rows === 0) {
-    $conn->query("ALTER TABLE rutinas ADD COLUMN edad VARCHAR(10) NULL");
-}
-
-$maxRutinas = $activePlan['max_rutinas'] !== null ? (int) $activePlan['max_rutinas'] : null;
-if ($maxRutinas !== null) {
-    $cnt = $conn->prepare("SELECT COUNT(*) AS c FROM rutinas WHERE id_usuario = ?");
-    $cnt->bind_param('i', $userId);
-    $cnt->execute();
-    $numRutinas = (int) $cnt->get_result()->fetch_assoc()['c'];
-    $cnt->close();
-
-    if ($numRutinas >= $maxRutinas) {
-        http_response_code(403);
-        echo json_encode(['error' => 'Has alcanzado el limite de rutinas de tu plan', 'upgrade' => true]);
-        exit();
+try {
+    $lockStmt = $conn->prepare("SELECT id_usuario FROM usuarios WHERE id_usuario = ? FOR UPDATE");
+    if (!$lockStmt) {
+        throw new RuntimeException('No se pudo bloquear el usuario para guardar la rutina.');
     }
-}
 
-$stmt = $conn->prepare("INSERT INTO rutinas (id_usuario, id_tipo_cuerpo, edad) VALUES (?, ?, ?)");
-$stmt->bind_param('iis', $userId, $idTipoCuerpo, $edad);
-$stmt->execute();
-$idRutina = (int) $conn->insert_id;
-$stmt->close();
+    $lockStmt->bind_param('i', $userId);
+    $lockStmt->execute();
+    $lockStmt->get_result()->fetch_assoc();
+    $lockStmt->close();
 
-$stmt = $conn->prepare("INSERT INTO rutina_objetivos (id_rutina, id_objetivo) VALUES (?, ?)");
-$stmt->bind_param('ii', $idRutina, $idObjetivo);
-$stmt->execute();
-$stmt->close();
+    $maxRutinas = $activePlan['max_rutinas'] !== null ? (int) $activePlan['max_rutinas'] : null;
+    if ($maxRutinas !== null) {
+        $cnt = $conn->prepare("SELECT COUNT(*) AS c FROM rutinas WHERE id_usuario = ?");
+        if (!$cnt) {
+            throw new RuntimeException('No se pudo comprobar el limite de rutinas.');
+        }
 
-$stmt = $conn->prepare("INSERT INTO rutina_dias (id_rutina, id_dia) VALUES (?, ?)");
-foreach ($diasMap[$dias] as $idDia) {
-    $stmt->bind_param('ii', $idRutina, $idDia);
+        $cnt->bind_param('i', $userId);
+        $cnt->execute();
+        $numRutinas = (int) $cnt->get_result()->fetch_assoc()['c'];
+        $cnt->close();
+
+        if ($numRutinas >= $maxRutinas) {
+            $conn->rollback();
+            http_response_code(403);
+            echo json_encode(['error' => 'Has alcanzado el limite de rutinas de tu plan', 'upgrade' => true]);
+            exit();
+        }
+    }
+
+    $rutinaInsertSql = $hasEdadColumn
+        ? "INSERT INTO rutinas (id_usuario, id_tipo_cuerpo, edad) VALUES (?, ?, ?)"
+        : "INSERT INTO rutinas (id_usuario, id_tipo_cuerpo) VALUES (?, ?)";
+    $stmt = $conn->prepare($rutinaInsertSql);
+    if (!$stmt) {
+        throw new RuntimeException('No se pudo crear la rutina.');
+    }
+
+    if ($hasEdadColumn) {
+        $stmt->bind_param('iis', $userId, $idTipoCuerpo, $edad);
+    } else {
+        $stmt->bind_param('ii', $userId, $idTipoCuerpo);
+    }
     $stmt->execute();
-}
-$stmt->close();
+    $idRutina = (int) $conn->insert_id;
+    $stmt->close();
 
-$stmt = $conn->prepare("INSERT INTO rutina_grupos_musculares (id_rutina, id_grupo_muscular) VALUES (?, ?)");
-foreach ($gruposMap[$meta] as $idGrupo) {
-    $stmt->bind_param('ii', $idRutina, $idGrupo);
+    $stmt = $conn->prepare("INSERT INTO rutina_objetivos (id_rutina, id_objetivo) VALUES (?, ?)");
+    if (!$stmt) {
+        throw new RuntimeException('No se pudo guardar el objetivo de la rutina.');
+    }
+
+    $stmt->bind_param('ii', $idRutina, $idObjetivo);
     $stmt->execute();
-}
-$stmt->close();
+    $stmt->close();
 
-echo json_encode(['success' => true, 'id_rutina' => $idRutina]);
-$conn->close();
+    $stmt = $conn->prepare("INSERT INTO rutina_dias (id_rutina, id_dia) VALUES (?, ?)");
+    if (!$stmt) {
+        throw new RuntimeException('No se pudieron guardar los dias de la rutina.');
+    }
+
+    foreach ($diasMap[$dias] as $idDia) {
+        $stmt->bind_param('ii', $idRutina, $idDia);
+        $stmt->execute();
+    }
+    $stmt->close();
+
+    $stmt = $conn->prepare("INSERT INTO rutina_grupos_musculares (id_rutina, id_grupo_muscular) VALUES (?, ?)");
+    if (!$stmt) {
+        throw new RuntimeException('No se pudieron guardar los grupos musculares de la rutina.');
+    }
+
+    foreach ($gruposMap[$meta] as $idGrupo) {
+        $stmt->bind_param('ii', $idRutina, $idGrupo);
+        $stmt->execute();
+    }
+    $stmt->close();
+
+    $conn->commit();
+    echo json_encode(['success' => true, 'id_rutina' => $idRutina]);
+} catch (Throwable $e) {
+    $conn->rollback();
+    appLog('rutina', 'Routine save failed', [
+        'user_id' => $userId,
+        'error' => $e->getMessage(),
+    ]);
+    http_response_code(500);
+    echo json_encode(['error' => 'No se pudo guardar la rutina. Intentalo de nuevo.']);
+} finally {
+    $conn->close();
+}

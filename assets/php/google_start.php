@@ -1,6 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 require_once __DIR__ . '/connection.php';
+$conn = appDbConnection();
 
 $origin = ($_GET['origin'] ?? '') === 'register' ? 'register' : 'login';
 $returnTo = ($_GET['return'] ?? '') === 'rutina' ? 'rutina' : '';

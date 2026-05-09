@@ -4,6 +4,10 @@ if (!defined('JAVAFIT_HEADER_LIGHT')) {
     require_once __DIR__ . '/connection.php';
 }
 
+if (!isset($conn) && function_exists('appDbConnection')) {
+    $conn = appDbConnection();
+}
+
 $currentPage = $currentPage ?? basename($_SERVER['PHP_SELF']);
 $headerFoto = $headerFoto ?? null;
 $headerInicial = $headerInicial ?? '';

@@ -1,6 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 require_once __DIR__ . '/connection.php';
+$conn = appDbConnection();
 
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
@@ -59,35 +60,85 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['use
     $userId = intval($_POST['user_id']);
     $action = $_POST['action'];
 
-    if ($action === 'block') {
-        $stmt = $conn->prepare("UPDATE usuarios SET bloqueado = 1 WHERE id_usuario = ?");
-        $stmt->bind_param('i', $userId);
-        $stmt->execute();
-        $stmt->close();
-    } elseif ($action === 'unblock') {
-        $stmt = $conn->prepare("UPDATE usuarios SET bloqueado = 0 WHERE id_usuario = ?");
-        $stmt->bind_param('i', $userId);
-        $stmt->execute();
-        $stmt->close();
-    } elseif ($action === 'delete') {
-        $stmt = $conn->prepare("DELETE FROM usuarios WHERE id_usuario = ?");
-        $stmt->bind_param('i', $userId);
-        $stmt->execute();
-        $stmt->close();
-    } elseif ($action === 'set_plan') {
-        $idPlan = (int) ($_POST['id_plan'] ?? 0);
-        $stmt = $conn->prepare("UPDATE suscripciones SET estado = 'cancelado' WHERE id_usuario = ? AND estado = 'activo'");
-        $stmt->bind_param('i', $userId);
-        $stmt->execute();
-        $stmt->close();
-        if ($idPlan > 0) {
-            $hoy = date('Y-m-d');
-            $fechaFin = date('Y-m-d', strtotime('+30 days'));
-            $stmt = $conn->prepare("INSERT INTO suscripciones (id_usuario, id_plan, estado, fecha_inicio, fecha_fin) VALUES (?, ?, 'activo', ?, ?)");
-            $stmt->bind_param('iiss', $userId, $idPlan, $hoy, $fechaFin);
+    $conn->begin_transaction();
+
+    try {
+        $lockStmt = $conn->prepare("SELECT id_usuario FROM usuarios WHERE id_usuario = ? FOR UPDATE");
+        if (!$lockStmt) {
+            throw new RuntimeException('No se pudo bloquear el usuario.');
+        }
+
+        $lockStmt->bind_param('i', $userId);
+        $lockStmt->execute();
+        $targetUser = $lockStmt->get_result()->fetch_assoc();
+        $lockStmt->close();
+
+        if (!$targetUser) {
+            throw new RuntimeException('El usuario no existe.');
+        }
+
+        if ($action === 'block') {
+            $stmt = $conn->prepare("UPDATE usuarios SET bloqueado = 1 WHERE id_usuario = ?");
+            if (!$stmt) {
+                throw new RuntimeException('No se pudo bloquear el usuario.');
+            }
+            $stmt->bind_param('i', $userId);
             $stmt->execute();
             $stmt->close();
+        } elseif ($action === 'unblock') {
+            $stmt = $conn->prepare("UPDATE usuarios SET bloqueado = 0 WHERE id_usuario = ?");
+            if (!$stmt) {
+                throw new RuntimeException('No se pudo desbloquear el usuario.');
+            }
+            $stmt->bind_param('i', $userId);
+            $stmt->execute();
+            $stmt->close();
+        } elseif ($action === 'delete') {
+            $stmt = $conn->prepare("UPDATE suscripciones SET estado = 'cancelado' WHERE id_usuario = ? AND estado = 'activo'");
+            if (!$stmt) {
+                throw new RuntimeException('No se pudieron cancelar las suscripciones activas.');
+            }
+            $stmt->bind_param('i', $userId);
+            $stmt->execute();
+            $stmt->close();
+
+            $stmt = $conn->prepare("DELETE FROM usuarios WHERE id_usuario = ?");
+            if (!$stmt) {
+                throw new RuntimeException('No se pudo eliminar el usuario.');
+            }
+            $stmt->bind_param('i', $userId);
+            $stmt->execute();
+            $stmt->close();
+        } elseif ($action === 'set_plan') {
+            $idPlan = (int) ($_POST['id_plan'] ?? 0);
+            $stmt = $conn->prepare("UPDATE suscripciones SET estado = 'cancelado' WHERE id_usuario = ? AND estado = 'activo'");
+            if (!$stmt) {
+                throw new RuntimeException('No se pudieron cancelar las suscripciones anteriores.');
+            }
+            $stmt->bind_param('i', $userId);
+            $stmt->execute();
+            $stmt->close();
+            if ($idPlan > 0) {
+                $hoy = date('Y-m-d');
+                $fechaFin = date('Y-m-d', strtotime('+30 days'));
+                $stmt = $conn->prepare("INSERT INTO suscripciones (id_usuario, id_plan, estado, fecha_inicio, fecha_fin) VALUES (?, ?, 'activo', ?, ?)");
+                if (!$stmt) {
+                    throw new RuntimeException('No se pudo asignar el nuevo plan.');
+                }
+                $stmt->bind_param('iiss', $userId, $idPlan, $hoy, $fechaFin);
+                $stmt->execute();
+                $stmt->close();
+            }
         }
+
+        $conn->commit();
+    } catch (Throwable $e) {
+        $conn->rollback();
+        appLog('adminpanel', 'Admin action failed', [
+            'action' => $action,
+            'target_user_id' => $userId,
+            'error' => $e->getMessage(),
+        ]);
     }
 
     header("Location: adminpanel.php");

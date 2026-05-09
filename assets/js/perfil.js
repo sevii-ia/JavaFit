@@ -1,13 +1,73 @@
 /* Author: Vsevolod Zyabkin */
 
 const article = document.querySelector('article');
-const userId = article.dataset.userId;
+const userId = article?.dataset.userId ?? '';
 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+let emailChangeFlowToken = '';
 
-// Envía una actualización de campo al servidor mediante fetch
+function isTruthyNewsletterLabel(value) {
+    const normalized = value.trim().toLowerCase();
+    return normalized === 'si' || normalized === 'sí' || normalized === 'yes';
+}
+
+function newsletterLabels(output) {
+    const current = output.textContent.trim();
+    if (isTruthyNewsletterLabel(current)) {
+        return { yes: current, no: 'No' };
+    }
+
+    if (current.toLowerCase() === 'no') {
+        return { yes: 'Sí', no: current };
+    }
+
+    return { yes: 'Sí', no: 'No' };
+}
+
+function validateProfileField(field) {
+    const value = field.value.trim();
+
+    if (field.name === 'fecha_nacimiento') {
+        const inputDate = new Date(value);
+        const today = new Date();
+        const minDate = new Date();
+        minDate.setFullYear(today.getFullYear() - 120);
+        const maxDate = new Date();
+        maxDate.setFullYear(today.getFullYear() - 14);
+
+        if (!value) {
+            field.setCustomValidity('La fecha de nacimiento es obligatoria.');
+        } else if (inputDate > today) {
+            field.setCustomValidity('La fecha no puede ser en el futuro.');
+        } else if (inputDate > maxDate) {
+            field.setCustomValidity('Debes tener al menos 14 anos.');
+        } else if (inputDate < minDate) {
+            field.setCustomValidity('La edad maxima permitida es 120 anos.');
+        } else {
+            field.setCustomValidity('');
+        }
+    } else if (field.name === 'altura') {
+        const altura = parseFloat(value);
+        field.setCustomValidity(
+            altura < 50 || altura > 300 ? 'La altura debe estar entre 50 y 300 centimetros.' : ''
+        );
+    } else if (field.name === 'peso') {
+        const peso = parseFloat(value);
+        field.setCustomValidity(
+            peso < 30 || peso > 500 ? 'El peso debe estar entre 30 y 500 kilogramos.' : ''
+        );
+    } else if (!value) {
+        field.setCustomValidity('Este campo es obligatorio.');
+    } else {
+        field.setCustomValidity('');
+    }
+
+    return field.reportValidity();
+}
+
 async function updateField(field, value, isFile = false) {
     try {
         let response;
+
         if (isFile) {
             const formData = new FormData();
             formData.append('user_id', userId);
@@ -29,21 +89,28 @@ async function updateField(field, value, isFile = false) {
                 body: JSON.stringify(body)
             });
         }
+
         const data = await response.json();
-        if (!data.success) throw new Error(data.error || 'Error desconocido');
+        if (!data.success) {
+            throw new Error(data.error || 'Error desconocido');
+        }
+
         return data;
     } catch (err) {
         console.error('Error al actualizar los datos:', err);
+        return null;
     }
 }
 
-// Gestiona la edición en línea de los campos de texto, número, fecha y select
-document.querySelectorAll('article > section').forEach(section => {
+document.querySelectorAll('article > section').forEach((section) => {
     const input = section.querySelector('input:not([type="checkbox"]):not([type="file"])');
     const select = section.querySelector('select');
     const field = input || select;
     const buttons = section.querySelectorAll('button');
-    if (!field || buttons.length < 2) return;
+
+    if (!field || buttons.length < 2) {
+        return;
+    }
 
     const editBtn = buttons[0];
     const saveBtn = buttons[1];
@@ -64,6 +131,7 @@ document.querySelectorAll('article > section').forEach(section => {
 
     cancelBtn.addEventListener('click', () => {
         field.value = savedValue;
+        field.setCustomValidity('');
         if (field.tagName === 'SELECT') {
             field.disabled = true;
         } else {
@@ -78,8 +146,16 @@ document.querySelectorAll('article > section').forEach(section => {
             await handleEmailChange(section, field, savedValue, saveBtn, cancelBtn);
             return;
         }
+
+        if (!validateProfileField(field)) {
+            return;
+        }
+
         const data = await updateField(field.name, field.value);
-        if (data) savedValue = field.value;
+        if (data) {
+            savedValue = field.value;
+        }
+
         if (field.tagName === 'SELECT') {
             field.disabled = true;
         } else {
@@ -90,10 +166,9 @@ document.querySelectorAll('article > section').forEach(section => {
     });
 });
 
-// Gestiona el cambio de correo electrónico con verificación por código
 async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn) {
     const nuevoEmail = field.value.trim();
-
+    emailChangeFlowToken = '';
     section.querySelector('.email-verify-row')?.remove();
 
     try {
@@ -101,15 +176,21 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
         fd.append('type', 'email_change');
         fd.append('nuevo_email', nuevoEmail);
         fd.append('csrf_token', csrfToken);
-        const res = await fetch('assets/php/generarcodigo.php', { method: 'POST', body: fd });
+
+        const res = await fetch('assets/php/generarcodigo.php', {
+            method: 'POST',
+            body: fd
+        });
         const data = await res.json();
 
         if (!data.success) {
-            showEmailError(section, data.error || 'Error al enviar el código');
+            showEmailError(section, data.error || 'Error al enviar el codigo');
             return;
         }
+
+        emailChangeFlowToken = data.flow_token || '';
     } catch {
-        showEmailError(section, 'Error de conexión. Inténtalo de nuevo.');
+        showEmailError(section, 'Error de conexion. Intentalo de nuevo.');
         return;
     }
 
@@ -121,7 +202,7 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
     row.style.cssText = 'display:flex;flex-direction:column;gap:8px;margin-top:8px;';
     row.innerHTML = `
         <p style="margin:0;font-size:0.85rem;color:#94a3b8;">
-            Código enviado a <strong style="color:#f1f5f9;">${nuevoEmail}</strong>
+            Codigo enviado a <strong style="color:#f1f5f9;">${nuevoEmail}</strong>
         </p>
         <input type="text" class="email-code-input" maxlength="6" inputmode="numeric"
                pattern="[0-9]{6}" placeholder="123456" autocomplete="one-time-code"
@@ -147,27 +228,35 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
     confirmBtn.addEventListener('click', async () => {
         codeError.style.display = 'none';
         confirmBtn.disabled = true;
-        confirmBtn.textContent = 'Verificando…';
+        confirmBtn.textContent = 'Verificando...';
 
         try {
             const fd = new FormData();
             fd.append('type', 'email_change');
             fd.append('codigo', codeInput.value.trim());
+            fd.append('flow_token', emailChangeFlowToken);
             fd.append('csrf_token', csrfToken);
-            const res = await fetch('assets/php/verificar_codigo.php', { method: 'POST', body: fd });
+
+            const res = await fetch('assets/php/verificar_codigo.php', {
+                method: 'POST',
+                body: fd
+            });
             const data = await res.json();
 
             if (data.success) {
                 field.value = data.nuevo_email;
                 field.setAttribute('readonly', '');
+                emailChangeFlowToken = '';
                 row.remove();
             } else {
-                codeError.textContent = data.error || 'Código incorrecto';
+                codeError.textContent = data.error || 'Codigo incorrecto';
                 codeError.style.display = 'block';
+
                 if (data.expired) {
                     row.remove();
                     field.value = savedValue;
                     field.setAttribute('readonly', '');
+                    emailChangeFlowToken = '';
                     saveBtn.hidden = true;
                     cancelBtn.hidden = true;
                 } else {
@@ -176,7 +265,7 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
                 }
             }
         } catch {
-            codeError.textContent = 'Error de conexión. Inténtalo de nuevo.';
+            codeError.textContent = 'Error de conexion. Intentalo de nuevo.';
             codeError.style.display = 'block';
             confirmBtn.disabled = false;
             confirmBtn.textContent = 'Confirmar';
@@ -184,19 +273,21 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
     });
 
     codeInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') confirmBtn.click();
+        if (e.key === 'Enter') {
+            confirmBtn.click();
+        }
     });
 
     cancelVBtn.addEventListener('click', () => {
         field.value = savedValue;
         field.setAttribute('readonly', '');
+        emailChangeFlowToken = '';
         row.remove();
         saveBtn.hidden = true;
         cancelBtn.hidden = true;
     });
 }
 
-// Muestra un mensaje de error temporal al lado del campo de correo
 function showEmailError(section, msg) {
     let err = section.querySelector('.email-send-error');
     if (!err) {
@@ -205,11 +296,11 @@ function showEmailError(section, msg) {
         err.style.cssText = 'color:#f87171;font-size:0.85rem;margin:8px 0 0;';
         section.appendChild(err);
     }
+
     err.textContent = msg;
     setTimeout(() => err.remove(), 5000);
 }
 
-// Gestiona el campo de suscripción al boletín informativo
 const newsletterSection = document.querySelector('[name="quiere_newsletter"]')?.closest('section');
 if (newsletterSection) {
     const output = newsletterSection.querySelector('output');
@@ -218,6 +309,7 @@ if (newsletterSection) {
     const editBtn = buttons[0];
     const saveBtn = buttons[1];
     const cancelBtn = buttons[2];
+    const labels = newsletterLabels(output);
 
     editBtn.addEventListener('click', () => {
         output.hidden = true;
@@ -227,7 +319,7 @@ if (newsletterSection) {
     });
 
     cancelBtn.addEventListener('click', () => {
-        checkbox.checked = output.textContent.trim() === 'Sí';
+        checkbox.checked = isTruthyNewsletterLabel(output.textContent);
         output.hidden = false;
         checkbox.hidden = true;
         saveBtn.hidden = true;
@@ -236,7 +328,9 @@ if (newsletterSection) {
 
     saveBtn.addEventListener('click', async () => {
         const data = await updateField('quiere_newsletter', checkbox.checked ? 1 : 0);
-        if (data) output.textContent = checkbox.checked ? 'Sí' : 'No';
+        if (data) {
+            output.textContent = checkbox.checked ? labels.yes : labels.no;
+        }
         output.hidden = false;
         checkbox.hidden = true;
         saveBtn.hidden = true;
@@ -244,7 +338,6 @@ if (newsletterSection) {
     });
 }
 
-// Gestiona la subida y previsualización de la foto de perfil
 const fotoInput = document.querySelector('input[name="foto_path"]');
 const fotoEditBtn = document.querySelector('[data-edit="foto_path"]');
 const fotoSaveBtn = document.querySelector('[data-save="foto_path"]');
@@ -260,7 +353,10 @@ if (fotoInput && fotoEditBtn && fotoSaveBtn && fotoCancelBtn && fotoImg) {
     });
 
     fotoInput.addEventListener('change', async () => {
-        if (!fotoInput.files.length) return;
+        if (!fotoInput.files.length) {
+            return;
+        }
+
         const data = await updateField('foto_path', fotoInput.files[0], true);
         if (data) {
             fotoImg.src = data.path + '?' + Date.now();

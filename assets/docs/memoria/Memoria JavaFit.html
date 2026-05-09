@@ -511,7 +511,7 @@
   <h4 class="section">No Funcionales</h4>
   <ul>
     <li><strong>Seguridad:</strong> contraseñas hasheadas, tokens en variables de entorno, protección CSRF y throttling de login.</li>
-    <li><strong>Escalabilidad:</strong> arquitectura modular con init-files, base de datos normalizada en 7+ tablas relacionales.</li>
+    <li><strong>Escalabilidad:</strong> arquitectura modular con init-files, bootstrap compartido y esquema relacional para usuarios, planes, suscripciones y rutinas.</li>
     <li><strong>Disponibilidad:</strong> uptime objetivo ≥99 % en hosting compartido; modo de mantenimiento controlable sin downtime.</li>
     <li><strong>Rendimiento:</strong> assets minificados, logging centralizado, caché de status (TTL 5 min).</li>
     <li><strong>Compatibilidad:</strong> responsive para móvil, tablet y escritorio; compatible con navegadores modernos.</li>
@@ -648,12 +648,12 @@
 
   <h4 class="section">Fase 2: Implementación Backend</h4>
   <p>
-    Se construyó el sistema de autenticación completo: registro con verificación por email, login con CSRF y throttling, recuperación y cambio de contraseña. Se desarrolló <code>connection.php</code> como bootstrap central que inicializa la sesión, la conexión a la base de datos y los guards de mantenimiento. Se implementó el motor de generación y persistencia de rutinas, el sistema de email con fallback SMTP y la integración de Stripe con webhooks.
+    Se construyó el sistema de autenticación completo: registro con verificación por email, login con CSRF y throttling, recuperación y cambio de contraseña. También se integró login con Google cuando las credenciales y el esquema de base de datos están disponibles. Se desarrolló <code>connection.php</code> como bootstrap central que inicializa la sesión, la conexión a la base de datos, el estado del usuario y los guards de mantenimiento. Se implementó el motor de generación y persistencia de rutinas, el sistema de email basado en un transporte SMTP configurable y la integración de Stripe con checkout, success handler y webhooks.
   </p>
 
   <h4 class="section">Fase 3: Integración de IA y Pagos</h4>
   <p>
-    Se integró FitBot, el asistente de fitness basado en Groq API. El chatbot construye dinámicamente un prompt de sistema que incluye los datos físicos del usuario autenticado (nombre, género, edad, altura, peso, IMC calculado y plan activo), permitiendo respuestas contextualizadas. Se implementó la lógica completa de suscripciones Stripe: checkout, webhooks de confirmación de pago y cancelación desde el perfil.
+    Se integró FitBot, el asistente de fitness basado en Groq API. El chatbot construye dinámicamente un prompt de sistema que incluye los datos físicos del usuario autenticado (nombre, género, edad, altura, peso, IMC calculado y plan activo), permitiendo respuestas contextualizadas. Se implementó la lógica completa de suscripciones Stripe: checkout, validación del retorno en <code>stripe_success.php</code>, webhooks de sincronización y cancelación de suscripción desde <code>planes.php</code>.
   </p>
 
   <h4 class="section">Fase 4: Frontend e Internacionalización</h4>
@@ -663,7 +663,7 @@
 
   <h4 class="section">Fase 5: Hardening, Optimización y Despliegue</h4>
   <p>
-    Se centralizó el logging en <code>assets/logs/app.log</code> mediante la función <code>appLog()</code>. Se añadió <code>adminlogs.php</code> para la inspección de logs desde el panel. Se implementó el modo de mantenimiento con bypass para administradores. Se desarrolló la herramienta de minificación de assets. El despliegue en hosting compartido implicó la configuración de dos ficheros de entorno diferenciados y reglas <code>.htaccess</code> para la entrega de assets minificados en producción.
+    Se centralizó el logging en <code>assets/logs/app.log</code> mediante la función <code>appLog()</code>. Se añadió <code>adminlogs.php</code> para la inspección de logs desde el panel y <code>status.php</code> como vista pública de observabilidad. Se implementó el modo de mantenimiento con bypass para administradores autenticados y acceso permitido a <code>login.php</code> y <code>status.php</code>. Se desarrolló la herramienta de minificación de assets. El despliegue en hosting compartido implicó la configuración de dos ficheros de entorno diferenciados y reglas <code>.htaccess</code> para la entrega de assets minificados en producción.
   </p>
 
   <h3 class="section">4.2.3 Herramientas de Desarrollo</h3>
@@ -871,7 +871,7 @@
 
   <h4 class="section">Seguridad y Autenticación</h4>
   <p>
-    El sistema de autenticación cubre el ciclo completo del usuario: registro con validación de datos físicos, verificación de cuenta mediante código de 6 dígitos enviado por email, inicio de sesión con CSRF token y throttling basado en fichero JSON, recuperación de contraseña mediante código temporal y cambio de contraseña autenticado. Las contraseñas se almacenan con <code>password_hash()</code> (bcrypt). El panel de administración permite bloquear cuentas; los usuarios bloqueados son redirigidos a <code>bloqueado.php</code> desde <code>connection.php</code>.
+    El sistema de autenticación cubre el ciclo completo del usuario: registro con validación de datos físicos, verificación de cuenta mediante código de 6 dígitos enviado por email, inicio de sesión con CSRF token y throttling basado en fichero JSON, recuperación de contraseña mediante código temporal y cambio de contraseña autenticado. El flujo de alta usa almacenamiento temporal en sesión para completar el registro sólo tras validar el código. Adicionalmente, el proyecto soporta autenticación con Google de forma condicional cuando existen credenciales OAuth y la columna <code>google_id</code> en la tabla <code>usuarios</code>. Las contraseñas se almacenan con <code>password_hash()</code> (bcrypt). El panel de administración permite bloquear cuentas; los usuarios bloqueados son redirigidos a <code>bloqueado.php</code> desde <code>connection.php</code>.
   </p>
 
   <h4 class="section">Generación de Rutinas Personalizadas</h4>
@@ -891,7 +891,7 @@
 
   <h4 class="section">Sistema de Suscripciones (Stripe)</h4>
   <p>
-    Los planes se presentan en <code>planes.php</code> con tres niveles diferenciados. El flujo de pago redirige al usuario a Stripe Checkout y, tras la confirmación, el webhook actualiza el estado de la suscripción en la tabla <code>suscripciones</code>. Las restricciones de acceso se leen en tiempo real desde la suscripción activa del usuario: número máximo de rutinas guardadas y alcance del acceso al catálogo. La cancelación elimina la suscripción activa desde la vista de perfil.
+    Los planes se presentan en <code>planes.php</code> con tres niveles diferenciados. El flujo de pago redirige al usuario a Stripe Checkout; tras la confirmación, <code>stripe_success.php</code> valida la sesión devuelta y el webhook actualiza el estado de la suscripción en la tabla <code>suscripciones</code>. Las restricciones de acceso se leen en tiempo real desde la suscripción activa del usuario: número máximo de rutinas guardadas y alcance del acceso al catálogo. La cancelación elimina la suscripción activa desde la propia página de planes.
   </p>
 
   <h4 class="section">Panel de Administración</h4>
@@ -901,12 +901,12 @@
 
   <h4 class="section">Sistema de Email</h4>
   <p>
-    Todos los emails transaccionales se procesan a través de <code>sendMail()</code> en <code>assets/php/enviarcorreos.php</code>. El sistema soporta SMTP primario con fallback automático a un SMTP secundario en caso de fallo. La selección del método de cifrado (STARTTLS o SMTPS) se determina automáticamente según el puerto configurado (587 → STARTTLS, 465 → SMTPS). Los emails incluyen plantillas HTML con diseño consistente y versión de texto plano.
+    Todos los emails transaccionales se procesan a través de <code>sendMail()</code> en <code>assets/php/enviarcorreos.php</code>. El sistema utiliza un único transporte configurable: SMTP o <code>mail()</code> según el entorno. La selección del método de cifrado (STARTTLS o SMTPS) se determina automáticamente según el puerto configurado (587 → STARTTLS, 465 → SMTPS). Los emails incluyen plantillas HTML con diseño consistente.
   </p>
 
   <h4 class="section">Infraestructura y Operaciones</h4>
   <p>
-    El logging centralizado escribe todos los eventos relevantes (errores PHP, fallos de autenticación, errores de email, excepciones del chatbot) en <code>assets/logs/app.log</code> con marca temporal, nivel, método HTTP, URI e IP del cliente. La página <code>status.php</code> comprueba la disponibilidad de la base de datos, el propio sitio, Groq y Stripe con un caché de 5 minutos. El modo de mantenimiento se activa/desactiva desde el panel y permite el bypass automático para administradores autenticados, así como el acceso libre a <code>login.php</code> y <code>status.php</code>.
+    El logging centralizado escribe todos los eventos relevantes (errores PHP, fallos de autenticación, errores de email, excepciones del chatbot y errores de Stripe) en <code>assets/logs/app.log</code> con marca temporal, nivel, método HTTP, URI e IP del cliente. La página <code>status.php</code> comprueba la disponibilidad de la base de datos, el propio sitio, el transporte SMTP configurado, Groq y Stripe con un caché de 5 minutos. El modo de mantenimiento se activa/desactiva desde el panel y permite el bypass automático para administradores autenticados, así como el acceso libre a <code>login.php</code> y <code>status.php</code>.
   </p>
 
   <h3 class="section">4.3.2 Estructura de la Base de Datos</h3>
@@ -962,8 +962,8 @@
       <strong>Solución:</strong> Truncado automático del historial mientras el payload supere 15 KB, eliminando los mensajes más antiguos primero.
     </li>
     <li>
-      <strong>Problema:</strong> SMTP primario no disponible en producción.<br>
-      <strong>Solución:</strong> sendMail() implementa fallback automático a SMTP secundario en caso de fallo del primario.
+      <strong>Problema:</strong> Diferencias entre proveedores SMTP en local y producción.<br>
+      <strong>Solución:</strong> sendMail() centraliza la configuración del transporte y adapta automáticamente el cifrado y el puerto según el entorno configurado.
     </li>
     <li>
       <strong>Problema:</strong> Service Worker cacheaba páginas PHP dinámicas, causando sesiones desactualizadas.<br>
