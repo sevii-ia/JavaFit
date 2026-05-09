@@ -246,7 +246,71 @@
         <article class="routine-result"
             data-user-id="<?= isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : '' ?>"
             data-auto-age="<?= htmlspecialchars($autoAge) ?>">
+            <section class="routine-result-shell" hidden>
+                <section class="routine-result-header">
+                    <div class="routine-result-icon"></div>
+                    <h1 class="routine-result-kicker"></h1>
+                    <h2 class="routine-result-title"></h2>
+                    <p class="routine-description"></p>
+                </section>
+                <section class="routine-result-cards"></section>
+                <section class="routine-result-notes"></section>
+                <section class="routine-weekly-plan">
+                    <h2 class="routine-weekly-plan-title"></h2>
+                    <section class="routine-days-grid"></section>
+                </section>
+                <section class="routine-result-actions"></section>
+            </section>
         </article>
+        <section class="routine-paywall" id="routine-paywall" hidden>
+            <article class="routine-lock-card">
+                <span class="routine-lock-emoji">🔒</span>
+                <h3 class="routine-lock-title"></h3>
+                <p class="routine-lock-body"></p>
+                <nav class="routine-lock-btns">
+                    <a href="registrar.php?return=rutina" class="lock-btn lock-btn--primary routine-lock-register"></a>
+                    <a href="login.php?return=rutina" class="lock-btn lock-btn--secondary routine-lock-login"></a>
+                </nav>
+            </article>
+        </section>
+        <template id="routine-info-card-template">
+            <article class="info-card">
+                <div class="info-card-icon"></div>
+                <h4></h4>
+                <p></p>
+            </article>
+        </template>
+        <template id="routine-note-template">
+            <article class="result-note">
+                <strong></strong>
+                <span></span>
+            </article>
+        </template>
+        <template id="routine-day-template">
+            <article class="routine-day">
+                <section class="routine-day-header">
+                    <h3></h3>
+                    <span class="routine-day-focus"></span>
+                </section>
+                <ul></ul>
+            </article>
+        </template>
+        <template id="routine-day-item-template">
+            <li></li>
+        </template>
+        <template id="routine-action-link-template">
+            <a class="restart-btn"></a>
+        </template>
+        <template id="routine-action-button-template">
+            <button type="button" class="restart-btn"></button>
+        </template>
+        <template id="routine-upgrade-banner-template">
+            <section class="routine-upgrade-banner">
+                <p class="routine-upgrade-lead"></p>
+                <p class="routine-upgrade-body"></p>
+                <a href="planes.php" class="restart-btn routine-upgrade-link"></a>
+            </section>
+        </template>
 
     </main>
 

@@ -1,4 +1,4 @@
-/* Author: Vsevolod Zyabkin, Israel Fernández */
+/* Author: Vsevolod Zyabkin, Israel Fernandez */
 
 main {
     min-height: calc(100vh - 60px);
@@ -20,9 +20,9 @@ main {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 14% 22%, rgba(16, 185, 129, 0.12), transparent 28%),
-        radial-gradient(circle at 84% 18%, rgba(59, 130, 246, 0.10), transparent 24%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+        radial-gradient(circle at 14% 22%, #10b9811f, transparent 28%),
+        radial-gradient(circle at 84% 18%, #3b82f61a, transparent 24%),
+        linear-gradient(180deg, #ffffff05, transparent 45%);
     pointer-events: none;
 }
 
@@ -75,10 +75,10 @@ main {
     padding: 34px 34px 28px;
     border: 1px solid var(--border);
     border-radius: 30px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), var(--card-bg));
+    background: linear-gradient(180deg, #ffffff08, var(--card-bg));
     box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        0 30px 80px #00000029,
+        inset 0 1px 0 #ffffff0d;
 }
 
 .auth-wrap h1 {
@@ -112,7 +112,7 @@ main {
     padding: 14px 18px;
     border: 1px solid var(--border-subtle);
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.03);
+    background: #ffffff08;
     color: var(--text);
     font-size: 0.95rem;
     font-weight: 700;
@@ -121,8 +121,8 @@ main {
 }
 
 .btn-google:hover {
-    border-color: rgba(99, 102, 241, 0.45);
-    background: rgba(99, 102, 241, 0.08);
+    border-color: #6366f173;
+    background: #6366f114;
     transform: translateY(-1px);
 }
 
@@ -133,8 +133,7 @@ main {
     color: var(--text-faint);
     font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 
 .auth-divider::before {
@@ -177,6 +176,10 @@ main {
     border-bottom-color: var(--accent);
 }
 
+.field--password input {
+    padding-right: 8.5rem;
+}
+
 .field>label {
     position: absolute;
     top: 50%;
@@ -198,8 +201,7 @@ main {
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--accent);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 
 @keyframes autofill-start {
@@ -242,8 +244,7 @@ main {
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--accent);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     margin-bottom: 8px;
 }
 
@@ -253,20 +254,25 @@ main {
     background: var(--accent);
     color: #fff;
     border: none;
-    padding: 14px 24px;
-    font-size: 1rem;
+    padding: 14px;
+    font-size: 0.9rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    text-transform: none;
+    letter-spacing: 0.02em;
     cursor: pointer;
-    font-family: inherit;
-    transition: opacity 0.2s, transform 0.15s;
-    margin-top: 4px;
+    font-family: 'Montserrat', sans-serif;
+    border-radius: 999px;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 6px;
 }
 
 .btn-primary:hover:not(:disabled) {
-    opacity: 0.85;
+    background: #4f46e5;
     transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
 }
 
 .btn-primary:disabled {
@@ -318,7 +324,7 @@ main {
 @media (max-width: 980px) {
     .login-intro {
         padding: 0;
-    }
+}
 
     .auth-wrap--login h1 {
         max-width: none;
@@ -331,7 +337,7 @@ main {
         text-align: center;
     }
 
-}
+    }
 
 @media (max-width: 760px) {
     .login-card {

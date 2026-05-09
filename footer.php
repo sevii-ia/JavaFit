@@ -131,6 +131,21 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
         <p><?= t_raw('chat.greeting') ?></p>
       </figure>
     </section>
+    <template id="chat-message-template">
+      <section class="chat-msg">
+        <p class="chat-bubble"></p>
+        <span class="chat-time"></span>
+      </section>
+    </template>
+    <template id="chat-typing-template">
+      <section class="chat-msg bot typing">
+        <p class="chat-bubble">
+          <span class="chat-typing-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </p>
+      </section>
+    </template>
 
     <form autocomplete="off">
       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">

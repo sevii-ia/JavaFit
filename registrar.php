@@ -121,15 +121,22 @@
                 <!-- Step 3: Security & legal -->
                 <section class="form-step" data-step="2">
                     <section class="fields-grid">
-                        <p class="field field--full">
+                        <p class="field field--full field--password">
                             <input type="password" id="password" name="password" placeholder=" " required
                                 autocomplete="new-password">
                             <label for="password"><?= t('register.password') ?></label>
+                            <button type="button" class="show-pw-btn" data-target="password" aria-pressed="false">
+                                <?= t('ui.show_pw') ?>
+                            </button>
                         </p>
-                        <p class="field field--full">
+                        <p class="field field--full field--password">
                             <input type="password" id="confirm-password" name="confirm-password" placeholder=" "
                                 required autocomplete="new-password">
                             <label for="confirm-password"><?= t('register.confirm_pw') ?></label>
+                            <button type="button" class="show-pw-btn" data-target="confirm-password"
+                                aria-pressed="false">
+                                <?= t('ui.show_pw') ?>
+                            </button>
                         </p>
                         <p class="field field--full field--file">
                             <span class="file-label"><?= t('register.photo') ?></span>
@@ -162,7 +169,10 @@
             </form>
 
             <section id="verify-panel" hidden>
-                <p id="verify-info" class="verify-info"></p>
+                <p id="verify-info" class="verify-info">
+                    Hemos enviado un codigo de 6 digitos a <strong id="verify-email"></strong>. Introducelo para
+                    completar tu registro.
+                </p>
                 <p class="field field--static">
                     <label for="codigo-registro"><?= t('register.verify_code') ?></label>
                     <input type="text" id="codigo-registro" maxlength="6" inputmode="numeric" pattern="[0-9]{6}"
@@ -222,7 +232,7 @@
             });
             backBtn.addEventListener('click', () => show(current - 1));
 
-            // Autofill detection via CSS animation (works even after showpassword.js wraps inputs)
+            // Autofill detection via CSS animation for floating labels
             document.querySelectorAll('.field input').forEach(inp => {
                 inp.addEventListener('animationstart', (e) => {
                     const field = inp.closest('.field');

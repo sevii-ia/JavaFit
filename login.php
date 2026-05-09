@@ -57,10 +57,13 @@
                             <label for="correo"><?= t('login.email') ?></label>
                         </p>
 
-                        <p class="field">
+                        <p class="field field--password">
                             <input type="password" id="password" name="password" placeholder=" " required
                                 autocomplete="current-password">
                             <label for="password"><?= t('login.password') ?></label>
+                            <button type="button" class="show-pw-btn" data-target="password" aria-pressed="false">
+                                <?= t('ui.show_pw') ?>
+                            </button>
                         </p>
 
                         <?php if ($success === 'pw_changed'): ?>
@@ -99,7 +102,7 @@
 
     <script>
         (function () {
-            // Detect autofill via CSS animation (works even after showpassword.js wraps the input)
+            // Detect autofill via CSS animation for floating labels
             document.querySelectorAll('.field input').forEach(inp => {
                 inp.addEventListener('animationstart', (e) => {
                     const field = inp.closest('.field');

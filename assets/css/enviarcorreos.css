@@ -29,9 +29,9 @@ main::before {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 18% 22%, rgba(34, 197, 94, 0.12), transparent 28%),
-    radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.10), transparent 24%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+    radial-gradient(circle at 18% 22%, #22c55e1f, transparent 28%),
+    radial-gradient(circle at 82% 18%, #3b82f61a, transparent 24%),
+    linear-gradient(180deg, #ffffff05, transparent 45%);
   pointer-events: none;
 }
 
@@ -88,20 +88,20 @@ main>* {
 }
 
 .ec-msg--success {
-  background: rgba(34, 197, 94, 0.1);
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  background: #22c55e1a;
+  border: 1px solid #22c55e4c;
   color: #4ade80;
 }
 
 .ec-msg--error {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: #ef44441a;
+  border: 1px solid #ef44444c;
   color: #f87171;
 }
 
 .ec-msg--warn {
-  background: rgba(251, 191, 36, 0.1);
-  border: 1px solid rgba(251, 191, 36, 0.3);
+  background: #fbbf241a;
+  border: 1px solid #fbbf244c;
   color: #fbbf24;
 }
 
@@ -193,8 +193,8 @@ main>* {
   font-size: 0.78rem;
   font-weight: 700;
   color: #818cf8;
-  background: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: #6366f11f;
+  border: 1px solid #6366f140;
   border-radius: 20px;
   padding: 5px 12px;
   white-space: nowrap;
@@ -261,7 +261,7 @@ main>* {
 .ec-modal {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.85);
+  background: #020617d9;
   z-index: 10000;
   display: flex;
   align-items: center;
@@ -284,7 +284,7 @@ main>* {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 64px #00000099;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -387,11 +387,11 @@ iframe {
 }
 
 .ec-picker-item:hover {
-  background: rgba(99, 102, 241, 0.06);
+  background: #6366f10f;
 }
 
 .ec-picker-item.is-checked {
-  background: rgba(99, 102, 241, 0.1);
+  background: #6366f11a;
 }
 
 .ec-picker-item input[type="checkbox"] {

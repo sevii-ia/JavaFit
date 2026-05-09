@@ -17,16 +17,16 @@
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 18% 22%, rgba(34, 197, 94, 0.12), transparent 28%),
-        radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.10), transparent 24%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+        radial-gradient(circle at 18% 22%, #22c55e1f, transparent 28%),
+        radial-gradient(circle at 82% 18%, #3b82f61a, transparent 24%),
+        linear-gradient(180deg, #ffffff05, transparent 45%);
     pointer-events: none;
 }
 
 .error-card {
     position: relative;
     z-index: 1;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), var(--card-bg));
+    background: linear-gradient(180deg, #ffffff08, var(--card-bg));
     border: 1px solid var(--border);
     border-radius: 28px;
     padding: 60px 48px;
@@ -34,8 +34,8 @@
     max-width: 560px;
     width: 100%;
     box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        0 30px 80px #00000029,
+        inset 0 1px 0 #ffffff0d;
     animation: slideInUp 0.5s ease-out;
 }
 
@@ -91,7 +91,7 @@
     background: var(--accent2);
     border-color: var(--accent2);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+    box-shadow: 0 8px 24px #6366f159;
 }
 
 @keyframes slideInUp {

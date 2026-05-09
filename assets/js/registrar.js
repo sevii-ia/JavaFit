@@ -7,6 +7,7 @@
     const submitBtn = document.getElementById('register-submit');
     const registerErr = document.getElementById('register-error');
     const verifyInfo = document.getElementById('verify-info');
+    const verifyEmail = document.getElementById('verify-email');
     const codeInput = document.getElementById('codigo-registro');
     const verifyBtn = document.getElementById('verify-submit');
     const verifyErr = document.getElementById('verify-error');
@@ -33,9 +34,12 @@
                 registrationFlowToken = data.flow_token || '';
                 form.hidden = true;
                 verifyPanel.hidden = false;
-                verifyInfo.innerHTML =
-                    'Hemos enviado un codigo de 6 digitos a <strong>' +
-                    data.email + '</strong>. Introducelo para completar tu registro.';
+                if (verifyInfo) {
+                    verifyInfo.hidden = false;
+                }
+                if (verifyEmail) {
+                    verifyEmail.textContent = data.email;
+                }
                 codeInput.focus();
             } else {
                 registerErr.textContent = data.error || 'Error desconocido';

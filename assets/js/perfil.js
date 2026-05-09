@@ -169,7 +169,24 @@ document.querySelectorAll('article > section').forEach((section) => {
 async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn) {
     const nuevoEmail = field.value.trim();
     emailChangeFlowToken = '';
-    section.querySelector('.email-verify-row')?.remove();
+    const row = section.querySelector('.email-verify-row');
+    const verifyAddress = row?.querySelector('.email-verify-address');
+    const codeInput = row?.querySelector('.email-code-input');
+    const codeError = row?.querySelector('.email-code-error');
+    const confirmBtn = row?.querySelector('.email-verify-btn');
+    const cancelVBtn = row?.querySelector('.email-cancel-btn');
+    const sendError = section.querySelector('.email-send-error');
+
+    if (!row || !verifyAddress || !codeInput || !codeError || !confirmBtn || !cancelVBtn || !sendError) {
+        return;
+    }
+
+    row.hidden = true;
+    codeInput.value = '';
+    codeError.textContent = '';
+    codeError.hidden = true;
+    sendError.textContent = '';
+    sendError.hidden = true;
 
     try {
         const fd = new FormData();
@@ -196,37 +213,12 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
 
     saveBtn.hidden = true;
     cancelBtn.hidden = true;
-
-    const row = document.createElement('div');
-    row.className = 'email-verify-row';
-    row.style.cssText = 'display:flex;flex-direction:column;gap:8px;margin-top:8px;';
-    row.innerHTML = `
-        <p style="margin:0;font-size:0.85rem;color:#94a3b8;">
-            Codigo enviado a <strong style="color:#f1f5f9;">${nuevoEmail}</strong>
-        </p>
-        <input type="text" class="email-code-input" maxlength="6" inputmode="numeric"
-               pattern="[0-9]{6}" placeholder="123456" autocomplete="one-time-code"
-               style="width:160px;">
-        <p class="email-code-error" style="color:#f87171;display:none;font-size:0.85rem;margin:0;"></p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="email-verify-btn">Confirmar</button>
-            <button type="button" class="email-cancel-btn"
-                    style="background:transparent;border:1px solid #334155;color:#94a3b8;">
-                Cancelar
-            </button>
-        </div>
-    `;
-    section.appendChild(row);
-
-    const codeInput = row.querySelector('.email-code-input');
-    const codeError = row.querySelector('.email-code-error');
-    const confirmBtn = row.querySelector('.email-verify-btn');
-    const cancelVBtn = row.querySelector('.email-cancel-btn');
-
+    verifyAddress.textContent = nuevoEmail;
+    row.hidden = false;
     codeInput.focus();
 
-    confirmBtn.addEventListener('click', async () => {
-        codeError.style.display = 'none';
+    confirmBtn.onclick = async () => {
+        codeError.hidden = true;
         confirmBtn.disabled = true;
         confirmBtn.textContent = 'Verificando...';
 
@@ -247,13 +239,14 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
                 field.value = data.nuevo_email;
                 field.setAttribute('readonly', '');
                 emailChangeFlowToken = '';
-                row.remove();
+                row.hidden = true;
+                codeInput.value = '';
             } else {
                 codeError.textContent = data.error || 'Codigo incorrecto';
-                codeError.style.display = 'block';
+                codeError.hidden = false;
 
                 if (data.expired) {
-                    row.remove();
+                    row.hidden = true;
                     field.value = savedValue;
                     field.setAttribute('readonly', '');
                     emailChangeFlowToken = '';
@@ -266,39 +259,38 @@ async function handleEmailChange(section, field, savedValue, saveBtn, cancelBtn)
             }
         } catch {
             codeError.textContent = 'Error de conexion. Intentalo de nuevo.';
-            codeError.style.display = 'block';
+            codeError.hidden = false;
             confirmBtn.disabled = false;
             confirmBtn.textContent = 'Confirmar';
         }
-    });
+    };
 
-    codeInput.addEventListener('keydown', (e) => {
+    codeInput.onkeydown = (e) => {
         if (e.key === 'Enter') {
             confirmBtn.click();
         }
-    });
+    };
 
-    cancelVBtn.addEventListener('click', () => {
+    cancelVBtn.onclick = () => {
         field.value = savedValue;
         field.setAttribute('readonly', '');
         emailChangeFlowToken = '';
-        row.remove();
+        row.hidden = true;
+        codeInput.value = '';
         saveBtn.hidden = true;
         cancelBtn.hidden = true;
-    });
+    };
 }
 
 function showEmailError(section, msg) {
-    let err = section.querySelector('.email-send-error');
-    if (!err) {
-        err = document.createElement('p');
-        err.className = 'email-send-error';
-        err.style.cssText = 'color:#f87171;font-size:0.85rem;margin:8px 0 0;';
-        section.appendChild(err);
-    }
-
+    const err = section.querySelector('.email-send-error');
+    if (!err) return;
     err.textContent = msg;
-    setTimeout(() => err.remove(), 5000);
+    err.hidden = false;
+    setTimeout(() => {
+        err.hidden = true;
+        err.textContent = '';
+    }, 5000);
 }
 
 const newsletterSection = document.querySelector('[name="quiere_newsletter"]')?.closest('section');

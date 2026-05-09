@@ -26,9 +26,9 @@ main::before {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 18% 22%, rgba(34, 197, 94, 0.12), transparent 28%),
-    radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.10), transparent 24%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+    radial-gradient(circle at 18% 22%, #22c55e1f, transparent 28%),
+    radial-gradient(circle at 82% 18%, #3b82f61a, transparent 24%),
+    linear-gradient(180deg, #ffffff05, transparent 45%);
   pointer-events: none;
 }
 
@@ -211,7 +211,7 @@ tbody tr:last-child {
 }
 
 tbody tr:hover {
-  background: rgba(99, 102, 241, 0.05);
+  background: #6366f10d;
 }
 
 tbody td {
@@ -324,33 +324,33 @@ tbody td:last-child button[value="unblock"] {
 }
 
 tbody td:last-child button[value="block"] {
-  background: rgba(234, 179, 8, 0.12);
-  border-color: rgba(234, 179, 8, 0.4);
+  background: #eab3081f;
+  border-color: #eab30866;
   color: #eab308;
 }
 
 tbody td:last-child button[value="block"]:hover {
-  background: rgba(234, 179, 8, 0.22);
+  background: #eab30838;
 }
 
 tbody td:last-child button[value="unblock"] {
-  background: rgba(34, 197, 94, 0.12);
-  border-color: rgba(34, 197, 94, 0.4);
+  background: #22c55e1f;
+  border-color: #22c55e66;
   color: #22c55e;
 }
 
 tbody td:last-child button[value="unblock"]:hover {
-  background: rgba(34, 197, 94, 0.22);
+  background: #22c55e38;
 }
 
 tbody td:last-child button[value="delete"] {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.4);
+  background: #ef44441f;
+  border-color: #ef444466;
   color: #ef4444;
 }
 
 tbody td:last-child button[value="delete"]:hover {
-  background: rgba(239, 68, 68, 0.22);
+  background: #ef444438;
 }
 
 .badge {
@@ -368,48 +368,48 @@ tbody td:last-child button[value="delete"]:hover {
 }
 
 .badge-admin {
-  background: rgba(239, 68, 68, 0.15);
+  background: #ef444426;
   color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  border: 1px solid #ef44444c;
 }
 
 .badge-manager {
-  background: rgba(99, 102, 241, 0.15);
+  background: #6366f126;
   color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid #6366f14c;
 }
 
 .badge-user {
-  background: rgba(100, 116, 139, 0.15);
+  background: #64748b26;
   color: #94a3b8;
-  border: 1px solid rgba(100, 116, 139, 0.3);
+  border: 1px solid #64748b4c;
 }
 
 .badge-bloqueado {
-  background: rgba(239, 68, 68, 0.12);
+  background: #ef44441f;
   color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  border: 1px solid #ef44444c;
 }
 
 .badge-activo {
-  background: rgba(34, 197, 94, 0.12);
+  background: #22c55e1f;
   color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  border: 1px solid #22c55e4c;
 }
 
 .badge-plan {
-  background: rgba(99, 102, 241, 0.15);
+  background: #6366f126;
   color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid #6366f14c;
   width: 76px;
   min-width: 76px;
   max-width: 76px;
 }
 
 .badge-sin-plan {
-  background: rgba(100, 116, 139, 0.10);
+  background: #64748b1a;
   color: #64748b;
-  border: 1px solid rgba(100, 116, 139, 0.2);
+  border: 1px solid #64748b33;
   font-style: italic;
   width: 76px;
   min-width: 76px;
@@ -452,7 +452,7 @@ tbody td:last-child button[value="delete"]:hover {
 }
 
 .admin-action-link-secondary:hover {
-  background: rgba(99, 102, 241, 0.08);
+  background: #6366f114;
   color: #6366f1;
   border-color: #6366f1;
 }
@@ -489,14 +489,14 @@ tbody td:last-child button[value="delete"]:hover {
   width: 46px;
   height: 26px;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.24);
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #94a3b83d;
+  border: 1px solid #94a3b847;
   transition: background 0.2s, border-color 0.2s;
 }
 
 .admin-maintenance-switch-track.is-on {
-  background: rgba(249, 115, 22, 0.22);
-  border-color: rgba(249, 115, 22, 0.38);
+  background: #f9731638;
+  border-color: #f9731661;
 }
 
 .admin-maintenance-switch-thumb {
@@ -537,8 +537,8 @@ tbody td:last-child button[value="delete"]:hover {
   justify-content: center;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.12);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: #94a3b81f;
+  border: 1px solid #94a3b82e;
   color: var(--text-disabled);
   font-size: 0.68rem;
   font-weight: 700;
@@ -546,8 +546,8 @@ tbody td:last-child button[value="delete"]:hover {
 }
 
 .admin-maintenance-state-pill.is-on {
-  background: rgba(249, 115, 22, 0.12);
-  border-color: rgba(249, 115, 22, 0.22);
+  background: #f973161f;
+  border-color: #f9731638;
   color: #fdba74;
 }
 
@@ -557,26 +557,26 @@ tbody td:last-child button[value="delete"]:hover {
 }
 
 .admin-action-link-maintenance-on {
-  background: rgba(249, 115, 22, 0.12);
-  border: 1px solid rgba(249, 115, 22, 0.32);
+  background: #f973161f;
+  border: 1px solid #f9731652;
   color: #fdba74;
 }
 
 .admin-action-link-maintenance-on:hover {
-  background: rgba(249, 115, 22, 0.18);
-  border-color: rgba(249, 115, 22, 0.48);
+  background: #f973162e;
+  border-color: #f973167a;
   color: #ffedd5;
 }
 
 .admin-action-link-maintenance-off {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  background: #10b9811f;
+  border: 1px solid #10b98147;
   color: #6ee7b7;
 }
 
 .admin-action-link-maintenance-off:hover {
-  background: rgba(16, 185, 129, 0.18);
-  border-color: rgba(16, 185, 129, 0.42);
+  background: #10b9812e;
+  border-color: #10b9816b;
   color: #ecfdf5;
 }
 
@@ -638,8 +638,8 @@ tbody td:last-child button[value="delete"]:hover {
   min-width: 168px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(99, 102, 241, 0.12), rgba(15, 23, 42, 0.2));
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: linear-gradient(180deg, #6366f11f, #0f172a33);
+  border: 1px solid #6366f133;
 }
 
 .admin-log-stat-label {
@@ -672,7 +672,7 @@ tbody td:last-child button[value="delete"]:hover {
   border: 1px solid var(--border);
   border-radius: 18px;
   background:
-    radial-gradient(circle at top right, rgba(99, 102, 241, 0.14), transparent 28%),
+    radial-gradient(circle at top right, #6366f124, transparent 28%),
     var(--card-bg);
   color: var(--text);
 }
@@ -754,7 +754,7 @@ tbody td:last-child button[value="delete"]:hover {
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 20px 22px;
-  box-shadow: 0 18px 34px rgba(2, 6, 23, 0.18);
+  box-shadow: 0 18px 34px #0206172e;
   color: var(--text);
 }
 
@@ -811,8 +811,8 @@ tbody td:last-child button[value="delete"]:hover {
   max-width: 100%;
   padding: 7px 10px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.46);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: #0f172a75;
+  border: 1px solid #94a3b829;
   color: var(--text-secondary);
   font-size: 0.74rem;
   line-height: 1.2;
@@ -853,14 +853,14 @@ tbody td:last-child button[value="delete"]:hover {
   margin: 12px 0 0;
   padding: 16px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.68);
+  background: #0f172aad;
   color: #dbeafe;
   font-size: 0.78rem;
   line-height: 1.7;
   white-space: pre-wrap;
   word-break: break-word;
   overflow-x: auto;
-  border: 1px solid rgba(99, 102, 241, 0.14);
+  border: 1px solid #6366f124;
 }
 
 .admin-log-pill {
@@ -877,58 +877,58 @@ tbody td:last-child button[value="delete"]:hover {
 }
 
 .admin-log-pill-auth {
-  background: rgba(59, 130, 246, 0.14);
+  background: #3b82f624;
   color: #93c5fd;
-  border: 1px solid rgba(59, 130, 246, 0.28);
+  border: 1px solid #3b82f647;
 }
 
 .admin-log-pill-chatbot {
-  background: rgba(16, 185, 129, 0.14);
+  background: #10b98124;
   color: #6ee7b7;
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  border: 1px solid #10b98147;
 }
 
 .admin-log-pill-db {
-  background: rgba(234, 179, 8, 0.14);
+  background: #eab30824;
   color: #facc15;
-  border: 1px solid rgba(234, 179, 8, 0.28);
+  border: 1px solid #eab30847;
 }
 
 .admin-log-pill-error,
 .admin-log-pill-fatal {
-  background: rgba(239, 68, 68, 0.14);
+  background: #ef444424;
   color: #fca5a5;
-  border: 1px solid rgba(239, 68, 68, 0.28);
+  border: 1px solid #ef444447;
 }
 
 .admin-log-pill-exception {
-  background: rgba(244, 114, 182, 0.14);
+  background: #f472b624;
   color: #f9a8d4;
-  border: 1px solid rgba(244, 114, 182, 0.28);
+  border: 1px solid #f472b647;
 }
 
 .admin-log-pill-mail {
-  background: rgba(99, 102, 241, 0.14);
+  background: #6366f124;
   color: #a5b4fc;
-  border: 1px solid rgba(99, 102, 241, 0.28);
+  border: 1px solid #6366f147;
 }
 
 .admin-log-pill-php {
-  background: rgba(168, 85, 247, 0.14);
+  background: #a855f724;
   color: #d8b4fe;
-  border: 1px solid rgba(168, 85, 247, 0.28);
+  border: 1px solid #a855f747;
 }
 
 .admin-log-pill-rutina {
-  background: rgba(20, 184, 166, 0.14);
+  background: #14b8a624;
   color: #99f6e4;
-  border: 1px solid rgba(20, 184, 166, 0.28);
+  border: 1px solid #14b8a647;
 }
 
 .admin-log-pill-info {
-  background: rgba(148, 163, 184, 0.14);
+  background: #94a3b824;
   color: #cbd5e1;
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  border: 1px solid #94a3b847;
 }
 
 .admin-log-empty h2 {
@@ -1159,7 +1159,7 @@ tbody td:last-child button[value="delete"]:hover {
 .admin-avatar-letter {
   align-items: center;
   justify-content: center;
-  background: rgba(99, 102, 241, 0.15);
+  background: #6366f126;
   color: #818cf8;
   font-weight: 700;
   font-size: 0.875rem;
@@ -1400,7 +1400,7 @@ tbody td:last-child button[value="delete"]:hover {
   }
 
   tbody tr:hover {
-    background: rgba(99, 102, 241, 0.05);
+    background: #6366f10d;
   }
 
   /* Fila ID — cabecera compacta con avatar */
@@ -1409,7 +1409,7 @@ tbody td:last-child button[value="delete"]:hover {
     align-items: center;
     gap: 10px;
     padding: 8px 14px;
-    background: rgba(99, 102, 241, 0.07);
+    background: #6366f112;
     font-size: 0.72rem;
     font-weight: 700;
     color: var(--text-disabled);

@@ -14,9 +14,9 @@ main::before {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 18% 22%, rgba(34, 197, 94, 0.12), transparent 28%),
-    radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.10), transparent 24%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+    radial-gradient(circle at 18% 22%, #22c55e1f, transparent 28%),
+    radial-gradient(circle at 82% 18%, #3b82f61a, transparent 24%),
+    linear-gradient(180deg, #ffffff05, transparent 45%);
   pointer-events: none;
 }
 
@@ -70,7 +70,7 @@ main>* {
 .ej-item:not(.ej-item--locked):hover {
   transform: translateY(-5px);
   border-color: var(--accent) !important;
-  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 10px 28px #6366f133;
 }
 
 .ej-item a {
@@ -118,7 +118,7 @@ main>* {
   border: 4px solid #cbd5e1;
   border-bottom: 0;
   border-radius: 12px 12px 0 0;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 2px 4px #00000059);
 }
 
 .ej-lock-icon::after {
@@ -129,9 +129,9 @@ main>* {
   width: 28px;
   height: 20px;
   background: linear-gradient(180deg, #fde68a 0%, #fbbf24 55%, #d97706 100%);
-  border: 1px solid rgba(146, 64, 14, 0.45);
+  border: 1px solid #92400e73;
   border-radius: 6px;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 5px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 2px 0 #ffffff73, 0 5px 12px #00000059;
 }
 
 .ej-lock-icon span {
