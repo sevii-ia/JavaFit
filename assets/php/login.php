@@ -1,6 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 require_once 'connection.php';
+$conn = appDbConnection();
 
 function loginThrottleFilePath(): string
 {
@@ -12,28 +13,42 @@ function withLoginThrottleStore(callable $callback)
     $path = loginThrottleFilePath();
     $dir = dirname($path);
     if (!is_dir($dir)) {
-        mkdir($dir, 0755, true);
+        if (!mkdir($dir, 0755, true) && !is_dir($dir)) {
+            appLog('auth', 'Login throttle directory creation failed', ['path' => $dir]);
+            $data = [];
+            return $callback($data);
+        }
     }
 
     $handle = fopen($path, 'c+');
     if ($handle === false) {
+        appLog('auth', 'Login throttle store open failed', ['path' => $path]);
         $data = [];
         return $callback($data);
     }
 
-    flock($handle, LOCK_EX);
+    if (!flock($handle, LOCK_EX)) {
+        fclose($handle);
+        appLog('auth', 'Login throttle store lock failed', ['path' => $path]);
+        $data = [];
+        return $callback($data);
+    }
     rewind($handle);
     $raw = stream_get_contents($handle);
     $data = json_decode($raw ?: '{}', true);
     if (!is_array($data)) {
+        appLog('auth', 'Login throttle store corrupted', ['path' => $path]);
         $data = [];
     }
 
     $result = $callback($data);
+    $encoded = json_encode($data);
 
     rewind($handle);
     ftruncate($handle, 0);
-    fwrite($handle, json_encode($data));
+    if ($encoded === false || fwrite($handle, $encoded) === false) {
+        appLog('auth', 'Login throttle store write failed', ['path' => $path]);
+    }
     fflush($handle);
     flock($handle, LOCK_UN);
     fclose($handle);

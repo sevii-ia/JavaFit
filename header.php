@@ -2,8 +2,8 @@
 
 <script>(function () { var t = localStorage.getItem('javafit-theme'); if (t === 'light' || (!t && !window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-theme', 'light'); }());</script>
 <script>window.UI_LABELS = { showPw: <?= json_encode(t('ui.show_pw')) ?>, hidePw: <?= json_encode(t('ui.hide_pw')) ?> };</script>
-<link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/theme.css')) ?>">
-<link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/header.css')) ?>">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/header.css">
 
 <header>
     <nav>
@@ -84,5 +84,5 @@
     </button>
 </header>
 
-<script src="<?= htmlspecialchars(appUrl('assets/js/header.js')) ?>"></script>
-<script src="<?= htmlspecialchars(appUrl('assets/js/pwa.js')) ?>"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/pwa.js"></script>

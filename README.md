@@ -1,282 +1,304 @@
-# 💪 JavaFit - Plataforma de Entrenamiento Personalizado
+# JavaFit - Plataforma de Entrenamiento Personalizado
 
-### Proyecto desarrollado por:
+## Descripcion
 
-* **Sebastián** *(Team Leader)*
-* Israel
-* Alejandro
-* Héctor
+JavaFit es una aplicacion web de fitness orientada a generar rutinas personalizadas a partir del perfil fisico y los objetivos del usuario. El proyecto esta construido como una aplicacion PHP clasica sobre Apache y MariaDB, con frontend en HTML, CSS, JavaScript vanilla y Bootstrap.
 
----
+El sistema incluye autenticacion, recuperacion de cuenta, perfil de usuario, generacion y guardado de rutinas, catalogo de ejercicios, chatbot con Groq, suscripciones con Stripe, panel de administracion, modo de mantenimiento, pagina publica de estado y logging centralizado.
 
-## 📌 Descripción del Proyecto
+## Equipo
 
-**JavaFit** es una plataforma web moderna, funcional e intuitiva, diseñada para generar planes de entrenamiento personalizados en función de los datos físicos y objetivos de cada usuario. Nuestro enfoque está en facilitar el acceso a rutinas efectivas para personas sin experiencia o sin un entrenador personal.
+- Sebastian - Team Lead
+- Israel
+- Alejandro
+- Hector
+- Vsevolod
 
----
+## Funcionalidades principales
 
-## 🎯 Objetivo General
+### Autenticacion y usuarios
 
-Desarrollar una **página web responsive** que permita al usuario:
+- Registro con validacion de datos fisicos y verificacion por codigo enviado por email
+- Login con sesiones PHP, CSRF y throttling basado en fichero
+- Recuperacion y cambio de contrasena
+- Edicion de perfil, subida de foto y gestion de datos personales
+- Roles `user`, `manager` y `admin`
+- Bloqueo de cuentas desde administracion
+- Soporte de login con Google cuando el esquema y las credenciales estan disponibles
 
-1. Ingresar sus datos físicos (edad, peso, altura, experiencia).
-2. Seleccionar sus objetivos (pérdida de grasa, ganancia muscular, etc.).
-3. Generar un plan de entrenamiento personalizado.
-4. Visualizar, editar y actualizar su plan fácilmente.
+### Rutinas y ejercicios
 
----
+- Flujo guiado de generacion de rutina
+- Guardado de rutinas en base de datos para usuarios autenticados
+- Vista de rutina guardada en `mirutina.php`
+- Catalogo de ejercicios por grupo muscular
+- Restricciones de acceso segun el plan activo
 
-## 👤 Cliente Objetivo
+### Planes y pagos
 
-* Personas sin experiencia previa en entrenamiento físico.
-* Usuarios intermedios que desean orientación accesible sin contratar entrenadores personales.
+- Planes `Basico`, `Pro` y `Elite`
+- Checkout de Stripe en modo suscripcion
+- Sincronizacion por `stripe_success.php` y `stripe_webhook.php`
+- Cancelacion de suscripcion desde `planes.php`
 
----
+### Administracion y operaciones
 
-## 🧩 Funcionalidades Clave
+- `adminpanel.php` para gestion de usuarios, roles y bloqueo
+- `adminlogs.php` para inspeccion de logs
+- `status.php` como pagina publica de estado del sistema
+- `maintenance.php` para modo mantenimiento
+- Logging centralizado en `assets/logs/app.log`
 
-### ✅ Autenticación y usuarios
+### UX e infraestructura
 
-* Registro con validación de datos físicos (edad, peso, altura, género, experiencia).
-* Verificación de cuenta por código numérico de 6 dígitos enviado por email.
-* Login / logout seguro con sesiones PHP.
-* Recuperación de contraseña vía email (flujo con código de verificación).
-* Cambio de contraseña y edición de perfil (foto incluida).
-* Roles de usuario: `user`, `manager`, `admin`.
-* Bloqueo de cuentas gestionado desde el panel de administración.
+- i18n ES/EN con sistema propio
+- Tema oscuro/claro
+- Cookie banner
+- PWA basica con `sw.js`
+- Assets minificados para produccion
 
-### 🏋️ Rutinas y ejercicios
+## Stack tecnico
 
-* Flujo guiado paso a paso: tipo de cuerpo → objetivos → días → grupos musculares → plan generado.
-* Generación y guardado de rutinas personalizadas en base de datos.
-* Visualización de la rutina propia (`Mi Rutina`).
-* Catálogo de ejercicios dividido por grupo muscular: abdomen, bíceps, tríceps, pectorales, espalda, hombros, piernas, gemelos.
+| Capa | Tecnologia |
+| --- | --- |
+| Frontend | HTML5, CSS3, JavaScript vanilla, Bootstrap 5.3 |
+| Backend | PHP 8.x |
+| Servidor | Apache (XAMPP local / hosting compartido en produccion) |
+| Base de datos | MariaDB |
+| Dependencias | Composer |
+| Email | PHPMailer ^7.0 |
+| Pagos | Stripe `stripe/stripe-php ^20.0` |
+| IA | Groq API - `llama-3.3-70b-versatile` |
+| Entorno | `vlucas/phpdotenv ^5.6` |
 
-### 🤖 Chatbot AI
+## Estructura del proyecto
 
-* Asistente de fitness integrado, impulsado por **Groq API** (`llama-3.3-70b-versatile`).
-* Responde preguntas sobre entrenamiento, nutrición y uso de la plataforma.
-
-### 💳 Planes y pagos
-
-* Tres niveles de suscripción: **Básico** (€5/mes), **Pro** (€12/mes), **Elite** (€20/mes).
-* Pago procesado con **Stripe Checkout** + webhooks para sincronización de estado.
-* Restricciones de acceso según plan (número de rutinas, acceso al catálogo de ejercicios).
-* Cancelación de suscripción desde el perfil.
-
-### 🛡️ Panel de administración
-
-* Listado y búsqueda de usuarios con filtros.
-* Edición de datos de usuario, cambio de rol y bloqueo/desbloqueo de cuentas.
-
-### 🌐 Internacionalización y UX
-
-* Interfaz disponible en **español** e **inglés** (sistema i18n propio en PHP).
-* Modo **oscuro / claro** con persistencia en localStorage.
-* Banner de cookies con aceptación/rechazo y preferencias.
-* Páginas legales: política de privacidad, política de cookies, aviso legal, condiciones de contratación.
-* Diseño 100% responsive (Bootstrap 5.3).
-
-### 🔒 Requisitos No Funcionales
-
-* **Seguridad:** contraseñas hasheadas con `password_hash()`, variables sensibles en archivos de entorno, protección contra acceso directo a rutas restringidas.
-* **Escalabilidad:** arquitectura modular PHP, base de datos normalizada (8 tablas relacionales).
-* **Disponibilidad:** uptime mínimo del 99% (hosting compartido en producción).
-* **Compatibilidad:** responsive para móviles, tablets y escritorio.
-
----
-
-## 🛠️ Herramientas y Tecnologías
-
-| Área                      | Herramientas / Tecnologías                                                  |
-| ------------------------- | --------------------------------------------------------------------------- |
-| **Frontend**              | HTML5, CSS3, Vanilla JavaScript, Bootstrap 5.3                              |
-| **Backend**               | PHP 8.x, Apache (XAMPP local / hosting en producción)                       |
-| **Base de Datos**         | MariaDB + phpMyAdmin                                                        |
-| **AI / Chatbot**          | Groq API — modelo `llama-3.3-70b-versatile`                                 |
-| **Pagos**                 | Stripe (stripe-php ^20), webhooks, modo test                                |
-| **Emailing**              | PHPMailer ^7.0 vía Gmail SMTP                                               |
-| **Internacionalización**  | Sistema i18n propio en PHP (ES / EN)                                        |
-| **Gestión de entorno**    | vlucas/phpdotenv ^5.6 (`assets/.env.public` + `assets/.env.local`)          |
-| **Gestor de dependencias**| Composer                                                                    |
-| **Temas UI**              | Sistema dark / light mode (CSS custom properties)                           |
-| **Diseño UI/UX**          | Figma, Canva, Adobe Color                                                   |
-| **Control de versiones**  | Git + GitHub                                                                |
-
----
-
-## 📁 Estructura del Proyecto
-
-```
+```text
 JavaFit/
-├── index.php                  # Página de inicio
-├── login.php / registrar.php  # Autenticación
-├── forgotpassword.php         # Recuperación de contraseña
-├── rutina.php / mirutina.php  # Generación y vista de rutina
-├── ejercicios.php             # Catálogo de ejercicios
-├── ej-{grupo}.php             # Ejercicios por grupo muscular (×8)
-├── planes.php                 # Planes de suscripción
-├── perfil.php                 # Perfil de usuario
-├── adminpanel.php             # Panel de administración
-├── header.php / footer.php    # Plantillas compartidas
-├── assets/
-│   ├── css/                   # Estilos por página + theme.css
-│   ├── js/                    # Scripts por funcionalidad
-│   ├── min/                   # CSS/JS minificados para producción
-│   ├── php/                   # Lógica backend (connection, chatbot, stripe, etc.)
-│   ├── lang/                  # Traducciones ES / EN
-│   ├── bootstrap/             # Bootstrap 5.3 local
-│   └── img / uploads/         # Imágenes y avatares de usuario
-├── assets/javafit.yaml        # Schema SQL + datos de seed
-├── composer.json              # Dependencias PHP
-├── tools/minify_assets.php    # Genera assets/min/css y assets/min/js
-└── .htaccess                  # Reglas Apache (redirecciones, seguridad)
+|-- index.php
+|-- login.php
+|-- registrar.php
+|-- forgotpassword.php
+|-- changepassword.php
+|-- perfil.php
+|-- rutina.php
+|-- mirutina.php
+|-- ejercicios.php
+|-- cuerpo.php
+|-- planes.php
+|-- status.php
+|-- maintenance.php
+|-- adminpanel.php
+|-- adminlogs.php
+|-- bloqueado.php
+|-- 404.php
+|-- header.php
+|-- footer.php
+|-- avisolegal.php
+|-- politicacookies.php
+|-- politicaprivacidad.php
+|-- terminoscondiciones.php
+|-- condicionescontratacion.php
+|-- sw.js
+|-- composer.json
+|-- .htaccess
+|-- assets/
+|   |-- config/
+|   |   |-- maintenance.json
+|   |   `-- status_cache.json
+|   |-- css/
+|   |-- js/
+|   |-- min/
+|   |   |-- css/
+|   |   `-- js/
+|   |-- php/
+|   |   |-- bootstrap.php
+|   |   |-- connection.php
+|   |   |-- *_init.php
+|   |   |-- enviarcorreos.php
+|   |   |-- chatbot.php
+|   |   |-- suscribirse.php
+|   |   |-- cancelar_plan.php
+|   |   |-- stripe_success.php
+|   |   |-- stripe_webhook.php
+|   |   |-- google_auth.php
+|   |   |-- google_start.php
+|   |   `-- google_callback.php
+|   |-- lang/
+|   |-- logs/
+|   |   |-- app.log
+|   |   `-- login_attempts.json
+|   |-- uploads/
+|   |-- img/
+|   |-- docs/
+|   `-- javafit.sql
+`-- tools/
+    `-- minify_assets.php
 ```
 
----
+## Arquitectura
 
-## ⚙️ Instalación local
+El proyecto usa un patron simple de separacion entre vistas root y logica PHP:
 
-**Requisitos:** PHP 8.x, Apache, MariaDB, Composer (XAMPP recomendado).
+- cada pagina root (`login.php`, `perfil.php`, `status.php`, etc.) incluye su `assets/php/*_init.php`
+- `assets/php/bootstrap.php` concentra logging, utilidades comunes y mantenimiento
+- `assets/php/connection.php` inicializa sesion, CSRF, entorno, conexion MySQL y estado del usuario
+- los endpoints POST viven en `assets/php/`
 
-```bash
-# 1. Clonar el repositorio en htdocs
-git clone https://github.com/<org>/JavaFit.git
-cd JavaFit
+Esto permite mantener el HTML de las paginas limpio y dejar la logica de negocio en ficheros reutilizables.
 
-# 2. Instalar dependencias PHP
-composer install
+## Base de datos
 
-# 3. Configurar variables de entorno
-# Produccion usa assets/.env.public
-# Local usa assets/.env.local y puede sobreescribir cualquier valor
-# Editar el archivo correspondiente con tus credenciales (DB, SMTP, Groq, Stripe)
+Las tablas principales del flujo funcional son:
 
-# 4. Importar base de datos
-# Abrir phpMyAdmin y ejecutar assets/javafit.yaml
-# O desde terminal:
-mysql -u root -p < assets/javafit.yaml
+- `usuarios`
+- `planes`
+- `suscripciones`
+- `rutinas`
+- `rutina_objetivos`
+- `rutina_dias`
+- `rutina_grupos_musculares`
 
-# 5. Abrir en el navegador
-# http://localhost/JavaFit/
-```
+Ademas, el esquema incluye tablas auxiliares como `tipos_cuerpo`, `objetivos`, `dias` y `grupos_musculares`.
 
-> **Nota:** Para pagos con Stripe en local se recomienda usar [Stripe CLI](https://stripe.com/docs/stripe-cli) para reenviar webhooks a `localhost`.
-
----
-
-## Operacion y Mantenimiento
-
-### Correo SMTP
-
-JavaFit usa un unico proveedor SMTP para todos los correos transaccionales y formularios de contacto.
-
-Ejemplo:
-
-```env
-MAIL_DRIVER=smtp
-MAIL_LABEL=gmail
-MAIL_USER=contacto.javafit@gmail.com
-MAIL_PASSWORD=your_mail_password_here
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_FROM_ADDRESS=contacto.javafit@gmail.com
-MAIL_FROM_NAME="JavaFit Web"
-```
-
-### Logging centralizado
-
-Los errores backend se escriben por defecto en:
-
-```txt
-assets/logs/app.log
-```
-
-El log incluye:
-
-* fecha y hora
-* nivel del evento
-* metodo HTTP
-* URI
-* IP del cliente
-* contexto adicional del error
-
-Tambien existe una pagina interna para administradores:
-
-* `adminlogs.php` para revisar errores desde el panel
-
-Si quieres cambiar la ruta del archivo de log, define:
-
-```env
-APP_LOG_FILE=C:/xampp/htdocs/JavaFit/assets/logs/app.log
-```
-
-### Archivos de entorno
+## Configuracion de entorno
 
 El proyecto ya no depende de `assets/.env`.
 
-Orden de carga actual:
+Orden de carga:
 
 1. `assets/.env.public`
-2. `assets/.env.local`
+2. `assets/.env.local` cuando el entorno se detecta como local
 
-Esto significa:
+Notas:
 
-* en produccion basta con `assets/.env.public`
-* en local puedes tener `assets/.env.local` para sobreescribir DB, SMTP u otras claves
-* si ambos existen, `assets/.env.local` tiene prioridad
+- produccion usa `assets/.env.public`
+- local puede sobrescribir DB, SMTP, Stripe, Groq y otras claves con `assets/.env.local`
+- la deteccion local se basa en `localhost`, `127.0.0.1`, `::1` y rangos privados
 
----
+## Instalacion local
+
+Requisitos:
+
+- PHP 8.x
+- Apache
+- MariaDB
+- Composer
+
+Pasos:
+
+```bash
+git clone <repo>
+cd JavaFit
+composer install
+```
+
+Importa la base de datos desde:
+
+```text
+assets/javafit.sql
+```
+
+Configura:
+
+- `assets/.env.public`
+- `assets/.env.local`
+
+Abre el proyecto en:
+
+```text
+http://localhost/JavaFit/
+```
+
+Nota: en este entorno concreto el proyecto tambien puede estar montado como:
+
+```text
+http://localhost/,/JavaFit/
+```
+
+## Operacion
+
+### Logging
+
+El backend registra errores y eventos en:
+
+```text
+assets/logs/app.log
+```
+
+Cada entrada incluye timestamp, nivel, metodo HTTP, URI, IP y contexto adicional.
+
+### Status
+
+`status.php` muestra una vista publica del estado del sistema y combina:
+
+- disponibilidad del sitio
+- conexion a base de datos
+- transporte SMTP configurado
+- estado de Groq
+- estado de Stripe
+- eventos recientes del log
+
+El resultado directo se cachea en:
+
+```text
+assets/config/status_cache.json
+```
+
+### Maintenance mode
+
+El estado de mantenimiento se guarda en:
+
+```text
+assets/config/maintenance.json
+```
+
+Cuando el mantenimiento esta activo:
+
+- usuarios normales son redirigidos a `maintenance.php`
+- `login.php` y `status.php` siguen accesibles
+- administradores autenticados hacen bypass automaticamente
+
+### Email
+
+Todos los correos salen a traves de `sendMail()` en `assets/php/enviarcorreos.php`.
+
+El codigo actual usa un unico transporte SMTP o `mail()` segun configuracion; no hay un fallback SMTP secundario implementado en este momento.
+
+### Stripe
+
+Flujo actual:
+
+1. `planes.php` muestra planes y formulario
+2. `assets/php/suscribirse.php` crea la sesion Checkout
+3. `assets/php/stripe_success.php` valida la sesion devuelta por Stripe
+4. `assets/php/stripe_webhook.php` sincroniza eventos de suscripcion
+5. `assets/php/cancelar_plan.php` cancela la suscripcion activa
 
 ## Optimizacion para produccion
 
-### PHP
-
-Los archivos PHP no se minifican. PHP se ejecuta en el servidor y el usuario no recibe el codigo fuente, asi que minificarlo aporta poco y complica el mantenimiento.
-
-Para produccion se recomienda:
-
-```bash
-composer install --no-dev --optimize-autoloader
-```
-
-Si las dependencias ya estan instaladas y solo quieres regenerar el autoload optimizado:
+Para optimizar autoload:
 
 ```bash
 composer run prod-autoload
 ```
 
-Esto ejecuta `composer dump-autoload -o` y hace que Composer encuentre las clases de `vendor/` mas rapido.
-
-Tambien conviene tener OPcache activado en el hosting si esta disponible.
-
-### CSS y JS
-
-Los archivos editables se mantienen aqui:
-
-```txt
-assets/css/
-assets/js/
-```
-
-Los archivos minificados para produccion se generan aqui:
-
-```txt
-assets/min/css/
-assets/min/js/
-```
-
-Para regenerarlos despues de cambiar CSS o JS:
+Para regenerar assets minificados:
 
 ```bash
 php tools/minify_assets.php
 ```
 
-El archivo `.htaccess` esta configurado para que en produccion Apache sirva automaticamente los archivos de `assets/min/` cuando existan. En `localhost` se siguen usando los archivos normales para facilitar el desarrollo.
+En produccion, `.htaccess` sirve automaticamente versiones minificadas de `assets/min/` cuando existen.
 
-Flujo recomendado antes de subir a produccion:
+## Estado documental
 
-```bash
-composer run prod-autoload
-php tools/minify_assets.php
-```
+Este README refleja el estado real del proyecto tras la revision tecnica del 2026-05-09, incluyendo:
+
+- `status.php`
+- `maintenance.php`
+- `adminlogs.php`
+- `assets/config/*`
+- login con Google condicionado por esquema y credenciales
+- sincronizacion Stripe por success handler y webhook
+- correccion de rutas y flujos backend verificados por HTTP

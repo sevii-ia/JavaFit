@@ -1,6 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 require_once __DIR__ . '/connection.php';
+$conn = appDbConnection();
 
 $planes = [];
 $res = $conn->query("SELECT * FROM planes ORDER BY precio ASC");

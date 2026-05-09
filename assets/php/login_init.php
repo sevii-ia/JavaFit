@@ -1,6 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 require_once __DIR__ . '/connection.php';
+$conn = appDbConnection();
 
 $error = '';
 $success = '';
@@ -16,6 +17,9 @@ if (isset($_GET['error'])) {
             break;
         case 'user_deleted':
             $error = 'user_deleted';
+            break;
+        case 'too_many_attempts':
+            $error = 'too_many_attempts';
             break;
         case 'google_auth':
             $error = 'google_auth';

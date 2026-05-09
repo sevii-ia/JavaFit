@@ -502,6 +502,7 @@ function statusReadCache(): ?array
     $data = json_decode($raw ?: '{}', true);
 
     if (!is_array($data) || empty($data['checked_at']) || empty($data['checks'])) {
+        appLog('status', 'Invalid status cache payload', ['path' => $path]);
         return null;
     }
 
@@ -520,10 +521,14 @@ function statusWriteCache(array $checks): void
         mkdir($dir, 0755, true);
     }
 
-    file_put_contents($path, json_encode([
+    $written = file_put_contents($path, json_encode([
         'checked_at' => time(),
         'checks' => $checks,
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+
+    if ($written === false) {
+        appLog('status', 'Failed to write status cache', ['path' => $path]);
+    }
 }
 
 function statusComponentFromDirectAndLogs(string $key, string $label, array $recentSevere, array $directChecks = []): array
@@ -649,6 +654,14 @@ $affectedComponents = array_values(array_filter(
 ));
 
 $overallStatus = 'operational';
+$hasUnknownComponent = false;
+foreach ($componentStates as $component) {
+    if (($component['status'] ?? '') === 'unknown') {
+        $hasUnknownComponent = true;
+        break;
+    }
+}
+
 if (!is_file($logFile) && !$componentStates) {
     $overallStatus = 'unknown';
 } elseif ($componentStates) {
@@ -656,6 +669,10 @@ if (!is_file($logFile) && !$componentStates) {
         if (statusSeverityRank($component['status']) > statusSeverityRank($overallStatus)) {
             $overallStatus = $component['status'];
         }
+    }
+
+    if ($overallStatus === 'operational' && $hasUnknownComponent) {
+        $overallStatus = 'unknown';
     }
 }
 

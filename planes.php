@@ -40,14 +40,14 @@
             <?php endif; ?>
 
             <?php if ($currentPlanNom): ?>
-                <p class="plans-current-badge">
-                    <?= t('plans.active_badge') ?><strong><?= htmlspecialchars($currentPlanNom) ?></strong>
-                <form method="POST" action="assets/php/cancelar_plan.php" style="display:inline;"
-                    onsubmit="return confirm('<?= t('plans.cancel_confirm') ?>');">
-                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
-                    <button type="submit" class="plans-cancel-btn"><?= t('plans.cancel_btn') ?></button>
-                </form>
-                </p>
+                <section class="plans-current-badge">
+                    <p><?= t('plans.active_badge') ?><strong><?= htmlspecialchars($currentPlanNom) ?></strong></p>
+                    <form method="POST" action="assets/php/cancelar_plan.php"
+                        onsubmit="return confirm('<?= t('plans.cancel_confirm') ?>');">
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+                        <button type="submit" class="plans-cancel-btn"><?= t('plans.cancel_btn') ?></button>
+                    </form>
+                </section>
             <?php endif; ?>
         </section>
 

@@ -2,35 +2,39 @@
 /* Author: Vsevolod Zyabkin */
 require_once __DIR__ . '/connection.php';
 require_once __DIR__ . '/enviarcorreos.php';
+$conn = appDbConnection();
 
-// Verificamos que la solicitud sea POST
+header('Content-Type: application/json; charset=UTF-8');
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-  http_response_code(405);
-  exit;
+    http_response_code(405);
+    echo json_encode(['success' => false, 'message' => 'Metodo no permitido']);
+    exit;
 }
 
 verifyCsrf();
 
-// Obtener y validar los datos del formulario
 $firstName = trim($_POST['first-name'] ?? '');
 $lastName = trim($_POST['last-name'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $message = trim($_POST['message'] ?? '');
 
-if (!$firstName || !$lastName || !$email || !$message) {
-  exit('Campos incompletos');
+if ($firstName === '' || $lastName === '' || $email === '' || $message === '') {
+    http_response_code(422);
+    echo json_encode(['success' => false, 'message' => 'Campos incompletos']);
+    exit;
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-  exit('Email inválido');
+    http_response_code(422);
+    echo json_encode(['success' => false, 'message' => 'Email invalido']);
+    exit;
 }
 
-// Preparar el contenido del correo
-$subject = 'Nuevo mensaje de contacto — JavaFit';
-
+$subject = 'Nuevo mensaje de contacto - JavaFit';
 $body = emailLayout('
   <h1 style="margin:0 0 8px;font-size:1.4rem;font-weight:800;color:#1e293b;">
-    Nuevo mensaje de contacto 📬
+    Nuevo mensaje de contacto
   </h1>
   <p style="margin:0 0 28px;color:#64748b;font-size:0.9rem;">
     Alguien ha enviado un mensaje desde el formulario de contacto de la web.
@@ -73,22 +77,23 @@ $body = emailLayout('
   </table>
 ');
 
-// Enviamos el correo
 $sent = sendMail(
-  $_ENV['MAIL_USER'],
-  $email,
-  "$firstName $lastName",
-  $subject,
-  $body,
-  true
+    $_ENV['MAIL_USER'],
+    $email,
+    "{$firstName} {$lastName}",
+    $subject,
+    $body,
+    true
 );
 
-if ($sent) {
-  $msg = "Mensaje enviado con éxito";
-} else {
-  $msg = "Error al enviar";
+if ($sent === true) {
+    echo json_encode(['success' => true, 'message' => 'Mensaje enviado con exito']);
+    exit;
 }
 
-echo $msg;
-exit;
-?>
+appLog('mail', 'Contact form mail failed', [
+    'email' => $email,
+    'error' => is_string($sent) ? $sent : 'unknown',
+]);
+http_response_code(502);
+echo json_encode(['success' => false, 'message' => 'No se pudo enviar el mensaje']);

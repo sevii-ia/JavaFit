@@ -1,6 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 require_once __DIR__ . '/connection.php';
+$conn = appDbConnection();
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
@@ -12,13 +13,10 @@ $rutina = null;
 $routineId = isset($_GET['id']) ? max(0, (int) $_GET['id']) : 0;
 
 try {
-    $col = $conn->query("SHOW COLUMNS FROM rutinas LIKE 'edad'");
-    if ($col && $col->num_rows === 0) {
-        $conn->query("ALTER TABLE rutinas ADD COLUMN edad VARCHAR(10) NULL");
-    }
+    $edadSelect = appRutinasHasEdadColumn($conn) ? 'r.edad' : "NULL AS edad";
 
     $stmt = $conn->prepare("
-        SELECT r.id_rutina, r.edad, r.actualizado_en,
+        SELECT r.id_rutina, {$edadSelect}, r.actualizado_en,
                tc.nombre AS tipo_cuerpo,
                o.nombre  AS meta,
                u.genero,

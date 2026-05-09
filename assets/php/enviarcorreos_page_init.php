@@ -2,6 +2,7 @@
 /* Author: Vsevolod Zyabkin */
 require_once __DIR__ . '/connection.php';
 require_once __DIR__ . '/enviarcorreos.php';
+$conn = appDbConnection();
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');

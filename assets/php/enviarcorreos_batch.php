@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/connection.php';
 require_once __DIR__ . '/enviarcorreos.php';
+$conn = appDbConnection();
 
 header('Content-Type: application/json; charset=UTF-8');
 

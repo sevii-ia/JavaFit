@@ -1,8 +1,95 @@
 <?php
 /* Author: Vsevolod Zyabkin */
-require 'connection.php';
+require_once __DIR__ . '/connection.php';
 
-// Tiene que ser admin o el mismo usuario para modificar datos
+$conn = appDbConnection();
+header('Content-Type: application/json');
+
+function normalizeProfileDate(string $date): ?string
+{
+    if ($date === '') {
+        return null;
+    }
+
+    $today = date('Y-m-d');
+    $minDate = date('Y-m-d', strtotime('-120 years'));
+    $maxDate = date('Y-m-d', strtotime('-14 years'));
+
+    if ($date > $today || $date < $minDate || $date > $maxDate) {
+        return null;
+    }
+
+    return $date;
+}
+
+function validateProfileValue(string $field, mixed $value): array
+{
+    switch ($field) {
+        case 'telefono':
+            $value = trim((string) $value);
+            if ($value === '') {
+                return [false, 'El telefono es obligatorio.'];
+            }
+            return [true, $value];
+
+        case 'nombre':
+        case 'apellido':
+            $value = mb_convert_case(trim((string) $value), MB_CASE_TITLE, 'UTF-8');
+            if ($value === '') {
+                return [false, 'Este campo es obligatorio.'];
+            }
+            return [true, $value];
+
+        case 'genero':
+            $value = trim((string) $value);
+            if (!in_array($value, ['Masculino', 'Femenino', 'Otro'], true)) {
+                return [false, 'Genero no valido.'];
+            }
+            return [true, $value];
+
+        case 'fecha_nacimiento':
+            $normalized = normalizeProfileDate(trim((string) $value));
+            if ($normalized === null) {
+                return [false, 'Fecha de nacimiento no valida.'];
+            }
+            return [true, $normalized];
+
+        case 'altura':
+            $value = (float) $value;
+            if ($value < 50 || $value > 300) {
+                return [false, 'La altura debe estar entre 50 y 300 cm.'];
+            }
+            return [true, $value];
+
+        case 'peso':
+            $value = (float) $value;
+            if ($value < 30 || $value > 500) {
+                return [false, 'El peso debe estar entre 30 y 500 kg.'];
+            }
+            return [true, $value];
+
+        case 'quiere_newsletter':
+        case 'bloqueado':
+            return [true, !empty($value) ? 1 : 0];
+
+        case 'correo':
+            $value = trim((string) $value);
+            if (!filter_var($value, FILTER_VALIDATE_EMAIL)) {
+                return [false, 'Email no valido.'];
+            }
+            return [true, $value];
+
+        case 'role':
+            $value = trim((string) $value);
+            if (!in_array($value, ['user', 'admin'], true)) {
+                return [false, 'Rol no valido.'];
+            }
+            return [true, $value];
+    }
+
+    return [true, $value];
+}
+
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
     echo json_encode(['error' => 'No autorizado']);
@@ -16,17 +103,16 @@ $isAdmin = ($_SESSION['role'] ?? '') === 'admin';
 
 if (empty($_POST) && str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
     $input = json_decode(file_get_contents('php://input'), true);
-    $_POST = $input ?? [];
+    $_POST = is_array($input) ? $input : [];
 }
 
-$userId = isset($_POST['user_id']) ? (int) $_POST['user_id'] : null;
-if (!$userId) {
+$userId = isset($_POST['user_id']) ? (int) $_POST['user_id'] : 0;
+if ($userId <= 0) {
     http_response_code(400);
     echo json_encode(['error' => 'Usuario no especificado']);
     exit();
 }
 
-// Solo se puede editar los datos propios a menos que sea admin
 if ($userId !== $sessionUserId && !$isAdmin) {
     http_response_code(403);
     echo json_encode(['error' => 'No tienes permiso para modificar este usuario']);
@@ -35,23 +121,26 @@ if ($userId !== $sessionUserId && !$isAdmin) {
 
 if (isset($_POST['correo']) && !$isAdmin) {
     http_response_code(400);
-    echo json_encode(['error' => 'El cambio de correo requiere verificaciГіn por cГіdigo.']);
+    echo json_encode(['error' => 'El cambio de correo requiere verificacion por codigo.']);
     exit();
 }
 
-// -------------------- FOTO --------------------
 if (isset($_FILES['foto_path']) && $_FILES['foto_path']['name']) {
-    $uploadDir = __DIR__ . '/../../assets/uploads/';
-    if (!is_dir($uploadDir))
-        mkdir($uploadDir, 0755, true);
+    $correo = null;
+    $currentPhoto = null;
+    $uploadDir = __DIR__ . '/../uploads/';
 
-    // Validar extensión también por seguridad, aunque MIME es más confiable
+    if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) {
+        http_response_code(500);
+        echo json_encode(['error' => 'No se pudo preparar la carpeta de subida.']);
+        exit();
+    }
+
     $allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
     $allowedExts = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 
     $finfo = new finfo(FILEINFO_MIME_TYPE);
     $mimeType = $finfo->file($_FILES['foto_path']['tmp_name']);
-
     if (!in_array($mimeType, $allowedMimes, true)) {
         http_response_code(400);
         echo json_encode(['error' => 'Tipo de archivo no permitido']);
@@ -61,12 +150,11 @@ if (isset($_FILES['foto_path']) && $_FILES['foto_path']['name']) {
     $ext = strtolower(pathinfo($_FILES['foto_path']['name'], PATHINFO_EXTENSION));
     if (!in_array($ext, $allowedExts, true)) {
         http_response_code(400);
-        echo json_encode(['error' => 'Extensión de archivo no permitida']);
+        echo json_encode(['error' => 'Extension de archivo no permitida']);
         exit();
     }
 
-    // Esto es necesario para nombrar el archivo y eliminar la foto anterior si existe
-    $stmt = $conn->prepare("SELECT correo, foto_path FROM usuarios WHERE id_usuario=?");
+    $stmt = $conn->prepare("SELECT correo, foto_path FROM usuarios WHERE id_usuario = ?");
     $stmt->bind_param('i', $userId);
     $stmt->execute();
     $stmt->bind_result($correo, $currentPhoto);
@@ -83,36 +171,43 @@ if (isset($_FILES['foto_path']) && $_FILES['foto_path']['name']) {
     $fileName = "assets/uploads/{$safeEmail}.{$ext}";
     $filePath = __DIR__ . '/../../' . $fileName;
 
-    // Esto evita que el usuario pierda su foto actual si hay un error al subir la nueva
-    if (move_uploaded_file($_FILES['foto_path']['tmp_name'], $filePath)) {
-        if ($currentPhoto && $currentPhoto !== $fileName && file_exists(__DIR__ . '/../../' . $currentPhoto)) {
-            unlink(__DIR__ . '/../../' . $currentPhoto);
-        }
-
-        $stmt = $conn->prepare("UPDATE usuarios SET foto_path=? WHERE id_usuario=?");
-        $stmt->bind_param('si', $fileName, $userId);
-        $stmt->execute();
-        $stmt->close();
-
-        echo json_encode(['success' => true, 'path' => $fileName]);
-    } else {
+    if (!move_uploaded_file($_FILES['foto_path']['tmp_name'], $filePath)) {
         http_response_code(500);
         echo json_encode(['error' => 'Error al subir la foto']);
+        exit();
     }
+
+    if ($currentPhoto && $currentPhoto !== $fileName) {
+        $currentPhotoPath = __DIR__ . '/../../' . ltrim($currentPhoto, '/\\');
+        if (is_file($currentPhotoPath)) {
+            unlink($currentPhotoPath);
+        }
+    }
+
+    $stmt = $conn->prepare("UPDATE usuarios SET foto_path = ? WHERE id_usuario = ?");
+    $stmt->bind_param('si', $fileName, $userId);
+    $stmt->execute();
+    $stmt->close();
+
+    echo json_encode(['success' => true, 'path' => $fileName]);
     exit();
 }
 
-// -------------------- PASSWORD --------------------
 if (!empty($_POST['new_password'])) {
-    $hashedPassword = password_hash($_POST['new_password'], PASSWORD_DEFAULT);
-    $stmt = $conn->prepare("UPDATE usuarios SET password_hash=? WHERE id_usuario=?");
+    $newPassword = (string) $_POST['new_password'];
+    if (mb_strlen($newPassword) < 8) {
+        http_response_code(400);
+        echo json_encode(['error' => 'La contrasena debe tener al menos 8 caracteres.']);
+        exit();
+    }
+
+    $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
+    $stmt = $conn->prepare("UPDATE usuarios SET password_hash = ? WHERE id_usuario = ?");
     $stmt->bind_param('si', $hashedPassword, $userId);
     $stmt->execute();
     $stmt->close();
 }
 
-// -------------------- CAMPOS NORMALES --------------------
-// Usuarios normales no pueden cambiar role o bloqueado — solo admins pueden
 $allowedFields = ['telefono', 'nombre', 'apellido', 'genero', 'fecha_nacimiento', 'altura', 'peso', 'quiere_newsletter'];
 if ($isAdmin) {
     $allowedFields[] = 'correo';
@@ -125,33 +220,40 @@ $params = [];
 $types = '';
 
 foreach ($allowedFields as $field) {
-    if (isset($_POST[$field])) {
-        $fields[] = "$field=?";
-        $value = $_POST[$field];
-        if ($field === 'quiere_newsletter' || $field === 'bloqueado') {
-            $value = $value ? 1 : 0;
-            $types .= 'i';
-        } elseif ($field === 'altura' || $field === 'peso') {
-            $value = floatval($value);
-            $types .= 'd';
-        } else {
-            $types .= 's';
-        }
-        $params[] = $value;
+    if (!array_key_exists($field, $_POST)) {
+        continue;
     }
+
+    [$isValid, $normalized] = validateProfileValue($field, $_POST[$field]);
+    if (!$isValid) {
+        http_response_code(400);
+        echo json_encode(['error' => $normalized]);
+        exit();
+    }
+
+    $fields[] = "{$field} = ?";
+    if ($field === 'quiere_newsletter' || $field === 'bloqueado') {
+        $types .= 'i';
+    } elseif ($field === 'altura' || $field === 'peso') {
+        $types .= 'd';
+    } else {
+        $types .= 's';
+    }
+    $params[] = $normalized;
 }
 
 if (!empty($fields)) {
     $types .= 'i';
     $params[] = $userId;
 
-    $sql = "UPDATE usuarios SET " . implode(', ', $fields) . " WHERE id_usuario=?";
+    $sql = "UPDATE usuarios SET " . implode(', ', $fields) . " WHERE id_usuario = ?";
     $stmt = $conn->prepare($sql);
     if (!$stmt) {
         http_response_code(500);
         echo json_encode(['error' => 'Error al preparar la consulta']);
         exit();
     }
+
     $stmt->bind_param($types, ...$params);
     if (!$stmt->execute()) {
         http_response_code(500);

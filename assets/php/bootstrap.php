@@ -52,6 +52,31 @@ if (!function_exists('appLog')) {
 }
 
 if (!function_exists('configureAppLogging')) {
+    function appRotateLogFile(string $logFile, int $maxBytes = 5242880, int $maxFiles = 5): void
+    {
+        if ($logFile === '' || $maxBytes <= 0 || $maxFiles < 1 || !is_file($logFile)) {
+            return;
+        }
+
+        clearstatcache(true, $logFile);
+        $size = @filesize($logFile);
+        if (!is_int($size) || $size < $maxBytes) {
+            return;
+        }
+
+        for ($index = $maxFiles - 1; $index >= 1; $index--) {
+            $source = $logFile . '.' . $index;
+            $target = $logFile . '.' . ($index + 1);
+
+            if (is_file($source)) {
+                @rename($source, $target);
+            }
+        }
+
+        @rename($logFile, $logFile . '.1');
+        @touch($logFile);
+    }
+
     function appMaintenanceFilePath(): string
     {
         return __DIR__ . '/../config/maintenance.json';
@@ -222,6 +247,10 @@ if (!function_exists('configureAppLogging')) {
         $defaultLogFile = $logsDir . DIRECTORY_SEPARATOR . 'app.log';
         $envLogFile = getenv('APP_LOG_FILE') ?: ($_ENV['APP_LOG_FILE'] ?? '');
         $logFile = $envLogFile !== '' ? $envLogFile : $defaultLogFile;
+        $maxLogBytes = (int) (getenv('APP_LOG_MAX_BYTES') ?: ($_ENV['APP_LOG_MAX_BYTES'] ?? 5242880));
+        $maxLogFiles = (int) (getenv('APP_LOG_MAX_FILES') ?: ($_ENV['APP_LOG_MAX_FILES'] ?? 5));
+
+        appRotateLogFile($logFile, $maxLogBytes, $maxLogFiles);
 
         ini_set('log_errors', '1');
         ini_set('error_log', $logFile);
@@ -274,6 +303,59 @@ if (!function_exists('configureAppLogging')) {
 
             appRenderServerErrorResponse();
         });
+    }
+}
+
+if (!function_exists('appBasePath')) {
+    function appBasePath(): string
+    {
+        static $basePath = null;
+
+        if ($basePath !== null) {
+            return $basePath;
+        }
+
+        $appRoot = realpath(__DIR__ . '/../../');
+        $documentRoot = realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));
+
+        if ($appRoot !== false && $documentRoot !== false) {
+            $normalizedAppRoot = str_replace('\\', '/', $appRoot);
+            $normalizedDocumentRoot = rtrim(str_replace('\\', '/', $documentRoot), '/');
+
+            if (
+                $normalizedAppRoot === $normalizedDocumentRoot ||
+                strpos($normalizedAppRoot, $normalizedDocumentRoot . '/') === 0
+            ) {
+                $relativePath = substr($normalizedAppRoot, strlen($normalizedDocumentRoot));
+                $basePath = $relativePath === false ? '' : rtrim($relativePath, '/');
+
+                return $basePath;
+            }
+        }
+
+        $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/');
+        $dir = rtrim(dirname($scriptName), '/');
+        if (substr($dir, -11) === '/assets/php') {
+            $dir = substr($dir, 0, -11);
+        }
+
+        $basePath = ($dir === '/' || $dir === '\\' || $dir === '.') ? '' : $dir;
+
+        return $basePath;
+    }
+}
+
+if (!function_exists('appUrl')) {
+    function appUrl(string $path = ''): string
+    {
+        $basePath = appBasePath();
+        $trimmedPath = ltrim($path, '/');
+
+        if ($trimmedPath === '') {
+            return $basePath !== '' ? $basePath : '/';
+        }
+
+        return ($basePath !== '' ? $basePath : '') . '/' . $trimmedPath;
     }
 }
 

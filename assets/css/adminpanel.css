@@ -274,7 +274,10 @@ tbody td:last-child {
 }
 
 tbody td:last-child a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
   padding: 5px 11px;
   border: 1px solid var(--border-subtle);
   border-radius: 5px;
@@ -297,6 +300,10 @@ tbody td:last-child form {
 }
 
 tbody td:last-child button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
   padding: 5px 11px;
   border-radius: 5px;
   font-size: 0.75rem;
@@ -310,7 +317,9 @@ tbody td:last-child button {
 
 tbody td:last-child button[value="block"],
 tbody td:last-child button[value="unblock"] {
-  min-width: 92px;
+  width: 110px;
+  min-width: 110px;
+  max-width: 110px;
   text-align: center;
 }
 
@@ -345,7 +354,10 @@ tbody td:last-child button[value="delete"]:hover {
 }
 
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
   padding: 3px 9px;
   border-radius: 20px;
   font-size: 0.7rem;
@@ -389,6 +401,9 @@ tbody td:last-child button[value="delete"]:hover {
   background: rgba(99, 102, 241, 0.15);
   color: #818cf8;
   border: 1px solid rgba(99, 102, 241, 0.3);
+  width: 76px;
+  min-width: 76px;
+  max-width: 76px;
 }
 
 .badge-sin-plan {
@@ -396,6 +411,9 @@ tbody td:last-child button[value="delete"]:hover {
   color: #64748b;
   border: 1px solid rgba(100, 116, 139, 0.2);
   font-style: italic;
+  width: 76px;
+  min-width: 76px;
+  max-width: 76px;
 }
 
 .admin-actions {

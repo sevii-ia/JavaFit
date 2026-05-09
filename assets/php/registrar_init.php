@@ -1,6 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 require_once __DIR__ . '/connection.php';
+$conn = appDbConnection();
 
 $error = '';
 $returnTo = isset($_GET['return']) && $_GET['return'] === 'rutina' ? 'rutina' : '';
