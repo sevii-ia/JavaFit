@@ -181,7 +181,9 @@ main>* {
   margin-top: 12px;
 }
 
-.admin-log-clear-btn {
+.admin-log-clear-form .admin-log-clear-btn {
+  appearance: none;
+  -webkit-appearance: none;
   min-height: 46px;
   display: inline-flex;
   align-items: center;
@@ -191,11 +193,17 @@ main>* {
   border-radius: 4px;
   background: transparent;
   color: #fca5a5;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.admin-log-clear-btn:hover {
+.admin-log-clear-form .admin-log-clear-btn:hover {
   background: #ef444414;
   border-color: #ef44449c;
 }
@@ -417,12 +425,12 @@ html[data-theme="light"] .admin-log-context {
   color: #1e293b;
 }
 
-html[data-theme="light"] .admin-log-clear-btn {
+html[data-theme="light"] .admin-log-clear-form .admin-log-clear-btn {
   color: #b91c1c;
   border-color: #ef44445c;
 }
 
-html[data-theme="light"] .admin-log-clear-btn:hover {
+html[data-theme="light"] .admin-log-clear-form .admin-log-clear-btn:hover {
   background: #fef2f2;
 }
 
