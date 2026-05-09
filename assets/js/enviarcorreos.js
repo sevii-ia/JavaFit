@@ -20,6 +20,11 @@
     const pickerList = document.getElementById('ec-picker-list');
     const pickerAll = document.getElementById('ec-picker-all');
     const pickerCount = document.getElementById('ec-picker-count');
+    const pickerEmptyTemplate = document.getElementById('ec-picker-empty-template');
+    const pickerItemTemplate = document.getElementById('ec-picker-item-template');
+    const selectedInputsHost = document.getElementById('ec-selected-inputs');
+    const selectedInputTemplate = document.getElementById('ec-selected-input-template');
+    const messageBox = document.getElementById('ec-message-box');
 
     const SELECTED_LABEL = picker?.dataset.selectedLabel || 'seleccionados';
     const EMPTY_LABEL = picker?.dataset.emptyLabel || 'Sin resultados';
@@ -57,25 +62,34 @@
         const filtered = getFiltered();
 
         if (filtered.length === 0) {
-            pickerList.innerHTML = `<div class="ec-picker-empty">${esc(EMPTY_LABEL)}</div>`;
+            pickerList.replaceChildren();
+            if (pickerEmptyTemplate) {
+                const emptyNode = pickerEmptyTemplate.content.firstElementChild.cloneNode(true);
+                emptyNode.textContent = EMPTY_LABEL;
+                pickerList.appendChild(emptyNode);
+            }
             pickerAll.checked = false;
             pickerAll.indeterminate = false;
             return;
         }
 
-        pickerList.innerHTML = filtered.map(u => {
+        const fragment = document.createDocumentFragment();
+        filtered.forEach(u => {
             const id = String(u.id_usuario);
             const checked = selected.has(id);
-            const name = esc(u.nombre + ' ' + u.apellido);
-            const email = esc(u.correo);
-            return `<label class="ec-picker-item${checked ? ' is-checked' : ''}" data-id="${id}">
-                <input type="checkbox" value="${id}"${checked ? ' checked' : ''}>
-                <div class="ec-picker-item-info">
-                    <span class="ec-picker-item-name">${name}</span>
-                    <span class="ec-picker-item-email">${email}</span>
-                </div>
-            </label>`;
-        }).join('');
+            if (!pickerItemTemplate) return;
+
+            const item = pickerItemTemplate.content.firstElementChild.cloneNode(true);
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            item.dataset.id = id;
+            item.classList.toggle('is-checked', checked);
+            item.querySelector('.ec-picker-item-name').textContent = u.nombre + ' ' + u.apellido;
+            item.querySelector('.ec-picker-item-email').textContent = u.correo;
+            checkbox.value = id;
+            checkbox.checked = checked;
+            fragment.appendChild(item);
+        });
+        pickerList.replaceChildren(fragment);
 
         pickerList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
             cb.addEventListener('change', () => {
@@ -127,15 +141,16 @@
     }
 
     function syncSelectedInputs() {
-        form.querySelectorAll('input[name="user_ids[]"]').forEach(el => el.remove());
+        if (!selectedInputsHost || !selectedInputTemplate) return;
+        selectedInputsHost.replaceChildren();
         if (sel.value === 'seleccionados') {
+            const fragment = document.createDocumentFragment();
             selected.forEach(id => {
-                const inp = document.createElement('input');
-                inp.type = 'hidden';
-                inp.name = 'user_ids[]';
+                const inp = selectedInputTemplate.content.firstElementChild.cloneNode(true);
                 inp.value = id;
-                form.appendChild(inp);
+                fragment.appendChild(inp);
             });
+            selectedInputsHost.appendChild(fragment);
         }
     }
 
@@ -235,25 +250,11 @@
         attributeFilter: ['data-theme']
     });
 
-    function ensureMessageBox() {
-        let box = document.querySelector('.ec-msg');
-        if (box) return box;
-
-        box = document.createElement('div');
-        box.className = 'ec-msg';
-        const header = document.querySelector('.ec-header');
-        if (header?.nextSibling) {
-            header.parentNode.insertBefore(box, header.nextSibling);
-        } else {
-            form.parentNode.insertBefore(box, form);
-        }
-        return box;
-    }
-
     function showMessage(type, text) {
-        const box = ensureMessageBox();
-        box.className = `ec-msg ec-msg--${type}`;
-        box.textContent = text;
+        if (!messageBox) return;
+        messageBox.hidden = false;
+        messageBox.className = `ec-msg ec-msg--${type}`;
+        messageBox.textContent = text;
     }
 
     function setSendingState(isSending, label) {

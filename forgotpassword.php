@@ -11,7 +11,7 @@ require_once 'assets/php/connection.php';
 
     <meta name="description" content="<?= t('forgotpw.meta_desc') ?>">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Vsevolod Zyabkin">
+    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= t('forgotpw.title') ?>">
@@ -52,22 +52,29 @@ require_once 'assets/php/connection.php';
 
                         <hr class="form-divider">
 
-                        <p class="field field--static">
-                            <label for="codigo"><?= t('forgotpw.code') ?></label>
+                        <p class="field">
                             <input type="text" id="codigo" name="codigo" inputmode="numeric" maxlength="6"
-                                pattern="[0-9]{6}" placeholder="000000" class="code-input">
+                                pattern="[0-9]{6}" placeholder=" ">
+                            <label for="codigo"><?= t('forgotpw.code') ?></label>
                         </p>
 
-                        <p class="field">
+                        <p class="field field--password">
                             <input type="password" id="password" name="password" placeholder=" " required
                                 autocomplete="new-password">
                             <label for="password"><?= t('forgotpw.new_pw') ?></label>
+                            <button type="button" class="show-pw-btn" data-target="password" aria-pressed="false">
+                                <?= t('ui.show_pw') ?>
+                            </button>
                         </p>
 
-                        <p class="field">
+                        <p class="field field--password">
                             <input type="password" id="confirm-password" name="confirm-password" placeholder=" "
                                 required autocomplete="new-password">
                             <label for="confirm-password"><?= t('forgotpw.confirm_pw') ?></label>
+                            <button type="button" class="show-pw-btn" data-target="confirm-password"
+                                aria-pressed="false">
+                                <?= t('ui.show_pw') ?>
+                            </button>
                         </p>
 
                         <p class="response"></p>

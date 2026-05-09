@@ -5,11 +5,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const canvas = document.querySelector('.image-map-wrapper canvas');
   const toggle = document.querySelector('.outline-toggle');
   const tooltip = document.querySelector('.cuerpo-tooltip');
-  const idle = document.querySelector('.cuerpo-info-idle');
-  const active = document.querySelector('.cuerpo-info-active');
-  const nameEl = document.querySelector('.cuerpo-muscle-name');
 
-  if (!img || !canvas || !toggle || !tooltip || !idle || !active || !nameEl) return;
+  if (!img || !canvas || !toggle || !tooltip) return;
 
   let hoveredArea = null;
 
@@ -146,13 +143,8 @@ document.addEventListener('DOMContentLoaded', function () {
           const name = found.getAttribute('title') || '';
           tooltip.textContent = name;
           tooltip.hidden = false;
-          idle.hidden = true;
-          active.hidden = false;
-          nameEl.textContent = name;
         } else {
           tooltip.hidden = true;
-          idle.hidden = false;
-          active.hidden = true;
         }
         draw();
       }
@@ -177,8 +169,6 @@ document.addEventListener('DOMContentLoaded', function () {
       if (hoveredArea !== null) {
         hoveredArea = null;
         tooltip.hidden = true;
-        idle.hidden = false;
-        active.hidden = true;
         img.style.cursor = 'default';
         draw();
       }

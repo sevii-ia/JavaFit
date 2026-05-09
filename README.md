@@ -8,11 +8,10 @@ El sistema incluye autenticacion, recuperacion de cuenta, perfil de usuario, gen
 
 ## Equipo
 
-- Sebastian - Team Lead
-- Israel
-- Alejandro
-- Hector
-- Vsevolod
+- Vsevolod Zyabkin - Team Lead
+- Israel Fernandez
+- Alejandro Manresa
+- Hector Giner
 
 ## Funcionalidades principales
 
@@ -70,71 +69,6 @@ El sistema incluye autenticacion, recuperacion de cuenta, perfil de usuario, gen
 | Pagos | Stripe `stripe/stripe-php ^20.0` |
 | IA | Groq API - `llama-3.3-70b-versatile` |
 | Entorno | `vlucas/phpdotenv ^5.6` |
-
-## Estructura del proyecto
-
-```text
-JavaFit/
-|-- index.php
-|-- login.php
-|-- registrar.php
-|-- forgotpassword.php
-|-- changepassword.php
-|-- perfil.php
-|-- rutina.php
-|-- mirutina.php
-|-- ejercicios.php
-|-- cuerpo.php
-|-- planes.php
-|-- status.php
-|-- maintenance.php
-|-- adminpanel.php
-|-- adminlogs.php
-|-- bloqueado.php
-|-- 404.php
-|-- header.php
-|-- footer.php
-|-- avisolegal.php
-|-- politicacookies.php
-|-- politicaprivacidad.php
-|-- terminoscondiciones.php
-|-- condicionescontratacion.php
-|-- sw.js
-|-- composer.json
-|-- .htaccess
-|-- assets/
-|   |-- config/
-|   |   |-- maintenance.json
-|   |   `-- status_cache.json
-|   |-- css/
-|   |-- js/
-|   |-- min/
-|   |   |-- css/
-|   |   `-- js/
-|   |-- php/
-|   |   |-- bootstrap.php
-|   |   |-- connection.php
-|   |   |-- *_init.php
-|   |   |-- enviarcorreos.php
-|   |   |-- chatbot.php
-|   |   |-- suscribirse.php
-|   |   |-- cancelar_plan.php
-|   |   |-- stripe_success.php
-|   |   |-- stripe_webhook.php
-|   |   |-- google_auth.php
-|   |   |-- google_start.php
-|   |   `-- google_callback.php
-|   |-- lang/
-|   |-- logs/
-|   |   |-- app.log
-|   |   `-- login_attempts.json
-|   |-- uploads/
-|   |-- img/
-|   |-- docs/
-|   `-- javafit.sql
-`-- tools/
-    `-- minify_assets.php
-```
 
 ## Arquitectura
 
@@ -208,12 +142,6 @@ Abre el proyecto en:
 
 ```text
 http://localhost/JavaFit/
-```
-
-Nota: en este entorno concreto el proyecto tambien puede estar montado como:
-
-```text
-http://localhost/,/JavaFit/
 ```
 
 ## Operacion
@@ -290,15 +218,3 @@ php tools/minify_assets.php
 ```
 
 En produccion, `.htaccess` sirve automaticamente versiones minificadas de `assets/min/` cuando existen.
-
-## Estado documental
-
-Este README refleja el estado real del proyecto tras la revision tecnica del 2026-05-09, incluyendo:
-
-- `status.php`
-- `maintenance.php`
-- `adminlogs.php`
-- `assets/config/*`
-- login con Google condicionado por esquema y credenciales
-- sincronizacion Stripe por success handler y webhook
-- correccion de rutas y flujos backend verificados por HTTP
