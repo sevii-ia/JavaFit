@@ -68,7 +68,7 @@ main {
 .ej-card:hover {
   transform: translateY(-5px);
   border-color: var(--accent);
-  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.18);
+  box-shadow: 0 12px 32px #6366f12e;
 }
 
 .ej-figure {

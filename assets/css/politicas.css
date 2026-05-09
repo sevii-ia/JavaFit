@@ -18,9 +18,9 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 18% 22%, rgba(34, 197, 94, 0.12), transparent 28%),
-    radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.10), transparent 24%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+    radial-gradient(circle at 18% 22%, #22c55e1f, transparent 28%),
+    radial-gradient(circle at 82% 18%, #3b82f61a, transparent 24%),
+    linear-gradient(180deg, #ffffff05, transparent 45%);
   pointer-events: none;
 }
 
@@ -197,7 +197,7 @@ body {
   font-family: 'Courier New', monospace;
   font-size: 0.82rem;
   color: var(--accent);
-  background: rgba(99, 102, 241, 0.12);
+  background: #6366f11f;
   padding: 3px 7px;
   border-radius: 6px;
   white-space: nowrap;

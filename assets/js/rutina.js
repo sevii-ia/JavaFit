@@ -8,6 +8,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const stepDots = document.querySelectorAll(".routine-progress-steps .step");
   const autoAge = resultEl.dataset.autoAge || '';
   const mainEl = document.querySelector("main");
+  const resultShell = resultEl.querySelector(".routine-result-shell");
+  const resultHeader = resultEl.querySelector(".routine-result-header");
+  const resultIcon = resultEl.querySelector(".routine-result-icon");
+  const resultKicker = resultEl.querySelector(".routine-result-kicker");
+  const resultTitle = resultEl.querySelector(".routine-result-title");
+  const resultDescription = resultEl.querySelector(".routine-description");
+  const resultCards = resultEl.querySelector(".routine-result-cards");
+  const resultNotes = resultEl.querySelector(".routine-result-notes");
+  const weeklyPlanTitle = resultEl.querySelector(".routine-weekly-plan-title");
+  const daysGrid = resultEl.querySelector(".routine-days-grid");
+  const resultActions = resultEl.querySelector(".routine-result-actions");
+  const loadingEl = resultEl.querySelector(".routine-loading");
+  const paywallEl = document.getElementById("routine-paywall");
   const pageGender = mainEl ? (mainEl.dataset.gender || 'male') : 'male';
   const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
 
@@ -376,7 +389,173 @@ document.addEventListener("DOMContentLoaded", () => {
     return null;
   }
 
-  async function saveRoutine() {
+  function cloneTemplate(id) {
+    const template = document.getElementById(id);
+    return template?.content.firstElementChild.cloneNode(true) || null;
+  }
+
+  function resetResultState() {
+    if (loadingEl) loadingEl.hidden = true;
+    if (resultShell) resultShell.hidden = false;
+    resultCards?.replaceChildren();
+    resultNotes?.replaceChildren();
+    daysGrid?.replaceChildren();
+    resultActions?.replaceChildren();
+    resultEl.style.display = "block";
+    resultEl.style.filter = "";
+    resultEl.style.userSelect = "";
+    resultEl.style.pointerEvents = "";
+    if (paywallEl) {
+      paywallEl.hidden = true;
+    }
+    document.body.style.overflow = "";
+  }
+
+  function setResultHeader(icon, kicker, title, description, placeholder = false) {
+    if (!resultIcon || !resultKicker || !resultTitle || !resultDescription) return;
+
+    resultIcon.textContent = icon;
+    resultKicker.textContent = kicker;
+    resultTitle.textContent = title;
+    resultDescription.textContent = description;
+    resultKicker.classList.toggle("placeholder-text", placeholder);
+    resultTitle.classList.toggle("placeholder-text", placeholder);
+    resultDescription.classList.toggle("placeholder-text", placeholder);
+  }
+
+  function appendInfoCard(icon, title, value, placeholder = false) {
+    const card = cloneTemplate("routine-info-card-template");
+    if (!card || !resultCards) return;
+
+    card.querySelector(".info-card-icon").textContent = icon;
+    card.querySelector("h4").textContent = title;
+    card.querySelector("p").textContent = value;
+    card.querySelector("h4").classList.toggle("placeholder-text", placeholder);
+    card.querySelector("p").classList.toggle("placeholder-text", placeholder);
+    resultCards.appendChild(card);
+  }
+
+  function appendNote(title, text) {
+    const note = cloneTemplate("routine-note-template");
+    if (!note || !resultNotes) return;
+
+    note.querySelector("strong").textContent = title;
+    note.querySelector("span").textContent = text;
+    resultNotes.appendChild(note);
+  }
+
+  function isRestDay(day) {
+    const firstExercise = day.exercises[0]?.toLowerCase() || "";
+    return (day.exercises.length === 1 && firstExercise.includes("rest")) || firstExercise.includes("descanso");
+  }
+
+  function appendDayCard(day, placeholderItems = []) {
+    const dayCard = cloneTemplate("routine-day-template");
+    if (!dayCard || !daysGrid) return;
+
+    dayCard.classList.toggle("rest-day", !placeholderItems.length && isRestDay(day));
+    dayCard.querySelector("h3").textContent = day.day;
+    dayCard.querySelector(".routine-day-focus").textContent = day.focus;
+
+    const list = dayCard.querySelector("ul");
+    const items = placeholderItems.length ? placeholderItems : day.exercises;
+
+    items.forEach((itemText) => {
+      const item = cloneTemplate("routine-day-item-template");
+      if (!item) return;
+      item.textContent = itemText;
+      if (placeholderItems.length) {
+        item.classList.add("placeholder-text");
+      }
+      list.appendChild(item);
+    });
+
+    if (placeholderItems.length) {
+      dayCard.querySelector("h3").classList.add("placeholder-text");
+      dayCard.querySelector(".routine-day-focus").classList.add("placeholder-text");
+    }
+
+    daysGrid.appendChild(dayCard);
+  }
+
+  function renderAction(viewMode) {
+    if (!resultActions) return;
+
+    const action = cloneTemplate(viewMode ? "routine-action-link-template" : "routine-action-button-template");
+    if (!action) return;
+
+    if (viewMode) {
+      action.href = "rutina.php";
+      action.textContent = ui.generateNew;
+    } else {
+      action.textContent = ui.generateAnother;
+      action.addEventListener("click", () => location.reload());
+    }
+
+    resultActions.appendChild(action);
+  }
+
+  function showPaywall() {
+    if (!paywallEl) return;
+
+    paywallEl.querySelector(".routine-lock-title").textContent = ui.unlockTitle;
+    paywallEl.querySelector(".routine-lock-body").textContent = ui.unlockBody;
+    paywallEl.querySelector(".routine-lock-register").textContent = ui.createAccount;
+    paywallEl.querySelector(".routine-lock-login").textContent = ui.haveAccount;
+    paywallEl.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function renderLockedPreview() {
+    const fakeDays = [1, 2, 3, 4, 5, 6].slice(0, selections.days || 3);
+    const placeholderItems = [
+      'Ejercicio bloqueado 1',
+      'Ejercicio bloqueado 2',
+      'Ejercicio bloqueado 3',
+      'Ejercicio bloqueado 4'
+    ];
+
+    resetResultState();
+    setResultHeader(
+      "🏋️",
+      lang === 'en' ? 'YOUR PERSONALISED PLAN' : 'TU PLAN PERSONALIZADO',
+      lang === 'en' ? 'Locked Routine Preview' : 'Vista previa bloqueada',
+      lang === 'en'
+        ? 'Create a free account to unlock your personalised training plan.'
+        : 'Crea una cuenta gratis para desbloquear tu plan de entrenamiento personalizado.',
+      true
+    );
+
+    [
+      ['--', lang === 'en' ? 'Intensity' : 'Intensidad', '--'],
+      ['--', lang === 'en' ? 'Warm-up' : 'Calentamiento', '--'],
+      ['--', lang === 'en' ? 'Rest between sets' : 'Descanso entre series', '--'],
+      ['--', lang === 'en' ? 'Days per week' : 'Días por semana', '--']
+    ].forEach(([icon, title, value]) => appendInfoCard(icon, title, value, true));
+
+    if (weeklyPlanTitle) {
+      weeklyPlanTitle.textContent = lang === 'en' ? 'Weekly Plan Preview' : 'Vista previa del plan semanal';
+      weeklyPlanTitle.classList.add("placeholder-text");
+    }
+
+    fakeDays.forEach((_, index) => {
+      appendDayCard(
+        {
+          day: `${lang === 'en' ? 'Day' : 'Día'} ${index + 1}`,
+          focus: lang === 'en' ? 'Locked session' : 'Sesion bloqueada',
+          exercises: []
+        },
+        placeholderItems
+      );
+    });
+
+    resultEl.style.filter = "blur(6px)";
+    resultEl.style.userSelect = "none";
+    resultEl.style.pointerEvents = "none";
+    showPaywall();
+  }
+
+  async function saveRoutineWithTemplates() {
     if (!resultEl.dataset.userId) return;
     try {
       const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
@@ -393,16 +572,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (res.status === 403) {
         const data = await res.json().catch(() => ({}));
-        const actionsEl = resultEl.querySelector('.routine-result-actions');
-        if (actionsEl && data.upgrade) {
-          const banner = document.createElement('div');
-          banner.className = 'routine-upgrade-banner';
-          banner.innerHTML = `
-            <p>${ui.notSaved}</p>
-            <p>${data.error || (lang === 'en' ? 'You need a plan to save routines.' : 'Necesitas un plan para guardar rutinas.')}</p>
-            <a href="planes.php" class="restart-btn" style="display:inline-block;margin-top:10px;">${ui.viewPlans}</a>
-          `;
-          actionsEl.prepend(banner);
+        if (resultActions && data.upgrade && !resultActions.querySelector('.routine-upgrade-banner')) {
+          const banner = cloneTemplate("routine-upgrade-banner-template");
+          if (banner) {
+            banner.querySelector('.routine-upgrade-lead').textContent = ui.notSaved.replace(/<[^>]+>/g, '');
+            banner.querySelector('.routine-upgrade-body').textContent =
+              data.error || (lang === 'en' ? 'You need a plan to save routines.' : 'Necesitas un plan para guardar rutinas.');
+            banner.querySelector('.routine-upgrade-link').textContent = ui.viewPlans;
+            resultActions.prepend(banner);
+          }
         }
       }
     } catch (e) {
@@ -410,7 +588,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function showResult(viewMode = false) {
+  function showResultWithTemplates(viewMode = false) {
     const routine = routines[selections.goal];
     if (!routine) return;
 
@@ -423,64 +601,7 @@ document.addEventListener("DOMContentLoaded", () => {
         bodyType: selections.bodyType,
         goal: selections.goal
       }));
-
-      const fakeDays = [1, 2, 3, 4, 5, 6].slice(0, selections.days || 3);
-      const fakeDaysHTML = fakeDays.map(() => `
-        <div class="routine-day">
-          <div class="routine-day-header">
-            <h3 class="placeholder-text">██████ ████</h3>
-            <span class="routine-day-focus placeholder-text">████████ ██████</span>
-          </div>
-          <ul>
-            <li class="placeholder-text">████████████ ██ ████ × ██</li>
-            <li class="placeholder-text">█████████ ██ × ██</li>
-            <li class="placeholder-text">████████████ ██ × ██</li>
-            <li class="placeholder-text">███████ ██████ × ██</li>
-          </ul>
-        </div>
-      `).join('');
-
-      resultEl.innerHTML = `
-        <div class="routine-result-header">
-          <div class="routine-result-icon">🏋️</div>
-          <h1 style="color:var(--accent)">${lang === 'en' ? 'YOUR PERSONALISED PLAN' : 'TU PLAN PERSONALIZADO'}</h1>
-          <h2 class="placeholder-text" style="font-size:2rem;font-weight:800;color:var(--text)">████████ ██████████</h2>
-          <p class="placeholder-text routine-description">████████████ ████ ██████ ████████ ██ ████████████ ██████ ████████████ ██ ████.</p>
-        </div>
-        <div class="routine-result-cards">
-          ${[1, 2, 3, 4].map(() => `
-            <div class="info-card">
-              <div class="info-card-icon">██</div>
-              <h4 class="placeholder-text">████████</h4>
-              <p class="placeholder-text">██████</p>
-            </div>
-          `).join('')}
-        </div>
-        <div class="routine-weekly-plan">
-          <h2 class="placeholder-text" style="font-size:1.6rem;font-weight:800;color:var(--text)">████ ██████████</h2>
-          <div class="routine-days-grid">${fakeDaysHTML}</div>
-        </div>
-      `;
-      resultEl.style.display = "block";
-      resultEl.style.filter = "blur(6px)";
-      resultEl.style.userSelect = "none";
-      resultEl.style.pointerEvents = "none";
-
-      document.body.style.overflow = "hidden";
-      const paywall = document.createElement("div");
-      paywall.className = "routine-paywall";
-      paywall.innerHTML = `
-        <div class="routine-lock-card">
-          <span class="routine-lock-emoji">🔒</span>
-          <h3>${ui.unlockTitle}</h3>
-          <p>${ui.unlockBody}</p>
-          <div class="routine-lock-btns">
-            <a href="registrar.php?return=rutina" class="lock-btn lock-btn--primary">${ui.createAccount}</a>
-            <a href="login.php?return=rutina"     class="lock-btn lock-btn--secondary">${ui.haveAccount}</a>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(paywall);
+      renderLockedPreview();
       return;
     }
 
@@ -488,80 +609,37 @@ document.addEventListener("DOMContentLoaded", () => {
     const advice = bodyAdvice[selections.bodyType] || bodyAdvice['average'];
     const split = routine.splits[selections.days] || routine.splits[3];
 
-    const daysHTML = split.map(day => `
-      <div class="routine-day ${day.exercises.length === 1 && day.exercises[0].toLowerCase().includes('rest') || day.exercises[0].toLowerCase().includes('descanso') ? 'rest-day' : ''}">
-        <div class="routine-day-header">
-          <h3>${day.day}</h3>
-          <span class="routine-day-focus">${day.focus}</span>
-        </div>
-        <ul>
-          ${day.exercises.map(ex => `<li>${ex}</li>`).join("")}
-        </ul>
-      </div>
-    `).join("");
+    resetResultState();
+    setResultHeader(routine.icon, ui.personalTitle, routine.name, routine.description);
+    appendInfoCard("⚡", ui.intensity, age.intensity);
+    appendInfoCard("🌡️", ui.warmup, age.warmup);
+    appendInfoCard("⏱️", ui.restBetween, age.rest);
+    appendInfoCard("📆", ui.daysPerWeek, String(selections.days));
+    appendNote(ui.ageNote(selections.age), age.note);
+    appendNote(ui.bodyAdviceTitle, advice);
 
-    const weeklyPlanHTML = `
-      <div class="routine-weekly-plan">
-        <h2>${ui.weeklyPlan(selections.days)}</h2>
-        <div class="routine-days-grid">${daysHTML}</div>
-      </div>
-      <div class="routine-result-actions">
-        ${viewMode
-        ? `<a class="restart-btn" href="rutina.php">${ui.generateNew}</a>`
-        : `<button class="restart-btn" onclick="location.reload()">${ui.generateAnother}</button>`
-      }
-      </div>`;
+    if (weeklyPlanTitle) {
+      weeklyPlanTitle.textContent = ui.weeklyPlan(selections.days);
+      weeklyPlanTitle.classList.remove("placeholder-text");
+    }
 
-    resultEl.innerHTML = `
-      <div class="routine-result-header">
-        <div class="routine-result-icon">${routine.icon}</div>
-        <h1>${ui.personalTitle}</h1>
-        <h2>${routine.name}</h2>
-        <p class="routine-description">${routine.description}</p>
-      </div>
-
-      <div class="routine-result-cards">
-        <div class="info-card">
-          <div class="info-card-icon">⚡</div>
-          <h4>${ui.intensity}</h4>
-          <p>${age.intensity}</p>
-        </div>
-        <div class="info-card">
-          <div class="info-card-icon">🌡️</div>
-          <h4>${ui.warmup}</h4>
-          <p>${age.warmup}</p>
-        </div>
-        <div class="info-card">
-          <div class="info-card-icon">⏱️</div>
-          <h4>${ui.restBetween}</h4>
-          <p>${age.rest}</p>
-        </div>
-        <div class="info-card">
-          <div class="info-card-icon">📆</div>
-          <h4>${ui.daysPerWeek}</h4>
-          <p>${selections.days}</p>
-        </div>
-      </div>
-
-      <div class="routine-result-notes">
-        <div class="result-note">
-          <strong>${ui.ageNote(selections.age)}</strong>
-          <span>${age.note}</span>
-        </div>
-        <div class="result-note">
-          <strong>${ui.bodyAdviceTitle}</strong>
-          <span>${advice}</span>
-        </div>
-      </div>
-
-      ${weeklyPlanHTML}
-    `;
-
-    resultEl.style.display = "block";
+    split.forEach((day) => appendDayCard(day));
+    renderAction(viewMode);
     mainEl.scrollIntoView({ behavior: "smooth", block: "start" });
 
-    if (!viewMode) saveRoutine();
+    if (!viewMode) {
+      saveRoutineWithTemplates();
+    }
   }
+
+  async function saveRoutine() {
+    return saveRoutineWithTemplates();
+  }
+
+  function showResult(viewMode = false) {
+    return showResultWithTemplates(viewMode);
+  }
+
 
   document.querySelectorAll(".routine-item a").forEach(link => {
     link.addEventListener("click", e => {

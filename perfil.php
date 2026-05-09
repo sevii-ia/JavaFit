@@ -41,6 +41,19 @@
                 <p><?= t('profile.email') ?></p>
                 <input type="email" name="correo" value="<?php echo htmlspecialchars($userData['correo'] ?? ''); ?>"
                     readonly>
+                <section class="email-verify-row" hidden>
+                    <p class="email-verify-text">
+                        Codigo enviado a <strong class="email-verify-address"></strong>
+                    </p>
+                    <input type="text" class="email-code-input" maxlength="6" inputmode="numeric" pattern="[0-9]{6}"
+                        placeholder="123456" autocomplete="one-time-code">
+                    <p class="email-code-error" hidden></p>
+                    <menu class="email-verify-actions">
+                        <button type="button" class="email-verify-btn">Confirmar</button>
+                        <button type="button" class="email-cancel-btn">Cancelar</button>
+                    </menu>
+                </section>
+                <p class="email-send-error" hidden></p>
                 <button type="button"><?= t('profile.edit') ?></button>
                 <button type="button" hidden><?= t('profile.save') ?></button>
                 <button type="button" hidden><?= t('profile.cancel') ?></button>
@@ -158,14 +171,12 @@
                 <button type="button" hidden data-cancel="foto_path"><?= t('profile.cancel') ?></button>
             </section>
 
-            <!-- CERRAR SESION -->
             <section>
                 <a href="assets/php/logout.php"><?= t('profile.logout') ?></a>
             </section>
 
         </article>
 
-        <!-- RUTINA GUARDADA -->
         <section class="profile-routine">
             <h2><?= t('profile.routine_h2') ?></h2>
             <?php if (isset($_GET['routine_deleted'])): ?>

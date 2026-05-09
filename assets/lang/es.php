@@ -52,7 +52,7 @@ return [
     'about.company.body' => 'En JavaFit somos cuatro jóvenes apasionados por el fitness y el bienestar físico. A través de nuestra experiencia y dedicación, te ayudamos a alcanzar tu mejor versión con rutinas personalizadas adaptadas a tus metas y estilo de vida. Creemos que con constancia, disciplina y el plan adecuado, cualquier objetivo físico es posible. Tu cambio empieza hoy.',
     'about.company.img_alt' => 'Foto de la empresa JavaFit',
     'about.hector.title' => 'Sobre Hector Giner',
-    'about.hector.sub' => 'Entrenador de fitness certificado y fundador',
+    'about.hector.sub' => 'Entrenador de fitness certificado',
     'about.hector.body1' => 'Conoce a nuestro entrenador principal, un verdadero arquitecto de la transformación física y mental. Con años de experiencia y certificaciones de prestigio, no solo te guiará a través de rutinas, sino que diseñará un camino personalizado basado en ciencia y resultados. Su enfoque integral garantiza que cada sesión te acerque a tus metas, abordando desde la técnica correcta hasta la nutrición y el mindset de campeón que necesitas para triunfar.',
     'about.hector.body2' => 'La Promesa de la Transformación. Más que un instructor, es tu socio en el viaje hacia tu mejor versión. Entiende que la consistencia es clave, por eso su motivación va más allá del gimnasio. Te proporcionará las herramientas, la confianza y la responsabilidad necesaria para romper barreras. Prepárate para no solo cambiar tu cuerpo, sino para despertar una fuerza interior que no sabías que tenías. Con su guía, tu potencial se convertirá en realidad.',
     'about.hector.img_alt' => 'Foto de Hector Giner',
@@ -268,6 +268,7 @@ return [
     'changepw.new_pw' => 'Nueva Contraseña',
     'changepw.confirm_pw' => 'Confirmar Contraseña',
     'changepw.btn' => 'Cambiar Contraseña',
+    'changepw.remembered' => '¿Quieres volver a tu perfil? <a href="perfil.php">Volver al perfil</a>',
 
     // ── Página de recuperación de contraseña ─────────────────────────
     'forgotpw.title' => 'Recuperar Contraseña - JavaFit',

@@ -4,33 +4,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const showLabel = window.UI_LABELS?.showPw ?? "Show password";
     const hideLabel = window.UI_LABELS?.hidePw ?? "Hide password";
 
-    const passwordFields = [
-        "password",
-        "new-password",
-        "confirm-password"
-    ];
-
-    passwordFields.forEach(name => {
-        const input = document.querySelector(`[name="${name}"]`);
+    document.querySelectorAll(".show-pw-btn").forEach((toggle) => {
+        const inputId = toggle.getAttribute("data-target");
+        const input = inputId ? document.getElementById(inputId) : null;
         if (!input) return;
 
-        const wrapper = document.createElement("div");
-        wrapper.className = "pw-field-wrapper";
+        const syncToggleLabel = () => {
+            const isHidden = input.type === "password";
+            toggle.textContent = isHidden ? showLabel : hideLabel;
+            toggle.setAttribute("aria-pressed", String(!isHidden));
+        };
 
-        input.parentNode.insertBefore(wrapper, input);
-        wrapper.appendChild(input);
-
-        const toggle = document.createElement("button");
-        toggle.type = "button";
-        toggle.textContent = showLabel;
-        toggle.className = "show-pw-btn";
-
-        wrapper.appendChild(toggle);
+        syncToggleLabel();
 
         toggle.addEventListener("click", () => {
-            const isHidden = input.type === "password";
-            input.type = isHidden ? "text" : "password";
-            toggle.textContent = isHidden ? hideLabel : showLabel;
+            input.type = input.type === "password" ? "text" : "password";
+            syncToggleLabel();
         });
     });
 });

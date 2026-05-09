@@ -26,9 +26,9 @@ main::before {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 18% 22%, rgba(34, 197, 94, 0.12), transparent 28%),
-        radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.10), transparent 24%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+        radial-gradient(circle at 18% 22%, #22c55e1f, transparent 28%),
+        radial-gradient(circle at 82% 18%, #3b82f61a, transparent 24%),
+        linear-gradient(180deg, #ffffff05, transparent 45%);
     pointer-events: none;
 }
 
@@ -40,13 +40,17 @@ main>* {
 .cuerpo-header {
     text-align: center;
     margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
 }
 
 .cuerpo-header h1 {
     font-size: clamp(1.6rem, 3vw, 2.2rem);
     font-weight: 800;
     color: var(--text);
-    margin-bottom: 8px;
+    margin-bottom: 0;
     transition: color 0.25s ease;
 }
 
@@ -54,21 +58,20 @@ main>* {
     font-size: 0.9rem;
     color: var(--text-faint);
     font-weight: 500;
+    margin: 0;
     transition: color 0.25s ease;
 }
 
 .cuerpo-layout {
     display: flex;
-    gap: 32px;
-    align-items: flex-start;
     justify-content: center;
-    max-width: 1100px;
+    max-width: 860px;
     margin: 0 auto;
 }
 
 .cuerpo-map-wrap {
-    flex: 1 1 auto;
-    min-width: 0;
+    width: 100%;
+    max-width: 760px;
 }
 
 .image-map-wrapper {
@@ -96,69 +99,16 @@ main>* {
     border-radius: 12px;
 }
 
-.cuerpo-info {
-    flex: 0 0 220px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    position: sticky;
-    top: 88px;
-}
-
-.cuerpo-info-idle {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    text-align: center;
-    transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-.cuerpo-info-idle p {
-    font-size: 0.82rem;
-    color: var(--text-disabled);
-    line-height: 1.6;
-    margin: 0;
-    transition: color 0.25s ease;
-}
-
-.cuerpo-info-active {
-    background: var(--card-bg);
-    border: 1px solid #6366f1;
-    border-radius: 14px;
-    padding: 24px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    transition: background-color 0.25s ease;
-}
-
-.cuerpo-muscle-label {
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: #6366f1;
-}
-
-.cuerpo-muscle-name {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.3;
-    transition: color 0.25s ease;
-}
-
 .cuerpo-toggle {
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 14px 16px;
     transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.cuerpo-toggle--header {
+    margin-top: 4px;
 }
 
 .cuerpo-toggle-label {
@@ -194,7 +144,7 @@ main>* {
     z-index: 9000;
     white-space: nowrap;
     border: 1px solid var(--border-subtle);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 16px #00000066;
     transform: translate(12px, -50%);
 }
 
@@ -204,31 +154,12 @@ main>* {
     }
 
     .cuerpo-layout {
-        flex-direction: column;
-        align-items: center;
+        width: 100%;
     }
 
     .cuerpo-map-wrap {
         width: 100%;
         max-width: 640px;
-    }
-
-    .cuerpo-info {
-        position: static;
-        flex-direction: row;
-        flex: 0 0 auto;
-        width: 100%;
-        max-width: 640px;
-        flex-wrap: wrap;
-    }
-
-    .cuerpo-info-idle,
-    .cuerpo-info-active {
-        flex: 1 1 200px;
-    }
-
-    .cuerpo-toggle {
-        flex: 1 1 100%;
     }
 }
 
@@ -239,9 +170,5 @@ main>* {
 
     .cuerpo-header h1 {
         font-size: 1.4rem;
-    }
-
-    .cuerpo-info {
-        flex-direction: column;
     }
 }
