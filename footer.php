@@ -4,9 +4,9 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
 }
 ?>
 
-<link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/footer.css')) ?>">
-<link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/chatbot.css')) ?>">
-<link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/cookie-banner.css')) ?>">
+<link rel="stylesheet" href="assets/css/footer.css">
+<link rel="stylesheet" href="assets/css/chatbot.css">
+<link rel="stylesheet" href="assets/css/cookie-banner.css">
 
 <footer>
   <article>
@@ -14,6 +14,7 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
       <h2><?= t('footer.contact.title') ?></h2>
       <p><?= t('footer.contact.intro') ?></p>
       <form action="<?= htmlspecialchars(appUrl('assets/php/contactanos.php')) ?>" method="post" class="contactForm">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
         <label for="first-name"><?= t('footer.contact.name') ?></label>
         <input type="text" id="first-name" name="first-name" placeholder="<?= t('footer.contact.name') ?>" required>
         <label for="last-name"><?= t('footer.contact.lastname') ?></label>
@@ -26,7 +27,7 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
       </form>
       <p class="response"></p>
     </section>
-    <script src="<?= htmlspecialchars(appUrl('assets/js/contactanos.js')) ?>"></script>
+    <script src="assets/js/contactanos.js"></script>
   </article>
   <article>
     <section>
@@ -132,6 +133,7 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
     </section>
 
     <form autocomplete="off">
+      <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
       <input type="text" class="chat-input" placeholder="<?= t('chat.placeholder') ?>" maxlength="500"
         aria-label="<?= t('chat.placeholder') ?>">
       <button type="submit" class="chat-send" aria-label="<?= t('chat.send') ?>">
@@ -146,7 +148,7 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
 </aside>
 
 
-<script src="<?= htmlspecialchars(appUrl('assets/js/chatbot.js')) ?>"></script>
+<script src="assets/js/chatbot.js"></script>
 
 <section id="cookie-banner" aria-label="Cookie consent">
   <p>
@@ -159,4 +161,4 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
   </menu>
 </section>
 
-<script src="<?= htmlspecialchars(appUrl('assets/js/cookie-banner.js')) ?>"></script>
+<script src="assets/js/cookie-banner.js"></script>

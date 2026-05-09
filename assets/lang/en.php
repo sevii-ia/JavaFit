@@ -216,6 +216,7 @@ return [
     'login.password' => 'Password',
     'login.btn' => 'Log In',
     'login.err_credentials' => 'Error: Incorrect email or password.',
+    'login.err_rate_limit' => 'You have exceeded the number of attempts. Please wait a few minutes and try again.',
     'login.forgot' => 'Forgot your password? <a href="forgotpassword.php">Recover it here</a>',
     'login.no_account' => "Don't have an account? <a href=\"registrar.php:return\">Sign up here</a>",
     'login.pw_changed' => 'Password changed successfully. You can now log in.',

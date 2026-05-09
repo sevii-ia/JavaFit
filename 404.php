@@ -16,8 +16,8 @@ http_response_code(404);
     <meta name="author" content="Vsevolod Zyabkin">
 
     <?php include 'assets/php/favicon.php'; ?>
-    <link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/reset.css')) ?>">
-    <link rel="stylesheet" href="<?= htmlspecialchars(appUrl('assets/css/404.css')) ?>">
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/404.css">
 </head>
 
 <body>

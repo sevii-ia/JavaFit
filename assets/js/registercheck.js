@@ -19,9 +19,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (inputDate > currentDate) {
             fechaNacimientoInput.setCustomValidity('La fecha no puede ser en el futuro.');
         } else if (inputDate > maxDate) {
-            fechaNacimientoInput.setCustomValidity('Debes tener al menos 14 años.');
+            fechaNacimientoInput.setCustomValidity('Debes tener al menos 14 anos.');
         } else if (inputDate < minDate) {
-            fechaNacimientoInput.setCustomValidity('La edad máxima permitida es 120 años.');
+            fechaNacimientoInput.setCustomValidity('La edad maxima permitida es 120 anos.');
         } else {
             fechaNacimientoInput.setCustomValidity('');
         }
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     alturaInput.addEventListener('input', () => {
         const altura = parseFloat(alturaInput.value);
         if (altura < 50 || altura > 300) {
-            alturaInput.setCustomValidity('La altura debe estar entre 50 y 300 centímetros.');
+            alturaInput.setCustomValidity('La altura debe estar entre 50 y 300 centimetros.');
         } else {
             alturaInput.setCustomValidity('');
         }
@@ -38,8 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     pesoInput.addEventListener('input', () => {
         const peso = parseFloat(pesoInput.value);
-        if (peso < 30 || peso > 650) {
-            pesoInput.setCustomValidity('El peso debe estar entre 30 y 650 kilogramos.');
+        if (peso < 30 || peso > 500) {
+            pesoInput.setCustomValidity('El peso debe estar entre 30 y 500 kilogramos.');
         } else {
             pesoInput.setCustomValidity('');
         }

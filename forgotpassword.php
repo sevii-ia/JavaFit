@@ -39,6 +39,8 @@ require_once 'assets/php/connection.php';
 
                 <section class="forgot-card">
                     <form id="changePasswordForm" class="auth-form">
+                        <input type="hidden" name="csrf_token"
+                            value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
                         <p class="field">
                             <input type="email" id="correo" name="correo" placeholder=" " required autocomplete="email">
                             <label for="correo"><?= t('forgotpw.email') ?></label>

@@ -67,6 +67,8 @@
                             <p class="auth-success"><?= t('login.pw_changed') ?></p>
                         <?php elseif ($error === 'invalid_credentials'): ?>
                             <p class="auth-error"><?= t('login.err_credentials') ?></p>
+                        <?php elseif ($error === 'too_many_attempts'): ?>
+                            <p class="auth-error"><?= t('login.err_rate_limit') ?></p>
                         <?php elseif ($error === 'google_auth'): ?>
                             <p class="auth-error"><?= t('auth.google_error') ?></p>
                         <?php elseif ($error === 'google_unavailable'): ?>

@@ -216,6 +216,7 @@ return [
     'login.password' => 'Contraseña',
     'login.btn' => 'Iniciar Sesión',
     'login.err_credentials' => 'Error: Email o contraseña incorrectos.',
+    'login.err_rate_limit' => 'Has superado el número de intentos. Espera unos minutos y vuelve a intentarlo.',
     'login.forgot' => '¿Olvidaste tu contraseña? <a href="forgotpassword.php">Recupérala aquí</a>',
     'login.no_account' => '¿No tienes una cuenta? <a href="registrar.php:return">Regístrate aquí</a>',
     'login.pw_changed' => 'Contraseña cambiada correctamente. Ya puedes iniciar sesión.',
