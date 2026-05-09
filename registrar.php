@@ -106,12 +106,12 @@
                             <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required>
                         </p>
                         <p class="field">
-                            <input type="number" id="altura" name="altura" step="0.1" min="1" max="300" placeholder=" "
+                            <input type="number" id="altura" name="altura" step="0.1" min="50" max="300" placeholder=" "
                                 required>
                             <label for="altura"><?= t('register.height') ?></label>
                         </p>
                         <p class="field">
-                            <input type="number" id="peso" name="peso" step="0.1" min="1" max="500" placeholder=" "
+                            <input type="number" id="peso" name="peso" step="0.1" min="30" max="500" placeholder=" "
                                 required>
                             <label for="peso"><?= t('register.weight') ?></label>
                         </p>

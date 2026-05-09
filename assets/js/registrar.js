@@ -11,13 +11,13 @@
     const verifyBtn = document.getElementById('verify-submit');
     const verifyErr = document.getElementById('verify-error');
     const backBtn = document.getElementById('verify-back');
+    let registrationFlowToken = '';
 
-    // Paso 1: enviar datos del formulario, recibir código de verificación por email
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         registerErr.style.display = 'none';
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando…';
+        submitBtn.textContent = 'Enviando...';
 
         try {
             const fd = new FormData(form);
@@ -30,11 +30,12 @@
             const data = await res.json();
 
             if (data.success) {
+                registrationFlowToken = data.flow_token || '';
                 form.hidden = true;
                 verifyPanel.hidden = false;
                 verifyInfo.innerHTML =
-                    'Hemos enviado un código de 6 dígitos a <strong>' +
-                    data.email + '</strong>. Introdúcelo para completar tu registro.';
+                    'Hemos enviado un codigo de 6 digitos a <strong>' +
+                    data.email + '</strong>. Introducelo para completar tu registro.';
                 codeInput.focus();
             } else {
                 registerErr.textContent = data.error || 'Error desconocido';
@@ -43,23 +44,23 @@
                 submitBtn.textContent = 'Registrar';
             }
         } catch {
-            registerErr.textContent = 'Error de conexión. Inténtalo de nuevo.';
+            registerErr.textContent = 'Error de conexion. Intentalo de nuevo.';
             registerErr.style.display = 'block';
             submitBtn.disabled = false;
             submitBtn.textContent = 'Registrar';
         }
     });
 
-    // Paso 2: verificar el código
     verifyBtn.addEventListener('click', async () => {
         verifyErr.style.display = 'none';
         verifyBtn.disabled = true;
-        verifyBtn.textContent = 'Verificando…';
+        verifyBtn.textContent = 'Verificando...';
 
         try {
             const fd = new FormData();
             fd.append('type', 'registro');
             fd.append('codigo', codeInput.value.trim());
+            fd.append('flow_token', registrationFlowToken);
             fd.append('csrf_token', csrfToken);
             const res = await fetch('assets/php/verificar_codigo.php', {
                 method: 'POST',
@@ -70,10 +71,10 @@
             if (data.success) {
                 window.location.href = data.redirect;
             } else {
-                verifyErr.textContent = data.error || 'Código incorrecto';
+                verifyErr.textContent = data.error || 'Codigo incorrecto';
                 verifyErr.style.display = 'block';
                 if (data.expired) {
-                    // Codigo expirado — mostrar formulario de nuevo
+                    registrationFlowToken = '';
                     verifyPanel.hidden = true;
                     form.hidden = false;
                 }
@@ -81,7 +82,7 @@
                 verifyBtn.textContent = 'Verificar';
             }
         } catch {
-            verifyErr.textContent = 'Error de conexión. Inténtalo de nuevo.';
+            verifyErr.textContent = 'Error de conexion. Intentalo de nuevo.';
             verifyErr.style.display = 'block';
             verifyBtn.disabled = false;
             verifyBtn.textContent = 'Verificar';
@@ -89,12 +90,15 @@
     });
 
     codeInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') verifyBtn.click();
+        if (e.key === 'Enter') {
+            verifyBtn.click();
+        }
     });
 
     backBtn.addEventListener('click', () => {
         verifyPanel.hidden = true;
         form.hidden = false;
+        registrationFlowToken = '';
         submitBtn.disabled = false;
         submitBtn.textContent = 'Registrar';
     });

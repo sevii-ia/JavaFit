@@ -1,6 +1,7 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 require_once __DIR__ . '/connection.php';
+$conn = appDbConnection();
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
@@ -71,15 +72,13 @@ if ($stmt) {
     $routineLimit = ($activePlan && $activePlan['max_rutinas'] !== null) ? (int) $activePlan['max_rutinas'] : null;
 }
 try {
-    $col = $conn->query("SHOW COLUMNS FROM rutinas LIKE 'edad'");
-    if ($col && $col->num_rows === 0) {
-        $conn->query("ALTER TABLE rutinas ADD COLUMN edad VARCHAR(10) NULL");
-    }
+    $edadSelect = appRutinasHasEdadColumn($conn) ? 'r.edad' : "NULL AS edad";
     $stmt = $conn->prepare("
-        SELECT r.id_rutina, r.edad, r.actualizado_en,
+        SELECT r.id_rutina, {$edadSelect}, r.actualizado_en,
                tc.nombre AS tipo_cuerpo,
                o.nombre  AS meta,
                u.genero,
+               u.fecha_nacimiento,
                (SELECT COUNT(*) FROM rutina_dias rd WHERE rd.id_rutina = r.id_rutina) AS num_dias
         FROM rutinas r
         JOIN tipos_cuerpo tc ON tc.id_tipo_cuerpo = r.id_tipo_cuerpo
@@ -94,6 +93,18 @@ try {
         $stmt->execute();
         $result = $stmt->get_result();
         while ($row = $result->fetch_assoc()) {
+            if (empty($row['edad']) && !empty($row['fecha_nacimiento'])) {
+                $age = (new DateTime())->diff(new DateTime($row['fecha_nacimiento']))->y;
+                if ($age < 30) {
+                    $row['edad'] = '18-29';
+                } elseif ($age < 40) {
+                    $row['edad'] = '30-39';
+                } elseif ($age < 50) {
+                    $row['edad'] = '40-49';
+                } else {
+                    $row['edad'] = '50+';
+                }
+            }
             $rutinas[] = $row;
         }
         $rutina = $rutinas[0] ?? null;

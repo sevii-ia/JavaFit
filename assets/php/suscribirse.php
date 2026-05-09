@@ -2,6 +2,9 @@
 /* Author: Vsevolod Zyabkin */
 require __DIR__ . '/connection.php';
 require_once __DIR__ . '/../../vendor/autoload.php';
+require_once __DIR__ . '/stripe_utils.php';
+
+$conn = appDbConnection();
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: ../../planes.php');
@@ -18,45 +21,50 @@ verifyCsrf();
 $idPlan = (int) ($_POST['id_plan'] ?? 0);
 $userId = (int) $_SESSION['user_id'];
 
-// Verificar que el plan existe y tiene un price_id válido
 $stmt = $conn->prepare("SELECT id_plan, nombre, stripe_price_id FROM planes WHERE id_plan = ?");
 $stmt->bind_param('i', $idPlan);
 $stmt->execute();
 $plan = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
-if (!$plan || !$plan['stripe_price_id']) {
+if (!$plan || empty($plan['stripe_price_id'])) {
     header('Location: ../../planes.php?error=plan_invalido');
     exit();
 }
 
-\Stripe\Stripe::setApiKey($_ENV['STRIPE_SECRET_KEY']);
-
 try {
-    $base = (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] .
-        rtrim(dirname(dirname(dirname($_SERVER['SCRIPT_NAME']))), '/');
-
-    $session = \Stripe\Checkout\Session::create([
+    $session = stripeClient()->checkout->sessions->create([
         'payment_method_types' => ['card'],
         'mode' => 'subscription',
         'line_items' => [
             [
                 'price' => $plan['stripe_price_id'],
                 'quantity' => 1,
-            ]
+            ],
         ],
+        'client_reference_id' => (string) $userId,
         'metadata' => [
-            'user_id' => $userId,
-            'id_plan' => $idPlan,
+            'user_id' => (string) $userId,
+            'id_plan' => (string) $idPlan,
         ],
-        'success_url' => $base . '/assets/php/stripe_success.php?session_id={CHECKOUT_SESSION_ID}',
-        'cancel_url' => $base . '/planes.php?error=cancelado',
+        'success_url' => appAbsoluteUrl('assets/php/stripe_success.php') . '?session_id={CHECKOUT_SESSION_ID}',
+        'cancel_url' => appAbsoluteUrl('planes.php') . '?error=cancelado',
     ]);
 
-    header('Location: ' . $session->url);
-    exit();
+    $checkoutUrl = stripeStringField($session, 'url');
+    if ($checkoutUrl === '') {
+        header('Location: ../../planes.php?error=stripe');
+        exit();
+    }
 
-} catch (\Exception $e) {
+    header('Location: ' . $checkoutUrl);
+    exit();
+} catch (Throwable $e) {
+    appLog('stripe', 'Stripe checkout session creation failed', [
+        'user_id' => $userId,
+        'id_plan' => $idPlan,
+        'error' => $e->getMessage(),
+    ]);
     header('Location: ../../planes.php?error=stripe');
     exit();
 }

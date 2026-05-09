@@ -81,7 +81,7 @@
         history.map(m => ({ role: m.role, content: m.content }))
       ));
 
-      const csrfToken = document.querySelector('input[name="csrf_token"]')?.value ||
+      const csrfToken = form.querySelector('input[name="csrf_token"]')?.value ||
         document.querySelector('meta[name="csrf-token"]')?.content;
       if (csrfToken) {
         fd.append('csrf_token', csrfToken);

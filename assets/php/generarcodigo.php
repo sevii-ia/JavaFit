@@ -1,8 +1,10 @@
 <?php
 /* Author: Vsevolod Zyabkin */
 try {
-    require_once 'connection.php';
-    require_once 'enviarcorreos.php';
+    require_once __DIR__ . '/connection.php';
+    require_once __DIR__ . '/enviarcorreos.php';
+    require_once __DIR__ . '/pending_registration_utils.php';
+    $conn = appDbConnection();
 } catch (Throwable $e) {
     appLog('error', 'generarcodigo bootstrap error', [
         'error' => $e->getMessage(),
@@ -27,12 +29,32 @@ try {
 }
 exit;
 
+function clearGeneratedCodeAttempts(string $type, string $scope): void
+{
+    $_SESSION['verification_attempts'] ??= [];
+    $key = hash('sha256', $type . '|' . $scope);
+    unset($_SESSION['verification_attempts'][$key]);
+}
+
+function registrationBirthdateIsValid(string $date): bool
+{
+    if ($date === '') {
+        return false;
+    }
+
+    $today = date('Y-m-d');
+    $minDate = date('Y-m-d', strtotime('-120 years'));
+    $maxDate = date('Y-m-d', strtotime('-14 years'));
+
+    return $date >= $minDate && $date <= $maxDate && $date <= $today;
+}
+
 function mainFlow(): void
 {
     global $conn;
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        echo htmlspecialchars('Método de solicitud no permitido.');
+        echo htmlspecialchars('Metodo de solicitud no permitido.');
         exit();
     }
 
@@ -40,9 +62,9 @@ function mainFlow(): void
 
     $type = $_POST['type'] ?? 'password_reset';
 
-    // Valida el formulario completo de registro, guarda datos en sesión, envía código.
     if ($type === 'registro') {
         header('Content-Type: application/json');
+        pruneStaleRegistrationTempUploads();
 
         $correo = trim($_POST['correo'] ?? '');
         $password = $_POST['password'] ?? '';
@@ -57,10 +79,9 @@ function mainFlow(): void
         $newsletter = isset($_POST['quiere_newsletter']) ? 1 : 0;
         $returnTo = (($_POST['return'] ?? '') === 'rutina') ? 'rutina' : '';
 
-        $allowedGeneros = ['Masculino', 'Femenino', 'Otro'];
-        if (!in_array($genero, $allowedGeneros, true)) {
+        if (!in_array($genero, ['Masculino', 'Femenino', 'Otro'], true)) {
             http_response_code(400);
-            echo json_encode(['error' => 'Género no válido']);
+            echo json_encode(['error' => 'Genero no valido']);
             exit();
         }
 
@@ -69,31 +90,40 @@ function mainFlow(): void
             echo json_encode(['error' => 'Todos los campos son obligatorios']);
             exit();
         }
+
         if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
             http_response_code(400);
-            echo json_encode(['error' => 'Email no válido']);
+            echo json_encode(['error' => 'Email no valido']);
             exit();
         }
+
+        if (mb_strlen($password) < 8) {
+            http_response_code(400);
+            echo json_encode(['error' => 'La contrasena debe tener al menos 8 caracteres']);
+            exit();
+        }
+
         if ($password !== $confirmPassword) {
             http_response_code(400);
-            echo json_encode(['error' => 'Las contraseñas no coinciden']);
+            echo json_encode(['error' => 'Las contrasenas no coinciden']);
             exit();
         }
-        $today = date('Y-m-d');
-        $minAge = date('Y-m-d', strtotime('-120 years'));
-        if ($fechaNac > $today || $fechaNac < $minAge) {
+
+        if (!registrationBirthdateIsValid($fechaNac)) {
             http_response_code(400);
-            echo json_encode(['error' => 'Fecha de nacimiento no válida']);
+            echo json_encode(['error' => 'Fecha de nacimiento no valida']);
             exit();
         }
-        if ($altura <= 0 || $altura > 300) {
+
+        if ($altura < 50 || $altura > 300) {
             http_response_code(400);
-            echo json_encode(['error' => 'Altura no válida (entre 1 y 300 cm)']);
+            echo json_encode(['error' => 'La altura debe estar entre 50 y 300 cm']);
             exit();
         }
-        if ($peso <= 0 || $peso > 200) {
+
+        if ($peso < 30 || $peso > 500) {
             http_response_code(400);
-            echo json_encode(['error' => 'Peso no válido (entre 1 y 200 kg)']);
+            echo json_encode(['error' => 'El peso debe estar entre 30 y 500 kg']);
             exit();
         }
 
@@ -103,13 +133,13 @@ function mainFlow(): void
         $stmt->store_result();
         $exists = $stmt->num_rows > 0;
         $stmt->close();
+
         if ($exists) {
             http_response_code(409);
             echo json_encode(['error' => 'Ya existe una cuenta con este email']);
             exit();
         }
 
-        // Mover la foto a una carpeta temporal para luego moverla a su ubicación definitiva al confirmar el código. Esto evita tener archivos huérfanos si el usuario no completa el registro.
         $tempPhotoName = null;
         if (isset($_FILES['foto_path']) && $_FILES['foto_path']['error'] === UPLOAD_ERR_OK) {
             $allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
@@ -117,10 +147,13 @@ function mainFlow(): void
             $finfo = new finfo(FILEINFO_MIME_TYPE);
             $mimeType = $finfo->file($_FILES['foto_path']['tmp_name']);
             $ext = strtolower(pathinfo($_FILES['foto_path']['name'], PATHINFO_EXTENSION));
+
             if (in_array($mimeType, $allowedMimes, true) && in_array($ext, $allowedExts, true)) {
-                $tmpDir = __DIR__ . '/../../assets/uploads/tmp/';
-                if (!is_dir($tmpDir))
+                $tmpDir = registrationTempUploadsDir();
+                if (!is_dir($tmpDir)) {
                     mkdir($tmpDir, 0755, true);
+                }
+
                 $tmpName = bin2hex(random_bytes(16)) . '.' . $ext;
                 if (move_uploaded_file($_FILES['foto_path']['tmp_name'], "{$tmpDir}{$tmpName}")) {
                     $tempPhotoName = $tmpName;
@@ -128,8 +161,14 @@ function mainFlow(): void
             }
         }
 
+        $previousPending = $_SESSION['pending_registration']['foto_tmp'] ?? null;
+        if ($previousPending && $previousPending !== $tempPhotoName) {
+            deleteRegistrationTempUpload((string) $previousPending);
+        }
+
         $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         $expires = time() + 600;
+        $flowToken = bin2hex(random_bytes(16));
 
         $_SESSION['pending_registration'] = [
             'correo' => $correo,
@@ -146,29 +185,30 @@ function mainFlow(): void
             'return' => $returnTo,
             'code' => $code,
             'expires' => $expires,
+            'flow_token' => $flowToken,
         ];
+        clearGeneratedCodeAttempts('registro', $correo);
 
         $intro = 'Hola, <strong>' . htmlspecialchars($nombre) . '</strong>. '
-            . 'Usa el código de abajo para completar tu registro en JavaFit.';
+            . 'Usa el codigo de abajo para completar tu registro en JavaFit.';
         $body = codigoEmailHtml(
             $code,
             $intro,
-            'Este código expira en 10 minutos. Si no lo usas a tiempo, vuelve a completar el formulario.',
+            'Este codigo expira en 10 minutos. Si no lo usas a tiempo, vuelve a completar el formulario.',
             'Si no intentaste registrarte en JavaFit, ignora este mensaje.'
         );
         sendMail(
             $correo,
             $_ENV['MAIL_USER'],
             $_ENV['MAIL_FROM_NAME'],
-            'Confirma tu registro — JavaFit',
+            'Confirma tu registro - JavaFit',
             $body
         );
 
-        echo json_encode(['success' => true, 'email' => $correo]);
+        echo json_encode(['success' => true, 'email' => $correo, 'flow_token' => $flowToken]);
         exit();
     }
 
-    // Valida el nuevo email, guarda datos en sesión, envía código para confirmar cambio de email.
     if ($type === 'email_change') {
         header('Content-Type: application/json');
 
@@ -181,7 +221,7 @@ function mainFlow(): void
         $nuevoEmail = trim($_POST['nuevo_email'] ?? '');
         if (!$nuevoEmail || !filter_var($nuevoEmail, FILTER_VALIDATE_EMAIL)) {
             http_response_code(400);
-            echo json_encode(['error' => 'Email no válido']);
+            echo json_encode(['error' => 'Email no valido']);
             exit();
         }
 
@@ -191,9 +231,10 @@ function mainFlow(): void
         $stmt->store_result();
         $exists = $stmt->num_rows > 0;
         $stmt->close();
+
         if ($exists) {
             http_response_code(409);
-            echo json_encode(['error' => 'Este email ya está en uso por otra cuenta']);
+            echo json_encode(['error' => 'Este email ya esta en uso por otra cuenta']);
             exit();
         }
 
@@ -206,39 +247,40 @@ function mainFlow(): void
 
         $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         $expires = time() + 600;
+        $flowToken = bin2hex(random_bytes(16));
 
         $_SESSION['pending_email_change'] = [
             'user_id' => (int) $_SESSION['user_id'],
             'nuevo_email' => $nuevoEmail,
             'code' => $code,
             'expires' => $expires,
+            'flow_token' => $flowToken,
         ];
+        clearGeneratedCodeAttempts('email_change', $nuevoEmail);
 
         $intro = 'Hola' . ($nombre ? ', <strong>' . htmlspecialchars($nombre) . '</strong>' : '') . '. '
-            . 'Usa este código para confirmar el cambio de email de tu cuenta JavaFit a '
+            . 'Usa este codigo para confirmar el cambio de email de tu cuenta JavaFit a '
             . '<strong>' . htmlspecialchars($nuevoEmail) . '</strong>.';
         $body = codigoEmailHtml(
             $code,
             $intro,
-            'Este código expira en 10 minutos.',
-            'Si no solicitaste este cambio, ignora este mensaje. Tu email actual no cambiará.'
+            'Este codigo expira en 10 minutos.',
+            'Si no solicitaste este cambio, ignora este mensaje. Tu email actual no cambiara.'
         );
         sendMail(
             $nuevoEmail,
             $_ENV['MAIL_USER'],
             $_ENV['MAIL_FROM_NAME'],
-            'Confirma tu nuevo email — JavaFit',
+            'Confirma tu nuevo email - JavaFit',
             $body
         );
 
-        echo json_encode(['success' => true]);
+        echo json_encode(['success' => true, 'flow_token' => $flowToken]);
         exit();
     }
 
-    // Valida el email, verifica si ya hay un código válido, genera nuevo código, guarda en BD, envía email.
     $email = trim($_POST['correo'] ?? '');
-
-    if (empty($email)) {
+    if ($email === '') {
         echo htmlspecialchars('El correo es obligatorio.');
         exit();
     }
@@ -255,7 +297,7 @@ function mainFlow(): void
     }
 
     if ($row && $row['codigo_expiracion'] && time() <= strtotime($row['codigo_expiracion'])) {
-        echo htmlspecialchars('Ya existe un código válido. Por favor, revisa tu correo.');
+        echo htmlspecialchars('Ya existe un codigo valido. Por favor, revisa tu correo.');
         exit();
     }
 
@@ -266,36 +308,48 @@ function mainFlow(): void
         $candidate = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         $stmt = $conn->prepare('UPDATE usuarios SET codigo = ?, codigo_expiracion = ? WHERE correo = ? AND bloqueado = 0');
         $stmt->bind_param('sss', $candidate, $expiration, $email);
+
         try {
             $stmt->execute();
             $code = $candidate;
+            clearGeneratedCodeAttempts('password_reset', $email);
             break;
         } catch (mysqli_sql_exception $e) {
             $stmt->close();
+            appLog('auth', 'Password reset code generation retry', [
+                'email' => $email,
+                'attempt' => $attempt + 1,
+                'error' => $e->getMessage(),
+            ]);
         }
     }
 
     if ($code === null) {
-        $message = "Hubo un error al generar el código. Inténtalo de nuevo más tarde.";
-        echo htmlspecialchars($message);
+        appLog('auth', 'Password reset code generation failed after retries', [
+            'email' => $email,
+        ]);
+        http_response_code(503);
+        echo htmlspecialchars('Hubo un error al generar el codigo. Intentalo de nuevo mas tarde.');
         exit();
     }
 
     $body = codigoEmailHtml(
         $code,
-        'Usa el siguiente código para restablecer tu contraseña.',
-        'Este código expira en 5 minutos. Si no lo usas a tiempo, solicita uno nuevo.',
-        'Si no solicitaste este código, alguien podría estar intentando acceder a tu cuenta. No compartas este código con nadie.'
+        'Usa el siguiente codigo para restablecer tu contrasena.',
+        'Este codigo expira en 5 minutos. Si no lo usas a tiempo, solicita uno nuevo.',
+        'Si no solicitaste este codigo, alguien podria estar intentando acceder a tu cuenta. No compartas este codigo con nadie.'
     );
     $sent = sendMail(
         $email,
         $_ENV['MAIL_USER'],
         $_ENV['MAIL_FROM_NAME'],
-        'Tu código de verificación — JavaFit',
+        'Tu codigo de verificacion - JavaFit',
         $body
     );
-    $message = ($sent === true) ? "Correo enviado correctamente a $email" : "SMTP Error: " . $sent;
+    $message = ($sent === true) ? "Correo enviado correctamente a $email" : 'SMTP Error: ' . $sent;
 
-    $stmt->close();
+    if (isset($stmt) && $stmt instanceof mysqli_stmt) {
+        $stmt->close();
+    }
     echo htmlspecialchars($message);
-} // end mainFlow
+}

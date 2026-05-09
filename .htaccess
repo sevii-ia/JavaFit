@@ -7,36 +7,36 @@ RewriteEngine On
 AddType application/manifest+json .webmanifest
 </IfModule>
 
-# Serve minified local CSS/JS on production hosts when a .min file exists.
+# Usar archivos CSS/JS minificados en produccion si existe una version .min.
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|::1)(:\d+)?$ [NC]
 RewriteCond %{REQUEST_FILENAME} ^(.+)[/\\]assets[/\\](css|js)[/\\](.+)\.(css|js)$ [NC]
 RewriteCond %1/assets/min/%2/%3.min.%4 -f
 RewriteRule ^assets/(css|js)/(.+)\.(css|js)$ assets/min/$1/$2.min.$3 [L]
 
-# Favicon aliases for mobile browsers and bookmark/save flows
+# Alias de favicon para navegadores moviles y guardado de marcadores
 RewriteRule ^favicon\.ico$ assets/img/favicon/favicon.ico [L]
 RewriteRule ^apple-touch-icon\.png$ assets/img/favicon/apple-touch-icon.png [L]
 RewriteRule ^site\.webmanifest$ assets/img/favicon/site.webmanifest [L]
 
-# Redirigir index.php a la raíz del directorio
+# Redirigir index.php a la raiz del directorio
 RewriteCond %{THE_REQUEST} \s(/[^\s]*/)index\.php [NC]
 RewriteRule ^index\.php$ %1 [R=301,L]
 
-# Redirigir la URL limpia /index a la raíz del directorio
+# Redirigir la URL limpia /index a la raiz del directorio
 RewriteCond %{THE_REQUEST} \s(/[^\s]*/)index(\s|\?) [NC]
 RewriteRule ^index$ %1 [R=301,L]
 
-# Eliminar la extensión .php (reescritura interna)
+# Eliminar la extension .php mediante reescritura interna
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.php -f
 RewriteRule ^([^\.]+)$ $1.php [NC,L]
 
-# Fallback 404 within project routes
+# Mostrar 404.php para rutas inexistentes dentro del proyecto
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ 404.php [L]
 
-# Redirigir URLs con .php a URLs limpias (index.php gestionado arriba, POST excluido)
+# Redirigir URLs con .php a URLs limpias
 RewriteCond %{REQUEST_METHOD} !POST
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.+)\.php[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]

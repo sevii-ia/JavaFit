@@ -14,53 +14,24 @@ require_once __DIR__ . '/lang.php';
 init_lang();
 require_once __DIR__ . '/google_auth.php';
 
-function appBasePath(): string
+function appCspConnectSrc(): string
 {
-    static $basePath = null;
+    $sources = ["'self'"];
+    $extraSources = trim((string) (getenv('CSP_CONNECT_SRC') ?: ($_ENV['CSP_CONNECT_SRC'] ?? '')));
 
-    if ($basePath !== null) {
-        return $basePath;
-    }
+    if ($extraSources !== '') {
+        $parts = preg_split('/[\s,]+/', $extraSources) ?: [];
+        foreach ($parts as $part) {
+            $part = trim($part);
+            if ($part === '' || in_array($part, $sources, true)) {
+                continue;
+            }
 
-    $appRoot = realpath(__DIR__ . '/../../');
-    $documentRoot = realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));
-
-    if ($appRoot !== false && $documentRoot !== false) {
-        $normalizedAppRoot = str_replace('\\', '/', $appRoot);
-        $normalizedDocumentRoot = rtrim(str_replace('\\', '/', $documentRoot), '/');
-
-        if (
-            $normalizedAppRoot === $normalizedDocumentRoot ||
-            strpos($normalizedAppRoot, $normalizedDocumentRoot . '/') === 0
-        ) {
-            $relativePath = substr($normalizedAppRoot, strlen($normalizedDocumentRoot));
-            $basePath = $relativePath === false ? '' : rtrim($relativePath, '/');
-
-            return $basePath;
+            $sources[] = $part;
         }
     }
 
-    $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/');
-    $dir = rtrim(dirname($scriptName), '/');
-    if (substr($dir, -11) === '/assets/php') {
-        $dir = substr($dir, 0, -11);
-    }
-
-    $basePath = ($dir === '/' || $dir === '\\' || $dir === '.') ? '' : $dir;
-
-    return $basePath;
-}
-
-function appUrl(string $path = ''): string
-{
-    $basePath = appBasePath();
-    $trimmedPath = ltrim($path, '/');
-
-    if ($trimmedPath === '') {
-        return $basePath !== '' ? $basePath : '/';
-    }
-
-    return ($basePath !== '' ? $basePath : '') . '/' . $trimmedPath;
+    return implode(' ', $sources);
 }
 
 if (appIsMaintenanceEnabled() && !appAllowsMaintenanceBypass()) {
@@ -102,7 +73,15 @@ if (!isApiRequest()) {
     header('X-Frame-Options: DENY');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: strict-origin-when-cross-origin');
-    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none';");
+    header(
+        "Content-Security-Policy: default-src 'self'; "
+        . "script-src 'self' 'unsafe-inline'; "
+        . "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        . "font-src 'self' https://fonts.gstatic.com; "
+        . "img-src 'self' data:; "
+        . "connect-src " . appCspConnectSrc() . "; "
+        . "frame-src 'none';"
+    );
     if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
         header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
     }
@@ -148,6 +127,47 @@ $basedatos = $_ENV['DB_NAME'];
 // Crear la conexión
 $conn = new mysqli($servidor, $usuario, $contrasena, $basedatos);
 
+function appDbConnection(): mysqli
+{
+    global $conn;
+
+    if (!$conn instanceof mysqli) {
+        throw new RuntimeException('La conexion a la base de datos no esta inicializada.');
+    }
+
+    return $conn;
+}
+
+function appRutinasHasEdadColumn(mysqli $conn): bool
+{
+    static $hasEdadColumn = null;
+
+    if ($hasEdadColumn !== null) {
+        return $hasEdadColumn;
+    }
+
+    $result = $conn->query("SHOW COLUMNS FROM rutinas LIKE 'edad'");
+    $hasEdadColumn = $result instanceof mysqli_result && $result->num_rows > 0;
+
+    if ($result instanceof mysqli_result) {
+        $result->close();
+    }
+
+    return $hasEdadColumn;
+}
+
+function appRefreshExpiredSubscriptions(mysqli $conn): void
+{
+    $lastCheckedAt = (int) ($_SESSION['subscriptions_expiry_checked_at'] ?? 0);
+    if ($lastCheckedAt > 0 && (time() - $lastCheckedAt) < 300) {
+        return;
+    }
+
+    $conn->query("UPDATE suscripciones SET estado = 'cancelado'
+        WHERE estado = 'activo' AND fecha_fin IS NOT NULL AND fecha_fin < CURDATE()");
+    $_SESSION['subscriptions_expiry_checked_at'] = time();
+}
+
 // Verificar la conexión
 if ($conn->connect_error) {
     appLog('db', 'Connection failed', ['error' => $conn->connect_error]);
@@ -186,9 +206,7 @@ if (isset($_SESSION['user_id'])) {
             exit();
         }
 
-        // Actualizar suscripciones expiradas
-        $conn->query("UPDATE suscripciones SET estado = 'cancelado'
-            WHERE estado = 'activo' AND fecha_fin IS NOT NULL AND fecha_fin < CURDATE()");
+        appRefreshExpiredSubscriptions($conn);
 
         // Obtener plan activo
         $ps = $conn->prepare("SELECT p.id_plan, p.nombre, p.max_rutinas, p.acceso_ejercicios, s.fecha_fin
