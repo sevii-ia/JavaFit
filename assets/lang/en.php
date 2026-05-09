@@ -770,7 +770,7 @@ return [
     'admin.ef.lastname' => 'Last name:',
     'admin.ef.gender' => 'Gender:',
     'admin.ef.birthdate' => 'Date of Birth:',
-    'admin.ef.height' => 'Height (m):',
+    'admin.ef.height' => 'Height (cm):',
     'admin.ef.weight' => 'Weight (kg):',
     'admin.ef.role' => 'Role:',
     'admin.ef.newsletter' => 'Wants Newsletter?',
