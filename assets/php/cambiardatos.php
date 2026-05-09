@@ -81,7 +81,7 @@ function validateProfileValue(string $field, mixed $value): array
 
         case 'role':
             $value = trim((string) $value);
-            if (!in_array($value, ['user', 'admin'], true)) {
+            if (!in_array($value, ['user', 'manager', 'admin'], true)) {
                 return [false, 'Rol no valido.'];
             }
             return [true, $value];
@@ -99,7 +99,9 @@ if (!isset($_SESSION['user_id'])) {
 verifyCsrf();
 
 $sessionUserId = (int) $_SESSION['user_id'];
-$isAdmin = ($_SESSION['role'] ?? '') === 'admin';
+$sessionRole = (string) ($_SESSION['role'] ?? '');
+$isAdmin = $sessionRole === 'admin';
+$canManageUsers = in_array($sessionRole, ['admin', 'manager'], true);
 
 if (empty($_POST) && str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
     $input = json_decode(file_get_contents('php://input'), true);
@@ -113,13 +115,13 @@ if ($userId <= 0) {
     exit();
 }
 
-if ($userId !== $sessionUserId && !$isAdmin) {
+if ($userId !== $sessionUserId && !$canManageUsers) {
     http_response_code(403);
     echo json_encode(['error' => 'No tienes permiso para modificar este usuario']);
     exit();
 }
 
-if (isset($_POST['correo']) && !$isAdmin) {
+if (isset($_POST['correo']) && !$canManageUsers) {
     http_response_code(400);
     echo json_encode(['error' => 'El cambio de correo requiere verificacion por codigo.']);
     exit();
@@ -209,8 +211,10 @@ if (!empty($_POST['new_password'])) {
 }
 
 $allowedFields = ['telefono', 'nombre', 'apellido', 'genero', 'fecha_nacimiento', 'altura', 'peso', 'quiere_newsletter'];
-if ($isAdmin) {
+if ($canManageUsers) {
     $allowedFields[] = 'correo';
+}
+if ($isAdmin) {
     $allowedFields[] = 'role';
     $allowedFields[] = 'bloqueado';
 }
@@ -256,6 +260,11 @@ if (!empty($fields)) {
 
     $stmt->bind_param($types, ...$params);
     if (!$stmt->execute()) {
+        appLog('profile', 'Error al ejecutar actualizacion de usuario', [
+            'user_id' => $userId,
+            'fields' => implode(',', $fields),
+            'error' => $stmt->error,
+        ]);
         http_response_code(500);
         echo json_encode(['error' => 'Error al ejecutar la consulta']);
         exit();
