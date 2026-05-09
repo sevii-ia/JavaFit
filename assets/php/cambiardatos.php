@@ -22,7 +22,7 @@ function normalizeProfileDate(string $date): ?string
     return $date;
 }
 
-function validateProfileValue(string $field, mixed $value): array
+function validateProfileValue(string $field, $value): array
 {
     switch ($field) {
         case 'telefono':
