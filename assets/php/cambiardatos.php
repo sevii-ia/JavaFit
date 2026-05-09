@@ -102,24 +102,6 @@ function bindParamsByReference(mysqli_stmt $stmt, string $types, array &$params)
     return call_user_func_array([$stmt, 'bind_param'], $bindArgs);
 }
 
-function dbUpdateContext(mysqli $conn): array
-{
-    $context = [
-        'db_name' => null,
-        'db_user' => null,
-    ];
-
-    $result = $conn->query("SELECT DATABASE() AS db_name, CURRENT_USER() AS db_user");
-    if ($result instanceof mysqli_result) {
-        $row = $result->fetch_assoc() ?: [];
-        $context['db_name'] = $row['db_name'] ?? null;
-        $context['db_user'] = $row['db_user'] ?? null;
-        $result->close();
-    }
-
-    return $context;
-}
-
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
     echo json_encode(['error' => 'No autorizado']);
@@ -289,41 +271,19 @@ if (!empty($fields)) {
     }
 
     if (!bindParamsByReference($stmt, $types, $params)) {
-        appLog('profile', 'Error al enlazar parametros de actualizacion', [
-            'user_id' => $userId,
-            'fields' => implode(',', $fields),
-            'types' => $types,
-            'error' => $stmt->error,
-        ] + dbUpdateContext($conn));
         http_response_code(500);
         echo json_encode(['error' => 'Error al preparar los datos para guardar']);
         exit();
     }
 
     if (!$stmt->execute()) {
-        appLog('profile', 'Error al ejecutar actualizacion de usuario', [
-            'user_id' => $userId,
-            'fields' => implode(',', $fields),
-            'error' => $stmt->error,
-        ] + dbUpdateContext($conn));
         http_response_code(500);
         echo json_encode(['error' => 'Error al ejecutar la consulta']);
         exit();
     }
-    $affectedRows = $stmt->affected_rows;
     $stmt->close();
-
-    appLog('profile', 'Actualizacion de usuario ejecutada', [
-        'user_id' => $userId,
-        'fields' => implode(',', $fields),
-        'affected_rows' => $affectedRows,
-    ] + dbUpdateContext($conn));
 }
 
-echo json_encode([
-    'success' => true,
-    'updated_fields' => $fields ?? [],
-    'affected_rows' => $affectedRows ?? 0,
-]);
+echo json_encode(['success' => true]);
 $conn->close();
 ?>
