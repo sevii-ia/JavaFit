@@ -177,6 +177,24 @@ main>* {
   border-radius: 4px;
 }
 
+.admin-log-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.admin-log-actions .admin-log-reset,
+.admin-log-actions .admin-log-clear-form {
+  margin: 0;
+}
+
+.admin-log-actions .admin-log-reset,
+.admin-log-actions .admin-log-clear-btn {
+  min-height: 46px;
+}
+
 .admin-log-clear-form {
   margin-top: 12px;
 }
@@ -503,6 +521,17 @@ html[data-theme="light"] .admin-log-notice-error {
     min-width: 0;
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .admin-log-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-log-actions .admin-log-reset,
+  .admin-log-actions .admin-log-clear-form,
+  .admin-log-actions .admin-log-clear-btn {
+    width: 100%;
   }
 
   .admin-log-context {

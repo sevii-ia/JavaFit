@@ -218,3 +218,7 @@ php tools/minify_assets.php
 ```
 
 En produccion, `.htaccess` sirve automaticamente versiones minificadas de `assets/min/` cuando existen.
+
+## License
+
+Este proyecto se distribuye bajo la licencia Apache 2.0. Consulta el archivo `LICENSE` para los terminos completos.
