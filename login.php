@@ -9,7 +9,7 @@
 
     <meta name="description" content="<?= t('login.meta_desc') ?>">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa">
+    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= t('login.title') ?>">

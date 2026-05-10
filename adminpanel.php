@@ -38,6 +38,7 @@ function adminFormatDate(?string $value): string
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
     <?php include 'assets/php/favicon.php'; ?>
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/adminpanel.css">
 </head>
