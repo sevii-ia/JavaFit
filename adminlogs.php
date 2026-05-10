@@ -65,15 +65,18 @@
                     <?php endforeach; ?>
                 </select>
 
-                <a href="adminlogs.php" class="admin-log-reset"><?= t('admin.clear_filters') ?></a>
             </form>
 
-            <form method="POST" class="admin-log-clear-form"
-                onsubmit="return confirm('<?= t('admin.logs_clear_confirm') ?>');">
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
-                <input type="hidden" name="clear_logs" value="1">
-                <button type="submit" class="admin-log-clear-btn"><?= t('admin.logs_clear_btn') ?></button>
-            </form>
+            <section class="admin-log-actions">
+                <a href="adminlogs.php" class="admin-log-reset"><?= t('admin.clear_filters') ?></a>
+
+                <form method="POST" class="admin-log-clear-form"
+                    onsubmit="return confirm('<?= t('admin.logs_clear_confirm') ?>');">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+                    <input type="hidden" name="clear_logs" value="1">
+                    <button type="submit" class="admin-log-clear-btn"><?= t('admin.logs_clear_btn') ?></button>
+                </form>
+            </section>
 
             <section class="admin-log-meta">
                 <p><strong><?= t('admin.logs_file') ?></strong> <code><?= htmlspecialchars($logFile) ?></code></p>

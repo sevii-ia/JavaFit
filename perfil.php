@@ -116,7 +116,7 @@
             </section>
 
             <!-- FECHA DE NACIMIENTO -->
-            <section>
+            <section class="profile-field-birthdate">
                 <p><?= t('profile.birthdate') ?></p>
                 <input type="date" name="fecha_nacimiento"
                     value="<?php echo htmlspecialchars($userData['fecha_nacimiento'] ?? ''); ?>" readonly>
