@@ -12,7 +12,7 @@
     <meta name="author" content="Vsevolod Zyabkin">
 
     <?php include 'assets/php/favicon.php'; ?>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/enviarcorreos.css">
 </head>
@@ -21,13 +21,11 @@
     <?php include 'header.php'; ?>
 
     <main>
-        <!-- HEADER -->
         <section class="ec-header d-flex align-items-center justify-content-between flex-nowrap gap-3 mb-4">
             <h1><?= t('ec.h1') ?></h1>
             <a href="adminpanel.php" class="ec-back-btn"><?= t('ec.back') ?></a>
         </section>
 
-        <!-- MESSAGES -->
         <?php if ($sendResult): ?>
         <p class="ec-msg ec-msg--<?= $sendResult['type'] ?>">
             <?= htmlspecialchars($sendResult['msg']) ?>
@@ -35,32 +33,32 @@
         <?php endif; ?>
         <p class="ec-msg" id="ec-message-box" hidden></p>
 
-        <!-- FORM -->
         <form method="POST" class="ec-form d-flex flex-column gap-4">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
-            <!-- Audience -->
-            <section class="ec-field ec-field-audience d-flex align-items-center gap-2">
-                <label for="audience" class="flex-shrink-0"><?= t('ec.audience_label') ?></label>
-                <section class="ec-audience-wrap d-flex align-items-center flex-nowrap gap-3 flex-grow-1">
-                    <select id="audience" name="audience" class="ec-select">
-                        <?php foreach ($audienceKeys as $key): ?>
-                        <option value="<?= $key ?>"
-                            data-count="<?= $audienceCounts[$key] ?>"
-                            <?= (($_POST['audience'] ?? 'newsletter') === $key) ? 'selected' : '' ?>>
-                            <?= t($audienceLabelKeys[$key]) ?>
-                        </option>
-                        <?php endforeach; ?>
-                    </select>
-                    <span id="ec-count-badge" class="ec-count-badge">
-                        <?= t('ec.recipients', ['count' => $audienceCounts[$_POST['audience'] ?? 'newsletter'] ?? 0]) ?>
-                    </span>
+            <section class="ec-field ec-field-audience">
+                <section class="ec-audience-row d-flex align-items-center gap-2">
+                    <label for="audience" class="flex-shrink-0"><?= t('ec.audience_label') ?></label>
+                    <section class="ec-audience-wrap d-flex align-items-center flex-nowrap gap-3 flex-grow-1">
+                        <select id="audience" name="audience" class="ec-select">
+                            <?php foreach ($audienceKeys as $key): ?>
+                            <option value="<?= $key ?>"
+                                data-count="<?= $audienceCounts[$key] ?>"
+                                <?= (($_POST['audience'] ?? 'newsletter') === $key) ? 'selected' : '' ?>>
+                                <?= t($audienceLabelKeys[$key]) ?>
+                            </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <span id="ec-count-badge" class="ec-count-badge">
+                            <?= t('ec.recipients', ['count' => $audienceCounts[$_POST['audience'] ?? 'newsletter'] ?? 0]) ?>
+                        </span>
+                    </section>
                 </section>
 
                 <aside id="ec-user-picker" class="ec-user-picker"
-                     data-selected-label="<?= t('ec.picker_selected') ?>"
-                     data-empty-label="<?= t('ec.picker_empty') ?>"
-                     hidden>
+                         data-selected-label="<?= t('ec.picker_selected') ?>"
+                         data-empty-label="<?= t('ec.picker_empty') ?>"
+                         hidden>
                     <input type="text" id="ec-picker-search" class="ec-picker-search"
                            placeholder="<?= t('ec.picker_search_ph') ?>"
                            autocomplete="off">
@@ -78,7 +76,6 @@
             </section>
             <section id="ec-selected-inputs" hidden></section>
 
-            <!-- Subject -->
             <section class="ec-field d-flex flex-column gap-2">
                 <label for="subject"><?= t('ec.subject_label') ?></label>
                 <input type="text" id="subject" name="subject"
@@ -87,7 +84,6 @@
                        required>
             </section>
 
-            <!-- Body -->
             <section class="ec-field d-flex flex-column gap-2">
                 <label for="body"><?= t('ec.body_label') ?></label>
                 <textarea id="body" name="body" required
@@ -95,7 +91,6 @@
                 <p class="ec-hint mb-0"><?= t('ec.hint') ?></p>
             </section>
 
-            <!-- Actions -->
             <menu class="ec-actions d-flex flex-wrap gap-2 pt-1 m-0 p-0">
                 <button type="button" id="ec-preview-btn" class="ec-btn ec-btn--secondary">
                     <?= t('ec.preview') ?>
@@ -106,7 +101,6 @@
             </menu>
         </form>
 
-        <!-- MODAL -->
         <section id="ec-preview-modal" class="ec-modal" hidden>
             <article class="ec-modal-box d-flex flex-column">
                 <section class="ec-modal-header d-flex align-items-center justify-content-between">
@@ -119,7 +113,6 @@
             </article>
         </section>
 
-        <!-- TEMPLATES -->
         <template id="ec-picker-empty-template">
             <div class="ec-picker-empty"></div>
         </template>

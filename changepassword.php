@@ -9,7 +9,7 @@
 
     <meta name="description" content="<?= t('changepw.meta_desc') ?>">
     <meta name="robots" content="noindex, follow">
-    <meta name="author" content="Vsevolod Zyabkin, Israel Fernandez">
+    <meta name="author" content="Vsevolod Zyabkin">
 
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
