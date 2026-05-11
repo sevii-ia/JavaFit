@@ -23,12 +23,6 @@
 
 <body>
     <?php include 'header.php'; ?>
-    <?php
-    $plansPaymentUnavailableText = t('html.lang') === 'en'
-        ? 'This plan is temporarily unavailable on the live domain. Check Stripe configuration or try again later.'
-        : 'Este plan no esta disponible temporalmente en el dominio. Revisa la configuracion de Stripe o vuelve a intentarlo mas tarde.';
-    $plansUnavailableButtonText = t('html.lang') === 'en' ? 'Unavailable' : 'No disponible';
-    ?>
 
     <main>
         <section class="plans-header">
@@ -41,9 +35,7 @@
                 </p>
             <?php elseif ($error): ?>
                 <p class="plans-notice plans-notice--err">
-                    <?= in_array($error, ['plan_invalido', 'stripe', 'cancelado', 'stripe_cancel', 'cancel_local'], true)
-                        ? $plansPaymentUnavailableText
-                        : t('plans.notice_err') ?>
+                    <?= t('plans.notice_err') ?>
                 </p>
             <?php endif; ?>
 
@@ -64,7 +56,6 @@
                 $meta = $planMeta[(int) $plan['id_plan']] ?? ['badge' => $plan['nombre'], 'featured' => false, 'popular' => false, 'features' => []];
                 $isActive = $currentPlanId !== null && (int) $plan['id_plan'] === $currentPlanId;
                 $precio = number_format((float) $plan['precio'], 0, ',', '.');
-                $checkoutAvailable = !empty($plan['checkout_available']);
                 ?>
                 <article
                     class="plan-card <?= $meta['featured'] ? 'plan-featured' : '' ?> <?= $isActive ? 'plan-active' : '' ?>">
@@ -79,7 +70,7 @@
                     <section class="plan-top">
                         <span class="plan-badge"><?= htmlspecialchars($meta['badge']) ?></span>
                         <p class="plan-price">
-                            <span class="plan-amount">&euro;<?= $precio ?></span>
+                            <span class="plan-amount">€<?= $precio ?></span>
                             <span class="plan-period"><?= t('plans.per_month') ?></span>
                         </p>
                         <p class="plan-duration"><?= t('plans.no_contract') ?></p>
@@ -93,8 +84,6 @@
 
                     <?php if ($isActive): ?>
                         <button class="plan-btn plan-btn--active" disabled><?= t('plans.btn_active') ?></button>
-                    <?php elseif (!$checkoutAvailable): ?>
-                        <button class="plan-btn plan-btn--active" disabled><?= $plansUnavailableButtonText ?></button>
                     <?php elseif ($isLoggedIn): ?>
                         <form method="POST" action="assets/php/suscribirse.php">
                             <input type="hidden" name="csrf_token"
