@@ -1,5 +1,6 @@
 <?php
 /* Author: Vsevolod Zyabkin */
+require_once __DIR__ . '/enviarcorreos.php';
 
 function googleAuthClientId(): string
 {
@@ -247,6 +248,9 @@ function googleFindOrCreateUser(mysqli $conn, array $profile): array
             'id_usuario' => (int) $existingGoogle['id_usuario'],
             'role' => (string) $existingGoogle['role'],
             'needs_profile_completion' => false,
+            'created' => false,
+            'email' => $profile['email'],
+            'first_name' => $profile['first_name'],
         ];
     }
 
@@ -276,6 +280,9 @@ function googleFindOrCreateUser(mysqli $conn, array $profile): array
             'id_usuario' => (int) $existingEmail['id_usuario'],
             'role' => (string) $existingEmail['role'],
             'needs_profile_completion' => false,
+            'created' => false,
+            'email' => $profile['email'],
+            'first_name' => $profile['first_name'],
         ];
     }
 
@@ -319,5 +326,44 @@ function googleFindOrCreateUser(mysqli $conn, array $profile): array
         'id_usuario' => $userId,
         'role' => 'user',
         'needs_profile_completion' => true,
+        'created' => true,
+        'email' => $profile['email'],
+        'first_name' => $profile['first_name'],
     ];
+}
+
+function googleSendWelcomeEmail(array $user): void
+{
+    if (empty($user['created']) || empty($user['email'])) {
+        return;
+    }
+
+    $firstName = trim((string) ($user['first_name'] ?? ''));
+    $safeName = htmlspecialchars($firstName !== '' ? $firstName : '');
+    $welcomeBody = emailLayout('
+      <h1 style="margin:0 0 8px;font-size:1.6rem;font-weight:800;color:#1e293b;">
+        Hola' . ($safeName !== '' ? ', ' . $safeName : '') . '!
+      </h1>
+      <p style="margin:0 0 24px;color:#64748b;font-size:0.9rem;font-weight:600;
+                 text-transform:uppercase;letter-spacing:1px;">Bienvenido a JavaFit</p>
+      <p style="margin:0 0 20px;color:#334155;">
+        Tu cuenta se ha creado correctamente con Google.
+        Ya puedes completar tu perfil y empezar a disenar tu rutina personalizada.
+      </p>
+    ');
+
+    $sent = sendMail(
+        (string) $user['email'],
+        $_ENV['MAIL_USER'],
+        $_ENV['MAIL_FROM_NAME'],
+        'Bienvenido a JavaFit',
+        $welcomeBody
+    );
+
+    if ($sent !== true) {
+        appLog('mail', 'Google welcome email failed', [
+            'to' => (string) $user['email'],
+            'error' => $sent,
+        ]);
+    }
 }
