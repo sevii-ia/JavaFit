@@ -21,13 +21,13 @@ verifyCsrf();
 $idPlan = (int) ($_POST['id_plan'] ?? 0);
 $userId = (int) $_SESSION['user_id'];
 
-$stmt = $conn->prepare("SELECT * FROM planes WHERE id_plan = ?");
+$stmt = $conn->prepare("SELECT id_plan, nombre, stripe_price_id FROM planes WHERE id_plan = ?");
 $stmt->bind_param('i', $idPlan);
 $stmt->execute();
 $plan = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
-if (!$plan || empty($plan['stripe_price_id'] ?? '')) {
+if (!$plan || empty($plan['stripe_price_id'])) {
     header('Location: ../../planes.php?error=plan_invalido');
     exit();
 }
