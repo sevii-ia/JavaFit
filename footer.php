@@ -2,10 +2,15 @@
 if (!defined('JAVAFIT_FOOTER_LIGHT')) {
   require_once 'assets/php/connection.php';
 }
+
+$chatbotCssPath = __DIR__ . '/assets/css/chatbot.css';
+$chatbotJsPath = __DIR__ . '/assets/js/chatbot.js';
+$chatbotCssVersion = is_file($chatbotCssPath) ? (string) filemtime($chatbotCssPath) : '1';
+$chatbotJsVersion = is_file($chatbotJsPath) ? (string) filemtime($chatbotJsPath) : '1';
 ?>
 
 <link rel="stylesheet" href="assets/css/footer.css">
-<link rel="stylesheet" href="assets/css/chatbot.css">
+<link rel="stylesheet" href="assets/css/chatbot.css?v=<?= htmlspecialchars($chatbotCssVersion) ?>">
 <link rel="stylesheet" href="assets/css/cookie-banner.css">
 
 <footer>
@@ -163,7 +168,7 @@ if (!defined('JAVAFIT_FOOTER_LIGHT')) {
 </aside>
 
 
-<script src="assets/js/chatbot.js"></script>
+<script src="assets/js/chatbot.js?v=<?= htmlspecialchars($chatbotJsVersion) ?>"></script>
 
 <section id="cookie-banner" aria-label="Cookie consent">
   <p>
