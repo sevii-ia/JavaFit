@@ -36,6 +36,7 @@ if ($code === '') {
 try {
     $profile = googleFetchUserProfile($code);
     $user = googleFindOrCreateUser($conn, $profile);
+    googleSendWelcomeEmail($user);
 
     $_SESSION['user_id'] = $user['id_usuario'];
     $_SESSION['role'] = $user['role'];

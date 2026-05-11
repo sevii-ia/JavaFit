@@ -38,9 +38,11 @@ main>* {
   margin-bottom: 14px;
   padding: 7px 12px;
   border-radius: 4px;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-faint);
+  background: linear-gradient(180deg, #22c55e1a, #22c55e0d);
+  border: 1px solid #22c55e66;
+  color: #86efac;
+  box-shadow: 0 0 0 1px #22c55e1f, 0 0 18px #22c55e1f;
+  text-shadow: 0 0 12px #22c55e59;
   font-size: 0.67rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -53,7 +55,7 @@ main>* {
   height: 7px;
   border-radius: 2px;
   background: currentColor;
-  box-shadow: none;
+  box-shadow: 0 0 12px currentColor;
 }
 
 .admin-log-hero h1 {
