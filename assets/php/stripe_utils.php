@@ -13,7 +13,7 @@ function stripeClient(): \Stripe\StripeClient
     return $client;
 }
 
-function stripeObjectToArray(mixed $value): array
+function stripeObjectToArray($value): array
 {
     if (is_array($value)) {
         return $value;
@@ -27,7 +27,7 @@ function stripeObjectToArray(mixed $value): array
     return [];
 }
 
-function stripeStringField(mixed $source, string $field): string
+function stripeStringField($source, string $field): string
 {
     $data = stripeObjectToArray($source);
     $value = $data[$field] ?? null;
@@ -35,7 +35,7 @@ function stripeStringField(mixed $source, string $field): string
     return is_scalar($value) ? (string) $value : '';
 }
 
-function stripeMetadataField(mixed $source, string $field): string
+function stripeMetadataField($source, string $field): string
 {
     $data = stripeObjectToArray($source);
     $metadata = stripeObjectToArray($data['metadata'] ?? null);
@@ -63,7 +63,7 @@ function stripeResolvePlanIdFromPriceId(mysqli $conn, string $priceId): int
     return isset($row['id_plan']) ? (int) $row['id_plan'] : 0;
 }
 
-function stripeSubscriptionPriceId(mixed $subscription): string
+function stripeSubscriptionPriceId($subscription): string
 {
     $data = stripeObjectToArray($subscription);
     $items = $data['items']['data'] ?? [];
@@ -79,7 +79,7 @@ function stripeSubscriptionPriceId(mixed $subscription): string
     return isset($price['id']) && is_scalar($price['id']) ? (string) $price['id'] : '';
 }
 
-function stripeResolveCheckoutContext(mysqli $conn, mixed $session): array
+function stripeResolveCheckoutContext(mysqli $conn, $session): array
 {
     $userId = (int) stripeMetadataField($session, 'user_id');
     if ($userId <= 0) {
