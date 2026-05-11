@@ -16,6 +16,7 @@ $isLoggedIn = isset($_SESSION['user_id']);
 
 $success = isset($_GET['success']);
 $error = $_GET['error'] ?? null;
+$stripeConfigured = trim((string) ($_ENV['STRIPE_SECRET_KEY'] ?? getenv('STRIPE_SECRET_KEY') ?: '')) !== '';
 
 $planMeta = [
     1 => [
@@ -37,3 +38,8 @@ $planMeta = [
         'features' => [t('plans.elite.f1'), t('plans.elite.f2'), t('plans.elite.f3'), t('plans.elite.f4'), t('plans.elite.f5')],
     ],
 ];
+
+foreach ($planes as &$plan) {
+    $plan['checkout_available'] = $stripeConfigured && !empty($plan['stripe_price_id'] ?? '');
+}
+unset($plan);
