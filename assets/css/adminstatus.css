@@ -64,9 +64,11 @@ body {
   margin-bottom: 14px;
   padding: 7px 12px;
   border-radius: 4px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-faint);
+  border: 1px solid #22c55e66;
+  background: linear-gradient(180deg, #22c55e1a, #22c55e0d);
+  color: #86efac;
+  box-shadow: 0 0 0 1px #22c55e1f, 0 0 18px #22c55e1f;
+  text-shadow: 0 0 12px #22c55e59;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -79,6 +81,7 @@ body {
   height: 8px;
   border-radius: 2px;
   background: currentColor;
+  box-shadow: 0 0 12px currentColor;
 }
 
 .status-hero h1 {
