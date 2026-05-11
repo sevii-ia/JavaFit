@@ -284,6 +284,11 @@ main>* {
   color: #fef2f2;
 }
 
+.plans-header .plans-notice--err,
+.plans-header .plans-notice--err * {
+  color: #fff;
+}
+
 .plans-current-badge {
   margin-top: 16px;
   display: flex;

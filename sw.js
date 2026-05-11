@@ -1,6 +1,6 @@
 /* Author: Vsevolod Zyabkin */
 
-const CACHE_NAME = 'javafit-static-v2';
+const CACHE_NAME = 'javafit-static-v3';
 const OFFLINE_URLS = [
   './',
   './assets/css/reset.css',
