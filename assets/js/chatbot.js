@@ -17,6 +17,7 @@
   const empty = document.querySelector('.chat-empty');
   const messageTemplate = document.getElementById('chat-message-template');
   const typingTemplate = document.getElementById('chat-typing-template');
+  const cookieBanner = document.getElementById('cookie-banner');
   const endpoint = widget?.dataset.chatEndpoint || 'assets/php/chatbot.php';
 
   if (!widget || !toggle || !form || !input || !sendBtn || !clearBtn || !messages || !empty) return;
@@ -30,7 +31,84 @@
     return window.matchMedia('(max-width: 480px)').matches;
   }
 
+  function getBannerOffset() {
+    if (!cookieBanner) return 0;
+
+    const bannerHidden = cookieBanner.classList.contains('cookie-hidden') || cookieBanner.hidden;
+    if (bannerHidden) return 0;
+
+    const rect = cookieBanner.getBoundingClientRect();
+    return rect.height > 0 ? rect.height + 12 : 0;
+  }
+
+  function applyFloatingLayout() {
+    const mobile = isMobileViewport();
+    const baseOffset = mobile ? 12 : 28;
+    const boxOffsetBase = mobile ? 56 : 68;
+    const bannerOffset = getBannerOffset();
+    const edgeOffsetPx = baseOffset + bannerOffset;
+    const boxOffsetPx = boxOffsetBase + bannerOffset;
+    const edgeOffset = `${edgeOffsetPx}px`;
+    const boxOffset = `${boxOffsetPx}px`;
+    const boxMaxHeight = mobile ? 'min(58vh, 460px)' : 'min(520px, calc(100vh - 124px))';
+    const boxWidth = mobile
+      ? 'min(320px, calc(100vw - 24px - env(safe-area-inset-right, 0px)))'
+      : '360px';
+    const boxRadius = mobile ? '14px' : '16px';
+
+    widget.style.setProperty('position', 'fixed', 'important');
+    widget.style.setProperty('right', edgeOffset, 'important');
+    widget.style.setProperty('bottom', edgeOffset, 'important');
+    widget.style.setProperty('left', 'auto', 'important');
+    widget.style.setProperty('top', 'auto', 'important');
+    widget.style.setProperty('z-index', '10001', 'important');
+    widget.style.setProperty('display', 'block', 'important');
+    widget.style.setProperty('visibility', 'visible', 'important');
+    widget.style.setProperty('opacity', '1', 'important');
+    widget.style.setProperty('pointer-events', 'auto', 'important');
+    widget.style.setProperty('margin', '0', 'important');
+    widget.style.setProperty('transform', 'none', 'important');
+
+    toggle.style.setProperty('position', 'fixed', 'important');
+    toggle.style.setProperty('right', edgeOffset, 'important');
+    toggle.style.setProperty('bottom', edgeOffset, 'important');
+    toggle.style.setProperty('left', 'auto', 'important');
+    toggle.style.setProperty('top', 'auto', 'important');
+    toggle.style.setProperty('z-index', '10002', 'important');
+    toggle.style.setProperty('display', 'flex', 'important');
+    toggle.style.setProperty('visibility', 'visible', 'important');
+    toggle.style.setProperty('opacity', '1', 'important');
+
+    const box = widget.querySelector('.chat-box');
+    if (box) {
+      box.style.setProperty('position', 'fixed', 'important');
+      box.style.setProperty('right', edgeOffset, 'important');
+      box.style.setProperty('bottom', boxOffset, 'important');
+      box.style.setProperty('left', 'auto', 'important');
+      box.style.setProperty('top', 'auto', 'important');
+      box.style.setProperty('width', boxWidth, 'important');
+      box.style.setProperty('max-height', boxMaxHeight, 'important');
+      box.style.setProperty('border-radius', boxRadius, 'important');
+      box.style.setProperty('transform-origin', 'bottom right', 'important');
+    }
+  }
+
+  function ensureWidgetPlacement() {
+    applyFloatingLayout();
+  }
+
+  ensureWidgetPlacement();
   renderHistory();
+  window.addEventListener('load', ensureWidgetPlacement);
+  window.addEventListener('resize', ensureWidgetPlacement);
+
+  if (cookieBanner) {
+    const bannerObserver = new MutationObserver(ensureWidgetPlacement);
+    bannerObserver.observe(cookieBanner, {
+      attributes: true,
+      attributeFilter: ['class', 'hidden', 'style']
+    });
+  }
 
   toggle.addEventListener('click', () => {
     isOpen = !isOpen;
