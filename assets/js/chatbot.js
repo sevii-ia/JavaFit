@@ -17,6 +17,7 @@
   const empty = document.querySelector('.chat-empty');
   const messageTemplate = document.getElementById('chat-message-template');
   const typingTemplate = document.getElementById('chat-typing-template');
+  const cookieBanner = document.getElementById('cookie-banner');
   const endpoint = widget?.dataset.chatEndpoint || 'assets/php/chatbot.php';
 
   if (!widget || !toggle || !form || !input || !sendBtn || !clearBtn || !messages || !empty) return;
@@ -30,10 +31,25 @@
     return window.matchMedia('(max-width: 480px)').matches;
   }
 
-  function forceWidgetIntoViewport() {
+  function getBannerOffset() {
+    if (!cookieBanner) return 0;
+
+    const bannerHidden = cookieBanner.classList.contains('cookie-hidden') || cookieBanner.hidden;
+    if (bannerHidden) return 0;
+
+    const rect = cookieBanner.getBoundingClientRect();
+    return rect.height > 0 ? rect.height + 12 : 0;
+  }
+
+  function applyFloatingLayout() {
     const mobile = isMobileViewport();
-    const edgeOffset = mobile ? '12px' : '28px';
-    const boxOffset = mobile ? '56px' : '68px';
+    const baseOffset = mobile ? 12 : 28;
+    const boxOffsetBase = mobile ? 56 : 68;
+    const bannerOffset = getBannerOffset();
+    const edgeOffsetPx = baseOffset + bannerOffset;
+    const boxOffsetPx = boxOffsetBase + bannerOffset;
+    const edgeOffset = `${edgeOffsetPx}px`;
+    const boxOffset = `${boxOffsetPx}px`;
     const boxMaxHeight = mobile ? 'min(58vh, 460px)' : 'min(520px, calc(100vh - 124px))';
     const boxWidth = mobile
       ? 'min(320px, calc(100vw - 24px - env(safe-area-inset-right, 0px)))'
@@ -78,25 +94,21 @@
   }
 
   function ensureWidgetPlacement() {
-    const widgetRect = widget.getBoundingClientRect();
-    const toggleRect = toggle.getBoundingClientRect();
-    const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
-    const isOutOfViewport = (
-      widgetRect.top > viewportHeight * 2 ||
-      toggleRect.top > viewportHeight * 2 ||
-      widgetRect.bottom < 0 ||
-      toggleRect.bottom < 0
-    );
-
-    if (isOutOfViewport) {
-      forceWidgetIntoViewport();
-    }
+    applyFloatingLayout();
   }
 
   ensureWidgetPlacement();
   renderHistory();
   window.addEventListener('load', ensureWidgetPlacement);
   window.addEventListener('resize', ensureWidgetPlacement);
+
+  if (cookieBanner) {
+    const bannerObserver = new MutationObserver(ensureWidgetPlacement);
+    bannerObserver.observe(cookieBanner, {
+      attributes: true,
+      attributeFilter: ['class', 'hidden', 'style']
+    });
+  }
 
   toggle.addEventListener('click', () => {
     isOpen = !isOpen;
