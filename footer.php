@@ -175,8 +175,6 @@ $chatbotEndpointUrl = 'assets/php/chatbot.php';
 </aside>
 
 
-<script src="<?= htmlspecialchars($chatbotScriptUrl) ?>"></script>
-
 <section id="cookie-banner" aria-label="Cookie consent">
   <p>
     <?= t('cookie.text') ?>
@@ -189,3 +187,4 @@ $chatbotEndpointUrl = 'assets/php/chatbot.php';
 </section>
 
 <script src="<?= htmlspecialchars($cookieBannerScriptUrl) ?>"></script>
+<script src="<?= htmlspecialchars($chatbotScriptUrl) ?>"></script>

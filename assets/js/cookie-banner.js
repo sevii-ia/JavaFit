@@ -9,7 +9,7 @@
 
   function updateChatOffset() {
     var hidden = banner.classList.contains('cookie-hidden') || banner.hidden;
-    var offset = hidden ? 0 : (banner.getBoundingClientRect().height || 0) + 12;
+    var offset = hidden ? 0 : (banner.getBoundingClientRect().height || 0) + 8;
     root.style.setProperty('--cookie-banner-offset', offset + 'px');
   }
 
