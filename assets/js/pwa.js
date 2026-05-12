@@ -5,7 +5,7 @@
     return;
   }
 
-  var SW_VERSION = '2026-05-11-1';
+  var SW_VERSION = '2026-05-12-2';
 
   window.addEventListener('load', function () {
     var manifestLink = document.querySelector('link[rel="manifest"]');

@@ -7,11 +7,18 @@ $chatbotCssPath = __DIR__ . '/assets/css/chatbot.css';
 $chatbotJsPath = __DIR__ . '/assets/js/chatbot.js';
 $chatbotCssVersion = is_file($chatbotCssPath) ? (string) filemtime($chatbotCssPath) : '1';
 $chatbotJsVersion = is_file($chatbotJsPath) ? (string) filemtime($chatbotJsPath) : '1';
+$footerCssUrl = appUrl('assets/css/footer.css');
+$chatbotCssUrl = appUrl('assets/css/chatbot.css');
+$cookieBannerCssUrl = appUrl('assets/css/cookie-banner.css');
+$contactScriptUrl = appUrl('assets/js/contactanos.js');
+$chatbotScriptUrl = appUrl('assets/js/chatbot.js');
+$cookieBannerScriptUrl = appUrl('assets/js/cookie-banner.js');
+$chatbotEndpointUrl = appUrl('assets/php/chatbot.php');
 ?>
 
-<link rel="stylesheet" href="assets/css/footer.css">
-<link rel="stylesheet" href="assets/css/chatbot.css?v=<?= htmlspecialchars($chatbotCssVersion) ?>">
-<link rel="stylesheet" href="assets/css/cookie-banner.css">
+<link rel="stylesheet" href="<?= htmlspecialchars($footerCssUrl) ?>">
+<link rel="stylesheet" href="<?= htmlspecialchars($chatbotCssUrl) ?>">
+<link rel="stylesheet" href="<?= htmlspecialchars($cookieBannerCssUrl) ?>">
 
 <footer>
   <article>
@@ -32,7 +39,7 @@ $chatbotJsVersion = is_file($chatbotJsPath) ? (string) filemtime($chatbotJsPath)
       </form>
       <p class="response"></p>
     </section>
-    <script src="assets/js/contactanos.js"></script>
+    <script src="<?= htmlspecialchars($contactScriptUrl) ?>"></script>
   </article>
   <article>
     <section>
@@ -91,7 +98,7 @@ $chatbotJsVersion = is_file($chatbotJsPath) ? (string) filemtime($chatbotJsPath)
   </article>
 </footer>
 
-<aside class="chat-widget">
+<aside class="chat-widget" data-chat-endpoint="<?= htmlspecialchars($chatbotEndpointUrl) ?>">
   <button class="chat-toggle" aria-label="<?= t('chat.open') ?>">
     <svg class="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
       stroke-linejoin="round">
@@ -168,7 +175,7 @@ $chatbotJsVersion = is_file($chatbotJsPath) ? (string) filemtime($chatbotJsPath)
 </aside>
 
 
-<script src="assets/js/chatbot.js?v=<?= htmlspecialchars($chatbotJsVersion) ?>"></script>
+<script src="<?= htmlspecialchars($chatbotScriptUrl) ?>?v=<?= htmlspecialchars($chatbotJsVersion) ?>"></script>
 
 <section id="cookie-banner" aria-label="Cookie consent">
   <p>
@@ -181,4 +188,4 @@ $chatbotJsVersion = is_file($chatbotJsPath) ? (string) filemtime($chatbotJsPath)
   </menu>
 </section>
 
-<script src="assets/js/cookie-banner.js"></script>
+<script src="<?= htmlspecialchars($cookieBannerScriptUrl) ?>"></script>
