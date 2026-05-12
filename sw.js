@@ -1,6 +1,6 @@
 /* Author: Vsevolod Zyabkin */
 
-const CACHE_NAME = 'javafit-static-v3';
+const CACHE_NAME = 'javafit-static-v4';
 const OFFLINE_URLS = [
   './',
   './assets/css/reset.css',
@@ -44,12 +44,30 @@ self.addEventListener('fetch', (event) => {
   const isDocument = event.request.mode === 'navigate' || accept.includes('text/html');
   const pathname = requestUrl.pathname.toLowerCase();
   const isDynamicPage = pathname.endsWith('.php') || !pathname.includes('.', pathname.lastIndexOf('/'));
+  const destination = event.request.destination || '';
+  const isStyleOrScript = destination === 'style' || destination === 'script';
 
   if (isDocument || isDynamicPage) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' })
         .then((response) => response)
         .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./')))
+    );
+    return;
+  }
+
+  if (isStyleOrScript) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' })
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => null);
+          }
+
+          return response;
+        })
+        .catch(() => caches.match(event.request))
     );
     return;
   }
