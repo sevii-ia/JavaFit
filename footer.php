@@ -7,13 +7,13 @@ $chatbotCssPath = __DIR__ . '/assets/css/chatbot.css';
 $chatbotJsPath = __DIR__ . '/assets/js/chatbot.js';
 $chatbotCssVersion = is_file($chatbotCssPath) ? (string) filemtime($chatbotCssPath) : '1';
 $chatbotJsVersion = is_file($chatbotJsPath) ? (string) filemtime($chatbotJsPath) : '1';
-$footerCssUrl = appUrl('assets/css/footer.css');
-$chatbotCssUrl = appUrl('assets/css/chatbot.css');
-$cookieBannerCssUrl = appUrl('assets/css/cookie-banner.css');
-$contactScriptUrl = appUrl('assets/js/contactanos.js');
-$chatbotScriptUrl = appUrl('assets/js/chatbot.js');
-$cookieBannerScriptUrl = appUrl('assets/js/cookie-banner.js');
-$chatbotEndpointUrl = appUrl('assets/php/chatbot.php');
+$footerCssUrl = 'assets/css/footer.css';
+$chatbotCssUrl = 'assets/css/chatbot.css';
+$cookieBannerCssUrl = 'assets/css/cookie-banner.css';
+$contactScriptUrl = 'assets/js/contactanos.js';
+$chatbotScriptUrl = 'assets/js/chatbot.js';
+$cookieBannerScriptUrl = 'assets/js/cookie-banner.js';
+$chatbotEndpointUrl = 'assets/php/chatbot.php';
 ?>
 
 <link rel="stylesheet" href="<?= htmlspecialchars($footerCssUrl) ?>">
