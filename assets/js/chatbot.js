@@ -17,6 +17,7 @@
   const empty = document.querySelector('.chat-empty');
   const messageTemplate = document.getElementById('chat-message-template');
   const typingTemplate = document.getElementById('chat-typing-template');
+  const endpoint = widget?.dataset.chatEndpoint || 'assets/php/chatbot.php';
 
   if (!widget || !toggle || !form || !input || !sendBtn || !clearBtn || !messages || !empty) return;
 
@@ -87,7 +88,7 @@
         fd.append('csrf_token', csrfToken);
       }
 
-      const res = await fetch('assets/php/chatbot.php', {
+      const res = await fetch(endpoint, {
         method: 'POST',
         body: fd,
         credentials: 'same-origin'
