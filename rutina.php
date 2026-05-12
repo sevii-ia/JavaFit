@@ -1,6 +1,7 @@
 <?php require_once 'assets/php/rutina_init.php'; ?>
 <!DOCTYPE html>
 <html lang="<?= t('html.lang') ?>">
+<?php $routineImageSuffix = $generoSlug === 'female' ? 'femenino' : 'masculino'; ?>
 
 <head>
     <meta charset="UTF-8">
@@ -14,7 +15,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= t('routine.title') ?>">
     <meta property="og:description" content="<?= t('routine.meta_desc') ?>">
-    <meta property="og:image" content="assets/img/rutina/meta/ganar-musculo.webp">
+    <meta property="og:image" content="assets/img/rutina/meta/ganar-musculo-<?= $routineImageSuffix ?>.webp">
 
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
 
@@ -176,7 +177,7 @@
                 <article class="routine-item routine-body-slim">
                     <a href="#" class="d-block text-decoration-none">
                         <figure class="m-0 overflow-hidden" style="height:480px">
-                            <img src="assets/img/rutina/cuerpo/delgado.webp" alt="<?= t('routine.body_slim') ?>"
+                            <img src="assets/img/rutina/cuerpo/delgado-<?= $routineImageSuffix ?>.webp" alt="<?= t('routine.body_slim') ?>"
                                 class="w-100 h-100">
                         </figure>
                         <h3 class="text-center fw-bold px-3 py-3"><?= t('routine.body_slim') ?></h3>
@@ -185,7 +186,7 @@
                 <article class="routine-item routine-body-average">
                     <a href="#" class="d-block text-decoration-none">
                         <figure class="m-0 overflow-hidden" style="height:480px">
-                            <img src="assets/img/rutina/cuerpo/promedio.webp" alt="<?= t('routine.body_average') ?>"
+                            <img src="assets/img/rutina/cuerpo/promedio-<?= $routineImageSuffix ?>.webp" alt="<?= t('routine.body_average') ?>"
                                 class="w-100 h-100">
                         </figure>
                         <h3 class="text-center fw-bold px-3 py-3"><?= t('routine.body_average') ?></h3>
@@ -194,7 +195,7 @@
                 <article class="routine-item routine-body-large">
                     <a href="#" class="d-block text-decoration-none">
                         <figure class="m-0 overflow-hidden" style="height:480px">
-                            <img src="assets/img/rutina/cuerpo/grande.webp" alt="<?= t('routine.body_large') ?>"
+                            <img src="assets/img/rutina/cuerpo/grande-<?= $routineImageSuffix ?>.webp" alt="<?= t('routine.body_large') ?>"
                                 class="w-100 h-100">
                         </figure>
                         <h3 class="text-center fw-bold px-3 py-3"><?= t('routine.body_large') ?></h3>
@@ -203,7 +204,7 @@
                 <article class="routine-item routine-body-heavy">
                     <a href="#" class="d-block text-decoration-none">
                         <figure class="m-0 overflow-hidden" style="height:480px">
-                            <img src="assets/img/rutina/cuerpo/pesado.webp" alt="<?= t('routine.body_heavy') ?>"
+                            <img src="assets/img/rutina/cuerpo/pesado-<?= $routineImageSuffix ?>.webp" alt="<?= t('routine.body_heavy') ?>"
                                 class="w-100 h-100">
                         </figure>
                         <h3 class="text-center fw-bold px-3 py-3"><?= t('routine.body_heavy') ?></h3>
@@ -217,7 +218,7 @@
                 <article class="routine-item routine-goal-weight-loss">
                     <a href="#" class="d-block text-decoration-none">
                         <figure class="m-0 overflow-hidden" style="height:480px">
-                            <img src="assets/img/rutina/meta/perder-peso.webp" alt="<?= t('routine.goal_weight') ?>"
+                            <img src="assets/img/rutina/meta/perder-peso-<?= $routineImageSuffix ?>.webp" alt="<?= t('routine.goal_weight') ?>"
                                 class="w-100 h-100">
                         </figure>
                         <h3 class="text-center fw-bold px-3 py-3"><?= t('routine.goal_weight') ?></h3>
@@ -226,7 +227,7 @@
                 <article class="routine-item routine-goal-muscle-gain">
                     <a href="#" class="d-block text-decoration-none">
                         <figure class="m-0 overflow-hidden" style="height:480px">
-                            <img src="assets/img/rutina/meta/ganar-musculo.webp" alt="<?= t('routine.goal_muscle') ?>"
+                            <img src="assets/img/rutina/meta/ganar-musculo-<?= $routineImageSuffix ?>.webp" alt="<?= t('routine.goal_muscle') ?>"
                                 class="w-100 h-100">
                         </figure>
                         <h3 class="text-center fw-bold px-3 py-3"><?= t('routine.goal_muscle') ?></h3>
@@ -235,7 +236,7 @@
                 <article class="routine-item routine-goal-body-definition">
                     <a href="#" class="d-block text-decoration-none">
                         <figure class="m-0 overflow-hidden" style="height:480px">
-                            <img src="assets/img/rutina/meta/definir-cuerpo.webp" alt="<?= t('routine.goal_define') ?>"
+                            <img src="assets/img/rutina/meta/definir-cuerpo-<?= $routineImageSuffix ?>.webp" alt="<?= t('routine.goal_define') ?>"
                                 class="w-100 h-100">
                         </figure>
                         <h3 class="text-center fw-bold px-3 py-3"><?= t('routine.goal_define') ?></h3>
