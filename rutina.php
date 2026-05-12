@@ -268,8 +268,8 @@
                 <h3 class="routine-lock-title"></h3>
                 <p class="routine-lock-body"></p>
                 <nav class="routine-lock-btns">
-                    <a href="registrar.php?return=rutina" class="lock-btn lock-btn--primary routine-lock-register"></a>
-                    <a href="login.php?return=rutina" class="lock-btn lock-btn--secondary routine-lock-login"></a>
+                    <a href="registrar.php?return=rutina" class="lock-btn lock-btn--primary routine-lock-register"><?= t('register.btn') ?></a>
+                    <a href="login.php?return=rutina" class="lock-btn lock-btn--secondary routine-lock-login"><?= t('login.btn') ?></a>
                 </nav>
             </article>
         </section>
