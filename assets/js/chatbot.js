@@ -38,16 +38,18 @@
     if (bannerHidden) return 0;
 
     const rect = cookieBanner.getBoundingClientRect();
-    return rect.height > 0 ? rect.height + 12 : 0;
+    return rect.height > 0 ? rect.height + 8 : 0;
   }
 
   function applyFloatingLayout() {
     const mobile = isMobileViewport();
-    const baseOffset = mobile ? 12 : 28;
+    const horizontalOffset = mobile ? 8 : 12;
+    const baseOffset = mobile ? 10 : 20;
     const boxOffsetBase = mobile ? 56 : 68;
     const bannerOffset = getBannerOffset();
-    const edgeOffsetPx = baseOffset + bannerOffset;
-    const boxOffsetPx = boxOffsetBase + bannerOffset;
+    const edgeOffsetPx = bannerOffset > 0 ? bannerOffset : baseOffset;
+    const boxOffsetPx = edgeOffsetPx + (boxOffsetBase - baseOffset);
+    const rightOffset = `${horizontalOffset}px`;
     const edgeOffset = `${edgeOffsetPx}px`;
     const boxOffset = `${boxOffsetPx}px`;
     const boxMaxHeight = mobile ? 'min(58vh, 460px)' : 'min(520px, calc(100vh - 124px))';
@@ -57,7 +59,7 @@
     const boxRadius = mobile ? '14px' : '16px';
 
     widget.style.setProperty('position', 'fixed', 'important');
-    widget.style.setProperty('right', edgeOffset, 'important');
+    widget.style.setProperty('right', rightOffset, 'important');
     widget.style.setProperty('bottom', edgeOffset, 'important');
     widget.style.setProperty('left', 'auto', 'important');
     widget.style.setProperty('top', 'auto', 'important');
@@ -70,7 +72,7 @@
     widget.style.setProperty('transform', 'none', 'important');
 
     toggle.style.setProperty('position', 'fixed', 'important');
-    toggle.style.setProperty('right', edgeOffset, 'important');
+    toggle.style.setProperty('right', rightOffset, 'important');
     toggle.style.setProperty('bottom', edgeOffset, 'important');
     toggle.style.setProperty('left', 'auto', 'important');
     toggle.style.setProperty('top', 'auto', 'important');
@@ -82,7 +84,7 @@
     const box = widget.querySelector('.chat-box');
     if (box) {
       box.style.setProperty('position', 'fixed', 'important');
-      box.style.setProperty('right', edgeOffset, 'important');
+      box.style.setProperty('right', rightOffset, 'important');
       box.style.setProperty('bottom', boxOffset, 'important');
       box.style.setProperty('left', 'auto', 'important');
       box.style.setProperty('top', 'auto', 'important');
