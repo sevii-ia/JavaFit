@@ -5,8 +5,8 @@ aside.chat-widget,
   position: fixed;
   top: auto !important;
   left: auto !important;
-  right: calc(28px + env(safe-area-inset-right, 0px)) !important;
-  bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  right: calc(12px + env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px) + var(--cookie-banner-offset, 0px)) !important;
   margin: 0 !important;
   transform: none !important;
   z-index: 10001;
@@ -16,6 +16,7 @@ aside.chat-widget,
   pointer-events: auto !important;
   font-family: 'Montserrat', sans-serif;
   line-height: 1.5;
+  transition: bottom 0.2s ease;
 }
 
 .chat-widget,
@@ -411,8 +412,8 @@ aside.chat-widget,
 @media (max-width: 480px) {
   aside.chat-widget,
   .chat-widget {
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--cookie-banner-offset, 0px));
+    right: calc(8px + env(safe-area-inset-right, 0px));
   }
 
   .chat-toggle {
