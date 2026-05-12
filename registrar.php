@@ -34,7 +34,7 @@
                 <section class="auth-social auth-social--register">
                     <a href="assets/php/google_start.php?origin=register<?= $returnTo ? '&amp;return=' . htmlspecialchars($returnTo) : '' ?>"
                         class="btn-google">
-                        <span class="btn-google-mark" aria-hidden="true">G</span>
+                        <img src="assets/img/googleicon.svg" alt="Google" width="22" height="22">
                         <span><?= t('auth.google_continue') ?></span>
                     </a>
                     <p class="auth-divider"><span><?= t('auth.or') ?></span></p>

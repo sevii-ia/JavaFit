@@ -423,6 +423,7 @@ main>article:not(.routine-result)>h1 {
   align-items: center;
   justify-content: center;
   padding: 24px;
+  overflow-y: auto;
 }
 
 .routine-lock-card {
@@ -433,6 +434,8 @@ main>article:not(.routine-result)>h1 {
   text-align: center;
   max-width: 440px;
   width: 100%;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
   box-shadow: 0 24px 80px #000000cc;
   transition: background-color 0.25s ease;
 }
@@ -669,5 +672,33 @@ main>article:not(.routine-result)>h1 {
 
   .routine-item figure {
     height: 320px;
+  }
+
+  .routine-paywall {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .routine-lock-card {
+    margin: auto 0;
+    padding: 32px 20px 24px;
+    max-height: calc(100dvh - 32px);
+  }
+
+  .lock-btn {
+    width: 100%;
+    padding: 15px 18px;
+  }
+}
+
+@media (max-height: 720px) {
+  .routine-paywall {
+    align-items: flex-start;
+  }
+
+  .routine-lock-card {
+    margin: auto 0;
+    padding-top: 32px;
+    padding-bottom: 24px;
   }
 }
