@@ -1,8 +1,6 @@
 <!-- Author: Vsevolod Zyabkin -->
 <?php
 $faviconBase = appUrl('assets/img/favicon');
-$rootFavicon = appUrl('favicon.ico');
-$rootAppleTouch = appUrl('apple-touch-icon.png');
 $rootManifest = appUrl('site.webmanifest');
 ?>
 <link rel="icon" type="image/png" href="<?= htmlspecialchars($faviconBase) ?>/favicon-96x96.png" sizes="96x96">
@@ -12,9 +10,8 @@ $rootManifest = appUrl('site.webmanifest');
     sizes="512x512">
 <link rel="icon" type="image/png" href="<?= htmlspecialchars($faviconBase) ?>/apple-touch-icon.png" sizes="180x180">
 <link rel="icon" type="image/svg+xml" href="<?= htmlspecialchars($faviconBase) ?>/favicon.svg">
-<link rel="icon" href="<?= htmlspecialchars($rootFavicon) ?>" sizes="any">
-<link rel="shortcut icon" href="<?= htmlspecialchars($rootFavicon) ?>">
-<link rel="apple-touch-icon" sizes="180x180" href="<?= htmlspecialchars($rootAppleTouch) ?>">
+<link rel="shortcut icon" href="<?= htmlspecialchars($faviconBase) ?>/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= htmlspecialchars($faviconBase) ?>/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="JavaFit">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
