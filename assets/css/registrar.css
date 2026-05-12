@@ -1,4 +1,4 @@
-/* Author: Vsevolod Zyabkin, Israel Fernandez, Alejandro Manresa */
+/* Author: Vsevolod Zyabkin */
 
 main {
     position: relative;
@@ -70,20 +70,6 @@ main>* {
     border-color: #6366f173;
     background: #6366f114;
     transform: translateY(-1px);
-}
-
-.btn-google-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: #ffffff14;
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 900;
-    line-height: 1;
 }
 
 .auth-divider {
