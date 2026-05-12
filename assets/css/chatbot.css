@@ -6,7 +6,7 @@ aside.chat-widget,
   top: auto !important;
   left: auto !important;
   right: calc(28px + env(safe-area-inset-right, 0px)) !important;
-  bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px) + var(--cookie-banner-offset, 0px)) !important;
   margin: 0 !important;
   transform: none !important;
   z-index: 10001;
@@ -16,6 +16,7 @@ aside.chat-widget,
   pointer-events: auto !important;
   font-family: 'Montserrat', sans-serif;
   line-height: 1.5;
+  transition: bottom 0.2s ease;
 }
 
 .chat-widget,
@@ -91,7 +92,7 @@ aside.chat-widget,
 
 .chat-box {
   position: absolute;
-  bottom: 68px;
+  bottom: calc(68px + var(--cookie-banner-offset, 0px));
   right: 0;
   width: 360px;
   max-height: min(520px, calc(100vh - 124px));
@@ -411,7 +412,7 @@ aside.chat-widget,
 @media (max-width: 480px) {
   aside.chat-widget,
   .chat-widget {
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--cookie-banner-offset, 0px));
     right: calc(12px + env(safe-area-inset-right, 0px));
   }
 
@@ -428,7 +429,7 @@ aside.chat-widget,
   .chat-box {
     width: min(320px, calc(100vw - 24px - env(safe-area-inset-right, 0px)));
     right: 0;
-    bottom: 56px;
+    bottom: calc(56px + var(--cookie-banner-offset, 0px));
     max-height: min(58vh, 460px);
     border-radius: 14px;
   }
