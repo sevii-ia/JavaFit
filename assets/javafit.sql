@@ -147,37 +147,5 @@ INSERT INTO planes (nombre, precio, stripe_price_id, max_rutinas, acceso_ejercic
 ('Pro',    12.00, 'price_1TLq1F6JhypfxZ9MKqKxoSS3', NULL, 'completo'),
 ('Elite',  20.00, 'price_1TLq1e6JhypfxZ9MM4ZbiEEs', NULL, 'completo');
 
-INSERT INTO usuarios (
-    correo, password_hash, telefono, nombre, apellido,
-    genero, fecha_nacimiento, altura, peso,
-    role, quiere_newsletter, foto_path, bloqueado,
-    codigo, codigo_expiracion
-) VALUES
-
-('vsevolod0823@gmail.com',
- '$2y$10$Xg3FNHklq2RapR04DQBC6.XwzHH9BAjIGuNexfO1WBUcTqNgmY.pe',
- '692848737', 'Vsevolod', 'Zyabkin',
- 'Masculino', '2007-07-23', 180.00, 78.00,
- 'admin', FALSE, 'assets/uploads/vsevolod0823_gmail_com.jpg', FALSE,
- NULL, NULL),
-
-('hector.ivorra2006@gmail.com',
- '$2y$10$DyTyC3VNMRfgLdm/JgAITuBelSc8ZVhzGtnItP.CTpoAuWlNOjL46',
- '601484443', 'Hector', 'Giner',
- 'Masculino', '2006-07-01', 180.00, 80.00,
- 'admin', FALSE, NULL, FALSE,
- NULL, NULL),
-
-('fernandezisrael36@gmail.com',
- '$2y$10$/s7dYI9pZeTo/.2elq72CuxVY07v1qTTaafzJP/3wIW78WfThjX3O',
- '682369336', 'Israel', 'Fernandez',
- 'Masculino', '2006-07-14', 178.00, 60.00,
- 'admin', TRUE, NULL, FALSE,
- NULL, NULL),
-
-('alexmanresa11@gmail.com',
- '$2y$10$k4LtvF1/fjI5v8M/tF8FpuV.qD1MS.o1B22OmuRHQm0Q5eW0bk216',
- '623122868', 'Alejandro', 'Manresa',
- 'Masculino', '2006-07-14', 180.00, 80.00,
- 'admin', TRUE, NULL, FALSE,
- NULL, NULL);
+-- User records are intentionally omitted from the distributable schema.
+-- Create users through the application registration flow or private fixtures.
