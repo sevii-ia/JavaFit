@@ -219,6 +219,20 @@ php tools/minify_assets.php
 
 En produccion, `.htaccess` sirve automaticamente versiones minificadas de `assets/min/` cuando existen.
 
+## Configuracion segura
+
+Las variables de entorno se cargan desde archivos server-side en `assets/`.
+Para preparar una instalacion local:
+
+```bash
+copy assets/.env.example assets/.env.local
+```
+
+Para produccion, copia `assets/.env.example` a `assets/.env.public` y completa
+los valores en la configuracion protegida del servidor. No subas credenciales
+reales ni expongas archivos `.env` por HTTP. `assets/.env.local` se mantiene
+fuera del seguimiento de Git.
+
 ## License
 
 Este proyecto se distribuye bajo la licencia Apache 2.0. Consulta el archivo `LICENSE` para los terminos completos.

@@ -15,7 +15,6 @@ try {
         'error' => $e->getMessage(),
         'signature_present' => $sig !== '',
         'payload_length' => strlen($payload),
-        'payload' => $payload,
     ]);
     http_response_code(400);
     exit();
@@ -34,7 +33,6 @@ if ($event->type === 'checkout.session.completed') {
             'id_plan' => $idPlan,
             'stripe_subscription_id' => $stripeSubId,
             'event_id' => stripeStringField($event, 'id'),
-            'payload' => $payload,
         ]);
         http_response_code(400);
         exit();
@@ -59,7 +57,6 @@ if ($event->type === 'customer.subscription.deleted') {
     if ($stripeSubId === '') {
         stripeLogWebhookIssue('Missing subscription id in customer.subscription.deleted', [
             'event_id' => stripeStringField($event, 'id'),
-            'payload' => $payload,
         ]);
         http_response_code(400);
         exit();

@@ -1,3 +1,41 @@
 assets/logs/**
 assets/config/**
 graphify-out/
+
+# Environment variables: keep only safe templates
+.env
+.env.*
+!.env.example
+assets/.env
+assets/.env.*
+!assets/.env.example
+!assets/.env.public
+
+# Private keys and secret files
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+auth.json
+
+# Database backups (SQL schema/data dumps remain reviewable)
+*.bak
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+
+# Local configuration and runtime files
+config.local.php
+config.secrets.php
+*.log
+logs/
+*.tmp
+*.cache
+
+# Dependency directories
+/vendor/
+/node_modules/

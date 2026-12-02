@@ -119,6 +119,20 @@ if (appIsLocalEnvironment()) {
 $dotenv = Dotenv::createMutable(__DIR__ . '/..', $envFiles, false);
 $dotenv->load();
 
+$requiredEnv = ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME'];
+$missingEnv = array_values(array_filter(
+    $requiredEnv,
+    static fn (string $key): bool => trim((string) ($_ENV[$key] ?? '')) === ''
+));
+
+if ($missingEnv !== []) {
+    appLog('config', 'Required environment variables are missing', [
+        'keys' => implode(',', $missingEnv),
+    ]);
+    http_response_code(500);
+    exit('Server configuration error.');
+}
+
 $servidor = $_ENV['DB_HOST'];
 $usuario = $_ENV['DB_USER'];
 $contrasena = $_ENV['DB_PASSWORD'];

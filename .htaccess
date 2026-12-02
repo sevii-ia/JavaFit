@@ -3,6 +3,14 @@ ErrorDocument 404 404.php
 Options -MultiViews
 RewriteEngine On
 
+# Never expose repository metadata, environment files, private configuration,
+# logs, database dumps, or dependency manifests over HTTP.
+RewriteRule (^|/)\.git(?:/|$) - [F,L,NC]
+RewriteRule (^|/)\.env(?:\..*)?$ - [F,L,NC]
+RewriteRule ^assets/(?:config|logs)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:composer\.(?:json|lock)|.+\.(?:bak|dump|sql|sql\.gz|sqlite|sqlite3|db))$ - [F,L,NC]
+Options -Indexes
+
 <IfModule mod_mime.c>
 AddType application/manifest+json .webmanifest
 </IfModule>
